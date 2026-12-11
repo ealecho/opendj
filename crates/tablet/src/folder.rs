@@ -18,9 +18,19 @@ pub fn take_picked() -> Option<PathBuf> {
     PICKED.lock().ok()?.take()
 }
 
+/// Records a folder picked by platform UI (e.g. Android folder picker).
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn set_picked(path: PathBuf) {
+    #[cfg(target_os = "android")]
+    android::save(&path);
+    if let Ok(mut slot) = PICKED.lock() {
+        *slot = Some(path);
+    }
+}
+
 /// Whether this platform has a folder picker (the desktop uses
 /// `OPENDJ_MUSIC`).
-pub const CAN_PICK: bool = cfg!(target_os = "ios");
+pub const CAN_PICK: bool = cfg!(any(target_os = "ios", target_os = "android"));
 
 /// Where the bookmark of the picked folder is kept.
 #[cfg_attr(not(target_os = "ios"), allow(dead_code))]
@@ -241,18 +251,56 @@ mod ios {
     }
 }
 
+#[cfg(target_os = "android")]
+pub use android::{download, pick, restore};
+
+#[cfg(target_os = "android")]
+mod android {
+    use std::path::{Path, PathBuf};
+
+    fn saved_file() -> Option<PathBuf> {
+        Some(
+            opendj_engine::paths::config_base()?
+                .join(opendj_engine::paths::app_folder_name())
+                .join("tablet-folder.txt"),
+        )
+    }
+
+    pub(super) fn save(path: &Path) {
+        let Some(file) = saved_file() else {
+            return;
+        };
+        if let Some(parent) = file.parent() {
+            let _ = std::fs::create_dir_all(parent);
+        }
+        let _ = std::fs::write(file, path.to_string_lossy().as_bytes());
+    }
+
+    pub fn restore() -> Option<PathBuf> {
+        let text = std::fs::read_to_string(saved_file()?).ok()?;
+        let path = PathBuf::from(text.trim());
+        path.is_dir().then_some(path)
+    }
+
+    pub fn pick() {
+        crate::android::request_folder_pick();
+    }
+
+    pub fn download(_path: &Path) {}
+}
+
 /// No picker on the desktop.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn pick() {}
 
 /// No saved folder on the desktop.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn restore() -> Option<PathBuf> {
     None
 }
 
 /// On the desktop reading a file brings it down.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn download(_path: &Path) {}
 
 #[cfg(test)]

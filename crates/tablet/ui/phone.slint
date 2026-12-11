@@ -1,0 +1,2646 @@
+// Dedicated phone layout for openDJ: supports both Landscape and Portrait
+// cleanly without cramping. Keeps all controls bound directly to the shared
+// engine Controls global and openDJ's Theme.
+
+import { Theme } from "../../app/ui/theme.slint";
+import { Controls, ControlFader, ControlKnob, Crossfader, CueHeadphones, PillMeter, VuMeter } from "../../app/ui/controls.slint";
+import { BeatCount, DeckInfo, EffectList, HotcueCell, KeyLockIcon, PadCell, PadEffect, PadFxButton, PhraseCounter, StemPad, StemPadSpec, StepperPart } from "../../app/ui/deck.slint";
+import { ExternalMixer, ModeMenu, SideKnob } from "../../app/ui/mixer.slint";
+import { Folder, SideRow, TrackRow } from "../../app/ui/library_state.slint";
+import { FxChoice, Segments } from "panels.slint";
+import { DeckView } from "types.slint";
+
+// Compact play/pause round button matching mobile DJ ergonomics.
+component PhonePlayButton inherits Rectangle {
+    in property <bool> playing;
+    in property <color> tint;
+    callback toggle();
+    width: 48px;
+    height: 44px;
+    border-radius: 22px;
+    border-width: root.playing ? 2px : 1px;
+    border-color: root.playing ? root.tint : Theme.border;
+    background: touch.pressed ? Theme.control-pressed : root.playing ? root.tint.with-alpha(0.18) : Theme.control;
+    Path {
+        x: (parent.width - self.width) / 2 + 1px;
+        y: (parent.height - self.height) / 2;
+        width: 16px;
+        height: 18px;
+        viewbox-width: 16;
+        viewbox-height: 18;
+        fill: root.playing ? root.tint : Theme.text;
+        commands: "M 1 1 L 15 9 L 1 17 Z";
+    }
+    touch := TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.toggle();
+            }
+        }
+    }
+}
+
+component PhoneButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> lit;
+    in property <color> tint: Theme.accent;
+    in property <length> font-size: 13px;
+    callback down();
+    callback up();
+    callback clicked();
+    min-height: 36px;
+    border-radius: Theme.radius;
+    border-width: root.lit ? 2px : 1px;
+    border-color: root.lit ? root.tint : Theme.border;
+    background: touch.pressed ? Theme.control-pressed : root.lit ? root.tint.with-alpha(0.16) : Theme.control;
+    Text {
+        text: root.text;
+        color: root.lit ? root.tint : Theme.text;
+        font-size: root.font-size;
+        font-weight: 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    touch := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.down();
+            } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                root.up();
+            }
+        }
+    }
+}
+
+// Compact < [4] > beatloop bar for phone.
+component PhoneLoopStepper inherits Rectangle {
+    in property <string> group;
+    in property <string> size;
+    property <bool> looping: Controls.value(Controls.resolve(group, "loop_enabled"), Controls.tick) > 0;
+    height: 30px;
+    border-radius: Theme.radius;
+    background: Theme.control;
+    border-width: 1px;
+    border-color: looping ? Theme.loop : Theme.border;
+    clip: true;
+    HorizontalLayout {
+        StepperPart { width: 32px; index: Controls.resolve(group, "loop_halve"); text: "‹"; font-size: 18px; label-color: Theme.text-dim; }
+        Rectangle { width: 1px; background: Theme.border; }
+        StepperPart { horizontal-stretch: 1; min-width: 34px; index: Controls.resolve(group, "beatloop_activate"); text: root.size != "" ? root.size : "4"; font-size: 13px; label-color: looping ? Theme.loop : Theme.text; }
+        Rectangle { width: 1px; background: Theme.border; }
+        StepperPart { width: 32px; index: Controls.resolve(group, "loop_double"); text: "›"; font-size: 18px; label-color: Theme.text-dim; }
+    }
+}
+
+// Compact deck header strip: cover art (tap to open Library), title, key,
+// remaining time, and seekable overview waveform.
+component PhoneDeckHeader inherits Rectangle {
+    in property <DeckView> deck;
+    in property <string> letter;
+    in property <color> tint;
+    in property <bool> mirrored: false;
+    in property <bool> tall: false;
+    callback seek(float);
+    callback open-library();
+    background: transparent;
+
+    VerticalLayout {
+        spacing: root.tall ? 4px : 3px;
+        HorizontalLayout {
+            spacing: 6px;
+            if !root.mirrored: Rectangle {
+                width: root.tall ? 42px : 34px;
+                height: root.tall ? 42px : 34px;
+                border-radius: 5px;
+                background: Theme.well;
+                border-width: 1px;
+                border-color: root.deck.loaded ? root.tint : Theme.border;
+                clip: true;
+                if root.deck.has-cover: Image {
+                    width: 100%;
+                    height: 100%;
+                    source: root.deck.cover;
+                    image-fit: cover;
+                }
+                if !root.deck.has-cover: Text {
+                    text: root.deck.loaded ? root.deck.initials : root.letter;
+                    color: root.deck.loaded ? root.tint : Theme.text-dim;
+                    font-size: 13px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    clicked => {
+                        root.open-library();
+                    }
+                }
+            }
+            VerticalLayout {
+                horizontal-stretch: 1;
+                spacing: 2px;
+                alignment: center;
+                HorizontalLayout {
+                    spacing: 5px;
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        Text {
+                            width: 100%;
+                            height: 100%;
+                            text: root.deck.loaded ? root.deck.title : "Tap to load Deck " + root.letter;
+                            color: root.deck.loaded ? Theme.text : Theme.text-dim;
+                            font-size: 12px;
+                            font-weight: 600;
+                            overflow: elide;
+                            vertical-alignment: center;
+                        }
+                        TouchArea {
+                            clicked => {
+                                root.open-library();
+                            }
+                        }
+                    }
+                    if root.deck.key != "": Text {
+                        text: root.deck.key;
+                        color: root.tint;
+                        font-size: 11px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    if root.deck.loaded: Text {
+                        text: root.deck.remaining;
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                }
+                // Seekable mini overview waveform (inline in Landscape, or artist line in Portrait)
+                if !root.tall: Rectangle {
+                    height: 14px;
+                    border-radius: 3px;
+                    background: Theme.wave-well;
+                    clip: true;
+                    Image {
+                        width: 100%;
+                        height: 100%;
+                        source: root.deck.overview;
+                        image-fit: fill;
+                    }
+                    if root.deck.loaded && root.deck.loop-active: Rectangle {
+                        x: parent.width * root.deck.loop-start-ov;
+                        width: max(2px, parent.width * (root.deck.loop-end-ov - root.deck.loop-start-ov));
+                        height: 100%;
+                        background: Theme.loop.with-alpha(0.32);
+                    }
+                    if root.deck.loaded: Rectangle {
+                        x: parent.width * root.deck.playhead - 1px;
+                        width: 2px;
+                        height: 100%;
+                        background: #ffffff;
+                    }
+                    seek-l := TouchArea {
+                        pointer-event(e) => {
+                            if (root.deck.loaded && (e.kind == PointerEventKind.down || self.pressed)) {
+                                root.seek(clamp(self.mouse-x / parent.width, 0, 1));
+                            }
+                        }
+                    }
+                }
+                if root.tall: HorizontalLayout {
+                    spacing: 6px;
+                    Text {
+                        text: root.deck.loaded ? root.deck.artist : "Library";
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        overflow: elide;
+                        horizontal-stretch: 1;
+                    }
+                    if root.deck.bpm != "": Text {
+                        text: root.deck.bpm + " BPM";
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        font-weight: 600;
+                    }
+                }
+            }
+            if root.mirrored: Rectangle {
+                width: root.tall ? 42px : 34px;
+                height: root.tall ? 42px : 34px;
+                border-radius: 5px;
+                background: Theme.well;
+                border-width: 1px;
+                border-color: root.deck.loaded ? root.tint : Theme.border;
+                clip: true;
+                if root.deck.has-cover: Image {
+                    width: 100%;
+                    height: 100%;
+                    source: root.deck.cover;
+                    image-fit: cover;
+                }
+                if !root.deck.has-cover: Text {
+                    text: root.deck.loaded ? root.deck.initials : root.letter;
+                    color: root.deck.loaded ? root.tint : Theme.text-dim;
+                    font-size: 13px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                }
+                TouchArea {
+                    clicked => {
+                        root.open-library();
+                    }
+                }
+            }
+        }
+        // Full-width seekable overview bar underneath in Portrait
+        if root.tall: Rectangle {
+            height: 18px;
+            border-radius: 3px;
+            background: Theme.wave-well;
+            clip: true;
+            Image {
+                width: 100%;
+                height: 100%;
+                source: root.deck.overview;
+                image-fit: fill;
+            }
+            if root.deck.loaded && root.deck.loop-active: Rectangle {
+                x: parent.width * root.deck.loop-start-ov;
+                width: max(2px, parent.width * (root.deck.loop-end-ov - root.deck.loop-start-ov));
+                height: 100%;
+                background: Theme.loop.with-alpha(0.32);
+            }
+            if root.deck.loaded: Rectangle {
+                x: parent.width * root.deck.playhead - 1px;
+                width: 2px;
+                height: 100%;
+                background: #ffffff;
+            }
+            seek-p := TouchArea {
+                pointer-event(e) => {
+                    if (root.deck.loaded && (e.kind == PointerEventKind.down || self.pressed)) {
+                        root.seek(clamp(self.mouse-x / parent.width, 0, 1));
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Center openDJ logo button: opens the Settings / Audio / Controller sheet.
+component LogoSettingsButton inherits Rectangle {
+    in property <bool> active;
+    callback clicked();
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    background: touch.pressed ? Theme.control-pressed : Theme.control;
+    border-width: root.active ? 2px : 1px;
+    border-color: root.active ? Theme.accent : Theme.border;
+    Image {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        source: @image-url("../../app/ui/icons/opendj-mark.svg");
+        width: 22px;
+        height: 19px;
+    }
+    touch := TouchArea {
+        clicked => {
+            root.clicked();
+        }
+    }
+}
+
+// SideDeck-style 2-deck SYNC pill: tapping syncs this deck to the other deck
+// (clearing sync on the other deck); tapping again releases sync and keeps tempo.
+component PhoneSyncButton inherits Rectangle {
+    in property <string> group;
+    callback pressed();
+    property <int> idx: Controls.resolve(group, "sync_enabled");
+    property <bool> lit: Controls.value(idx, Controls.tick) > 0;
+    border-radius: 7px;
+    background: root.lit ? Theme.accent : touch.pressed ? Theme.control-pressed : Theme.segment-on;
+    Text {
+        text: "SYNC";
+        color: root.lit ? Theme.on-selection : Theme.text-dim;
+        font-size: 12px;
+        font-weight: root.lit ? 700 : 600;
+        horizontal-alignment: center;
+        vertical-alignment: center;
+    }
+    touch := TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.pressed();
+            }
+        }
+    }
+}
+
+// Translucent on-wave pitch-bend nudge button (- slow down, + speed up).
+component PhoneNudgeGlyph inherits Rectangle {
+    in property <string> group;
+    in property <bool> faster;
+    in property <color> tint;
+    property <int> ctrl: Controls.resolve(group, faster ? "rate_temp_up" : "rate_temp_down");
+    property <bool> held: false;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+
+    Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        width: 32px;
+        height: 32px;
+        border-radius: 16px;
+        background: root.held ? root.tint.with-alpha(0.36) : #00000060;
+        border-width: 1px;
+        border-color: root.held ? root.tint : #ffffff2e;
+        Path {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: 14px;
+            height: 14px;
+            viewbox-width: 14;
+            viewbox-height: 14;
+            stroke: root.held ? #ffffff : #ffffffb0;
+            stroke-width: 2.2px;
+            commands: root.faster ? "M 2 7 L 12 7 M 7 2 L 7 12" : "M 2 7 L 12 7";
+        }
+    }
+    TouchArea {
+        pointer-event(e) => {
+            if (e.kind == PointerEventKind.down) {
+                root.held = true;
+                Controls.set-value(root.ctrl, 1);
+            } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                root.held = false;
+                Controls.set-value(root.ctrl, 0);
+            }
+        }
+    }
+}
+
+// Scrolling waveform strip for the phone Wave stage, with on-wave - / + nudge.
+component PhoneWaveform inherits Rectangle {
+    in property <DeckView> deck;
+    in property <string> group;
+    in property <string> letter;
+    in property <color> tint;
+    background: Theme.wave-well;
+    clip: true;
+    Image {
+        width: 100%;
+        height: 100%;
+        source: root.deck.wave;
+        image-fit: fill;
+    }
+    // Subtle highlight over the looped beats on the scrolling waveform.
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-end-wave > 0 && root.deck.loop-start-wave < 1: Rectangle {
+        property <float> a: clamp(root.deck.loop-start-wave, 0, 1);
+        property <float> b: clamp(root.deck.loop-end-wave, 0, 1);
+        x: parent.width * a;
+        width: max(2px, parent.width * (b - a));
+        height: 100%;
+        background: Theme.loop.with-alpha(0.22);
+    }
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-start-wave >= 0 && root.deck.loop-start-wave <= 1: Rectangle {
+        x: parent.width * root.deck.loop-start-wave;
+        width: 1px;
+        height: 100%;
+        background: Theme.loop.with-alpha(0.7);
+    }
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-end-wave >= 0 && root.deck.loop-end-wave <= 1: Rectangle {
+        x: parent.width * root.deck.loop-end-wave - 1px;
+        width: 1px;
+        height: 100%;
+        background: Theme.loop.with-alpha(0.7);
+    }
+    Rectangle {
+        x: parent.width / 2 - 1px;
+        width: 2px;
+        height: 100%;
+        background: #ffffff;
+    }
+    // On-wave - and + pitch-bend nudge buttons either side of the playhead.
+    if root.deck.loaded: PhoneNudgeGlyph {
+        x: parent.width / 2 - 72px - self.width / 2;
+        y: (parent.height - self.height) / 2;
+        group: root.group;
+        faster: false;
+        tint: root.tint;
+    }
+    if root.deck.loaded: PhoneNudgeGlyph {
+        x: parent.width / 2 + 72px - self.width / 2;
+        y: (parent.height - self.height) / 2;
+        group: root.group;
+        faster: true;
+        tint: root.tint;
+    }
+    HorizontalLayout {
+        x: 8px;
+        y: 6px;
+        height: 20px;
+        spacing: 6px;
+        Rectangle {
+            width: 20px;
+            height: 18px;
+            border-radius: 3px;
+            background: root.tint;
+            Text {
+                text: root.letter;
+                color: #ffffff;
+                font-size: 12px;
+                font-weight: 700;
+            }
+        }
+        if root.deck.count.shown: PhraseCounter {
+            count: root.deck.count;
+            tint: root.tint;
+        }
+    }
+    Text {
+        x: parent.width - self.width - 8px;
+        y: 6px;
+        text: root.deck.loaded ? root.deck.elapsed + " / " + root.deck.bpm : "";
+        color: Theme.text-dim;
+        font-size: 12px;
+        font-weight: 600;
+    }
+}
+
+// Landscape outer tempo column: SYNC + BPM + vertical pitch fader + Key Lock.
+component PhoneTempoRail inherits Rectangle {
+    in property <string> group;
+    in property <DeckView> deck;
+    in property <color> tint;
+    callback sync();
+    property <int> keylock-index: Controls.resolve(group, "keylock");
+    property <bool> keylock: Controls.value(keylock-index, Controls.tick) > 0;
+    width: 68px;
+    background: Theme.panel;
+    VerticalLayout {
+        padding: 4px;
+        spacing: 4px;
+        PhoneSyncButton {
+            group: root.group;
+            height: 28px;
+            pressed => {
+                root.sync();
+            }
+        }
+        Rectangle {
+            height: 28px;
+            border-radius: Theme.radius;
+            background: lock-touch.pressed ? Theme.control-pressed : transparent;
+            VerticalLayout {
+                alignment: center;
+                spacing: 0px;
+                Text {
+                    text: root.deck.bpm != "" ? root.deck.bpm : "—";
+                    color: Theme.text;
+                    font-size: 12px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 3px;
+                    Text {
+                        text: root.deck.tempo != "" ? root.deck.tempo : "+0.0%";
+                        color: Theme.text-dim;
+                        font-size: 10px;
+                        vertical-alignment: center;
+                    }
+                    KeyLockIcon {
+                        group: root.group;
+                    }
+                }
+            }
+            lock-touch := TouchArea {
+                clicked => {
+                    Controls.toggle(root.keylock-index);
+                }
+            }
+        }
+        Rectangle {
+            vertical-stretch: 1;
+            ControlFader {
+                x: (parent.width - self.width) / 2;
+                width: 44px;
+                height: parent.height;
+                group: root.group;
+                key: "rate";
+                center-mark: true;
+                ticks: 9;
+                tint: root.tint;
+                look: 1;
+                lit-track: false;
+                glowing: root.keylock;
+            }
+        }
+    }
+}
+
+// Spacious phone performance pads for one deck.
+component PhonePadDeck inherits Rectangle {
+    in property <string> group;
+    in property <color> tint;
+    in property <DeckInfo> info;
+    in-out property <int> tab;
+    in-out property <int> bank;
+    callback make-hq();
+    property <int> deck: root.group == "[Channel2]" ? 1 : 0;
+    property <[string]> loops: ["0.25", "0.5", "1", "2", "4", "8", "16", "32"];
+    property <[string]> loop-names: ["1/4", "1/2", "1", "2", "4", "8", "16", "32"];
+    property <[string]> rolls: ["0.0625", "0.125", "0.25", "0.5", "1", "2", "4", "8"];
+    property <[string]> roll-names: ["1/16", "1/8", "1/4", "1/2", "1", "2", "4", "8"];
+    property <[PadEffect]> pad-fx: [
+        { effect: 1, meta: 0.6, text: "Echo" },
+        { effect: 2, meta: 0.7, text: "Reverb" },
+        { effect: 3, meta: 0.2, text: "Low pass" },
+        { effect: 3, meta: 0.8, text: "High pass" },
+        { effect: 4, meta: 0.7, text: "Flanger" },
+        { effect: 6, meta: 0.7, text: "Phaser" },
+        { effect: 5, meta: 0.7, text: "Crush" },
+        { effect: 1, meta: 1.0, text: "Echo max" },
+    ];
+    property <[StemPadSpec]> stem-pads: [
+        { stem: 4, text: "Vocals", tint: Theme.stem-vocal },
+        { stem: 3, text: "Melody", tint: Theme.stem-instru },
+        { stem: 2, text: "Bass", tint: Theme.stem-bass },
+        { stem: 1, text: "Drums", tint: Theme.stem-kick },
+        { stem: 0, text: "Acapella", tint: Theme.n-a9aaab },
+        { stem: -1, text: "Instrumental", tint: Theme.n-a9aaab },
+        { stem: -3, text: "Vocal echo", tint: Theme.stem-vocal },
+        { stem: -4, text: "Drum echo", tint: Theme.stem-kick },
+    ];
+    background: Theme.key-bed;
+    VerticalLayout {
+        spacing: 2px;
+        HorizontalLayout {
+            height: 28px;
+            spacing: 2px;
+            padding-left: 2px;
+            padding-right: 2px;
+            for label[i] in ["Cues", "Loop", "Jump", "Roll", "FX", "Stems"]: Rectangle {
+                horizontal-stretch: 1;
+                border-radius: 4px;
+                background: i == root.tab ? root.tint.with-alpha(0.24) : tab-touch.pressed ? Theme.control-pressed : Theme.control;
+                border-width: i == root.tab ? 1px : 0px;
+                border-color: root.tint;
+                Text {
+                    text: label;
+                    color: i == root.tab ? Theme.text : Theme.text-dim;
+                    font-size: 11px;
+                    font-weight: i == root.tab ? 700 : 500;
+                }
+                tab-touch := TouchArea {
+                    clicked => {
+                        root.tab = i;
+                    }
+                }
+            }
+            if root.tab == 0: Rectangle {
+                width: 34px;
+                border-radius: 4px;
+                background: Theme.pad-fill-lit;
+                Text {
+                    text: root.bank == 0 ? "A" : "B";
+                    color: Theme.text;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                TouchArea {
+                    clicked => {
+                        root.bank = 1 - root.bank;
+                    }
+                }
+            }
+            if root.tab == 5: Rectangle {
+                width: 44px;
+                border-radius: 4px;
+                background: root.info.stem-hq ? Theme.lit-fill : Theme.control;
+                Text {
+                    text: root.info.stem-hq ? "HQ" : root.info.stem-preparing ? "…" : "+HQ";
+                    color: root.info.stem-hq ? Theme.lilac-text : Theme.text;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+                TouchArea {
+                    clicked => {
+                        if root.info.can-prepare-hq {
+                            root.make-hq();
+                        }
+                    }
+                }
+            }
+        }
+        for row in 2: HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 2px;
+            padding-left: 2px;
+            padding-right: 2px;
+            for col in 4: Rectangle {
+                horizontal-stretch: 1;
+                property <int> slot: row * 4 + col;
+                if root.tab == 0: HotcueCell {
+                    width: 100%;
+                    height: 100%;
+                    group: root.group;
+                    number: root.bank * 8 + parent.slot + 1;
+                    tint: Theme.hotcues[root.bank * 8 + parent.slot];
+                    flush: true;
+                }
+                if root.tab == 1: PadCell {
+                    width: 100%;
+                    height: 100%;
+                    group: root.group;
+                    key: "beatloop_" + root.loops[parent.slot] + "_toggle";
+                    light-key: "beatloop_" + root.loops[parent.slot] + "_enabled";
+                    text: root.loop-names[parent.slot];
+                    tint: Theme.loop;
+                    flush: true;
+                }
+                if root.tab == 2: PadCell {
+                    width: 100%;
+                    height: 100%;
+                    group: root.group;
+                    property <int> size: [4, 8, 16, 32][row * 2 + floor(col / 2)];
+                    key: "beatjump_" + size + (mod(col, 2) == 0 ? "_backward" : "_forward");
+                    text: mod(col, 2) == 0 ? "‹ " + size : size + " ›";
+                    tint: root.tint;
+                    flush: true;
+                }
+                if root.tab == 3: PadCell {
+                    width: 100%;
+                    height: 100%;
+                    group: root.group;
+                    key: "beatlooproll_" + root.rolls[parent.slot] + "_activate";
+                    text: root.roll-names[parent.slot];
+                    tint: Theme.loop;
+                    flush: true;
+                }
+                if root.tab == 4: PadFxButton {
+                    width: 100%;
+                    height: 100%;
+                    deck: root.deck;
+                    fx: root.pad-fx[parent.slot];
+                    tint: root.tint;
+                    flush: true;
+                }
+                if root.tab == 5: StemPad {
+                    width: 100%;
+                    height: 100%;
+                    deck: root.deck;
+                    info: root.info;
+                    stem: root.stem-pads[parent.slot].stem;
+                    text: root.stem-pads[parent.slot].text;
+                    show-quality: row == 0 && col == 3;
+                    tint: root.stem-pads[parent.slot].stem > 0 && root.stem-pads[parent.slot].stem <= root.info.stem-colors.length
+                        ? root.info.stem-colors[root.stem-pads[parent.slot].stem - 1]
+                        : root.stem-pads[parent.slot].tint;
+                    flush: true;
+                }
+            }
+        }
+    }
+}
+
+// Spacious phone 2-channel Mixer (both Landscape & Portrait!).
+component PhoneMixerStage inherits Rectangle {
+    in property <bool> portrait;
+    in property <bool> external-mixer;
+    background: Theme.panel;
+
+    if root.external-mixer: VerticalLayout {
+        alignment: center;
+        spacing: 8px;
+        padding: 12px;
+        Text {
+            text: "EXTERNAL MIXER ACTIVE · DECK A (1-2) · DECK B (3-4)";
+            color: Theme.accent;
+            font-size: 12px;
+            font-weight: 700;
+            horizontal-alignment: center;
+        }
+        HorizontalLayout {
+            vertical-stretch: 1;
+            alignment: center;
+            spacing: 48px;
+            for deck in [0, 1]: VerticalLayout {
+                spacing: 6px;
+                HorizontalLayout {
+                    alignment: center;
+                    vertical-stretch: 1;
+                    spacing: 4px;
+                    VuMeter { group: "[Channel" + (deck + 1) + "]"; key: "VuMeterL"; width: 14px; }
+                    VuMeter { group: "[Channel" + (deck + 1) + "]"; key: "VuMeterR"; width: 14px; }
+                }
+                Text {
+                    text: deck == 0 ? "DECK A (1-2)" : "DECK B (3-4)";
+                    color: Theme.deck-color(deck);
+                    font-size: 13px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+            }
+        }
+        Text {
+            text: "Mixing, EQs and FX are handled by your hardware mixer. Switch to Controller mode in Settings (center logo) for internal mixing.";
+            color: Theme.text-dim;
+            font-size: 11px;
+            horizontal-alignment: center;
+            wrap: word-wrap;
+        }
+    }
+
+    // Landscape internal mixer: Deck A 2x2 EQ/Filter | Ch A Fader + Meters + Mode + Ch B Fader | Deck B 2x2 EQ/Filter
+    if !root.external-mixer && !root.portrait: HorizontalLayout {
+        padding: 8px;
+        spacing: 12px;
+        // Deck A EQ / Filter 2x2 grid
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: space-around;
+            spacing: 6px;
+            HorizontalLayout {
+                alignment: space-around;
+                SideKnob { deck: 0; place: 0; size: 40px; caps: true; }
+                SideKnob { deck: 0; place: 1; size: 40px; caps: true; }
+            }
+            HorizontalLayout {
+                alignment: space-around;
+                SideKnob { deck: 0; place: 2; size: 40px; caps: true; }
+                SideKnob { deck: 0; place: 3; size: 40px; caps: true; }
+            }
+        }
+        Rectangle { width: 1px; background: Theme.edge; }
+        // Center channel faders + meters + headphone cue + mode menu
+        VerticalLayout {
+            width: 220px;
+            spacing: 4px;
+            HorizontalLayout {
+                alignment: space-between;
+                height: 24px;
+                Text { text: "CH A"; color: Theme.deck1; font-size: 11px; font-weight: 700; vertical-alignment: center; }
+                ModeMenu { }
+                Text { text: "CH B"; color: Theme.deck2; font-size: 11px; font-weight: 700; vertical-alignment: center; }
+            }
+            HorizontalLayout {
+                vertical-stretch: 1;
+                alignment: space-around;
+                spacing: 8px;
+                VerticalLayout {
+                    spacing: 4px;
+                    ControlFader { vertical-stretch: 1; width: 46px; group: "[Channel1]"; key: "volume"; tint: Theme.deck1; ticks: 9; look: 1; }
+                    HorizontalLayout { alignment: center; CueHeadphones { group: "[Channel1]"; tint: Theme.deck1; } }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    padding-top: 6px;
+                    padding-bottom: 30px;
+                    PillMeter { group: "[Channel1]"; }
+                    PillMeter { group: "[Channel2]"; }
+                }
+                VerticalLayout {
+                    spacing: 4px;
+                    ControlFader { vertical-stretch: 1; width: 46px; group: "[Channel2]"; key: "volume"; tint: Theme.deck2; ticks: 9; look: 1; }
+                    HorizontalLayout { alignment: center; CueHeadphones { group: "[Channel2]"; tint: Theme.deck2; } }
+                }
+            }
+        }
+        Rectangle { width: 1px; background: Theme.edge; }
+        // Deck B EQ / Filter 2x2 grid
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: space-around;
+            spacing: 6px;
+            HorizontalLayout {
+                alignment: space-around;
+                SideKnob { deck: 1; place: 0; size: 40px; caps: true; }
+                SideKnob { deck: 1; place: 1; size: 40px; caps: true; }
+            }
+            HorizontalLayout {
+                alignment: space-around;
+                SideKnob { deck: 1; place: 2; size: 40px; caps: true; }
+                SideKnob { deck: 1; place: 3; size: 40px; caps: true; }
+            }
+        }
+    }
+
+    // Portrait internal mixer (inspired by djay Pro portrait mixer screenshot!):
+    // Top Filter + Gain + ModeMenu; below: Fader A | EQ A | Dual Meters | EQ B | Fader B
+    if !root.external-mixer && root.portrait: VerticalLayout {
+        padding: 10px;
+        spacing: 8px;
+        HorizontalLayout {
+            alignment: space-between;
+            height: 64px;
+            SideKnob { deck: 0; place: 3; size: 42px; caps: true; }
+            VerticalLayout {
+                alignment: center;
+                spacing: 4px;
+                ModeMenu { }
+                HorizontalLayout {
+                    spacing: 12px;
+                    alignment: center;
+                    CueHeadphones { group: "[Channel1]"; tint: Theme.deck1; }
+                    CueHeadphones { group: "[Channel2]"; tint: Theme.deck2; }
+                }
+            }
+            SideKnob { deck: 1; place: 3; size: 42px; caps: true; }
+        }
+        Rectangle { height: 1px; background: Theme.edge; }
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 4px;
+            // Channel A Volume Fader
+            VerticalLayout {
+                width: 56px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                ControlFader {
+                    vertical-stretch: 1;
+                    width: 52px;
+                    group: "[Channel1]";
+                    key: "volume";
+                    tint: Theme.deck1;
+                    ticks: 11;
+                    look: 1;
+                }
+            }
+            // Deck A HI / MID / LOW
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: space-around;
+                SideKnob { deck: 0; place: 0; size: 42px; caps: true; }
+                SideKnob { deck: 0; place: 1; size: 42px; caps: true; }
+                SideKnob { deck: 0; place: 2; size: 42px; caps: true; }
+            }
+            // Center Dual VU Meters
+            HorizontalLayout {
+                width: 36px;
+                alignment: center;
+                spacing: 6px;
+                padding-top: 16px;
+                padding-bottom: 16px;
+                PillMeter { group: "[Channel1]"; }
+                PillMeter { group: "[Channel2]"; }
+            }
+            // Deck B HI / MID / LOW
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: space-around;
+                SideKnob { deck: 1; place: 0; size: 42px; caps: true; }
+                SideKnob { deck: 1; place: 1; size: 42px; caps: true; }
+                SideKnob { deck: 1; place: 2; size: 42px; caps: true; }
+            }
+            // Channel B Volume Fader
+            VerticalLayout {
+                width: 56px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+                ControlFader {
+                    vertical-stretch: 1;
+                    width: 52px;
+                    group: "[Channel2]";
+                    key: "volume";
+                    tint: Theme.deck2;
+                    ticks: 11;
+                    look: 1;
+                }
+            }
+        }
+    }
+}
+
+// Clean djay-Pro-inspired Manual FX row for one deck slot (Echo, Reverb, etc.):
+// Circular ON button | < Effect Name > (tap for picker) | Beat stepper or Param slider | D/W knob.
+component PhoneFxRow inherits Rectangle {
+    in property <string> fx;
+    in property <color> tint;
+    in property <[FxChoice]> choices;
+    callback open-picker(string);
+    property <int> on-index: Controls.resolve(fx, "enabled");
+    property <bool> on: Controls.value(on-index, Controls.tick) > 0;
+    property <int> loaded-index: Controls.resolve(fx, "loaded_effect");
+    property <int> loaded: Controls.value(loaded-index, Controls.tick);
+    property <string> name: loaded >= 1 && loaded <= EffectList.names.length ? EffectList.names[loaded - 1] : "None";
+    property <int> beats-index: Controls.resolve(fx, "beats");
+    property <float> beats: Controls.value(beats-index, Controls.tick);
+    property <int> param: loaded >= 1 && loaded <= EffectList.slider-params.length ? EffectList.slider-params[loaded - 1] : -1;
+    border-radius: 8px;
+    background: Theme.well;
+    border-width: 1px;
+    border-color: root.on ? root.tint.with-alpha(0.75) : Theme.border;
+    VerticalLayout {
+        padding-left: 8px;
+        padding-right: 8px;
+        padding-top: 4px;
+        padding-bottom: 4px;
+        spacing: 2px;
+        // Top mini row: < Effect Name ▾ >
+        HorizontalLayout {
+            height: 20px;
+            spacing: 4px;
+            StepperPart { width: 24px; index: Controls.resolve(root.fx, "prev_effect"); text: "‹"; font-size: 16px; label-color: Theme.text-dim; }
+            Rectangle {
+                horizontal-stretch: 1;
+                border-radius: 4px;
+                background: name-ta.pressed ? Theme.control-pressed : transparent;
+                HorizontalLayout {
+                    alignment: center;
+                    spacing: 5px;
+                    Text {
+                        text: root.name;
+                        color: root.on ? root.tint : Theme.text;
+                        font-size: 12px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                        overflow: elide;
+                    }
+                    VerticalLayout {
+                        alignment: center;
+                        Path {
+                            width: 8px;
+                            height: 5px;
+                            viewbox-width: 8;
+                            viewbox-height: 5;
+                            stroke: root.on ? root.tint : Theme.text-dim;
+                            stroke-width: 1.5px;
+                            commands: "M 1 1 L 4 4 L 7 1";
+                        }
+                    }
+                }
+                name-ta := TouchArea {
+                    clicked => {
+                        root.open-picker(root.fx);
+                    }
+                }
+            }
+            StepperPart { width: 24px; index: Controls.resolve(root.fx, "next_effect"); text: "›"; font-size: 16px; label-color: Theme.text-dim; }
+        }
+        // Main control row: Circular ON | Beat stepper or Param fader | D/W knob
+        HorizontalLayout {
+            vertical-stretch: 1;
+            spacing: 8px;
+            VerticalLayout {
+                alignment: center;
+                Rectangle {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 17px;
+                    background: root.on ? root.tint : on-ta.pressed ? Theme.control-pressed : Theme.control;
+                    border-width: 1px;
+                    border-color: root.on ? root.tint : Theme.border;
+                    Text {
+                        text: "ON";
+                        color: root.on ? #ffffff : Theme.text;
+                        font-size: 11px;
+                        font-weight: 700;
+                    }
+                    on-ta := TouchArea {
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.down) {
+                                Controls.toggle(root.on-index);
+                            }
+                        }
+                    }
+                }
+            }
+            // Middle control: Beat stepper (Echo/Gate/Roll/etc.) or horizontal parameter slider (Reverb/Filter/etc.)
+            VerticalLayout {
+                horizontal-stretch: 1;
+                alignment: center;
+                if root.beats > 0: Rectangle {
+                    height: 30px;
+                    border-radius: 6px;
+                    background: Theme.control;
+                    border-width: 1px;
+                    border-color: Theme.border;
+                    clip: true;
+                    HorizontalLayout {
+                        Rectangle {
+                            width: 32px;
+                            background: b-less.pressed ? Theme.control-pressed : transparent;
+                            Text { text: "‹"; color: Theme.text-dim; font-size: 18px; }
+                            b-less := TouchArea {
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down && root.beats > 1 / 16) {
+                                        Controls.set-value(root.beats-index, root.beats / 2);
+                                    }
+                                }
+                            }
+                        }
+                        Text {
+                            horizontal-stretch: 1;
+                            text: (root.beats < 1 ? "1/" + round(1 / root.beats) : round(root.beats)) + " BEAT";
+                            color: Theme.text;
+                            font-size: 11px;
+                            font-weight: 600;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                        }
+                        Rectangle {
+                            width: 32px;
+                            background: b-more.pressed ? Theme.control-pressed : transparent;
+                            Text { text: "›"; color: Theme.text-dim; font-size: 18px; }
+                            b-more := TouchArea {
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down && root.beats < 4) {
+                                        Controls.set-value(root.beats-index, root.beats * 2);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if root.beats <= 0 && root.param >= 0: ControlFader {
+                    height: 30px;
+                    vertical: false;
+                    group: root.fx;
+                    key: "parameter" + (max(root.param, 0) + 1);
+                    tint: root.tint;
+                    ticks: 5;
+                    look: 1;
+                }
+                if root.beats <= 0 && root.param < 0: Rectangle {
+                    height: 30px;
+                }
+            }
+            VerticalLayout {
+                alignment: center;
+                ControlKnob {
+                    group: root.fx;
+                    key: "meta";
+                    label: "";
+                    size: 32px;
+                    look: 4;
+                    arc-color: root.tint;
+                }
+            }
+        }
+    }
+}
+
+// Spacious phone Deck FX stage (no confusing Master Beat FX panel!).
+// Landscape: Deck A 3 slots left, Deck B 3 slots right.
+// Portrait: Deck A / Deck B switcher + spacious 3 slots.
+component PhoneFxStage inherits Rectangle {
+    in property <bool> portrait;
+    in property <[FxChoice]> choices;
+    property <int> fx-deck: 0;
+    property <string> picking-fx: "";
+    background: Theme.panel;
+
+    if !root.portrait: HorizontalLayout {
+        padding: 6px;
+        spacing: 8px;
+        for d in 2: VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 4px;
+            for slot in 3: PhoneFxRow {
+                vertical-stretch: 1;
+                fx: "[EffectRack1_EffectUnit" + (d + 1) + "_Effect" + (slot + 1) + "]";
+                tint: d == 0 ? Theme.deck1 : Theme.deck2;
+                choices: root.choices;
+                open-picker(target) => {
+                    root.picking-fx = target;
+                }
+            }
+        }
+    }
+
+    if root.portrait: VerticalLayout {
+        padding: 8px;
+        spacing: 8px;
+        Segments {
+            height: 32px;
+            font-size: 12px;
+            choices: ["Deck A FX", "Deck B FX"];
+            chosen: root.fx-deck;
+            picked(i) => {
+                root.fx-deck = i;
+            }
+        }
+        for slot in 3: PhoneFxRow {
+            vertical-stretch: 1;
+            fx: "[EffectRack1_EffectUnit" + (root.fx-deck + 1) + "_Effect" + (slot + 1) + "]";
+            tint: root.fx-deck == 0 ? Theme.deck1 : Theme.deck2;
+            choices: root.choices;
+            open-picker(target) => {
+                root.picking-fx = target;
+            }
+        }
+    }
+
+    // Inline effect picker overlay (never clipped by PopupWindow bounds!)
+    if root.picking-fx != "": Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #000000b8;
+        TouchArea {
+            clicked => {
+                root.picking-fx = "";
+            }
+        }
+        Rectangle {
+            width: min(parent.width - 20px, 420px);
+            height: min(parent.height - 12px, 320px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: Theme.pill-list;
+            border-radius: 10px;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            VerticalLayout {
+                HorizontalLayout {
+                    height: 36px;
+                    padding-left: 12px;
+                    padding-right: 8px;
+                    Text {
+                        text: "Choose Effect";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    PhoneButton {
+                        text: "Close";
+                        width: 58px;
+                        min-height: 26px;
+                        font-size: 11px;
+                        down => {
+                            root.picking-fx = "";
+                        }
+                    }
+                }
+                Rectangle { height: 1px; background: Theme.edge; }
+                Flickable {
+                    vertical-stretch: 1;
+                    interactive: true;
+                    content-height: fx-grid.preferred-height;
+                    fx-grid := VerticalLayout {
+                        width: parent.width;
+                        padding: 8px;
+                        spacing: 6px;
+                        for r in ceil(root.choices.length / 3): HorizontalLayout {
+                            spacing: 6px;
+                            for c in 3: Rectangle {
+                                horizontal-stretch: 1;
+                                height: 38px;
+                                property <int> at: r * 3 + c;
+                                property <bool> exists: at < root.choices.length;
+                                property <int> loaded-idx: Controls.resolve(root.picking-fx, "loaded_effect");
+                                property <bool> current: exists && root.choices[at].number == Controls.value(loaded-idx, Controls.tick);
+                                border-radius: 6px;
+                                background: !exists ? transparent : current ? Theme.accent : p-ta.pressed ? Theme.control-pressed : Theme.control;
+                                Text {
+                                    text: parent.exists ? root.choices[parent.at].name : "";
+                                    color: parent.current ? Theme.on-selection : Theme.text;
+                                    font-size: 12px;
+                                    font-weight: parent.current ? 700 : 500;
+                                }
+                                p-ta := TouchArea {
+                                    enabled: parent.exists;
+                                    clicked => {
+                                        Controls.set-value(parent.loaded-idx, root.choices[parent.at].number);
+                                        root.picking-fx = "";
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Independent full-screen Library overlay (just like djay Pro!):
+// Opened by tapping either deck's album art or turning the EP-136 browse knob.
+// Uses touch-interactive Flickable so all 100+ songs scroll smoothly.
+component PhoneLibraryScreen inherits Rectangle {
+    in property <[Folder]> folders;
+    in property <int> current-folder;
+    in property <[TrackRow]> rows;
+    in-out property <int> selected;
+    in property <int> target-deck: 0;
+    in property <string> folder-name;
+    in property <string> duration;
+    in property <string> status;
+    in property <bool> can-pick-folder;
+    in property <bool> analyzing: false;
+    in property <int> sort-by: 0;
+    in property <bool> sort-desc: false;
+    in property <[SideRow]> automix-list;
+    in property <string> automix-total;
+    in property <bool> automix-on;
+    in property <string> automix-status;
+    callback close();
+    callback select-folder(int);
+    callback load(int);
+    callback queue-add(int);
+    callback queue-remove(int, int);
+    callback automix-toggle();
+    callback automix-mix-now();
+    callback automix-skip();
+    callback pick-folder();
+    callback rescan();
+    callback analyze-library();
+    callback sort-library(int);
+    in property <int> scroll-token: 0;
+    in property <int> scroll-index: -1;
+    // 0 = Songs, 1 = Folders, 2 = Automix
+    in-out property <int> sub-tab: 0;
+    property <bool> sort-menu-open: false;
+    property <length> row-h: 56px;
+    background: Theme.browser;
+
+    changed scroll-token => {
+        if root.scroll-index >= 0 {
+            root.scroll-to-row(root.scroll-index);
+        }
+    }
+    init => {
+        if root.selected >= 0 {
+            root.scroll-to-row(root.selected);
+        }
+    }
+
+    public function scroll-to-row(index: int) {
+        if root.sub-tab != 0 || root.rows.length == 0 {
+            return;
+        }
+        let target-y = index * root.row-h;
+        let max-scroll = max(0px, tracks-flick.content-height - tracks-flick.height);
+        // Keep the selected row comfortably centered in view.
+        let desired = clamp(target-y - tracks-flick.height / 2 + root.row-h / 2, 0px, max-scroll);
+        tracks-flick.content-y = -desired;
+    }
+
+    VerticalLayout {
+        // Top header bar: [X]  Songs / Folder  [Folder] [Rescan]
+        Rectangle {
+            height: 44px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                spacing: 8px;
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 36px;
+                        height: 32px;
+                        border-radius: Theme.radius;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        background: close-ta.pressed ? Theme.control-pressed : Theme.control;
+                        Path {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 12px;
+                            height: 12px;
+                            viewbox-width: 12;
+                            viewbox-height: 12;
+                            stroke: Theme.text;
+                            stroke-width: 1.8px;
+                            commands: "M 2 2 L 10 10 M 10 2 L 2 10";
+                        }
+                        close-ta := TouchArea {
+                            clicked => {
+                                root.close();
+                            }
+                        }
+                    }
+                }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    alignment: center;
+                    spacing: 1px;
+                    Text {
+                        text: root.folder-name != "" ? root.folder-name : "Songs";
+                        color: Theme.text;
+                        font-size: 15px;
+                        font-weight: 700;
+                        overflow: elide;
+                    }
+                    Text {
+                        text: root.status != "" ? root.status : (root.rows.length + " Songs" + (root.duration != "" ? " · " + root.duration : "") + " · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"));
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        overflow: elide;
+                    }
+                }
+                if root.sub-tab == 0: VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 34px;
+                        height: 30px;
+                        border-radius: Theme.radius;
+                        border-width: 1px;
+                        border-color: (root.sort-menu-open || root.sort-by != 0 || root.sort-desc) ? Theme.accent : Theme.border;
+                        background: sort-btn-ta.pressed ? Theme.control-pressed
+                            : (root.sort-menu-open || root.sort-by != 0 || root.sort-desc) ? Theme.accent.with-alpha(0.18) : Theme.control;
+                        Path {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 14px;
+                            height: 12px;
+                            viewbox-width: 14;
+                            viewbox-height: 12;
+                            stroke: (root.sort-menu-open || root.sort-by != 0 || root.sort-desc) ? Theme.accent : Theme.text;
+                            stroke-width: 1.7px;
+                            commands: "M 1 2 L 13 2 M 1 6 L 10 6 M 1 10 L 6 10";
+                        }
+                        sort-btn-ta := TouchArea {
+                            pointer-event(e) => {
+                                if (e.kind == PointerEventKind.down) {
+                                    root.sort-menu-open = !root.sort-menu-open;
+                                }
+                            }
+                        }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: root.analyzing ? "Stop" : "Analyze";
+                        lit: root.analyzing;
+                        tint: Theme.accent;
+                        width: 68px;
+                        min-height: 30px;
+                        font-size: 12px;
+                        down => {
+                            root.analyze-library();
+                        }
+                    }
+                }
+                if root.can-pick-folder: VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: "Folder";
+                        width: 58px;
+                        min-height: 30px;
+                        font-size: 12px;
+                        down => {
+                            root.pick-folder();
+                        }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: "Rescan";
+                        width: 58px;
+                        min-height: 30px;
+                        font-size: 12px;
+                        down => {
+                            root.rescan();
+                        }
+                    }
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.edge; }
+
+        // Sub-tab 0: Scrollable track list
+        Rectangle {
+            visible: root.sub-tab == 0;
+            vertical-stretch: 1;
+            clip: true;
+            if root.rows.length == 0: VerticalLayout {
+                alignment: center;
+                padding: 24px;
+                spacing: 8px;
+                Text {
+                    text: "No tracks in " + root.folder-name;
+                    color: Theme.text;
+                    font-size: 15px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "Tap Folder above to pick a folder with MP3 / FLAC / WAV / M4A tracks, then Rescan.";
+                    color: Theme.text-dim;
+                    font-size: 12px;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+            tracks-flick := Flickable {
+                visible: root.rows.length > 0;
+                width: 100%;
+                height: 100%;
+                interactive: true;
+                content-width: self.width;
+                content-height: max(self.height, root.rows.length * root.row-h);
+                for row[i] in root.rows: Rectangle {
+                    x: 0px;
+                    y: i * root.row-h;
+                    width: parent.width;
+                    height: root.row-h;
+                    background: i == root.selected ? Theme.control : (mod(i, 2) == 0 ? Theme.browser : Theme.panel);
+                    border-width: i == root.selected ? 1px : 0px;
+                    border-color: Theme.accent;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 16px;
+                        spacing: 10px;
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            HorizontalLayout {
+                                spacing: 10px;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Rectangle {
+                                        width: 42px;
+                                        height: 42px;
+                                        border-radius: 5px;
+                                        background: Theme.well;
+                                        clip: true;
+                                        if row.has-cover: Image {
+                                            width: 100%;
+                                            height: 100%;
+                                            source: row.cover;
+                                            image-fit: cover;
+                                        }
+                                        if !row.has-cover && (row.deck == 0 || row.deck == 1): Text {
+                                            text: row.deck == 0 ? "A" : "B";
+                                            color: row.deck == 0 ? Theme.deck1 : Theme.deck2;
+                                            font-size: 14px;
+                                            font-weight: 700;
+                                        }
+                                        if !row.has-cover && row.deck != 0 && row.deck != 1: Rectangle {
+                                            width: 24px;
+                                            height: 24px;
+                                            border-radius: 12px;
+                                            border-width: 1.5px;
+                                            border-color: Theme.text-dim.with-alpha(0.45);
+                                            background: transparent;
+                                            Rectangle {
+                                                width: 6px;
+                                                height: 6px;
+                                                border-radius: 3px;
+                                                background: Theme.text-dim.with-alpha(0.55);
+                                            }
+                                        }
+                                    }
+                                }
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: row.title;
+                                        color: row.deck == 0 ? Theme.deck1 : row.deck == 1 ? Theme.deck2 : Theme.text;
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        overflow: elide;
+                                    }
+                                    Text {
+                                        text: row.artist != "" ? row.artist : "Unknown artist";
+                                        color: Theme.text-dim;
+                                        font-size: 11px;
+                                        overflow: elide;
+                                    }
+                                }
+                                VerticalLayout {
+                                    width: 78px;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: row.bpm != "" ? row.bpm + " BPM" : "";
+                                        color: Theme.text;
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        horizontal-alignment: right;
+                                    }
+                                    HorizontalLayout {
+                                        alignment: end;
+                                        spacing: 6px;
+                                        if row.key != "": Text {
+                                            text: row.key;
+                                            color: row.key-match ? Theme.automix : Theme.accent;
+                                            font-size: 11px;
+                                            font-weight: 700;
+                                        }
+                                        Text {
+                                            text: row.length;
+                                            color: Theme.text-dim;
+                                            font-size: 11px;
+                                        }
+                                    }
+                                }
+                            }
+                            TouchArea {
+                                clicked => {
+                                    root.selected = i;
+                                    root.load(root.target-deck);
+                                }
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            HorizontalLayout {
+                                spacing: 6px;
+                                PhoneButton {
+                                    text: "A";
+                                    width: 36px;
+                                    min-height: 34px;
+                                    lit: row.deck == 0;
+                                    tint: Theme.deck1;
+                                    font-size: 12px;
+                                    clicked => {
+                                        root.selected = i;
+                                        root.load(0);
+                                    }
+                                }
+                                PhoneButton {
+                                    text: "B";
+                                    width: 36px;
+                                    min-height: 34px;
+                                    lit: row.deck == 1;
+                                    tint: Theme.deck2;
+                                    font-size: 12px;
+                                    clicked => {
+                                        root.selected = i;
+                                        root.load(1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Sub-tab 1: Folder list (scrollable Flickable)
+        if root.sub-tab == 1: Flickable {
+            vertical-stretch: 1;
+            interactive: true;
+            content-width: self.width;
+            content-height: max(self.height, root.folders.length * 46px);
+            for f[i] in root.folders: Rectangle {
+                x: 0px;
+                y: i * 46px;
+                width: parent.width;
+                height: 46px;
+                background: i == root.current-folder ? Theme.control : transparent;
+                HorizontalLayout {
+                    padding-left: 14px + f.depth * 16px;
+                    padding-right: 14px;
+                    Text {
+                        text: f.name;
+                        color: i == root.current-folder ? Theme.accent : Theme.text;
+                        font-size: 14px;
+                        font-weight: i == root.current-folder ? 700 : 500;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    if f.count >= 0: Text {
+                        text: f.count;
+                        color: Theme.text-dim;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                    }
+                }
+                TouchArea {
+                    clicked => {
+                        root.select-folder(i);
+                        root.sub-tab = 0;
+                    }
+                }
+            }
+        }
+
+        // Sub-tab 2: Automix queue (scrollable Flickable)
+        if root.sub-tab == 2: VerticalLayout {
+            vertical-stretch: 1;
+            padding: 8px;
+            spacing: 8px;
+            HorizontalLayout {
+                height: 36px;
+                spacing: 6px;
+                PhoneButton {
+                    text: root.automix-on ? "Stop Automix" : "Start Automix";
+                    lit: root.automix-on;
+                    tint: Theme.automix;
+                    width: 124px;
+                    down => {
+                        root.automix-toggle();
+                    }
+                }
+                PhoneButton {
+                    text: "Mix now";
+                    width: 82px;
+                    down => {
+                        root.automix-mix-now();
+                    }
+                }
+                PhoneButton {
+                    text: "Skip";
+                    width: 64px;
+                    down => {
+                        root.automix-skip();
+                    }
+                }
+                Text {
+                    text: root.automix-status != "" ? root.automix-status : root.automix-total;
+                    color: Theme.text-dim;
+                    font-size: 11px;
+                    overflow: elide;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+            }
+            Flickable {
+                vertical-stretch: 1;
+                interactive: true;
+                content-width: self.width;
+                content-height: max(self.height, root.automix-list.length * 46px);
+                for item[i] in root.automix-list: Rectangle {
+                    x: 0px;
+                    y: i * 46px;
+                    width: parent.width;
+                    height: 46px;
+                    background: mod(i, 2) == 0 ? Theme.browser : Theme.panel;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        spacing: 8px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+                            Text { text: item.title; color: Theme.text; font-size: 13px; font-weight: 600; overflow: elide; }
+                            Text { text: item.artist; color: Theme.text-dim; font-size: 11px; overflow: elide; }
+                        }
+                        PhoneButton {
+                            text: "×";
+                            width: 34px;
+                            min-height: 30px;
+                            down => {
+                                root.queue-remove(i, i);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        Rectangle { height: 1px; background: Theme.edge; }
+        // Bottom Library sub-tabs (Songs | Folders | Automix), djay Pro style
+        Rectangle {
+            height: 42px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding: 5px;
+                Segments {
+                    horizontal-stretch: 1;
+                    height: 32px;
+                    font-size: 12px;
+                    choices: ["Songs", "Folders", "Automix"];
+                    chosen: root.sub-tab;
+                    picked(i) => {
+                        root.sub-tab = i;
+                        root.sort-menu-open = false;
+                    }
+                }
+            }
+        }
+    }
+
+    // Floating sort dropdown anchored below the top bar (zero permanent height cost).
+    if root.sort-menu-open: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000050;
+        TouchArea {
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down) {
+                    root.sort-menu-open = false;
+                }
+            }
+        }
+        Rectangle {
+            x: max(8px, parent.width - self.width - 14px);
+            y: 48px;
+            width: 168px;
+            height: 5 * 38px + 12px;
+            border-radius: 10px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            VerticalLayout {
+                padding: 6px;
+                spacing: 2px;
+                for label[idx] in ["Artist", "Title", "BPM", "Key", "Time"]: Rectangle {
+                    property <bool> active: root.sort-by == idx;
+                    height: 36px;
+                    border-radius: 6px;
+                    background: active ? Theme.accent.with-alpha(0.22) : drop-ta.pressed ? Theme.control-pressed : transparent;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        Text {
+                            text: label;
+                            color: active ? Theme.accent : Theme.text;
+                            font-size: 13px;
+                            font-weight: active ? 700 : 500;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        if active: VerticalLayout {
+                            alignment: center;
+                            Path {
+                                width: 8px;
+                                height: 6px;
+                                viewbox-width: 8;
+                                viewbox-height: 6;
+                                stroke: Theme.accent;
+                                stroke-width: 1.7px;
+                                commands: root.sort-desc ? "M 1 1 L 4 5 L 7 1" : "M 1 5 L 4 1 L 7 5";
+                            }
+                        }
+                    }
+                    drop-ta := TouchArea {
+                        pointer-event(e) => {
+                            if (e.kind == PointerEventKind.down) {
+                                root.sort-library(idx);
+                                root.sort-menu-open = false;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Complete Phone Layout (auto-adapts cleanly to Landscape and Portrait!).
+export component PhoneLayout inherits Rectangle {
+    in property <bool> portrait: false;
+    in property <[DeckView]> decks: [{}, {}];
+    in property <[TrackRow]> rows;
+    in-out property <int> selected: -1;
+    in property <[Folder]> folders;
+    in property <int> current-folder;
+    in property <string> duration;
+    in property <string> status;
+    in property <string> folder;
+    in property <bool> can-pick-folder;
+    in property <bool> analyzing: false;
+    in property <int> library-sort: 0;
+    in property <bool> library-sort-desc: false;
+    in property <string> controllers;
+    in property <string> outputs;
+    in property <bool> phones;
+    in property <string> audio-device;
+    in property <int> audio-channels: 2;
+    in property <int> audio-master;
+    in property <int> audio-phones: -1;
+    in property <int> audio-buffer: 1;
+    in property <bool> audio-external-mixer: false;
+    in property <int> wave-style;
+    in property <int> wave-palette;
+    in property <[FxChoice]> effects;
+    in property <[SideRow]> automix-list;
+    in property <string> automix-total;
+    in property <bool> automix-on;
+    in property <string> automix-status;
+
+    callback audio-pick(int, int, int, bool);
+    callback wave-look(int, int);
+    callback play(int);
+    callback cue(int, bool);
+    callback sync(int);
+    callback seek(int, float);
+    callback select-folder(int);
+    callback load(int);
+    callback rescan();
+    callback pick-folder();
+    callback analyze-library();
+    callback sort-library(int);
+    callback make-hq(int);
+    callback queue-add(int);
+    callback queue-remove(int, int);
+    callback automix-toggle();
+    callback automix-mix-now();
+    callback automix-skip();
+
+    // Active center mode: 0 = Wave, 1 = Mix, 2 = Pads, 3 = FX
+    in-out property <int> mode: 0;
+    // Independent full-screen Library overlay (opened by deck album art or browse knob)
+    in-out property <bool> library-open: false;
+    in property <int> scroll-token: 0;
+    in property <int> scroll-index: -1;
+    property <int> library-target: 0;
+    // Active deck in Portrait Pads view (0 = A, 1 = B)
+    property <int> pads-deck: 0;
+    property <int> pads-tab-a: 0;
+    property <int> pads-bank-a: 0;
+    property <int> pads-tab-b: 0;
+    property <int> pads-bank-b: 0;
+    // Settings overlay sheet
+    property <bool> settings-open: false;
+
+    background: Theme.background;
+
+    VerticalLayout {
+        // ===== PORTRAIT TOP LOGO BAR =====
+        if root.portrait: Rectangle {
+            height: 40px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 10px;
+                alignment: space-between;
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: start;
+                    Rectangle {
+                        width: 7px;
+                        height: 7px;
+                        y: (parent.height - 7px) / 2;
+                        border-radius: 3.5px;
+                        background: (root.phones || root.audio-external-mixer) ? Theme.automix : Theme.text-dim;
+                    }
+                    Text {
+                        text: root.audio-external-mixer ? "Ext Mixer" : root.audio-channels >= 4 ? "4ch USB" : "Audio";
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    TouchArea {
+                        clicked => {
+                            root.settings-open = true;
+                        }
+                    }
+                }
+                VerticalLayout {
+                    alignment: center;
+                    LogoSettingsButton {
+                        active: root.controllers != "" || root.audio-channels >= 4;
+                        clicked => {
+                            root.settings-open = !root.settings-open;
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 6px;
+                    alignment: end;
+                    Rectangle {
+                        width: 7px;
+                        height: 7px;
+                        y: (parent.height - 7px) / 2;
+                        border-radius: 3.5px;
+                        background: root.controllers != "" ? Theme.automix : Theme.text-dim;
+                    }
+                    Text {
+                        text: root.controllers != "" ? "MIDI" : "No MIDI";
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    TouchArea {
+                        clicked => {
+                            root.settings-open = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        // ===== DUAL DECK HEADER STRIP (BOTH ORIENTATIONS) =====
+        Rectangle {
+            height: root.portrait ? 74px : 46px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                padding-top: 4px;
+                padding-bottom: 4px;
+                spacing: 8px;
+                PhoneDeckHeader {
+                    horizontal-stretch: 1;
+                    deck: root.decks[0];
+                    letter: "A";
+                    tint: Theme.deck1;
+                    tall: root.portrait;
+                    seek(at) => {
+                        root.seek(0, at);
+                    }
+                    open-library => {
+                        root.library-target = 0;
+                        root.library-open = true;
+                    }
+                }
+                if !root.portrait: VerticalLayout {
+                    alignment: center;
+                    LogoSettingsButton {
+                        active: root.controllers != "" || root.audio-channels >= 4;
+                        clicked => {
+                            root.settings-open = !root.settings-open;
+                        }
+                    }
+                }
+                if root.portrait: Rectangle {
+                    width: 1px;
+                    background: Theme.edge;
+                }
+                PhoneDeckHeader {
+                    horizontal-stretch: 1;
+                    deck: root.decks[1];
+                    letter: "B";
+                    tint: Theme.deck2;
+                    mirrored: true;
+                    tall: root.portrait;
+                    seek(at) => {
+                        root.seek(1, at);
+                    }
+                    open-library => {
+                        root.library-target = 1;
+                        root.library-open = true;
+                    }
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.edge; }
+
+        // ===== MODE SWITCHER BAR (Wave | Mix | Pads | FX) =====
+        Rectangle {
+            height: 36px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 8px;
+                padding-right: 8px;
+                padding-top: 3px;
+                padding-bottom: 3px;
+                spacing: 8px;
+                if !root.portrait: PhoneLoopStepper {
+                    width: 114px;
+                    group: "[Channel1]";
+                    size: root.decks[0].loop-size;
+                }
+                Segments {
+                    horizontal-stretch: 1;
+                    height: 30px;
+                    font-size: 12px;
+                    choices: ["Wave", "Mix", "Pads", "FX"];
+                    chosen: root.mode;
+                    picked(i) => {
+                        root.mode = i;
+                    }
+                }
+                if !root.portrait: PhoneLoopStepper {
+                    width: 114px;
+                    group: "[Channel2]";
+                    size: root.decks[1].loop-size;
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.edge; }
+
+        // ===== ACTIVE STAGE (TAKES ALL REMAINING SPACE!) =====
+        Rectangle {
+            vertical-stretch: 1;
+            clip: true;
+
+            // --- MODE 0: WAVEFORMS ---
+            if root.mode == 0 && !root.portrait: HorizontalLayout {
+                PhoneTempoRail {
+                    group: "[Channel1]";
+                    deck: root.decks[0];
+                    tint: Theme.deck1;
+                    sync => {
+                        root.sync(0);
+                    }
+                }
+                Rectangle { width: 1px; background: Theme.edge; }
+                VerticalLayout {
+                    horizontal-stretch: 1;
+                    PhoneWaveform {
+                        vertical-stretch: 1;
+                        deck: root.decks[0];
+                        group: "[Channel1]";
+                        letter: "A";
+                        tint: Theme.deck1;
+                    }
+                    Rectangle { height: 1px; background: Theme.edge; }
+                    PhoneWaveform {
+                        vertical-stretch: 1;
+                        deck: root.decks[1];
+                        group: "[Channel2]";
+                        letter: "B";
+                        tint: Theme.deck2;
+                    }
+                }
+                Rectangle { width: 1px; background: Theme.edge; }
+                PhoneTempoRail {
+                    group: "[Channel2]";
+                    deck: root.decks[1];
+                    tint: Theme.deck2;
+                    sync => {
+                        root.sync(1);
+                    }
+                }
+            }
+
+            if root.mode == 0 && root.portrait: VerticalLayout {
+                PhoneWaveform {
+                    vertical-stretch: 1;
+                    deck: root.decks[0];
+                    group: "[Channel1]";
+                    letter: "A";
+                    tint: Theme.deck1;
+                }
+                Rectangle { height: 1px; background: Theme.edge; }
+                PhoneWaveform {
+                    vertical-stretch: 1;
+                    deck: root.decks[1];
+                    group: "[Channel2]";
+                    letter: "B";
+                    tint: Theme.deck2;
+                }
+                Rectangle { height: 1px; background: Theme.edge; }
+                // Loop steppers + tempo sliders below waveforms in Portrait
+                Rectangle {
+                    height: 76px;
+                    background: Theme.panel;
+                    VerticalLayout {
+                        padding: 6px;
+                        spacing: 6px;
+                        HorizontalLayout {
+                            spacing: 8px;
+                            PhoneLoopStepper {
+                                horizontal-stretch: 1;
+                                group: "[Channel1]";
+                                size: root.decks[0].loop-size;
+                            }
+                            PhoneLoopStepper {
+                                horizontal-stretch: 1;
+                                group: "[Channel2]";
+                                size: root.decks[1].loop-size;
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 12px;
+                            height: 28px;
+                            HorizontalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 6px;
+                                Text { text: root.decks[0].tempo != "" ? root.decks[0].tempo : "+0.0%"; color: Theme.deck1; font-size: 11px; font-weight: 600; vertical-alignment: center; width: 42px; }
+                                ControlFader { horizontal-stretch: 1; vertical: false; center-mark: true; ticks: 7; group: "[Channel1]"; key: "rate"; tint: Theme.deck1; look: 1; lit-track: false; }
+                            }
+                            HorizontalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 6px;
+                                ControlFader { horizontal-stretch: 1; vertical: false; center-mark: true; ticks: 7; group: "[Channel2]"; key: "rate"; tint: Theme.deck2; look: 1; lit-track: false; }
+                                Text { text: root.decks[1].tempo != "" ? root.decks[1].tempo : "+0.0%"; color: Theme.deck2; font-size: 11px; font-weight: 600; vertical-alignment: center; width: 42px; horizontal-alignment: right; }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // --- MODE 1: MIXER ---
+            if root.mode == 1: PhoneMixerStage {
+                width: 100%;
+                height: 100%;
+                portrait: root.portrait;
+                external-mixer: root.audio-external-mixer;
+            }
+
+            // --- MODE 2: PADS ---
+            if root.mode == 2 && !root.portrait: HorizontalLayout {
+                spacing: 2px;
+                PhonePadDeck {
+                    horizontal-stretch: 1;
+                    group: "[Channel1]";
+                    tint: Theme.deck1;
+                    info: root.decks[0].info;
+                    tab <=> root.pads-tab-a;
+                    bank <=> root.pads-bank-a;
+                    make-hq => {
+                        root.make-hq(0);
+                    }
+                }
+                Rectangle { width: 1px; background: Theme.edge; }
+                PhonePadDeck {
+                    horizontal-stretch: 1;
+                    group: "[Channel2]";
+                    tint: Theme.deck2;
+                    info: root.decks[1].info;
+                    tab <=> root.pads-tab-b;
+                    bank <=> root.pads-bank-b;
+                    make-hq => {
+                        root.make-hq(1);
+                    }
+                }
+            }
+
+            if root.mode == 2 && root.portrait: VerticalLayout {
+                spacing: 4px;
+                padding-top: 4px;
+                HorizontalLayout {
+                    height: 32px;
+                    padding-left: 8px;
+                    padding-right: 8px;
+                    Segments {
+                        horizontal-stretch: 1;
+                        height: 30px;
+                        font-size: 12px;
+                        choices: ["Deck A Pads", "Deck B Pads"];
+                        chosen: root.pads-deck;
+                        picked(i) => {
+                            root.pads-deck = i;
+                        }
+                    }
+                }
+                if root.pads-deck == 0: PhonePadDeck {
+                    vertical-stretch: 1;
+                    group: "[Channel1]";
+                    tint: Theme.deck1;
+                    info: root.decks[0].info;
+                    tab <=> root.pads-tab-a;
+                    bank <=> root.pads-bank-a;
+                    make-hq => {
+                        root.make-hq(0);
+                    }
+                }
+                if root.pads-deck == 1: PhonePadDeck {
+                    vertical-stretch: 1;
+                    group: "[Channel2]";
+                    tint: Theme.deck2;
+                    info: root.decks[1].info;
+                    tab <=> root.pads-tab-b;
+                    bank <=> root.pads-bank-b;
+                    make-hq => {
+                        root.make-hq(1);
+                    }
+                }
+            }
+
+            // --- MODE 3: DECK FX (djay Pro Manual FX style) ---
+            if root.mode == 3: PhoneFxStage {
+                width: 100%;
+                height: 100%;
+                portrait: root.portrait;
+                choices: root.effects;
+            }
+        }
+
+        if root.mode == 0 || root.mode == 1: Rectangle { height: 1px; background: Theme.edge; }
+
+        // ===== BOTTOM TRANSPORT & CROSSFADER DOCK (Wave & Mix only) =====
+        // Landscape dock: Play A | CUE A | Crossfader | CUE B | Play B
+        if (root.mode == 0 || root.mode == 1) && !root.portrait: Rectangle {
+            height: 54px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 10px;
+                padding-right: 10px;
+                padding-top: 5px;
+                padding-bottom: 5px;
+                spacing: 8px;
+                PhonePlayButton {
+                    playing: root.decks[0].playing;
+                    tint: Theme.deck1;
+                    toggle => {
+                        root.play(0);
+                    }
+                }
+                PhoneButton {
+                    width: 60px;
+                    text: "CUE";
+                    lit: root.decks[0].cue-lit;
+                    tint: Theme.cue;
+                    down => {
+                        root.cue(0, true);
+                    }
+                    up => {
+                        root.cue(0, false);
+                    }
+                }
+                Rectangle {
+                    horizontal-stretch: 1;
+                    Crossfader {
+                        x: 10px;
+                        y: (parent.height - self.height) / 2;
+                        width: parent.width - 20px;
+                        height: 34px;
+                    }
+                }
+                PhoneButton {
+                    width: 60px;
+                    text: "CUE";
+                    lit: root.decks[1].cue-lit;
+                    tint: Theme.cue;
+                    down => {
+                        root.cue(1, true);
+                    }
+                    up => {
+                        root.cue(1, false);
+                    }
+                }
+                PhonePlayButton {
+                    playing: root.decks[1].playing;
+                    tint: Theme.deck2;
+                    toggle => {
+                        root.play(1);
+                    }
+                }
+            }
+        }
+
+        // Portrait dock (Wave & Mix only):
+        // Row 1: SYNC A | BPM A | BPM B | SYNC B
+        // Row 2: CUE A | CUE B
+        // Row 3: Play A | Crossfader | Play B
+        if (root.mode == 0 || root.mode == 1) && root.portrait: Rectangle {
+            height: 142px;
+            background: Theme.panel;
+            VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                HorizontalLayout {
+                    height: 34px;
+                    spacing: 8px;
+                    PhoneSyncButton {
+                        group: "[Channel1]";
+                        width: 72px;
+                        height: 34px;
+                        pressed => {
+                            root.sync(0);
+                        }
+                    }
+                    Text {
+                        text: root.decks[0].bpm != "" ? root.decks[0].bpm + " BPM" : "—";
+                        color: Theme.deck1;
+                        font-size: 13px;
+                        font-weight: 700;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    Text {
+                        text: root.decks[1].bpm != "" ? root.decks[1].bpm + " BPM" : "—";
+                        color: Theme.deck2;
+                        font-size: 13px;
+                        font-weight: 700;
+                        horizontal-alignment: center;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    PhoneSyncButton {
+                        group: "[Channel2]";
+                        width: 72px;
+                        height: 34px;
+                        pressed => {
+                            root.sync(1);
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    height: 38px;
+                    spacing: 8px;
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "CUE A";
+                        lit: root.decks[0].cue-lit;
+                        tint: Theme.cue;
+                        down => {
+                            root.cue(0, true);
+                        }
+                        up => {
+                            root.cue(0, false);
+                        }
+                    }
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "CUE B";
+                        lit: root.decks[1].cue-lit;
+                        tint: Theme.cue;
+                        down => {
+                            root.cue(1, true);
+                        }
+                        up => {
+                            root.cue(1, false);
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    height: 46px;
+                    spacing: 10px;
+                    PhonePlayButton {
+                        playing: root.decks[0].playing;
+                        tint: Theme.deck1;
+                        toggle => {
+                            root.play(0);
+                        }
+                    }
+                    Rectangle {
+                        horizontal-stretch: 1;
+                        Crossfader {
+                            x: 4px;
+                            y: (parent.height - self.height) / 2;
+                            width: parent.width - 8px;
+                            height: 36px;
+                        }
+                    }
+                    PhonePlayButton {
+                        playing: root.decks[1].playing;
+                        tint: Theme.deck2;
+                        toggle => {
+                            root.play(1);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // ===== INDEPENDENT FULL-SCREEN LIBRARY OVERLAY (djay Pro style) =====
+    // Mounted conditionally so 100+ track rows & cover textures cost zero CPU/RAM while closed.
+    if root.library-open: PhoneLibraryScreen {
+        width: 100%;
+        height: 100%;
+        scroll-token: root.scroll-token;
+        scroll-index: root.scroll-index;
+        folders: root.folders;
+        current-folder: root.current-folder;
+        rows: root.rows;
+        selected <=> root.selected;
+        target-deck: root.library-target;
+        folder-name: root.folder;
+        duration: root.duration;
+        status: root.status;
+        can-pick-folder: root.can-pick-folder;
+        analyzing: root.analyzing;
+        sort-by: root.library-sort;
+        sort-desc: root.library-sort-desc;
+        automix-list: root.automix-list;
+        automix-total: root.automix-total;
+        automix-on: root.automix-on;
+        automix-status: root.automix-status;
+        close => {
+            root.library-open = false;
+        }
+        select-folder(i) => {
+            root.select-folder(i);
+        }
+        load(d) => {
+            root.load(d);
+            root.library-open = false;
+        }
+        queue-add(r) => {
+            root.queue-add(r);
+        }
+        queue-remove(a, b) => {
+            root.queue-remove(a, b);
+        }
+        automix-toggle => {
+            root.automix-toggle();
+        }
+        automix-mix-now => {
+            root.automix-mix-now();
+        }
+        automix-skip => {
+            root.automix-skip();
+        }
+        pick-folder => {
+            root.pick-folder();
+        }
+        rescan => {
+            root.rescan();
+        }
+        analyze-library => {
+            root.analyze-library();
+        }
+        sort-library(c) => {
+            root.sort-library(c);
+        }
+    }
+
+    // Brief floating status toast on the main deck screen (e.g. load-lock warning)
+    if !root.library-open && !root.settings-open && root.status != "": Rectangle {
+        x: (parent.width - self.width) / 2;
+        y: root.portrait ? 46px : 52px;
+        width: min(parent.width - 32px, 360px);
+        height: 28px;
+        border-radius: 14px;
+        background: Theme.pill-list;
+        border-width: 1px;
+        border-color: Theme.accent.with-alpha(0.7);
+        Text {
+            width: parent.width - 20px;
+            x: 10px;
+            height: 100%;
+            text: root.status;
+            color: Theme.text;
+            font-size: 11px;
+            font-weight: 600;
+            horizontal-alignment: center;
+            vertical-alignment: center;
+            overflow: elide;
+        }
+    }
+
+    // ===== SETTINGS / AUDIO / CONTROLLER MODAL SHEET =====
+    if root.settings-open: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #000000b0;
+        TouchArea {
+            clicked => {
+                root.settings-open = false;
+            }
+        }
+        Rectangle {
+            width: min(parent.width - 28px, 440px);
+            height: min(parent.height - 24px, 460px);
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            background: Theme.pill-list;
+            border-radius: 12px;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            // Swallow background taps inside the card
+            TouchArea { }
+            VerticalLayout {
+                HorizontalLayout {
+                    height: 42px;
+                    padding-left: 14px;
+                    padding-right: 10px;
+                    Text {
+                        text: "openDJ · Audio & MIDI";
+                        color: Theme.text;
+                        font-size: 15px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                        horizontal-stretch: 1;
+                    }
+                    PhoneButton {
+                        text: "Done";
+                        width: 64px;
+                        min-height: 28px;
+                        lit: true;
+                        down => {
+                            root.settings-open = false;
+                        }
+                    }
+                }
+                Rectangle { height: 1px; background: Theme.edge; }
+                Flickable {
+                    vertical-stretch: 1;
+                    content-height: sheet-content.preferred-height;
+                    sheet-content := VerticalLayout {
+                        width: parent.width;
+                        padding: 14px;
+                        spacing: 10px;
+
+                        Text { text: "MIDI CONTROLLER"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        Text {
+                            text: root.controllers != "" ? root.controllers : "None connected (plug USB MIDI or pair BLE MIDI)";
+                            color: root.controllers != "" ? Theme.automix : Theme.text-dim;
+                            font-size: 13px;
+                            wrap: word-wrap;
+                        }
+
+                        Rectangle { height: 1px; background: Theme.edge; }
+
+                        Text { text: "AUDIO OUTPUT"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        Text {
+                            text: (root.audio-device != "" ? root.audio-device : "Android audio") + " · " + root.audio-channels + " channels";
+                            color: Theme.text;
+                            font-size: 14px;
+                            font-weight: 600;
+                        }
+                        Text {
+                            text: root.audio-channels >= 4
+                                ? (root.audio-external-mixer
+                                    ? "Deck A plays on USB 1-2 and Deck B on USB 3-4 for a hardware mixer."
+                                    : "Master plays on 1-2 and headphones cue on 3-4, or switch to External Mixer for EP-136 / hardware mixers.")
+                                : "Plug in a 4-channel USB interface (EP-136, DDJ-FLX4) to unlock 4ch routing.";
+                            color: Theme.text-dim;
+                            font-size: 12px;
+                            wrap: word-wrap;
+                        }
+
+                        if root.audio-channels >= 4: Text { text: "ROUTING"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        if root.audio-channels >= 4: Segments {
+                            height: 36px;
+                            font-size: 12px;
+                            choices: ["Controller (Master+Cue)", "External Mixer (A/B)"];
+                            chosen: root.audio-external-mixer ? 1 : 0;
+                            picked(i) => {
+                                root.audio-pick(root.audio-master, root.audio-phones, root.audio-buffer, i == 1);
+                            }
+                        }
+
+                        if !root.audio-external-mixer && root.audio-channels >= 4: Text { text: "MASTER PAIR"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        if !root.audio-external-mixer && root.audio-channels >= 4: Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["1-2", "3-4"];
+                            chosen: root.audio-master;
+                            picked(i) => {
+                                root.audio-pick(i, i == root.audio-phones ? -1 : root.audio-phones, root.audio-buffer, false);
+                            }
+                        }
+
+                        if !root.audio-external-mixer && root.audio-channels >= 4: Text { text: "HEADPHONES PAIR"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        if !root.audio-external-mixer && root.audio-channels >= 4: Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["Off", "1-2", "3-4"];
+                            chosen: root.audio-phones + 1;
+                            picked(i) => {
+                                root.audio-pick(i - 1 == root.audio-master ? 1 - root.audio-master : root.audio-master, i - 1, root.audio-buffer, false);
+                            }
+                        }
+
+                        Text { text: "BUFFER SIZE"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["128 · 3 ms", "256 · 5 ms", "512 · 11 ms"];
+                            chosen: root.audio-buffer;
+                            picked(i) => {
+                                root.audio-pick(root.audio-master, root.audio-phones, i, root.audio-external-mixer);
+                            }
+                        }
+
+                        Rectangle { height: 1px; background: Theme.edge; }
+
+                        Text { text: "WAVEFORM STYLE"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["RGB", "3-Band", "Mono"];
+                            chosen: root.wave-style;
+                            picked(i) => {
+                                root.wave-look(i, root.wave-palette);
+                            }
+                        }
+                        if root.wave-style == 0: Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["Red-Amber", "Red-Green-Blue"];
+                            chosen: root.wave-palette;
+                            picked(i) => {
+                                root.wave-look(0, i);
+                            }
+                        }
+
+                        Rectangle { height: 1px; background: Theme.edge; }
+
+                        Text { text: "MUSIC FOLDER"; color: Theme.label; font-size: 11px; font-weight: 600; }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            Text {
+                                text: root.folder;
+                                color: Theme.text;
+                                font-size: 13px;
+                                vertical-alignment: center;
+                                overflow: elide;
+                                horizontal-stretch: 1;
+                            }
+                            if root.can-pick-folder: PhoneButton {
+                                text: "Pick Folder";
+                                width: 92px;
+                                down => {
+                                    root.settings-open = false;
+                                    root.pick-folder();
+                                }
+                            }
+                            PhoneButton {
+                                text: "Rescan";
+                                width: 72px;
+                                down => {
+                                    root.settings-open = false;
+                                    root.rescan();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

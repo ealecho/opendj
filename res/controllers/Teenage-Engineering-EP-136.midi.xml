@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset schemaVersion="1" mixxxVersion="2.6">
+    <info>
+        <name>Teenage Engineering EP-136</name>
+        <author>House Echo (djay Pro port)</author>
+        <description>Teenage Engineering EP-136 K.O. Sidekick mapping (House Echo): 2-deck volume/EQ/filter/crossfader, Play/Pause, Cue PFL, Load, flipped library browse rotary, scrubbing, FX1/FX2 enable &amp; wet/dry, and selected-deck Pitch Bend +/- and 16-beat auto-loop.</description>
+    </info>
+    <controller category="decks" id="EP-136">
+        <scriptfiles>
+            <file functionprefix="EP136" filename="Teenage-Engineering-EP-136-script.js"/>
+        </scriptfiles>
+        <controls>
+            <!-- Channel Volume Faders -->
+            <control>
+                <description>Deck 1 Volume</description>
+                <group>[Channel1]</group>
+                <key>volume</key>
+                <status>0xB0</status>
+                <midino>0x07</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 Volume</description>
+                <group>[Channel2]</group>
+                <key>volume</key>
+                <status>0xB1</status>
+                <midino>0x07</midino>
+                <options><Normal/></options>
+            </control>
+
+            <!-- Crossfader (14-bit Pitch Bend on Ch 3 / 0xE2) -->
+            <control>
+                <description>Crossfader</description>
+                <group>[Master]</group>
+                <key>crossfader</key>
+                <status>0xE2</status>
+                <midino>0x00</midino>
+                <options><Normal/></options>
+            </control>
+
+            <!-- Deck 1 EQ & Filter -->
+            <control>
+                <description>Deck 1 High EQ</description>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter3</key>
+                <status>0xB0</status>
+                <midino>0x16</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 1 Mid EQ</description>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter2</key>
+                <status>0xB0</status>
+                <midino>0x17</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 1 Low EQ</description>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter1</key>
+                <status>0xB0</status>
+                <midino>0x18</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 1 Filter</description>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>super1</key>
+                <status>0xB0</status>
+                <midino>0x1D</midino>
+                <options><Normal/></options>
+            </control>
+
+            <!-- Deck 2 EQ & Filter -->
+            <control>
+                <description>Deck 2 High EQ</description>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter3</key>
+                <status>0xB1</status>
+                <midino>0x16</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 Mid EQ</description>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter2</key>
+                <status>0xB1</status>
+                <midino>0x17</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 Low EQ</description>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter1</key>
+                <status>0xB1</status>
+                <midino>0x18</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 Filter</description>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>super1</key>
+                <status>0xB1</status>
+                <midino>0x1D</midino>
+                <options><Normal/></options>
+            </control>
+
+            <!-- FX1 & FX2 Wet/Dry Knobs -->
+            <control>
+                <description>Deck 1 FX1 Wet/Dry</description>
+                <group>[EffectRack1_EffectUnit1_Effect1]</group>
+                <key>meta</key>
+                <status>0xB0</status>
+                <midino>0x1B</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 FX1 Wet/Dry</description>
+                <group>[EffectRack1_EffectUnit2_Effect1]</group>
+                <key>meta</key>
+                <status>0xB1</status>
+                <midino>0x1B</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 1 FX2 Wet/Dry</description>
+                <group>[EffectRack1_EffectUnit1_Effect2]</group>
+                <key>meta</key>
+                <status>0xB0</status>
+                <midino>0x1C</midino>
+                <options><Normal/></options>
+            </control>
+            <control>
+                <description>Deck 2 FX2 Wet/Dry</description>
+                <group>[EffectRack1_EffectUnit2_Effect2]</group>
+                <key>meta</key>
+                <status>0xB1</status>
+                <midino>0x1C</midino>
+                <options><Normal/></options>
+            </control>
+
+            <!-- Play / Pause -->
+            <control>
+                <description>Deck 1 Play/Pause</description>
+                <group>[Channel1]</group>
+                <key>EP136.playPause</key>
+                <status>0xB0</status>
+                <midino>0x0E</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 2 Play/Pause</description>
+                <group>[Channel2]</group>
+                <key>EP136.playPause</key>
+                <status>0xB1</status>
+                <midino>0x0E</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Headphone Monitor / Cue PFL -->
+            <control>
+                <description>Deck 1 Monitor Cue</description>
+                <group>[Channel1]</group>
+                <key>EP136.monitorToggle</key>
+                <status>0xB0</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 2 Monitor Cue</description>
+                <group>[Channel2]</group>
+                <key>EP136.monitorToggle</key>
+                <status>0xB1</status>
+                <midino>0x03</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Library Browse Rotaries (flipped) & Load Buttons -->
+            <control>
+                <description>Library Browse (Deck 1 encoder, flipped)</description>
+                <group>[Library]</group>
+                <key>EP136.browseLibrary</key>
+                <status>0xB0</status>
+                <midino>0x14</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Library Browse (Deck 2 encoder, flipped)</description>
+                <group>[Library]</group>
+                <key>EP136.browseLibrary</key>
+                <status>0xB1</status>
+                <midino>0x14</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 1 Load Selected Track</description>
+                <group>[Channel1]</group>
+                <key>EP136.loadTrack</key>
+                <status>0xB0</status>
+                <midino>0x15</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 2 Load Selected Track</description>
+                <group>[Channel2]</group>
+                <key>EP136.loadTrack</key>
+                <status>0xB1</status>
+                <midino>0x15</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Scrubbing / Jog Rotaries -->
+            <control>
+                <description>Deck 1 Scrubbing</description>
+                <group>[Channel1]</group>
+                <key>EP136.scrub</key>
+                <status>0xB0</status>
+                <midino>0x19</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 2 Scrubbing</description>
+                <group>[Channel2]</group>
+                <key>EP136.scrub</key>
+                <status>0xB1</status>
+                <midino>0x19</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- FX1 Enable per Deck -->
+            <control>
+                <description>Deck 1 FX1 Enable</description>
+                <group>[Channel1]</group>
+                <key>EP136.fx1Toggle</key>
+                <status>0xB0</status>
+                <midino>0x1A</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Deck 2 FX1 Enable</description>
+                <group>[Channel2]</group>
+                <key>EP136.fx1Toggle</key>
+                <status>0xB1</status>
+                <midino>0x1A</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Deck Selection (targets Pitch Bend, Auto-Loop 16, FX2) -->
+            <control>
+                <description>Select Deck 1</description>
+                <group>[Channel1]</group>
+                <key>EP136.selectDeck</key>
+                <status>0xB0</status>
+                <midino>0x0F</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Select Deck 2</description>
+                <group>[Channel2]</group>
+                <key>EP136.selectDeck</key>
+                <status>0xB1</status>
+                <midino>0x0F</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Selected-Deck Pitch Bend +/- -->
+            <control>
+                <description>Selected Deck Pitch Bend -</description>
+                <group>[Master]</group>
+                <key>EP136.pitchBendMinus</key>
+                <status>0xB0</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Selected Deck Pitch Bend +</description>
+                <group>[Master]</group>
+                <key>EP136.pitchBendPlus</key>
+                <status>0xB1</status>
+                <midino>0x34</midino>
+                <options><Script-Binding/></options>
+            </control>
+
+            <!-- Selected-Deck 16-Beat Auto-Loop & FX2 Enable (Ch 3 / 0xB2) -->
+            <control>
+                <description>Selected Deck 16-Beat Auto Loop</description>
+                <group>[Master]</group>
+                <key>EP136.autoLoop16</key>
+                <status>0xB2</status>
+                <midino>0x01</midino>
+                <options><Script-Binding/></options>
+            </control>
+            <control>
+                <description>Selected Deck FX2 Enable</description>
+                <group>[Master]</group>
+                <key>EP136.fx2Toggle</key>
+                <status>0xB2</status>
+                <midino>0x02</midino>
+                <options><Script-Binding/></options>
+            </control>
+        </controls>
+    </controller>
+</MixxxControllerPreset>

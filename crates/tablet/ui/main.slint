@@ -12,40 +12,11 @@ import { FxChoice, FxPanel, Segments } from "panels.slint";
 import { Mixer } from "../../app/ui/mixer.slint";
 import { TabletLibrary } from "library.slint";
 import { ColumnUi, Folder, HealthUi, LibraryEdit, RailOrder, SideRow, SideTabs, TrackRow } from "../../app/ui/library_state.slint";
+import { DeckView } from "types.slint";
+import { PhoneLayout } from "phone.slint";
 
-export { Controls, EffectList, FxChoice, LibraryEdit, ColumnUi, SideTabs, RailOrder, HealthUi, FilterUi }
+export { DeckView, Controls, EffectList, FxChoice, LibraryEdit, ColumnUi, SideTabs, RailOrder, HealthUi, FilterUi }
 import { FilterUi } from "../../app/ui/filters.slint";
-
-export struct DeckView {
-    loaded: bool,
-    title: string,
-    artist: string,
-    bpm: string,
-    key: string,
-    elapsed: string,
-    remaining: string,
-    playing: bool,
-    cue-lit: bool,
-    // Album art, or none for a tile with the artist's initials.
-    cover: image,
-    has-cover: bool,
-    initials: string,
-    // The whole track, drawn once it is analysed.
-    overview: image,
-    // Where the deck is, 0 to 1.
-    playhead: float,
-    // Seconds around the play position, drawn every frame.
-    wave: image,
-    // The tempo against the track's own, "+1.2%".
-    tempo: string,
-    // The loop length the loop unit sets, "4".
-    loop-size: string,
-    // The beat and phrase counter in the header.
-    count: BeatCount,
-    // The track's stems, as the desktop's deck has them (only `loaded` and
-    // the stem fields are filled in).
-    info: DeckInfo,
-}
 
 // A flat dark button with a thin border, as the desktop's ControlButton:
 // lit, its label and border take the tint.
@@ -633,6 +604,26 @@ component Waveform inherits Rectangle {
         source: root.deck.wave;
         image-fit: fill;
     }
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-end-wave > 0 && root.deck.loop-start-wave < 1: Rectangle {
+        property <float> a: clamp(root.deck.loop-start-wave, 0, 1);
+        property <float> b: clamp(root.deck.loop-end-wave, 0, 1);
+        x: parent.width * a;
+        width: max(2px, parent.width * (b - a));
+        height: 100%;
+        background: Theme.loop.with-alpha(0.22);
+    }
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-start-wave >= 0 && root.deck.loop-start-wave <= 1: Rectangle {
+        x: parent.width * root.deck.loop-start-wave;
+        width: 1px;
+        height: 100%;
+        background: Theme.loop.with-alpha(0.7);
+    }
+    if root.deck.loaded && root.deck.loop-active && root.deck.loop-end-wave >= 0 && root.deck.loop-end-wave <= 1: Rectangle {
+        x: parent.width * root.deck.loop-end-wave - 1px;
+        width: 1px;
+        height: 100%;
+        background: Theme.loop.with-alpha(0.7);
+    }
     Rectangle {
         x: parent.width / 2 - 1px;
         width: 2px;
@@ -699,9 +690,9 @@ component Pill inherits Rectangle {
     }
 }
 
-// The AUDIO pill, which opens where the sound goes: the output iPadOS
-// plays through and its channels, the master's and the headphones' pairs,
-// and the buffer size.
+// The AUDIO pill, which opens where the sound goes: the output the OS
+// plays through and its channels, Controller vs External Mixer routing,
+// the master's and the headphones' pairs, and the buffer size.
 component AudioMenu inherits Rectangle {
     in property <string> outputs;
     in property <bool> phones;
@@ -710,14 +701,15 @@ component AudioMenu inherits Rectangle {
     in property <int> master;
     in property <int> phones-pair;
     in property <int> buffer;
-    callback pick(int, int, int);
+    in property <bool> external-mixer;
+    callback pick(int, int, int, bool);
     property <bool> four: channels >= 4;
     height: 32px;
     width: pill.preferred-width;
     pill := Pill {
         label: "AUDIO";
         text: root.outputs;
-        ok: root.phones;
+        ok: root.phones || root.external-mixer;
     }
     TouchArea {
         clicked => {
@@ -753,35 +745,52 @@ component AudioMenu inherits Rectangle {
                 font-weight: 600;
             }
             Text {
-                text: root.four ? "Headphones plug into the controller." : "A controller with its own sound card, such as the FLX4, adds headphones on 3-4. If the iPad isn't using it, pick it in Control Center's audio output.";
+                text: root.four
+                    ? (root.external-mixer
+                        ? "Deck A plays on 1-2 and Deck B on 3-4 for a hardware mixer."
+                        : "Headphones plug into the controller (3-4), or switch to External Mixer for Deck A / Deck B.")
+                    : "A 4-channel USB audio interface (such as EP-136 or FLX4) unlocks headphones on 3-4 or External Mixer mode.";
                 color: Theme.text-dim;
                 font-size: 12px;
                 wrap: word-wrap;
             }
-            Text {
-                text: "MASTER";
-                color: Theme.label;
-                font-size: 11px;
-                font-weight: 600;
-            }
-            Segments {
-                choices: root.four ? ["1-2", "3-4"] : ["1-2"];
-                chosen: root.master;
-                picked(i) => {
-                    root.pick(i, i == root.phones-pair ? -1 : root.phones-pair, root.buffer);
-                }
-            }
             if root.four: Text {
-                text: "HEADPHONES";
+                text: "ROUTING";
                 color: Theme.label;
                 font-size: 11px;
                 font-weight: 600;
             }
             if root.four: Segments {
+                choices: ["Controller (Master+Cue)", "External Mixer (A/B)"];
+                chosen: root.external-mixer ? 1 : 0;
+                picked(i) => {
+                    root.pick(root.master, root.phones-pair, root.buffer, i == 1);
+                }
+            }
+            if !root.external-mixer: Text {
+                text: "MASTER";
+                color: Theme.label;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            if !root.external-mixer: Segments {
+                choices: root.four ? ["1-2", "3-4"] : ["1-2"];
+                chosen: root.master;
+                picked(i) => {
+                    root.pick(i, i == root.phones-pair ? -1 : root.phones-pair, root.buffer, false);
+                }
+            }
+            if root.four && !root.external-mixer: Text {
+                text: "HEADPHONES";
+                color: Theme.label;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            if root.four && !root.external-mixer: Segments {
                 choices: ["Off", "1-2", "3-4"];
                 chosen: root.phones-pair + 1;
                 picked(i) => {
-                    root.pick(i - 1 == root.master ? 1 - root.master : root.master, i - 1, root.buffer);
+                    root.pick(i - 1 == root.master ? 1 - root.master : root.master, i - 1, root.buffer, false);
                 }
             }
             Text {
@@ -794,7 +803,7 @@ component AudioMenu inherits Rectangle {
                 choices: ["128 · 3 ms", "256 · 5 ms", "512 · 11 ms"];
                 chosen: root.buffer;
                 picked(i) => {
-                    root.pick(root.master, root.phones-pair, i);
+                    root.pick(root.master, root.phones-pair, i, root.external-mixer);
                 }
             }
         }
@@ -900,9 +909,11 @@ export component AppWindow inherits Window {
     in property <int> audio-master;
     in property <int> audio-phones: -1;
     in property <int> audio-buffer: 1;
-    callback audio-pick(int, int, int);
+    in property <bool> audio-external-mixer: false;
+    callback audio-pick(int, int, int, bool);
     callback play(int);
     callback cue(int, bool);
+    callback sync(int);
     callback seek(int, float);
     callback select-folder(int);
     callback toggle-folder(int);
@@ -911,6 +922,11 @@ export component AppWindow inherits Window {
     callback load(int);
     callback rescan();
     callback pick-folder();
+    in property <bool> analyzing: false;
+    callback analyze-library();
+    in property <int> library-sort: 0;
+    in property <bool> library-sort-desc: false;
+    callback sort-library(int);
     // The waveforms' look: style 0 RGB, 1 3-Band, 2 Mono; RGB's palette.
     in property <int> wave-style;
     in property <int> wave-palette;
@@ -943,7 +959,77 @@ export component AppWindow inherits Window {
     // The effects to pick from, in the desktop's list order.
     in property <[FxChoice]> effects;
 
-    VerticalLayout {
+    in property <bool> phone-mode: false;
+    in property <bool> portrait: false;
+    in-out property <int> phone-stage: 0;
+    in-out property <bool> phone-library-open: false;
+    property <int> scroll-token: 0;
+    property <int> scroll-index: -1;
+
+    if root.phone-mode: PhoneLayout {
+        x: root.safe-area-insets.left;
+        y: root.safe-area-insets.top;
+        width: root.width - root.safe-area-insets.left - root.safe-area-insets.right;
+        height: root.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        portrait: root.portrait;
+        mode <=> root.phone-stage;
+        library-open <=> root.phone-library-open;
+        scroll-token: root.scroll-token;
+        scroll-index: root.scroll-index;
+        decks: root.decks;
+        rows: root.rows;
+        selected <=> root.selected;
+        folders: root.folders;
+        current-folder: root.current-folder;
+        duration: root.duration;
+        status: root.status;
+        folder: root.folder;
+        can-pick-folder: root.can-pick-folder;
+        analyzing: root.analyzing;
+        library-sort: root.library-sort;
+        library-sort-desc: root.library-sort-desc;
+        controllers: root.controllers;
+        outputs: root.outputs;
+        phones: root.phones;
+        audio-device: root.audio-device;
+        audio-channels: root.audio-channels;
+        audio-master: root.audio-master;
+        audio-phones: root.audio-phones;
+        audio-buffer: root.audio-buffer;
+        audio-external-mixer: root.audio-external-mixer;
+        wave-style: root.wave-style;
+        wave-palette: root.wave-palette;
+        effects: root.effects;
+        automix-list: root.automix-list;
+        automix-total: root.automix-total;
+        automix-on: root.automix-on;
+        automix-status: root.automix-status;
+        audio-pick(m, p, b, e) => { root.audio-pick(m, p, b, e); }
+        wave-look(s, p) => { root.wave-look(s, p); }
+        play(d) => { root.play(d); }
+        cue(d, down) => { root.cue(d, down); }
+        sync(d) => { root.sync(d); }
+        seek(d, at) => { root.seek(d, at); }
+        select-folder(i) => { root.select-folder(i); }
+        load(d) => { root.load(d); }
+        rescan => { root.rescan(); }
+        pick-folder => { root.pick-folder(); }
+        analyze-library => { root.analyze-library(); }
+        sort-library(c) => { root.sort-library(c); }
+        make-hq(d) => { root.make-hq(d); }
+        queue-add(r) => { root.queue-add(r); }
+        queue-remove(a, b) => { root.queue-remove(a, b); }
+        automix-toggle => { root.automix-toggle(); }
+        automix-mix-now => { root.automix-mix-now(); }
+        automix-skip => { root.automix-skip(); }
+    }
+
+    if !root.phone-mode: Rectangle {
+        x: root.safe-area-insets.left;
+        y: root.safe-area-insets.top;
+        width: root.width - root.safe-area-insets.left - root.safe-area-insets.right;
+        height: root.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        VerticalLayout {
         // The top bar: what's connected on the left, the logo in the middle.
         Rectangle {
             height: 44px;
@@ -967,8 +1053,9 @@ export component AppWindow inherits Window {
                     master: root.audio-master;
                     phones-pair: root.audio-phones;
                     buffer: root.audio-buffer;
-                    pick(master, phones, buffer) => {
-                        root.audio-pick(master, phones, buffer);
+                    external-mixer: root.audio-external-mixer;
+                    pick(master, phones, buffer, ext) => {
+                        root.audio-pick(master, phones, buffer, ext);
                     }
                 }
                 Rectangle {
@@ -1175,6 +1262,8 @@ export component AppWindow inherits Window {
                         width: parent.width;
                         height: parent.height;
                         visible: root.panel == 0;
+                        scroll-token: root.scroll-token;
+                        scroll-index: root.scroll-index;
                         folders: root.folders;
                         current-folder: root.current-folder;
                         rows: root.rows;
@@ -1227,10 +1316,12 @@ export component AppWindow inherits Window {
                 }
             }
         }
+        }
     }
 
     // Keeps the picked row in view when the controller's browse knob moves it.
     public function show-row(index: int) {
-        library.show-row(index);
+        root.scroll-index = index;
+        root.scroll-token += 1;
     }
 }

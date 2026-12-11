@@ -6,6 +6,11 @@ edition.workspace = true
 license.workspace = true
 publish = false
 
+[lib]
+name = "opendj_tablet"
+path = "src/lib.rs"
+crate-type = ["cdylib", "rlib"]
+
 [[bin]]
 name = "opendj-tablet"
 path = "src/main.rs"
@@ -13,7 +18,7 @@ path = "src/main.rs"
 [dependencies]
 opendj-control = { path = "../control" }
 opendj-controllers = { path = "../controllers" }
-# Without Whisper: word-timed lyrics aren't part of the iPad build.
+# Without Whisper: word-timed lyrics aren't part of the mobile/tablet build.
 opendj-engine = { path = "../engine", default-features = false }
 # The phrase kinds of the desktop's beat counter, which the decks share.
 opendj-waveform = { path = "../waveform" }
@@ -24,10 +29,15 @@ serde_json = "1"
 sha2 = "0.11"
 ureq = "3"
 
-# On the desktop it runs with the app's Slint, to try changes without an
-# iPad. On iPadOS Slint draws with Skia, the renderer its iOS support uses.
-[target.'cfg(not(target_os = "ios"))'.dependencies]
+# On the desktop it runs with the app's Slint, to try changes without a
+# device. On iPadOS and Android Slint draws with Skia.
+[target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
 slint = "~1.18"
+
+[target.'cfg(target_os = "android")'.dependencies]
+slint = { version = "~1.18", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "renderer-skia"] }
+jni = "0.21"
+ndk-context = "0.1"
 
 [target.'cfg(target_os = "ios")'.dependencies]
 slint = { version = "~1.18", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-skia"] }

@@ -1,0 +1,38 @@
+import { BeatCount, DeckInfo } from "../../app/ui/deck.slint";
+
+export struct DeckView {
+    loaded: bool,
+    title: string,
+    artist: string,
+    bpm: string,
+    key: string,
+    elapsed: string,
+    remaining: string,
+    playing: bool,
+    cue-lit: bool,
+    // Album art, or none for a tile with the artist's initials.
+    cover: image,
+    has-cover: bool,
+    initials: string,
+    // The whole track, drawn once it is analysed.
+    overview: image,
+    // Where the deck is, 0 to 1.
+    playhead: float,
+    // Seconds around the play position, drawn every frame.
+    wave: image,
+    // The tempo against the track's own, "+1.2%".
+    tempo: string,
+    // The loop length the loop unit sets, "4".
+    loop-size: string,
+    // Active loop region normalized to 0..1 on the overview bar and on the
+    // visible scrolling detail waveform (values outside 0..1 are off-screen).
+    loop-active: bool,
+    loop-start-ov: float,
+    loop-end-ov: float,
+    loop-start-wave: float,
+    loop-end-wave: float,
+    // The beat and phrase counter in the header.
+    count: BeatCount,
+    // The track's stems, as the desktop's deck has them.
+    info: DeckInfo,
+}

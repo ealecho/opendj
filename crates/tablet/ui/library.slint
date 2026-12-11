@@ -35,6 +35,13 @@ export component TabletLibrary inherits Rectangle {
     callback automix-set-length(int);
     callback automix-set-style(int);
     callback automix-set-repeat(bool);
+    in property <int> scroll-token: 0;
+    in property <int> scroll-index: -1;
+    changed scroll-token => {
+        if root.scroll-index >= 0 {
+            tracks.show-at(root.scroll-index, 48px, 0px);
+        }
+    }
     background: Theme.edge;
     HorizontalLayout {
         spacing: 1px;

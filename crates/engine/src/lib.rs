@@ -120,7 +120,8 @@ pub use gridfit::GridMode;
 pub use output::{
     channel_names, deck_outputs_split, default_output_device, devices_generation, devices_scanning,
     input_devices, is_asio, on_pipewire, output_devices, rescan_devices, scan_devices, AudioSetup,
-    DeviceScan, InputRole, InputRoute, OutputDevice, Role, Route, BUFFER_SIZES, SAMPLE_RATES,
+    DeviceScan, ExternalOutput, InputRole, InputRoute, OutputDevice, Role, Route, BUFFER_SIZES,
+    SAMPLE_RATES,
 };
 pub use recorder::{RecordFormat, RecordSettings, Recorder};
 pub use synth::sample_library;
@@ -907,6 +908,21 @@ impl AudioEngine {
     /// its inputs.
     pub fn set_outputs(&self, setup: &AudioSetup) {
         self.output.borrow_mut().configure(setup);
+    }
+
+    /// Returns a pull-mode render handle for an external audio sink (such as
+    /// Android's multi-channel USB `AudioTrack`).
+    pub fn external_output(&self) -> ExternalOutput {
+        self.output.borrow().external_output()
+    }
+
+    /// Hands audio clocking over to (or takes it back from) an external pull
+    /// sink. While active, `cpal` output streams are closed so the external
+    /// thread is the sole driver of `Engine::process`.
+    pub fn set_external_output(&self, active: bool, label: Option<String>) {
+        self.output
+            .borrow_mut()
+            .set_external_output(active, label);
     }
 
     /// Switches the microphone and auxiliary inputs to the devices `setup`

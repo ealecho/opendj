@@ -3,12 +3,12 @@
 //! There is no library database on the tablet: the tree is All Tracks and
 //! the music folder's folders, and the list is the tracks in the one open.
 
-use std::collections::{BTreeSet, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use opendj_engine::Track;
-use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Image, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
     clock, path_of, AppWindow, ColumnUi, FilterUi, Folder, HealthUi, LibraryEdit, ListColumn,
@@ -88,6 +88,29 @@ pub fn setup(w: &AppWindow) {
         });
 }
 
+/// How the listed tracks are ordered.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum SortBy {
+    #[default]
+    Artist = 0,
+    Title = 1,
+    Bpm = 2,
+    Key = 3,
+    Time = 4,
+}
+
+impl SortBy {
+    pub fn from_i32(v: i32) -> Self {
+        match v {
+            1 => Self::Title,
+            2 => Self::Bpm,
+            3 => Self::Key,
+            4 => Self::Time,
+            _ => Self::Artist,
+        }
+    }
+}
+
 /// What the tree shows and which tracks are listed.
 #[derive(Default)]
 pub struct Listing {
@@ -97,6 +120,12 @@ pub struct Listing {
     pub current: usize,
     /// The listed tracks, as indices into the folder's tracks.
     pub shown: Vec<usize>,
+    /// Current sort column and direction.
+    pub sort_by: SortBy,
+    pub sort_desc: bool,
+    /// Cached Slint cover textures by track path so refreshing deck highlights
+    /// or analyzed BPM/Key never re-copies/re-uploads every track's artwork.
+    covers: HashMap<PathBuf, Image>,
 }
 
 impl Listing {
@@ -146,6 +175,77 @@ impl Listing {
                 })
             })
             .collect();
+        self.sort(tracks);
+    }
+
+    /// Toggles direction when picking the active column, else sorts ascending by `col`.
+    pub fn set_sort(&mut self, col: i32, tracks: &[Arc<Track>]) -> (i32, bool) {
+        let wanted = SortBy::from_i32(col);
+        if self.sort_by == wanted {
+            self.sort_desc = !self.sort_desc;
+        } else {
+            self.sort_by = wanted;
+            self.sort_desc = false;
+        }
+        self.sort(tracks);
+        (self.sort_by as i32, self.sort_desc)
+    }
+
+    /// Orders `self.shown` by `self.sort_by` / `self.sort_desc`. Tracks missing
+    /// BPM or Key always sink to the bottom so analyzed tracks stay at the top.
+    pub fn sort(&mut self, tracks: &[Arc<Track>]) {
+        let by = self.sort_by;
+        let desc = self.sort_desc;
+        self.shown.sort_by(|&ai, &bi| {
+            let (Some(a), Some(b)) = (tracks.get(ai), tracks.get(bi)) else {
+                return std::cmp::Ordering::Equal;
+            };
+            let tie = || {
+                a.artist
+                    .to_lowercase()
+                    .cmp(&b.artist.to_lowercase())
+                    .then_with(|| a.title.to_lowercase().cmp(&b.title.to_lowercase()))
+            };
+            let ord = match by {
+                SortBy::Artist => {
+                    let o = a.artist.to_lowercase().cmp(&b.artist.to_lowercase());
+                    if desc { o.reverse() } else { o }
+                }
+                SortBy::Title => {
+                    let o = a.title.to_lowercase().cmp(&b.title.to_lowercase());
+                    if desc { o.reverse() } else { o }
+                }
+                SortBy::Bpm => match (a.bpm > 0.0, b.bpm > 0.0) {
+                    (true, false) => std::cmp::Ordering::Less,
+                    (false, true) => std::cmp::Ordering::Greater,
+                    (false, false) => std::cmp::Ordering::Equal,
+                    (true, true) => {
+                        let o = a.bpm.total_cmp(&b.bpm);
+                        if desc { o.reverse() } else { o }
+                    }
+                },
+                SortBy::Key => {
+                    let ka = opendj_engine::key::Key::parse(&a.key)
+                        .map(|k| (k.camelot_number(), k.camelot().ends_with('B')));
+                    let kb = opendj_engine::key::Key::parse(&b.key)
+                        .map(|k| (k.camelot_number(), k.camelot().ends_with('B')));
+                    match (ka, kb) {
+                        (Some(_), None) => std::cmp::Ordering::Less,
+                        (None, Some(_)) => std::cmp::Ordering::Greater,
+                        (None, None) => std::cmp::Ordering::Equal,
+                        (Some(x), Some(y)) => {
+                            let o = x.cmp(&y);
+                            if desc { o.reverse() } else { o }
+                        }
+                    }
+                }
+                SortBy::Time => {
+                    let o = a.duration.total_cmp(&b.duration);
+                    if desc { o.reverse() } else { o }
+                }
+            };
+            ord.then_with(tie)
+        });
     }
 
     /// The open folder's name, for the list's header.
@@ -186,7 +286,7 @@ impl Listing {
 
     /// The listed tracks' rows, with the decks they are on.
     pub fn rows(
-        &self,
+        &mut self,
         tracks: &[Arc<Track>],
         cloud: &HashSet<PathBuf>,
         on_decks: &[Option<PathBuf>],
@@ -201,7 +301,26 @@ impl Listing {
                 let deck = path
                     .and_then(|p| on_decks.iter().position(|d| d.as_deref() == Some(p)))
                     .map_or(-1, |d| d as i32);
-                track_row(t, in_cloud, deck)
+                let cover = t.cover.as_ref().map(|c| {
+                    if let Some(p) = path {
+                        self.covers
+                            .entry(p.to_path_buf())
+                            .or_insert_with(|| {
+                                let mut px = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::new(
+                                    c.width, c.height,
+                                );
+                                px.make_mut_bytes().copy_from_slice(&c.rgba);
+                                Image::from_rgba8(px)
+                            })
+                            .clone()
+                    } else {
+                        let mut px =
+                            slint::SharedPixelBuffer::<slint::Rgba8Pixel>::new(c.width, c.height);
+                        px.make_mut_bytes().copy_from_slice(&c.rgba);
+                        Image::from_rgba8(px)
+                    }
+                });
+                track_row(t, in_cloud, deck, cover)
             })
             .collect();
         ModelRc::new(VecModel::from(rows))
@@ -224,12 +343,16 @@ impl Listing {
     }
 }
 
-fn track_row(t: &Track, in_cloud: bool, deck: i32) -> TrackRow {
+fn track_row(t: &Track, in_cloud: bool, deck: i32, cover: Option<Image>) -> TrackRow {
     let bpm: SharedString = if t.bpm > 0.0 {
-        format!("{:.1}", t.bpm).into()
+        format!("{:.0}", t.bpm).into()
     } else {
         SharedString::new()
     };
+    let key_text: SharedString = opendj_engine::key::Key::parse(&t.key)
+        .map(|k| k.camelot())
+        .unwrap_or_else(|| t.key.clone())
+        .into();
     let length: SharedString = if in_cloud {
         "iCloud".into()
     } else {
@@ -239,7 +362,7 @@ fn track_row(t: &Track, in_cloud: bool, deck: i32) -> TrackRow {
         t.title.clone().into(),
         t.artist.clone().into(),
         bpm.clone(),
-        t.key.clone().into(),
+        key_text.clone(),
         length.clone(),
     ];
     TrackRow {
@@ -247,8 +370,10 @@ fn track_row(t: &Track, in_cloud: bool, deck: i32) -> TrackRow {
         artist: t.artist.clone().into(),
         length,
         bpm,
-        key: t.key.clone().into(),
+        key: key_text,
         deck,
+        has_cover: cover.is_some(),
+        cover: cover.unwrap_or_default(),
         available: !in_cloud,
         cells: ModelRc::new(VecModel::from(cells)),
         ..Default::default()

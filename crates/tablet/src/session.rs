@@ -12,9 +12,11 @@
 //! on screen the screen stays awake, as a set can run longer than the
 //! auto-lock.
 
+#[cfg(not(target_os = "android"))]
 use std::sync::atomic::{AtomicBool, Ordering};
 
 /// An interruption ended and the outputs haven't been reopened yet.
+#[cfg(not(target_os = "android"))]
 static RESUME: AtomicBool = AtomicBool::new(false);
 
 /// Sets the session up, before any audio starts.
@@ -171,31 +173,64 @@ pub fn set_buffer(frames: u32) {
     }
 }
 
-#[cfg(not(target_os = "ios"))]
+#[cfg(target_os = "android")]
+pub fn start() {
+    crate::android::session_start();
+}
+
+#[cfg(target_os = "android")]
+pub fn take_resumed() -> bool {
+    crate::android::take_resumed()
+}
+
+#[cfg(target_os = "android")]
+pub fn keep_awake() {}
+
+#[cfg(target_os = "android")]
+pub fn channels() -> u16 {
+    crate::android::audio_channels()
+}
+
+#[cfg(target_os = "android")]
+pub fn output_name() -> String {
+    crate::android::output_name()
+}
+
+#[cfg(target_os = "android")]
+pub fn set_buffer(frames: u32) {
+    crate::android::set_buffer(frames);
+}
+
+#[cfg(target_os = "android")]
+pub fn on_screen() -> bool {
+    crate::android::on_screen()
+}
+
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn output_name() -> String {
     "Default output".into()
 }
 
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn set_buffer(_frames: u32) {}
 
 /// On the desktop the system's sound settings apply as they are.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn start() {}
 
 /// On the desktop nothing interrupts the outputs.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn take_resumed() -> bool {
     RESUME.swap(false, Ordering::AcqRel)
 }
 
 /// On the desktop the system's own power settings apply.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn keep_awake() {}
 
 /// On the desktop: `OPENDJ_CHANNELS` to try the four-channel routing, else
 /// the master only.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn channels() -> u16 {
     std::env::var("OPENDJ_CHANNELS")
         .ok()
@@ -217,7 +252,7 @@ pub fn on_screen() -> bool {
 }
 
 /// On the desktop a hidden window just isn't drawn.
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 pub fn on_screen() -> bool {
     true
 }

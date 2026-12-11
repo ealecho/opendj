@@ -2,3 +2,8 @@ target/
 /dist
 /.cargo-home
 /.rustup
+crates/tablet/android/.gradle/
+crates/tablet/android/local.properties
+crates/tablet/android/app/build/
+crates/tablet/android/app/src/main/jniLibs/
+crates/tablet/android/app/src/main/assets/controllers/

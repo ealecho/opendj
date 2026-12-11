@@ -70,6 +70,8 @@ pub struct Audio {
     pub phones: Option<u16>,
     /// Frames per callback, an index into [`BUFFERS`].
     pub buffer: usize,
+    /// External hardware mixer mode (4ch+): Deck A on 1-2, Deck B on 3-4.
+    pub external_mixer: bool,
 }
 
 /// The buffer sizes offered, in frames: lower is less delay, higher fewer
@@ -83,6 +85,7 @@ impl Default for Audio {
             master: 0,
             phones: Some(1),
             buffer: 1,
+            external_mixer: false,
         }
     }
 }
@@ -94,10 +97,12 @@ impl Audio {
         let pairs = (channels / 2).max(1);
         let master = self.master.min(pairs - 1);
         let phones = self.phones.filter(|&p| p < pairs && p != master);
+        let external_mixer = self.external_mixer && pairs >= 2;
         Self {
             master,
             phones,
             buffer: self.buffer.min(BUFFERS.len() - 1),
+            external_mixer,
         }
     }
 }
@@ -107,8 +112,11 @@ fn pair_name(pair: u16) -> String {
 }
 
 impl Audio {
-    /// "Master 1-2 · Phones 3-4", for the AUDIO pill.
+    /// "Master 1-2 · Phones 3-4" or "Deck A 1-2 · Deck B 3-4", for the AUDIO pill.
     pub fn text(&self) -> String {
+        if self.external_mixer {
+            return "Deck A 1-2 · Deck B 3-4".into();
+        }
         match self.phones {
             Some(p) => format!(
                 "Master {} · Phones {}",
@@ -131,6 +139,9 @@ pub fn audio() -> Audio {
             None => d.phones,
         },
         buffer: v["audio_buffer"].as_u64().map_or(d.buffer, |b| b as usize),
+        external_mixer: v["audio_external_mixer"]
+            .as_bool()
+            .unwrap_or(d.external_mixer),
     }
 }
 
@@ -139,6 +150,7 @@ pub fn set_audio(a: Audio) {
         v["audio_master"] = json!(a.master);
         v["audio_phones"] = json!(a.phones.map_or(-1, i64::from));
         v["audio_buffer"] = json!(a.buffer);
+        v["audio_external_mixer"] = json!(a.external_mixer);
     });
 }
 
@@ -154,9 +166,10 @@ mod tests {
             master: 1,
             phones: Some(0),
             buffer: 9,
+            external_mixer: true,
         }
         .fitted(2);
-        assert_eq!((a.master, a.phones, a.buffer), (0, None, 2));
+        assert_eq!((a.master, a.phones, a.buffer, a.external_mixer), (0, None, 2, false));
     }
 
     #[test]
@@ -168,6 +181,7 @@ mod tests {
             master: 1,
             phones: Some(1),
             buffer: 0,
+            external_mixer: false,
         }
         .fitted(4);
         assert_eq!((a.master, a.phones), (1, None));
