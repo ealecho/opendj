@@ -8,6 +8,38 @@
 
 openDJ is in beta. The latest release is **v0.9.7**; v0.9.8 is next, and a nightly build comes out of `main` every night. Windows is a preview.
 
+## Android Port (`android` branch)
+
+This branch adds a beta **Android port** of openDJ built for phones and tablets.
+
+**Why:** djay Pro does not properly support multi-channel audio on Android (outputting through only a single stereo channel instead of separate Master and Headphone Cue pairs). openDJ was ported to Android here so a **Teenage Engineering EP-136 K.O. Sidekick** (and other 4-channel USB-C controllers like the Pioneer DDJ-FLX4) can be used on Android with full 4-channel audio routing and native MIDI.
+
+![openDJ Android Landscape Waveforms](docs/android/landscape-wave.png)
+
+<table>
+  <tr>
+    <td><img src="docs/android/landscape-mix.png" alt="Android Mixer View" /></td>
+    <td><img src="docs/android/landscape-pads.png" alt="Android Pads and Stems View" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/android/landscape-fx.png" alt="Android FX View" /></td>
+    <td><img src="docs/android/landscape-library.png" alt="Android Library View" /></td>
+  </tr>
+  <tr>
+    <td><img src="docs/android/audio-midi.png" alt="Android Audio and MIDI Settings" /></td>
+    <td align="center"><img src="docs/android/portrait-wave.png" alt="Android Portrait Layout" width="220" /></td>
+  </tr>
+</table>
+
+### What's new on `android`
+
+- **True 4-channel+ USB audio on Android**: Pull-mode `ExternalOutput` engine handle paired with a dedicated Android `AudioTrack` USB sink (`setPreferredMixerAttributes` on Android 14+, `PCM_FLOAT` + `channelIndexMask`, `-0.3 dBFS` per-pair limiter, hotplug + AAudio fallback) for independent Master (ch 1–2) and Headphone Cue (ch 3–4) output.
+- **Teenage Engineering EP-136 K.O. Sidekick support**: Bundled House Echo MIDI mapping with Sign-Bit encoder decoding and pressure-sensitive rising-edge hysteresis, plus USB MIDI (`libamidi`) and Bluetooth LE MIDI bridging.
+- **Responsive Phone UI (Landscape & Portrait)**: Dedicated `PhoneLayout` with Wave / Mix / Pads / FX modes, punch-hole safe-area insets, 2-deck Sync (±16% auto-fit), on-wave ± nudge, loop highlighting, auto-clearing status toasts, and a full-screen Library with album art, sorting, and parallel DSP analysis.
+- **Android APK packaging & Storage Access Framework**: Self-contained Gradle + `cargo-ndk` build (`./crates/tablet/android/build-apk.sh`), Android folder picker (`ACTION_OPEN_DOCUMENT_TREE`), and uninterrupted background audio.
+
+See **[docs/android.md](docs/android.md)** for the full changelog, technical architecture, and build/install instructions.
+
 ## What's in it
 
 - **Decks and mixer**: two or four decks, sync, loops, pads and effects, with smooth waveforms and your own plugins.

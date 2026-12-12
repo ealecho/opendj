@@ -1,4 +1,4 @@
-# openDJ for tablets (iPad first)
+# openDJ for tablets & phones (iPad + Android)
 
 A very small openDJ on the same engine as the desktop app, in its look
 (the same theme, fonts, logo and waveform colours): two decks, the tracks
@@ -37,9 +37,10 @@ through and its channels, the master's and the headphones' channel pairs
 size. High-quality stems are made only when asked for (+ HQ), on the GPU
 through wgpu (Core ML is used on Macs only).
 
-Controllers, for now: the **Pioneer DDJ-FLX4** (Mixxx's mapping) and the
-**Allen & Heath Xone:K2** (openDJ's two-deck mapping). Their browse knobs
-and LOAD buttons pick and load tracks. Add another by listing its files in
+Controllers, for now: the **Pioneer DDJ-FLX4** (Mixxx's mapping), the
+**Allen & Heath Xone:K2** (openDJ's two-deck mapping), and the
+**Teenage Engineering EP-136 K.O. Sidekick** (House Echo mapping). Their browse
+knobs and LOAD buttons pick and load tracks. Add another by listing its files in
 `controllers.txt`.
 
 Left out on purpose: the library database, crates and playlists,
@@ -103,8 +104,26 @@ through a USB hub. Set it to its factory settings (Latching Layers off,
 MIDI channel 15). On the desktop, `OPENDJ_CHANNELS=4` tries the
 four-channel routing.
 
+## Put it on Android (phones & tablets)
+
+Needs `rustup target add aarch64-linux-android`, `cargo install cargo-ndk`,
+Java 17+, and the Android SDK + NDK (`ANDROID_HOME` defaults to `~/Android/Sdk`):
+
+```sh
+./crates/tablet/android/build-apk.sh
+adb install -r crates/tablet/android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+Android builds use a dedicated `PhoneLayout` (Landscape & Portrait, Wave / Mix /
+Pads / FX stages, full-screen Library with batch DSP analysis), Storage Access
+Framework folder picking, USB + Bluetooth LE MIDI, and a 4-channel+ USB
+`AudioTrack` backend (`setPreferredMixerAttributes` on Android 14+) for separate
+Master (ch 1–2) and Headphone Cue (ch 3–4) outputs. See
+[`docs/android.md`](../../docs/android.md) for screenshots and architecture
+details.
+
 ## Known gaps
 
-- No layout for iPhone yet; it runs there, cramped.
-- Android would reuse this crate; it needs Android MIDI, an APK build and
-  the Storage Access Framework.
+- iPhone uses the tablet layout without an iOS-specific phone preset yet (the
+  responsive `PhoneLayout` is currently wired for phone-sized screens on
+  Android/desktop testing).
