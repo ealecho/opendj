@@ -15,10 +15,14 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.DocumentsContract
 import android.util.Log
+import android.view.Gravity
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowInsets
 import android.view.WindowInsetsController
 import android.view.WindowManager
+import android.widget.PopupWindow
 import java.io.File
 import java.nio.ByteBuffer
 
@@ -43,6 +47,16 @@ class MainActivity : NativeActivity() {
 
         @JvmStatic
         external fun nativeOnRescanRequested()
+
+        @JvmStatic
+        external fun nativeOnTouchBatch(
+            action: Int,
+            changedIndex: Int,
+            ids: IntArray,
+            xs: FloatArray,
+            ys: FloatArray,
+            count: Int,
+        )
     }
 
     private external fun nativeConfigurePaths(
@@ -56,6 +70,15 @@ class MainActivity : NativeActivity() {
     private var hotplug: UsbHotplug? = null
     @Volatile
     private var engineReady = false
+    @Volatile
+    private var multiTouchWanted = true
+    private var activityResumed = false
+    private var touchPopup: PopupWindow? = null
+    private val overlayLoc = IntArray(2)
+    private val decorLoc = IntArray(2)
+    private val touchIds = IntArray(16)
+    private val touchXs = FloatArray(16)
+    private val touchYs = FloatArray(16)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // Configure paths BEFORE super.onCreate() boots NativeActivity -> android_main.
@@ -88,17 +111,30 @@ class MainActivity : NativeActivity() {
 
     override fun onResume() {
         super.onResume()
+        activityResumed = true
         applyImmersiveMode()
         BleMidiBridge.connectKnownBleMidi(this)
         if (engineReady) {
             hotplug?.start()
             syncUsbAudio()
         }
+        window.decorView.post { syncTouchOverlay() }
+    }
+
+    override fun onPause() {
+        activityResumed = false
+        dismissTouchOverlay()
+        super.onPause()
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus) applyImmersiveMode()
+        if (hasFocus) {
+            applyImmersiveMode()
+            window.decorView.post { syncTouchOverlay() }
+        } else {
+            dismissTouchOverlay()
+        }
     }
 
     override fun onConfigurationChanged(newConfig: Configuration) {
@@ -106,14 +142,93 @@ class MainActivity : NativeActivity() {
         // Re-request insets after rotations (including 180-degree landscape flips
         // where width/height stay identical) so Slint refreshes safe-area-insets.
         applyImmersiveMode()
-        mainHandler.post { window.decorView.requestApplyInsets() }
+        dismissTouchOverlay()
+        mainHandler.post {
+            window.decorView.requestApplyInsets()
+            syncTouchOverlay()
+        }
     }
 
     override fun onDestroy() {
+        dismissTouchOverlay()
         hotplug?.stop()
         UsbPlayer.stop()
         BleMidiBridge.closeAll()
         super.onDestroy()
+    }
+
+    /** Called from Rust over JNI when modals (Library/Settings/FX picker) open or close. */
+    @Suppress("unused")
+    fun setMultiTouchActive(active: Boolean) {
+        multiTouchWanted = active
+        mainHandler.post { syncTouchOverlay() }
+    }
+
+    private fun syncTouchOverlay() {
+        if (!activityResumed || !multiTouchWanted || isFinishing || isDestroyed) {
+            dismissTouchOverlay()
+            return
+        }
+        val decor = window?.decorView ?: return
+        if (decor.windowToken == null || !decor.isAttachedToWindow) {
+            return
+        }
+        if (touchPopup?.isShowing == true) {
+            return
+        }
+        val overlay = object : View(this@MainActivity) {
+            override fun onTouchEvent(ev: MotionEvent): Boolean {
+                val action = when (ev.actionMasked) {
+                    MotionEvent.ACTION_DOWN, MotionEvent.ACTION_POINTER_DOWN -> 0
+                    MotionEvent.ACTION_MOVE -> 1
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_POINTER_UP -> 2
+                    MotionEvent.ACTION_CANCEL -> 3
+                    else -> return true
+                }
+                getLocationOnScreen(overlayLoc)
+                decor.getLocationOnScreen(decorLoc)
+                val ox = (overlayLoc[0] - decorLoc[0]).toFloat()
+                val oy = (overlayLoc[1] - decorLoc[1]).toFloat()
+                val count = ev.pointerCount.coerceAtMost(touchIds.size)
+                for (i in 0 until count) {
+                    touchIds[i] = ev.getPointerId(i)
+                    touchXs[i] = ev.getX(i) + ox
+                    touchYs[i] = ev.getY(i) + oy
+                }
+                nativeOnTouchBatch(action, ev.actionIndex, touchIds, touchXs, touchYs, count)
+                return true
+            }
+        }
+        val popup = PopupWindow(
+            overlay,
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            false,
+        ).apply {
+            isFocusable = false
+            isTouchable = true
+            isOutsideTouchable = false
+            isClippingEnabled = false
+            isSplitTouchEnabled = true
+            setBackgroundDrawable(null)
+        }
+        try {
+            popup.showAtLocation(decor, Gravity.NO_GRAVITY, 0, 0)
+            touchPopup = popup
+        } catch (e: Exception) {
+            Log.w(TAG, "Failed to attach multi-touch overlay: $e")
+        }
+    }
+
+    private fun dismissTouchOverlay() {
+        val popup = touchPopup ?: return
+        touchPopup = null
+        try {
+            if (popup.isShowing) {
+                popup.dismiss()
+            }
+        } catch (_: Exception) {
+        }
     }
 
     /** Called from Rust over JNI once `AudioEngine` and `ExternalOutput` are live. */

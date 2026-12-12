@@ -39,6 +39,52 @@ export global Controls {
     }
 }
 
+// Multi-touch target registry for mobile touchscreens (used by opendj-tablet on
+// Android; unbound no-op on desktop). Every registered performance control
+// reports its logical bounding box so multiple fingers can drive faders, knobs,
+// waveforms, transport buttons and pads independently.
+export global MultiTouch {
+    in-out property <int> gen: 0;
+    callback clear();
+    callback set-modal(bool);
+    // kind: 0=fader-v, 1=fader-h, 2=knob, 3=toggle, 4=momentary, 5=waveform, 6=play, 7=cue
+    callback register(int, string, string, bool, length, length, length, length);
+}
+
+export component TouchMark inherits Rectangle {
+    in property <int> kind;
+    in property <string> group;
+    in property <string> key;
+    in property <bool> flag: false;
+    in property <bool> active: true;
+    property <int> mt-gen: MultiTouch.gen;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    function report() {
+        if root.active && root.width > 0px && root.height > 0px {
+            MultiTouch.register(
+                root.kind,
+                root.group,
+                root.key,
+                root.flag,
+                self.absolute-position.x,
+                self.absolute-position.y,
+                self.width,
+                self.height,
+            );
+        }
+    }
+    init => { root.report(); }
+    changed mt-gen => { root.report(); }
+    changed absolute-position => { root.report(); }
+    changed width => { root.report(); }
+    changed height => { root.report(); }
+    changed active => { root.report(); }
+    changed group => { root.report(); }
+    changed key => { root.report(); }
+}
+
 // Small uppercase caption used under knobs and above sections.
 // Quieter than the controls it names.
 export component Caption inherits Text {
@@ -357,6 +403,16 @@ export component ControlKnob inherits Rectangle {
         }
     }
 
+    property <bool> tap-armed;
+    property <bool> dragged;
+    Timer {
+        interval: 360ms;
+        running: tap-armed;
+        triggered => {
+            tap-armed = false;
+        }
+    }
+
     touch := TouchArea {
         mouse-cursor: ns-resize;
         pointer-event(e) => {
@@ -364,13 +420,26 @@ export component ControlKnob inherits Rectangle {
                 root.right-clicked();
             } else if e.kind == PointerEventKind.down {
                 drag-start = param;
+                dragged = false;
+            } else if e.kind == PointerEventKind.up && e.button == PointerEventButton.left {
+                if !dragged {
+                    if tap-armed {
+                        tap-armed = false;
+                        Controls.reset(index);
+                    } else {
+                        tap-armed = true;
+                    }
+                }
             }
         }
         moved => {
-            Controls.set-parameter(index, max(0, min(1, drag-start + (self.pressed-y - self.mouse-y) / 160px)));
-        }
-        double-clicked => {
-            Controls.reset(index);
+            if !dragged && (abs(self.mouse-x - self.pressed-x) > 5px || abs(self.mouse-y - self.pressed-y) > 5px) {
+                dragged = true;
+                tap-armed = false;
+            }
+            if dragged {
+                Controls.set-parameter(index, max(0, min(1, drag-start + (self.pressed-y - self.mouse-y) / 160px)));
+            }
         }
         // Up and down turn it; a mostly sideways swipe goes on to what's
         // behind (the Mixer's strips scroll sideways).
@@ -382,6 +451,7 @@ export component ControlKnob inherits Rectangle {
             accept
         }
     }
+    TouchMark { kind: 2; group: root.group; key: root.key; }
     TourMark { id: root.tour-id; }
     MapMark { key: root.group + "," + root.key; }
 }
@@ -791,30 +861,55 @@ export component ControlFader inherits Rectangle {
             background: locked ? Theme.n-6e6e73 : touch.has-hover || touch.pressed ? Theme.lilac-text : Theme.n-e4e4e8;
         }
     }
+    property <bool> tap-armed;
+    property <bool> dragged;
+    Timer {
+        interval: 360ms;
+        running: tap-armed;
+        triggered => {
+            tap-armed = false;
+        }
+    }
+
     touch := TouchArea {
         mouse-cursor: locked ? MouseCursor.not-allowed : MouseCursor.default;
         pointer-event(e) => {
             if e.kind == PointerEventKind.down {
                 dragging = e.button == PointerEventButton.left && !disabled && !locked;
                 drag-start = pos;
+                dragged = false;
                 if e.button == PointerEventButton.right {
                     root.context-menu(self.mouse-x, self.mouse-y);
                 }
+            } else if e.kind == PointerEventKind.up && e.button == PointerEventButton.left {
+                if dragging && !dragged {
+                    if tap-armed {
+                        tap-armed = false;
+                        Controls.reset(index);
+                    } else {
+                        tap-armed = true;
+                    }
+                }
+                dragging = false;
+            } else if e.kind == PointerEventKind.cancel {
+                dragging = false;
             }
         }
         moved => {
             if !dragging {
                 return;
             }
+            if !dragged && (abs(self.mouse-x - self.pressed-x) > 5px || abs(self.mouse-y - self.pressed-y) > 5px) {
+                dragged = true;
+                tap-armed = false;
+            }
+            if !dragged {
+                return;
+            }
             if vertical {
                 Controls.set-parameter(index, to-param(inverted, drag-start + (self.pressed-y - self.mouse-y) / travel));
             } else {
                 Controls.set-parameter(index, to-param(inverted, drag-start + (self.mouse-x - self.pressed-x) / travel));
-            }
-        }
-        double-clicked => {
-            if !disabled && !locked {
-                Controls.reset(index);
             }
         }
         // Scrolling over the fader moves it, no click needed: up moves a
@@ -835,6 +930,7 @@ export component ControlFader inherits Rectangle {
         let c = max(0, min(1, p));
         inv ? 1 - c : c
     }
+    TouchMark { kind: root.vertical ? 0 : 1; group: root.group; key: root.key; flag: root.inverted; active: !root.disabled && !root.locked; }
     TourMark { id: root.tour-id; }
     MapMark { key: root.group + "," + root.key; }
 }
@@ -932,6 +1028,7 @@ export component CueHeadphones inherits Rectangle {
         mouse-cursor: pointer;
         clicked => { Controls.set-value(index, lit ? 0 : 1); }
     }
+    TouchMark { kind: 3; group: root.group; key: "pfl"; }
     TourMark { id: root.tour-id; }
     MapMark { key: root.group + ",pfl"; }
 }

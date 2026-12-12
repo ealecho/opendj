@@ -3,7 +3,7 @@
 // engine Controls global and openDJ's Theme.
 
 import { Theme } from "../../app/ui/theme.slint";
-import { Controls, ControlFader, ControlKnob, Crossfader, CueHeadphones, PillMeter, VuMeter } from "../../app/ui/controls.slint";
+import { Controls, ControlFader, ControlKnob, Crossfader, CueHeadphones, MultiTouch, PillMeter, TouchMark, VuMeter } from "../../app/ui/controls.slint";
 import { BeatCount, DeckInfo, EffectList, HotcueCell, KeyLockIcon, PadCell, PadEffect, PadFxButton, PhraseCounter, StemPad, StemPadSpec, StepperPart } from "../../app/ui/deck.slint";
 import { ExternalMixer, ModeMenu, SideKnob } from "../../app/ui/mixer.slint";
 import { Folder, SideRow, TrackRow } from "../../app/ui/library_state.slint";
@@ -14,6 +14,7 @@ import { DeckView } from "types.slint";
 component PhonePlayButton inherits Rectangle {
     in property <bool> playing;
     in property <color> tint;
+    in property <string> deck-id: "";
     callback toggle();
     width: 48px;
     height: 44px;
@@ -38,6 +39,7 @@ component PhonePlayButton inherits Rectangle {
             }
         }
     }
+    TouchMark { kind: 6; group: root.deck-id; key: "play"; active: root.deck-id != ""; }
 }
 
 component PhoneButton inherits Rectangle {
@@ -45,6 +47,7 @@ component PhoneButton inherits Rectangle {
     in property <bool> lit;
     in property <color> tint: Theme.accent;
     in property <length> font-size: 13px;
+    in property <string> cue-deck-id: "";
     callback down();
     callback up();
     callback clicked();
@@ -73,6 +76,7 @@ component PhoneButton inherits Rectangle {
             }
         }
     }
+    TouchMark { kind: 7; group: root.cue-deck-id; key: "cue"; active: root.cue-deck-id != ""; }
 }
 
 // Compact < [4] > beatloop bar for phone.
@@ -384,14 +388,22 @@ component PhoneNudgeGlyph inherits Rectangle {
             }
         }
     }
+    TouchMark { kind: 4; group: root.group; key: root.faster ? "rate_temp_up" : "rate_temp_down"; }
 }
 
-// Scrolling waveform strip for the phone Wave stage, with on-wave - / + nudge.
+// Scrolling waveform strip for the phone Wave stage, with drag-to-scrub and
+// on-wave - / + pitch-bend nudge buttons.
 component PhoneWaveform inherits Rectangle {
     in property <DeckView> deck;
     in property <string> group;
     in property <string> letter;
     in property <color> tint;
+    property <int> position-index: Controls.resolve(group, "playposition");
+    property <int> duration-index: Controls.resolve(group, "duration");
+    property <int> scrub-index: Controls.resolve(group, "scrub_position");
+    property <int> scrub-enable-index: Controls.resolve(group, "scrub_enable");
+    property <float> press-position;
+    property <bool> holding;
     background: Theme.wave-well;
     clip: true;
     Image {
@@ -427,6 +439,41 @@ component PhoneWaveform inherits Rectangle {
         height: 100%;
         background: #ffffff;
     }
+    // Drag anywhere on the waveform to scrub the playhead (e.g. to position
+    // before setting a cue point). Nudge glyphs sit above this TouchArea.
+    TouchArea {
+        pointer-event(e) => {
+            if e.button != PointerEventButton.left && e.kind != PointerEventKind.cancel {
+                return;
+            }
+            if e.kind == PointerEventKind.down {
+                let dur = Controls.value(root.duration-index, Controls.tick);
+                root.holding = dur > 0;
+                if root.holding {
+                    root.press-position = Controls.value(root.position-index, Controls.tick);
+                    Controls.set-value(root.scrub-index, root.press-position);
+                    Controls.set-value(root.scrub-enable-index, 1);
+                }
+            } else if e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel {
+                if root.holding {
+                    Controls.set-value(root.scrub-enable-index, 0);
+                }
+                root.holding = false;
+            }
+        }
+        moved => {
+            if self.pressed && root.holding && self.width > 0px {
+                let dur = Controls.value(root.duration-index, Controls.tick);
+                if dur > 0 {
+                    Controls.set-value(
+                        root.scrub-index,
+                        clamp(root.press-position - (self.mouse-x - self.pressed-x) / self.width * 8.0 / dur, 0, 1),
+                    );
+                }
+            }
+        }
+    }
+    TouchMark { kind: 5; group: root.group; key: "scrub"; active: root.deck.loaded; }
     // On-wave - and + pitch-bend nudge buttons either side of the playhead.
     if root.deck.loaded: PhoneNudgeGlyph {
         x: parent.width / 2 - 72px - self.width / 2;
@@ -657,6 +704,11 @@ component PhonePadDeck inherits Rectangle {
                     tint: Theme.hotcues[root.bank * 8 + parent.slot];
                     flush: true;
                 }
+                if root.tab == 0: TouchMark {
+                    kind: 4;
+                    group: root.group;
+                    key: "hotcue_" + (root.bank * 8 + parent.slot + 1) + "_activate";
+                }
                 if root.tab == 1: PadCell {
                     width: 100%;
                     height: 100%;
@@ -666,6 +718,11 @@ component PhonePadDeck inherits Rectangle {
                     text: root.loop-names[parent.slot];
                     tint: Theme.loop;
                     flush: true;
+                }
+                if root.tab == 1: TouchMark {
+                    kind: 3;
+                    group: root.group;
+                    key: "beatloop_" + root.loops[parent.slot] + "_toggle";
                 }
                 if root.tab == 2: PadCell {
                     width: 100%;
@@ -677,6 +734,12 @@ component PhonePadDeck inherits Rectangle {
                     tint: root.tint;
                     flush: true;
                 }
+                if root.tab == 2: TouchMark {
+                    property <int> size: [4, 8, 16, 32][row * 2 + floor(col / 2)];
+                    kind: 4;
+                    group: root.group;
+                    key: "beatjump_" + size + (mod(col, 2) == 0 ? "_backward" : "_forward");
+                }
                 if root.tab == 3: PadCell {
                     width: 100%;
                     height: 100%;
@@ -685,6 +748,11 @@ component PhonePadDeck inherits Rectangle {
                     text: root.roll-names[parent.slot];
                     tint: Theme.loop;
                     flush: true;
+                }
+                if root.tab == 3: TouchMark {
+                    kind: 4;
+                    group: root.group;
+                    key: "beatlooproll_" + root.rolls[parent.slot] + "_activate";
                 }
                 if root.tab == 4: PadFxButton {
                     width: 100%;
@@ -706,6 +774,11 @@ component PhonePadDeck inherits Rectangle {
                         ? root.info.stem-colors[root.stem-pads[parent.slot].stem - 1]
                         : root.stem-pads[parent.slot].tint;
                     flush: true;
+                }
+                if root.tab == 5 && root.stem-pads[row * 4 + col].stem > 0: TouchMark {
+                    kind: 3;
+                    group: "[Channel" + (root.deck + 1) + "_Stem" + root.stem-pads[row * 4 + col].stem + "]";
+                    key: "mute";
                 }
             }
         }
@@ -1012,6 +1085,7 @@ component PhoneFxRow inherits Rectangle {
                             }
                         }
                     }
+                    TouchMark { kind: 3; group: root.fx; key: "enabled"; }
                 }
             }
             // Middle control: Beat stepper (Echo/Gate/Roll/etc.) or horizontal parameter slider (Reverb/Filter/etc.)
@@ -1095,8 +1169,11 @@ component PhoneFxRow inherits Rectangle {
 component PhoneFxStage inherits Rectangle {
     in property <bool> portrait;
     in property <[FxChoice]> choices;
-    property <int> fx-deck: 0;
+    in-out property <int> fx-deck: 0;
     property <string> picking-fx: "";
+    out property <bool> picker-open: root.picking-fx != "";
+    callback picker-changed(bool);
+    changed picker-open => { root.picker-changed(root.picker-open); }
     background: Theme.panel;
 
     if !root.portrait: HorizontalLayout {
@@ -1847,14 +1924,59 @@ export component PhoneLayout inherits Rectangle {
     in property <int> scroll-token: 0;
     in property <int> scroll-index: -1;
     property <int> library-target: 0;
-    // Active deck in Portrait Pads view (0 = A, 1 = B)
+    // Active deck in Portrait Pads / FX views (0 = A, 1 = B)
     property <int> pads-deck: 0;
     property <int> pads-tab-a: 0;
     property <int> pads-bank-a: 0;
     property <int> pads-tab-b: 0;
     property <int> pads-bank-b: 0;
+    property <int> fx-deck: 0;
+    property <bool> fx-picker-open: false;
     // Settings overlay sheet
     property <bool> settings-open: false;
+    property <bool> any-modal: root.library-open || root.settings-open || (root.mode == 3 && root.fx-picker-open);
+    property <int> mixer-mode: Controls.value(Controls.resolve("[Mixer]", "mode"), Controls.tick);
+    property <bool> mt-pending: false;
+
+    function resync-multitouch() {
+        root.mt-pending = true;
+    }
+
+    init => {
+        MultiTouch.set-modal(root.any-modal);
+        root.resync-multitouch();
+    }
+    changed any-modal => {
+        MultiTouch.set-modal(root.any-modal);
+        if !root.any-modal {
+            root.resync-multitouch();
+        }
+    }
+    changed mode => {
+        if root.mode != 3 {
+            root.fx-picker-open = false;
+        }
+        root.resync-multitouch();
+    }
+    changed portrait => { root.resync-multitouch(); }
+    changed audio-external-mixer => { root.resync-multitouch(); }
+    changed pads-deck => { root.resync-multitouch(); }
+    changed pads-tab-a => { root.resync-multitouch(); }
+    changed pads-tab-b => { root.resync-multitouch(); }
+    changed pads-bank-a => { root.resync-multitouch(); }
+    changed pads-bank-b => { root.resync-multitouch(); }
+    changed fx-deck => { root.resync-multitouch(); }
+    changed mixer-mode => { root.resync-multitouch(); }
+
+    Timer {
+        interval: 20ms;
+        running: root.mt-pending;
+        triggered => {
+            root.mt-pending = false;
+            MultiTouch.clear();
+            MultiTouch.gen += 1;
+        }
+    }
 
     background: Theme.background;
 
@@ -2201,13 +2323,17 @@ export component PhoneLayout inherits Rectangle {
                 height: 100%;
                 portrait: root.portrait;
                 choices: root.effects;
+                fx-deck <=> root.fx-deck;
+                picker-changed(open) => {
+                    root.fx-picker-open = open;
+                }
             }
         }
 
         if root.mode == 0 || root.mode == 1: Rectangle { height: 1px; background: Theme.edge; }
 
         // ===== BOTTOM TRANSPORT & CROSSFADER DOCK (Wave & Mix only) =====
-        // Landscape dock: Play A | CUE A | Crossfader | CUE B | Play B
+        // Landscape dock: Play A | CUE | Crossfader | CUE | Play B
         if (root.mode == 0 || root.mode == 1) && !root.portrait: Rectangle {
             height: 54px;
             background: Theme.panel;
@@ -2218,6 +2344,7 @@ export component PhoneLayout inherits Rectangle {
                 padding-bottom: 5px;
                 spacing: 8px;
                 PhonePlayButton {
+                    deck-id: "0";
                     playing: root.decks[0].playing;
                     tint: Theme.deck1;
                     toggle => {
@@ -2227,6 +2354,7 @@ export component PhoneLayout inherits Rectangle {
                 PhoneButton {
                     width: 60px;
                     text: "CUE";
+                    cue-deck-id: "0";
                     lit: root.decks[0].cue-lit;
                     tint: Theme.cue;
                     down => {
@@ -2248,6 +2376,7 @@ export component PhoneLayout inherits Rectangle {
                 PhoneButton {
                     width: 60px;
                     text: "CUE";
+                    cue-deck-id: "1";
                     lit: root.decks[1].cue-lit;
                     tint: Theme.cue;
                     down => {
@@ -2258,6 +2387,7 @@ export component PhoneLayout inherits Rectangle {
                     }
                 }
                 PhonePlayButton {
+                    deck-id: "1";
                     playing: root.decks[1].playing;
                     tint: Theme.deck2;
                     toggle => {
@@ -2269,7 +2399,7 @@ export component PhoneLayout inherits Rectangle {
 
         // Portrait dock (Wave & Mix only):
         // Row 1: SYNC A | BPM A | BPM B | SYNC B
-        // Row 2: CUE A | CUE B
+        // Row 2: CUE | CUE
         // Row 3: Play A | Crossfader | Play B
         if (root.mode == 0 || root.mode == 1) && root.portrait: Rectangle {
             height: 142px;
@@ -2320,7 +2450,8 @@ export component PhoneLayout inherits Rectangle {
                     spacing: 8px;
                     PhoneButton {
                         horizontal-stretch: 1;
-                        text: "CUE A";
+                        text: "CUE";
+                        cue-deck-id: "0";
                         lit: root.decks[0].cue-lit;
                         tint: Theme.cue;
                         down => {
@@ -2332,7 +2463,8 @@ export component PhoneLayout inherits Rectangle {
                     }
                     PhoneButton {
                         horizontal-stretch: 1;
-                        text: "CUE B";
+                        text: "CUE";
+                        cue-deck-id: "1";
                         lit: root.decks[1].cue-lit;
                         tint: Theme.cue;
                         down => {
@@ -2347,6 +2479,7 @@ export component PhoneLayout inherits Rectangle {
                     height: 46px;
                     spacing: 10px;
                     PhonePlayButton {
+                        deck-id: "0";
                         playing: root.decks[0].playing;
                         tint: Theme.deck1;
                         toggle => {
@@ -2363,6 +2496,7 @@ export component PhoneLayout inherits Rectangle {
                         }
                     }
                     PhonePlayButton {
+                        deck-id: "1";
                         playing: root.decks[1].playing;
                         tint: Theme.deck2;
                         toggle => {

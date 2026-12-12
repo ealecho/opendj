@@ -33,6 +33,7 @@ mod cues;
 mod folder;
 mod library;
 mod models;
+mod multitouch;
 mod session;
 mod settings;
 mod wave;
@@ -479,6 +480,137 @@ fn bind_controls(
             state_ver
         };
         (ui_ver, state_ver)
+    }
+}
+
+fn apply_touch_outcome(
+    window: &AppWindow,
+    transport: &[(ControlHandle, ControlHandle); DECKS],
+    loaded: &opendj_engine::LoadedTracks,
+    out: multitouch::TouchOutcome,
+) {
+    for d in out.play_toggles {
+        if d < DECKS {
+            let c = &transport[d].0;
+            if c.get_bool() {
+                c.set(0.0);
+            } else {
+                let has_track = loaded
+                    .read()
+                    .ok()
+                    .and_then(|t| t.get(d).cloned().flatten())
+                    .is_some();
+                if has_track {
+                    c.set(1.0);
+                }
+            }
+        }
+    }
+    for (d, down) in out.cue_changes {
+        if d < DECKS {
+            transport[d].1.set_bool(down);
+        }
+    }
+    if out.bumped {
+        let c = window.global::<Controls>();
+        c.set_tick(c.get_tick().wrapping_add(1));
+    }
+    for ev in out.slint_events {
+        use slint::platform::{PointerEventButton, WindowEvent};
+        let wev = match ev {
+            multitouch::SlintPointerEvent::Pressed(x, y) => WindowEvent::PointerPressed {
+                position: slint::LogicalPosition::new(x, y),
+                button: PointerEventButton::Left,
+            },
+            multitouch::SlintPointerEvent::Moved(x, y) => WindowEvent::PointerMoved {
+                position: slint::LogicalPosition::new(x, y),
+            },
+            multitouch::SlintPointerEvent::Released(x, y) => WindowEvent::PointerReleased {
+                position: slint::LogicalPosition::new(x, y),
+                button: PointerEventButton::Left,
+            },
+            multitouch::SlintPointerEvent::Exited => WindowEvent::PointerExited,
+        };
+        window.window().dispatch_event(wev);
+    }
+}
+
+/// Connects the `MultiTouch` Slint global to the per-finger touch dispatcher
+/// (and on Android, wakes the UI thread whenever Kotlin delivers a raw
+/// multi-pointer `MotionEvent` batch).
+fn bind_multitouch(
+    window: &AppWindow,
+    registry: Arc<ControlRegistry>,
+    transport: [(ControlHandle, ControlHandle); DECKS],
+    loaded: opendj_engine::LoadedTracks,
+) {
+    let mt_state = Arc::new(Mutex::new(multitouch::MultiTouchState::new(registry)));
+    let mt = window.global::<MultiTouch>();
+    {
+        let st = mt_state.clone();
+        mt.on_clear(move || {
+            if let Ok(mut s) = st.lock() {
+                s.clear_zones();
+            }
+        });
+    }
+    {
+        let st = mt_state.clone();
+        mt.on_register(move |kind, group, key, flag, x, y, w, h| {
+            let Some(kind) = multitouch::ZoneKind::from_i32(kind) else {
+                return;
+            };
+            if let Ok(mut s) = st.lock() {
+                s.register_zone(kind, group.into(), key.into(), flag, x, y, w, h);
+            }
+        });
+    }
+    {
+        let (st, w_weak, transport, loaded) = (
+            mt_state.clone(),
+            window.as_weak(),
+            transport.clone(),
+            loaded.clone(),
+        );
+        mt.on_set_modal(move |open| {
+            #[cfg(target_os = "android")]
+            android::set_multitouch_active(!open);
+            let out = st.lock().ok().map(|mut s| s.set_modal(open));
+            if let (Some(w), Some(out)) = (w_weak.upgrade(), out) {
+                apply_touch_outcome(&w, &transport, &loaded, out);
+            }
+        });
+    }
+
+    #[cfg(target_os = "android")]
+    {
+        let w_weak = window.as_weak();
+        android::register_touch_waker(move || {
+            let (st, w_weak, transport, loaded) = (
+                mt_state.clone(),
+                w_weak.clone(),
+                transport.clone(),
+                loaded.clone(),
+            );
+            let _ = slint::invoke_from_event_loop(move || {
+                let Some(w) = w_weak.upgrade() else {
+                    return;
+                };
+                let scale = w.window().scale_factor().max(0.5);
+                let batches = android::drain_touch_batches();
+                let now = Instant::now();
+                for mut batch in batches {
+                    for p in &mut batch.pointers {
+                        p.x /= scale;
+                        p.y /= scale;
+                    }
+                    let out = st.lock().ok().map(|mut s| s.handle_batch(&batch, now));
+                    if let Some(out) = out {
+                        apply_touch_outcome(&w, &transport, &loaded, out);
+                    }
+                }
+            });
+        });
     }
 }
 
@@ -1202,6 +1334,9 @@ pub fn run() -> Result<(), slint::PlatformError> {
     let window = AppWindow::new()?;
     library::setup(&window);
     let controls_version = bind_controls(&window, registry.clone());
+    let transport: [(ControlHandle, ControlHandle); DECKS] =
+        std::array::from_fn(|d| (decks[d].play.clone(), decks[d].cue.clone()));
+    bind_multitouch(&window, registry.clone(), transport, engine.loaded_tracks());
     show_effects(&window);
     let mut last_version = u64::MAX;
     window.set_can_pick_folder(folder::CAN_PICK);

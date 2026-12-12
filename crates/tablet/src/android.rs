@@ -10,15 +10,20 @@
 
 #![cfg(target_os = "android")]
 
+use std::collections::VecDeque;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU16, Ordering};
 use std::sync::{Mutex, OnceLock};
 
-use jni::objects::{GlobalRef, JByteBuffer, JClass, JObject, JString, JValue};
+use jni::objects::{
+    GlobalRef, JByteBuffer, JClass, JFloatArray, JIntArray, JObject, JString, JValue,
+};
 use jni::sys::{jboolean, jint, JNI_TRUE};
 use jni::{JNIEnv, JavaVM};
 use opendj_engine::ExternalOutput;
 use slint::android::android_activity::{MainEvent, PollEvent};
+
+use crate::multitouch::{PointerSample, TouchAction, TouchBatch};
 
 static EXTERNAL_OUT: OnceLock<ExternalOutput> = OnceLock::new();
 static JAVA_VM: OnceLock<JavaVM> = OnceLock::new();
@@ -31,6 +36,9 @@ static RESCAN_REQUESTED: AtomicBool = AtomicBool::new(false);
 static ON_SCREEN: AtomicBool = AtomicBool::new(true);
 static RESUMED: AtomicBool = AtomicBool::new(false);
 static DEFAULT_MUSIC_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
+static TOUCH_QUEUE: Mutex<VecDeque<TouchBatch>> = Mutex::new(VecDeque::new());
+static TOUCH_WAKE_PENDING: AtomicBool = AtomicBool::new(false);
+static TOUCH_WAKER: OnceLock<Box<dyn Fn() + Send + Sync>> = OnceLock::new();
 
 /// Entry point invoked by `android.app.NativeActivity` (subclassed by
 /// `studio.openwave.opendj.MainActivity`).
@@ -150,6 +158,41 @@ pub fn set_buffer(frames: u32) {
 
 pub fn request_folder_pick() {
     call_activity_void("openFolderPicker");
+}
+
+/// Registers a callback invoked (coalesced) whenever Kotlin delivers raw
+/// multi-touch pointer batches so the Slint thread drains them immediately.
+pub fn register_touch_waker(waker: impl Fn() + Send + Sync + 'static) {
+    let _ = TOUCH_WAKER.set(Box::new(waker));
+}
+
+/// Drains all pending raw multi-touch batches (coordinates are physical pixels
+/// relative to the activity window).
+pub fn drain_touch_batches() -> Vec<TouchBatch> {
+    TOUCH_WAKE_PENDING.store(false, Ordering::Release);
+    TOUCH_QUEUE
+        .lock()
+        .map(|mut q| q.drain(..).collect())
+        .unwrap_or_default()
+}
+
+/// Enables or disables Kotlin's transparent multi-touch overlay (disabled while
+/// modals like Library, Settings, or Effect Picker are open so native Android
+/// scrolling and touch handling work untouched).
+pub fn set_multitouch_active(active: bool) {
+    with_activity(|env, activity| {
+        if env
+            .call_method(
+                activity,
+                "setMultiTouchActive",
+                "(Z)V",
+                &[JValue::Bool(u8::from(active))],
+            )
+            .is_err()
+        {
+            let _ = env.exception_clear();
+        }
+    });
 }
 
 fn call_activity_void(method: &str) {
@@ -311,4 +354,59 @@ pub extern "system" fn Java_studio_openwave_opendj_MainActivity_nativeOnRescanRe
     _cls: JClass<'_>,
 ) {
     RESCAN_REQUESTED.store(true, Ordering::Release);
+}
+
+#[no_mangle]
+pub extern "system" fn Java_studio_openwave_opendj_MainActivity_nativeOnTouchBatch(
+    env: JNIEnv<'_>,
+    _cls: JClass<'_>,
+    action: jint,
+    changed_index: jint,
+    ids: JIntArray<'_>,
+    xs: JFloatArray<'_>,
+    ys: JFloatArray<'_>,
+    count: jint,
+) {
+    let Some(action) = TouchAction::from_i32(action) else {
+        return;
+    };
+    let n = count.clamp(0, 16) as usize;
+    if n == 0 && action != TouchAction::Cancel {
+        return;
+    }
+    let mut id_buf = [0i32; 16];
+    let mut x_buf = [0f32; 16];
+    let mut y_buf = [0f32; 16];
+    if n > 0 {
+        if env.get_int_array_region(&ids, 0, &mut id_buf[..n]).is_err()
+            || env.get_float_array_region(&xs, 0, &mut x_buf[..n]).is_err()
+            || env.get_float_array_region(&ys, 0, &mut y_buf[..n]).is_err()
+        {
+            return;
+        }
+    }
+    let pointers = (0..n)
+        .map(|i| PointerSample {
+            id: id_buf[i],
+            x: x_buf[i],
+            y: y_buf[i],
+        })
+        .collect();
+    let batch = TouchBatch {
+        action,
+        changed_index: changed_index.max(0) as usize,
+        pointers,
+    };
+    if let Ok(mut q) = TOUCH_QUEUE.lock() {
+        // Cap queue length to keep latency tight if the UI thread stalls briefly.
+        if q.len() >= 128 {
+            q.pop_front();
+        }
+        q.push_back(batch);
+    }
+    if !TOUCH_WAKE_PENDING.swap(true, Ordering::AcqRel) {
+        if let Some(wake) = TOUCH_WAKER.get() {
+            wake();
+        }
+    }
 }

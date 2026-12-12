@@ -6,7 +6,7 @@ import { ListView } from "std-widgets.slint";
 import { Theme } from "../../app/ui/theme.slint";
 // The desktop's control-bound parts: they read and press engine controls
 // by name through `Controls`, which main.rs binds to the engine.
-import { Controls, ControlFader, SyncButton } from "../../app/ui/controls.slint";
+import { Controls, ControlFader, MultiTouch, SyncButton } from "../../app/ui/controls.slint";
 import { BeatCount, DeckInfo, EffectList, HotcueCell, KeyLockIcon, PadCell, PadEffect, PadFxButton, PadTab, PhraseCounter, StemPad, StemPadSpec, StepperPart } from "../../app/ui/deck.slint";
 import { FxChoice, FxPanel, Segments } from "panels.slint";
 import { Mixer } from "../../app/ui/mixer.slint";
@@ -15,7 +15,7 @@ import { ColumnUi, Folder, HealthUi, LibraryEdit, RailOrder, SideRow, SideTabs, 
 import { DeckView } from "types.slint";
 import { PhoneLayout } from "phone.slint";
 
-export { DeckView, Controls, EffectList, FxChoice, LibraryEdit, ColumnUi, SideTabs, RailOrder, HealthUi, FilterUi }
+export { DeckView, Controls, MultiTouch, EffectList, FxChoice, LibraryEdit, ColumnUi, SideTabs, RailOrder, HealthUi, FilterUi }
 import { FilterUi } from "../../app/ui/filters.slint";
 
 // A flat dark button with a thin border, as the desktop's ControlButton:
