@@ -60,8 +60,14 @@ unsafe extern "C" {}
 const DECKS: usize = 2;
 /// Seconds of track across the scrolling waveforms.
 const SPAN: f64 = 8.0;
-/// How long an alert stays in the status line.
-const ALERT_TIME: Duration = Duration::from_secs(6);
+/// How long an alert or toast notice stays on screen.
+const ALERT_TIME: Duration = Duration::from_secs(2);
+
+fn show_notice(w: &AppWindow, s: &mut State, msg: impl Into<String>) {
+    let msg = msg.into();
+    w.set_status(msg.clone().into());
+    s.status = (!msg.is_empty()).then_some((msg, Instant::now()));
+}
 
 /// Where the tracks are: `OPENDJ_MUSIC` if set; on iPadOS the folder
 /// picked with Folder, else the app's own Documents folder, which the Files
@@ -894,12 +900,12 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
         if let Some(cancel) = s.analyze_cancel.take() {
             cancel.store(true, Ordering::Release);
             w.set_analyzing(false);
-            w.set_status("Analysis stopped".into());
+            show_notice(&w, &mut s, "Analysis stopped");
             return;
         }
     }
     let work: Vec<Arc<Track>> = {
-        let s = state.borrow();
+        let mut s = state.borrow_mut();
         let shown: Vec<Arc<Track>> = s
             .listing
             .shown
@@ -917,7 +923,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
             .cloned()
             .collect();
         if unanalyzed.is_empty() {
-            w.set_status("All tracks in this folder are already analyzed".into());
+            show_notice(&w, &mut s, "All tracks in this folder are already analyzed");
             return;
         }
         unanalyzed
@@ -1067,9 +1073,9 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                 s.analyze_cancel = None;
                 w.set_analyzing(false);
                 if cancelled {
-                    w.set_status(format!("Analysis stopped ({done}/{total})").into());
+                    show_notice(&w, &mut s, format!("Analysis stopped ({done}/{total})"));
                 } else {
-                    w.set_status(format!("Analyzed {done} tracks").into());
+                    show_notice(&w, &mut s, format!("Analyzed {done} tracks"));
                 }
             }
         },
@@ -1269,24 +1275,27 @@ pub fn run() -> Result<(), slint::PlatformError> {
         );
         let cue_store = cue_store.clone();
         move |deck: usize| {
-            let s = state.borrow();
             let Some(w) = window.upgrade() else {
                 return;
             };
-            let Some(track) = s.picked(w.get_selected()) else {
-                return;
+            let track = {
+                let mut s = state.borrow_mut();
+                let Some(track) = s.picked(w.get_selected()).cloned() else {
+                    return;
+                };
+                if let Some(path) = path_of(&track).filter(|p| s.cloud.contains(*p)) {
+                    folder::download(path);
+                    show_notice(&w, &mut s, "That track is still downloading from iCloud");
+                    return;
+                }
+                track
             };
-            if let Some(path) = path_of(track).filter(|p| s.cloud.contains(*p)) {
-                folder::download(path);
-                w.set_status("That track is still downloading from iCloud".into());
-                return;
-            }
             let loaded_tracks = engine.loaded_tracks();
             let tracks = loaded_tracks.read().map(|t| t.clone()).unwrap_or_default();
             let deck_has_track = tracks.get(deck).and_then(|t| t.as_ref()).is_some();
             if decks[deck].play.get_bool() {
                 if deck_has_track {
-                    w.set_status("That deck is playing: pause it first".into());
+                    show_notice(&w, &mut state.borrow_mut(), "That deck is playing: pause it first");
                     return;
                 }
                 // Empty deck with play latched on (e.g. accidental tap): clear
@@ -1316,9 +1325,9 @@ pub fn run() -> Result<(), slint::PlatformError> {
             let c = w.global::<Controls>();
             c.set_tick(c.get_tick().wrapping_add(1));
             // With the hot cues saved for it.
-            let track = with_cues(track, &cue_store.borrow());
+            let track = with_cues(&track, &cue_store.borrow());
             if !engine.load_track(deck, track) {
-                w.set_status("That deck is playing: pause it first".into());
+                show_notice(&w, &mut state.borrow_mut(), "That deck is playing: pause it first");
             }
         }
     };
@@ -1352,8 +1361,12 @@ pub fn run() -> Result<(), slint::PlatformError> {
         // the other deck and pins the other deck as leader so `d` immediately
         // matches its BPM (and beat phase when playing) even if the leader is
         // paused. Tapping SYNC again releases sync and keeps the tempo.
-        let (decks, loaded, window_weak) =
-            (decks.clone(), engine.loaded_tracks(), window.as_weak());
+        let (decks, loaded, state, window_weak) = (
+            decks.clone(),
+            engine.loaded_tracks(),
+            state.clone(),
+            window.as_weak(),
+        );
         window.on_sync(move |d| {
             let d = d as usize;
             if d >= DECKS {
@@ -1389,13 +1402,13 @@ pub fn run() -> Result<(), slint::PlatformError> {
             let theirs = tracks.get(other).and_then(|t| t.as_ref());
             let (Some(mine), Some(theirs)) = (mine, theirs) else {
                 if let Some(w) = window_weak.upgrade() {
-                    w.set_status("Load tracks on both decks to sync".into());
+                    show_notice(&w, &mut state.borrow_mut(), "Load tracks on both decks to sync");
                 }
                 return;
             };
             if mine.bpm <= 0.0 || theirs.bpm <= 0.0 {
                 if let Some(w) = window_weak.upgrade() {
-                    w.set_status("Waiting for BPM analysis…".into());
+                    show_notice(&w, &mut state.borrow_mut(), "Waiting for BPM analysis…");
                 }
                 return;
             }
@@ -1660,11 +1673,10 @@ pub fn run() -> Result<(), slint::PlatformError> {
 
                 // About twice a second: alerts, the controllers, and the
                 // audio route (a controller's sound card plugged in or out).
-                if frames.is_multiple_of(30) {
+                if frames.is_multiple_of(15) {
                     let mut s = state.borrow_mut();
                     if let Some(alert) = engine.take_alerts().pop() {
-                        w.set_status(alert.clone().into());
-                        s.status = Some((alert, now));
+                        show_notice(&w, &mut s, alert);
                     } else if s
                         .status
                         .as_ref()
@@ -1673,6 +1685,8 @@ pub fn run() -> Result<(), slint::PlatformError> {
                         s.status = None;
                         w.set_status(SharedString::new());
                     }
+                }
+                if frames.is_multiple_of(30) {
                     let names: Vec<String> = controllers
                         .as_ref()
                         .map(|c| c.connected().into_iter().map(|c| c.port).collect())
