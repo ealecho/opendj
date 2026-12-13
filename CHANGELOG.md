@@ -17,6 +17,8 @@ All notable changes to the Android port of openDJ are documented in this file.
 - **Pixel-Locked Center Logo Alignment**: Deck A, the center openDJ logo (and Portrait deck divider), and Deck B are positioned explicitly around the exact safe-area center so song title length never shifts the logo off-center from the waveform playhead needle.
 
 ### Fixed
+- **Predictable CDJ/SideDeck-Style Sync**: Pressing **PLAY** on a synced deck while the leader is playing now snaps beat phase immediately instead of slowly drifting in, and manually adjusting the tempo fader, Reset, or BPM releases solo sync cleanly.
+- **`[Mixer],mode` Logcat Spam**: Fixed `PhoneLayout` to resolve `[Mixer],knob_mode` and cached unknown control misses in `bind_controls` so stderr is never spammed on UI ticks.
 - **Pads & FX Performance Lag**: Eliminated 60 fps `VecModel::set_vec` cue-marker tree rebuilds during playback, throttled off-wave header refreshes to ~15 Hz while keeping instant 0 ms state/pad updates, and skipped no-op `Controls.tick` invalidations on `PadFxButton` presses.
 - **Library Tab Vertical Alignment**: Wrapped all four Library sub-tabs in a single full-height stack so hidden `Songs` rows no longer push `Played`, `Folders`, and `Automix` down to the middle of the screen.
 - **Missing Glyph Boxes (`NO GLYPH`)**: Replaced Unicode `▾` characters on BPM buttons and headers with crisp vector `Path` chevrons.

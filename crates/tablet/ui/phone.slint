@@ -238,38 +238,11 @@ component PhoneDeckHeader inherits Rectangle {
                         overflow: elide;
                         horizontal-stretch: 1;
                     }
-                    if root.deck.bpm != "": Rectangle {
-                        width: bpm-hdr-row.preferred-width + 10px;
-                        border-radius: 4px;
-                        background: bpm-hdr-ta.pressed ? Theme.control-pressed : transparent;
-                        bpm-hdr-row := HorizontalLayout {
-                            alignment: center;
-                            spacing: 4px;
-                            Text {
-                                text: root.deck.bpm + " BPM";
-                                color: root.tint;
-                                font-size: 11px;
-                                font-weight: 700;
-                                vertical-alignment: center;
-                            }
-                            VerticalLayout {
-                                alignment: center;
-                                Path {
-                                    width: 7px;
-                                    height: 4px;
-                                    viewbox-width: 8;
-                                    viewbox-height: 5;
-                                    stroke: root.tint;
-                                    stroke-width: 1.4px;
-                                    commands: "M 1 1 L 4 4 L 7 1";
-                                }
-                            }
-                        }
-                        bpm-hdr-ta := TouchArea {
-                            clicked => {
-                                root.open-bpm();
-                            }
-                        }
+                    if root.deck.bpm != "": Text {
+                        text: root.deck.bpm + " BPM";
+                        color: Theme.text-dim;
+                        font-size: 11px;
+                        font-weight: 600;
                     }
                 }
             }
@@ -3324,7 +3297,7 @@ export component PhoneLayout inherits Rectangle {
     // Active deck in Tempo / Edit BPM modal (-1 = closed, 0 = A, 1 = B)
     property <int> tempo-menu-deck: -1;
     property <bool> any-modal: root.library-open || root.settings-open || root.tempo-menu-deck >= 0 || (root.mode == 3 && root.fx-picker-open);
-    property <int> mixer-mode: Controls.value(Controls.resolve("[Mixer]", "mode"), Controls.tick);
+    property <int> mixer-mode: Controls.value(Controls.resolve("[Mixer]", "knob_mode"), Controls.tick);
     property <bool> mt-pending: false;
 
     function resync-multitouch() {

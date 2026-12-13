@@ -448,6 +448,7 @@ fn bind_controls(
     };
     {
         let handles = handles.clone();
+        let registry = registry.clone();
         controls.on_resolve(move |group, key| {
             let k = (group.to_string(), key.to_string());
             let mut h = handles.borrow_mut();
@@ -456,6 +457,9 @@ fn bind_controls(
             }
             let Some(handle) = registry.get(&k.0, &k.1) else {
                 eprintln!("the window refers to unknown control {},{}", k.0, k.1);
+                // Cache the miss so a bad control name logs once instead of
+                // spamming stderr on every Controls.tick.
+                h.by_name.insert(k, -1);
                 return -1;
             };
             let idx = h.handles.len();
@@ -494,10 +498,40 @@ fn bind_controls(
             }
         }
     };
-    let (g, bump) = (get.clone(), bump_tick.clone());
+    let release_solo_sync = {
+        let registry = registry.clone();
+        move |c: &ControlHandle| {
+            let key = c.key();
+            if key.item != "rate" {
+                return;
+            }
+            let other = match key.group.as_str() {
+                "[Channel1]" => "[Channel2]",
+                "[Channel2]" => "[Channel1]",
+                _ => return,
+            };
+            let mine_sync = registry.get(&key.group, "sync_enabled");
+            let other_sync = registry.get(other, "sync_enabled");
+            if mine_sync.as_ref().is_some_and(|s| s.get_bool())
+                && !other_sync.as_ref().is_some_and(|s| s.get_bool())
+            {
+                if let Some(s) = mine_sync {
+                    s.set_bool(false);
+                }
+                if let Some(l) = registry.get(&key.group, "sync_leader") {
+                    l.set(0.0);
+                }
+                if let Some(l) = registry.get(other, "sync_leader") {
+                    l.set(0.0);
+                }
+            }
+        }
+    };
+    let (g, bump, rel) = (get.clone(), bump_tick.clone(), release_solo_sync.clone());
     controls.on_set_parameter(move |i, p| {
         if let Some(c) = g(i) {
             if (c.get_parameter() - p as f64).abs() > 1e-9 {
+                rel(&c);
                 c.set_parameter(p as f64);
                 bump();
             }
@@ -521,6 +555,7 @@ fn bind_controls(
     });
     controls.on_reset(move |i| {
         if let Some(c) = get(i) {
+            release_solo_sync(&c);
             c.reset();
             bump_tick();
         }
@@ -1799,6 +1834,13 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 .unwrap_or(0.0);
             if base_bpm <= 0.0 {
                 return;
+            }
+            // Setting BPM manually releases sync on this deck so the engine's
+            // sync follower never overwrites the user's chosen BPM.
+            if decks[d].sync_enabled.get_bool() {
+                decks[d].sync_enabled.set_bool(false);
+                decks[d].sync_leader.set(0.0);
+                decks[1 - d].sync_leader.set(0.0);
             }
             let ratio = target as f64 / base_bpm - 1.0;
             let mut range = decks[d].rate_range.get().max(0.01);

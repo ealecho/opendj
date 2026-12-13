@@ -1705,7 +1705,7 @@ impl Engine {
             // Beats this deck is behind where it belongs (negative: ahead).
             let behind = phase_error(target + d.phase_offset, beat);
             let playing = d.c.play.get_bool();
-            if once || (just_synced && playing) {
+            if once || (just_synced && playing) || (started && following && leader_moving) {
                 // Lands on the nearest beat in phase, half a beat at most
                 // away (a beat on, at the very start of the track). With a
                 // leader that counts bars (Link, a started clock), on the
