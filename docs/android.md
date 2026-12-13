@@ -26,11 +26,17 @@ Captured on Android (`SM-S9420`, landscape and portrait):
 ### Landscape — Dual-Deck Effects
 ![openDJ Android Landscape FX](android/landscape-fx.png)
 
-### Landscape — Full-Screen Library
+### Landscape — Full-Screen Library & Search
 ![openDJ Android Library](android/landscape-library.png)
 
-### Audio & MIDI Routing + Buffer Settings
-![openDJ Android Audio and MIDI Settings](android/audio-midi.png)
+### Landscape — Previously Played History
+![openDJ Android Previously Played](android/library-played.png)
+
+### Tempo & Edit BPM Menu
+![openDJ Android Tempo and BPM Menu](android/tempo-bpm.png)
+
+### Full-Screen Settings (Audio, Controllers, Waveforms, Library, About)
+![openDJ Android Settings](android/audio-midi.png)
 
 ### Portrait Layout
 <p align="center">
@@ -60,13 +66,17 @@ Captured on Android (`SM-S9420`, landscape and portrait):
 
 ### 3. Responsive Phone UI (Landscape & Portrait)
 - **Dedicated phone layout** (`crates/tablet/ui/phone.slint`, `crates/tablet/ui/main.slint`, `crates/tablet/ui/types.slint`):
-  - Adapts cleanly between **Landscape** and **Portrait** orientations without cramping, including asymmetrical camera punch-hole safe-area inset handling across 180° landscape flips.
+  - Adapts cleanly between **Landscape** and **Portrait** orientations without cramping, with edge-to-edge surface colors behind the camera punch-hole, comfortable inner corner padding, and the openDJ logo locked dead-center with the deck divider and waveform playhead needle.
   - Four switchable performance stages: **Wave**, **Mix** (EQ, filter, channel faders, VU meters, cue), **Pads** (Hot Cues, Beat Loop, Beat Jump, Loop Roll, Pad FX, Instant/HQ Stems), and **FX** (3 effects per deck).
+  - **Multi-touch performance controls** (`crates/tablet/src/multitouch.rs`): Simultaneous two-finger fader/knob/pad control, double-tap to reset knobs/faders, and drag-to-scrub on scrolling waveforms.
+  - **Cue & Hot Cue waveform markers**: Renders the main cue (`C`) and active hot cues (`1`–`16`) on both the overview bars and scrolling detail waveforms with zero frame-time model churn.
+  - **Tempo & Edit BPM menu**: Tap any deck's BPM readout to open a djay-style Tempo / Edit BPM modal with Deck A/B switching, horizontal tempo fader, Key Lock, Range ± (`6%`–`100%`), Invert slider, direct BPM input, `−1`/`−0.1`/`+0.1`/`+1`, `÷2`/`×2`, and `TAP` BPM—freeing up full-width waveforms in Landscape and taller waveforms in Portrait.
   - **SideDeck-style 2-deck Sync**: ±16% auto-fit tempo range, pins the other deck as leader, and unpins cleanly when loading a new track.
-  - **On-waveform controls**: direct `-` / `+` beat-nudge buttons on the scrolling waveforms and active loop-region highlighting.
+  - **On-waveform controls**: Direct `-` / `+` beat-nudge buttons on the scrolling waveforms and active loop-region highlighting.
+  - **Full-screen Settings screen**: Categorized sidebar (Landscape) and top tabs (Portrait) for **Audio**, **Controllers**, **Waveforms**, **Library**, and **About**.
   - **Auto-clearing status toasts** (`crates/tablet/src/lib.rs`): All UI status notices (deck-protect warnings, sync prompts, analysis status) use `show_notice()` and clear automatically after 2 seconds.
-- **Full-screen Library** (`crates/tablet/ui/library.slint`, `crates/tablet/src/library.rs`):
-  - Progressive album art loading, deck A/B load indicators, **Songs / Folders / Automix** tabs, sort menu (Artist, Title, BPM, Key, Time), and a parallel DSP **Analyze** button for batch BPM/key detection.
+- **Full-screen Library** (`crates/tablet/ui/library.slint`, `crates/tablet/src/library.rs`, `crates/tablet/src/settings.rs`):
+  - Progressive album art loading, deck A/B load indicators, **Songs / Played / Folders / Automix** tabs, live **Search** (title, artist, BPM, key), sort dropdown (Artist, Title, BPM, Key, Time), persistent **Previously Played** history, and a parallel DSP **Analyze** button for batch BPM/key detection.
 
 ### 4. Android App Packaging & Platform Integration
 - **Gradle + `cargo-ndk` build pipeline** (`crates/tablet/android/`): `studio.openwave.opendj` (`minSdk 29`, `targetSdk 35`, `arm64-v8a`), syncing bundled controller mappings from `crates/tablet/controllers.txt` into APK assets automatically.

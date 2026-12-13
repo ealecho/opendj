@@ -1,5 +1,14 @@
 import { BeatCount, DeckInfo } from "../../app/ui/deck.slint";
 
+// One cue point or hot cue marker positioned on both the overview bar and
+// the scrolling detail waveform.
+export struct CueMark {
+    label: string,
+    color: color,
+    ov: float,
+    sec: float,
+}
+
 export struct DeckView {
     loaded: bool,
     title: string,
@@ -16,8 +25,9 @@ export struct DeckView {
     initials: string,
     // The whole track, drawn once it is analysed.
     overview: image,
-    // Where the deck is, 0 to 1.
+    // Where the deck is, 0 to 1, and in seconds.
     playhead: float,
+    seconds: float,
     // Seconds around the play position, drawn every frame.
     wave: image,
     // The tempo against the track's own, "+1.2%".
@@ -31,6 +41,8 @@ export struct DeckView {
     loop-end-ov: float,
     loop-start-wave: float,
     loop-end-wave: float,
+    // Main cue ("C") and active hot cues ("1".."16") for waveform markers.
+    cues: [CueMark],
     // The beat and phrase counter in the header.
     count: BeatCount,
     // The track's stems, as the desktop's deck has them.

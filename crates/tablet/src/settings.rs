@@ -61,6 +61,27 @@ pub fn set_automix_repeat(on: bool) {
     save(|v| v["repeat"] = json!(on));
 }
 
+/// Recently played track paths (most recent first), persisted across launches.
+pub fn played_history() -> Vec<PathBuf> {
+    load()["played_history"]
+        .as_array()
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| v.as_str().map(PathBuf::from))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+pub fn set_played_history(paths: &[PathBuf]) {
+    let list: Vec<String> = paths
+        .iter()
+        .take(150)
+        .map(|p| p.to_string_lossy().into_owned())
+        .collect();
+    save(|v| v["played_history"] = json!(list));
+}
+
 /// Where the sound goes, picked in the AUDIO menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Audio {

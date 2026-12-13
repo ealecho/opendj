@@ -109,6 +109,7 @@ component PhoneDeckHeader inherits Rectangle {
     in property <bool> tall: false;
     callback seek(float);
     callback open-library();
+    callback open-bpm();
     background: transparent;
 
     VerticalLayout {
@@ -200,6 +201,20 @@ component PhoneDeckHeader inherits Rectangle {
                         height: 100%;
                         background: Theme.loop.with-alpha(0.32);
                     }
+                    // Cue point & hot cue markers on the overview waveform.
+                    for m in root.deck.cues: Rectangle {
+                        x: parent.width * m.ov - 1px;
+                        width: 2px;
+                        height: 100%;
+                        background: m.color;
+                        Rectangle {
+                            x: -1px;
+                            y: 0px;
+                            width: 4px;
+                            height: 4px;
+                            background: m.color;
+                        }
+                    }
                     if root.deck.loaded: Rectangle {
                         x: parent.width * root.deck.playhead - 1px;
                         width: 2px;
@@ -223,11 +238,38 @@ component PhoneDeckHeader inherits Rectangle {
                         overflow: elide;
                         horizontal-stretch: 1;
                     }
-                    if root.deck.bpm != "": Text {
-                        text: root.deck.bpm + " BPM";
-                        color: Theme.text-dim;
-                        font-size: 11px;
-                        font-weight: 600;
+                    if root.deck.bpm != "": Rectangle {
+                        width: bpm-hdr-row.preferred-width + 10px;
+                        border-radius: 4px;
+                        background: bpm-hdr-ta.pressed ? Theme.control-pressed : transparent;
+                        bpm-hdr-row := HorizontalLayout {
+                            alignment: center;
+                            spacing: 4px;
+                            Text {
+                                text: root.deck.bpm + " BPM";
+                                color: root.tint;
+                                font-size: 11px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Path {
+                                    width: 7px;
+                                    height: 4px;
+                                    viewbox-width: 8;
+                                    viewbox-height: 5;
+                                    stroke: root.tint;
+                                    stroke-width: 1.4px;
+                                    commands: "M 1 1 L 4 4 L 7 1";
+                                }
+                            }
+                        }
+                        bpm-hdr-ta := TouchArea {
+                            clicked => {
+                                root.open-bpm();
+                            }
+                        }
                     }
                 }
             }
@@ -277,6 +319,20 @@ component PhoneDeckHeader inherits Rectangle {
                 width: max(2px, parent.width * (root.deck.loop-end-ov - root.deck.loop-start-ov));
                 height: 100%;
                 background: Theme.loop.with-alpha(0.32);
+            }
+            // Cue point & hot cue markers on the portrait overview waveform.
+            for m in root.deck.cues: Rectangle {
+                x: parent.width * m.ov - 1px;
+                width: 2px;
+                height: 100%;
+                background: m.color;
+                Rectangle {
+                    x: -1px;
+                    y: 0px;
+                    width: 4px;
+                    height: 4px;
+                    background: m.color;
+                }
             }
             if root.deck.loaded: Rectangle {
                 x: parent.width * root.deck.playhead - 1px;
@@ -398,6 +454,9 @@ component PhoneWaveform inherits Rectangle {
     in property <string> group;
     in property <string> letter;
     in property <color> tint;
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
+    callback open-bpm();
     property <int> position-index: Controls.resolve(group, "playposition");
     property <int> duration-index: Controls.resolve(group, "duration");
     property <int> scrub-index: Controls.resolve(group, "scrub_position");
@@ -432,6 +491,39 @@ component PhoneWaveform inherits Rectangle {
         width: 1px;
         height: 100%;
         background: Theme.loop.with-alpha(0.7);
+    }
+    // Cue point ("C") and hot cue ("1".."16") markers on the scrolling waveform.
+    for m in root.deck.cues: Rectangle {
+        property <float> pos: 0.5 + (m.sec - root.deck.seconds) / 8.0;
+        visible: self.pos >= -0.05 && self.pos <= 1.05;
+        x: parent.width * self.pos - 1px;
+        y: 0px;
+        width: 18px;
+        height: 100%;
+        background: transparent;
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: 2px;
+            height: 100%;
+            background: m.color;
+        }
+        Rectangle {
+            x: 0px;
+            y: parent.height - 15px;
+            width: 16px;
+            height: 14px;
+            border-radius: 2px;
+            background: m.color;
+            Text {
+                text: m.label;
+                color: #ffffff;
+                font-size: 9px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
     }
     Rectangle {
         x: parent.width / 2 - 1px;
@@ -490,7 +582,7 @@ component PhoneWaveform inherits Rectangle {
         tint: root.tint;
     }
     HorizontalLayout {
-        x: 8px;
+        x: 8px + root.inset-left;
         y: 6px;
         height: 20px;
         spacing: 6px;
@@ -511,84 +603,466 @@ component PhoneWaveform inherits Rectangle {
             tint: root.tint;
         }
     }
-    Text {
-        x: parent.width - self.width - 8px;
+    if root.deck.loaded: Text {
+        x: parent.width - self.width - 8px - root.inset-right;
         y: 6px;
-        text: root.deck.loaded ? root.deck.elapsed + " / " + root.deck.bpm : "";
+        text: root.deck.elapsed;
         color: Theme.text-dim;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
     }
 }
 
-// Landscape outer tempo column: SYNC + BPM + vertical pitch fader + Key Lock.
-component PhoneTempoRail inherits Rectangle {
-    in property <string> group;
-    in property <DeckView> deck;
-    in property <color> tint;
-    callback sync();
-    property <int> keylock-index: Controls.resolve(group, "keylock");
-    property <bool> keylock: Controls.value(keylock-index, Controls.tick) > 0;
-    width: 68px;
-    background: Theme.panel;
-    VerticalLayout {
-        padding: 4px;
-        spacing: 4px;
-        PhoneSyncButton {
-            group: root.group;
-            height: 28px;
-            pressed => {
-                root.sync();
-            }
+// djay-Pro-inspired Tempo & Edit BPM modal menu (opened by tapping BPM).
+component PhoneTempoMenu inherits Rectangle {
+    in-out property <int> deck: 0;
+    in property <[DeckView]> decks;
+    callback close();
+    callback sync(int);
+    callback set-bpm(int, float);
+
+    property <int> tab: 0;
+    property <string> group: root.deck == 0 ? "[Channel1]" : "[Channel2]";
+    property <DeckView> cur: root.decks[root.deck];
+    property <color> tint: root.deck == 0 ? Theme.deck1 : Theme.deck2;
+    property <int> rate-idx: Controls.resolve(root.group, "rate");
+    property <int> rate-zero-idx: Controls.resolve(root.group, "rate_set_zero");
+    property <int> rate-range-idx: Controls.resolve(root.group, "rateRange");
+    property <int> rate-range-set-idx: Controls.resolve(root.group, "rate_range_set");
+    property <int> rate-dir-idx: Controls.resolve(root.group, "rate_dir");
+    property <int> keylock-idx: Controls.resolve(root.group, "keylock");
+    property <int> perm-down-idx: Controls.resolve(root.group, "rate_perm_down");
+    property <int> perm-up-idx: Controls.resolve(root.group, "rate_perm_up");
+    property <int> bpm-tap-idx: Controls.resolve(root.group, "bpm_tap");
+    property <int> half-idx: Controls.resolve(root.group, "beats_scale_half");
+    property <int> double-idx: Controls.resolve(root.group, "beats_scale_double");
+    property <int> reset-grid-idx: Controls.resolve(root.group, "beats_reset");
+    property <int> bpm-idx: Controls.resolve(root.group, "bpm");
+    property <float> cur-bpm: Controls.value(root.bpm-idx, Controls.tick);
+    property <float> cur-range: Controls.value(root.rate-range-idx, Controls.tick);
+    property <int> range-choice: cur-range < 0.07 ? 0 : cur-range < 0.12 ? 1 : cur-range < 0.30 ? 2 : cur-range < 0.75 ? 3 : 4;
+    property <bool> inverted: Controls.value(root.rate-dir-idx, Controls.tick) < 0;
+    property <bool> keylock: Controls.value(root.keylock-idx, Controls.tick) > 0;
+
+    width: 100%;
+    height: 100%;
+    background: #00000096;
+
+    TouchArea {
+        clicked => {
+            root.close();
         }
-        Rectangle {
-            height: 28px;
-            border-radius: Theme.radius;
-            background: lock-touch.pressed ? Theme.control-pressed : transparent;
-            VerticalLayout {
-                alignment: center;
-                spacing: 0px;
-                Text {
-                    text: root.deck.bpm != "" ? root.deck.bpm : "—";
-                    color: Theme.text;
-                    font-size: 12px;
-                    font-weight: 700;
-                    horizontal-alignment: center;
-                }
+    }
+
+    Rectangle {
+        width: min(parent.width - 28px, 344px);
+        height: min(parent.height - 24px, card-body.preferred-height);
+        x: (parent.width - self.width) / 2;
+        y: (parent.height - self.height) / 2;
+        border-radius: 14px;
+        background: Theme.pill-list;
+        border-width: 1px;
+        border-color: Theme.border;
+        clip: true;
+
+        TouchArea { }
+
+        Flickable {
+            width: 100%;
+            height: 100%;
+            interactive: true;
+            content-width: self.width;
+            content-height: card-body.preferred-height;
+
+            card-body := VerticalLayout {
+                width: parent.width;
+                padding: 14px;
+                spacing: 12px;
+
+                // Top row: Deck A / B switcher | SYNC | Close
                 HorizontalLayout {
-                    alignment: center;
-                    spacing: 3px;
-                    Text {
-                        text: root.deck.tempo != "" ? root.deck.tempo : "+0.0%";
-                        color: Theme.text-dim;
-                        font-size: 10px;
-                        vertical-alignment: center;
+                    height: 32px;
+                    spacing: 8px;
+                    HorizontalLayout {
+                        horizontal-stretch: 1;
+                        spacing: 4px;
+                        for d in [0, 1]: Rectangle {
+                            horizontal-stretch: 1;
+                            border-radius: 7px;
+                            property <color> dtint: d == 0 ? Theme.deck1 : Theme.deck2;
+                            background: root.deck == d ? dtint.with-alpha(0.24) : d-ta.pressed ? Theme.control-pressed : Theme.control;
+                            border-width: 1px;
+                            border-color: root.deck == d ? dtint : Theme.border;
+                            Text {
+                                text: d == 0 ? "Deck A" : "Deck B";
+                                color: root.deck == d ? dtint : Theme.text-dim;
+                                font-size: 12px;
+                                font-weight: 700;
+                            }
+                            d-ta := TouchArea {
+                                clicked => {
+                                    root.deck = d;
+                                }
+                            }
+                        }
                     }
-                    KeyLockIcon {
+                    PhoneSyncButton {
                         group: root.group;
+                        width: 62px;
+                        height: 32px;
+                        pressed => {
+                            root.sync(root.deck);
+                        }
+                    }
+                    Rectangle {
+                        width: 32px;
+                        height: 32px;
+                        border-radius: 7px;
+                        background: x-ta.pressed ? Theme.control-pressed : Theme.control;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        Path {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 10px;
+                            height: 10px;
+                            viewbox-width: 10;
+                            viewbox-height: 10;
+                            stroke: Theme.text;
+                            stroke-width: 1.7px;
+                            commands: "M 1.5 1.5 L 8.5 8.5 M 8.5 1.5 L 1.5 8.5";
+                        }
+                        x-ta := TouchArea {
+                            clicked => {
+                                root.close();
+                            }
+                        }
                     }
                 }
-            }
-            lock-touch := TouchArea {
-                clicked => {
-                    Controls.toggle(root.keylock-index);
+
+                // Mode tabs: Tempo | Edit BPM
+                Segments {
+                    height: 34px;
+                    font-size: 13px;
+                    choices: ["Tempo", "Edit BPM"];
+                    chosen: root.tab;
+                    picked(i) => {
+                        root.tab = i;
+                    }
                 }
-            }
-        }
-        Rectangle {
-            vertical-stretch: 1;
-            ControlFader {
-                x: (parent.width - self.width) / 2;
-                width: 44px;
-                height: parent.height;
-                group: root.group;
-                key: "rate";
-                center-mark: true;
-                ticks: 9;
-                tint: root.tint;
-                look: 1;
-                lit-track: false;
-                glowing: root.keylock;
+
+                // ===== TAB 0: TEMPO =====
+                if root.tab == 0: VerticalLayout {
+                    spacing: 12px;
+
+                    // Key Lock | BPM pill | Tempo %
+                    HorizontalLayout {
+                        height: 38px;
+                        spacing: 8px;
+                        Rectangle {
+                            width: 48px;
+                            border-radius: 7px;
+                            background: root.keylock ? root.tint.with-alpha(0.2) : kl-ta.pressed ? Theme.control-pressed : Theme.control;
+                            border-width: 1px;
+                            border-color: root.keylock ? root.tint : Theme.border;
+                            HorizontalLayout {
+                                alignment: center;
+                                VerticalLayout {
+                                    alignment: center;
+                                    KeyLockIcon {
+                                        group: root.group;
+                                    }
+                                }
+                            }
+                            kl-ta := TouchArea {
+                                clicked => {
+                                    Controls.toggle(root.keylock-idx);
+                                }
+                            }
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            border-radius: 8px;
+                            background: bpm-pill-ta.pressed ? Theme.control-pressed : Theme.control;
+                            border-width: 1px;
+                            border-color: Theme.border;
+                            Text {
+                                text: root.cur.bpm != "" ? root.cur.bpm : "—";
+                                color: Theme.text;
+                                font-size: 16px;
+                                font-weight: 700;
+                            }
+                            bpm-pill-ta := TouchArea {
+                                clicked => {
+                                    root.tab = 1;
+                                }
+                            }
+                        }
+                        Text {
+                            width: 58px;
+                            text: root.cur.tempo != "" ? root.cur.tempo : "+0.0%";
+                            color: Theme.text-dim;
+                            font-size: 13px;
+                            font-weight: 600;
+                            horizontal-alignment: right;
+                            vertical-alignment: center;
+                        }
+                    }
+
+                    // Horizontal Tempo Slider flanked by ▼ and ▲ fine step buttons
+                    HorizontalLayout {
+                        height: 38px;
+                        spacing: 8px;
+                        Rectangle {
+                            width: 34px;
+                            border-radius: 7px;
+                            background: dn-ta.pressed ? Theme.control-pressed : Theme.control;
+                            Path {
+                                x: (parent.width - self.width) / 2;
+                                y: (parent.height - self.height) / 2;
+                                width: 10px;
+                                height: 7px;
+                                viewbox-width: 10;
+                                viewbox-height: 7;
+                                fill: Theme.text-dim;
+                                commands: "M 1 1 L 9 1 L 5 6 Z";
+                            }
+                            dn-ta := TouchArea {
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down) {
+                                        Controls.set-value(root.perm-down-idx, 1);
+                                    } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                                        Controls.set-value(root.perm-down-idx, 0);
+                                    }
+                                }
+                            }
+                        }
+                        ControlFader {
+                            horizontal-stretch: 1;
+                            vertical: false;
+                            center-mark: true;
+                            ticks: 9;
+                            group: root.group;
+                            key: "rate";
+                            tint: root.tint;
+                            look: 1;
+                            lit-track: false;
+                            glowing: root.keylock;
+                        }
+                        Rectangle {
+                            width: 34px;
+                            border-radius: 7px;
+                            background: up-ta.pressed ? Theme.control-pressed : Theme.control;
+                            Path {
+                                x: (parent.width - self.width) / 2;
+                                y: (parent.height - self.height) / 2;
+                                width: 10px;
+                                height: 7px;
+                                viewbox-width: 10;
+                                viewbox-height: 7;
+                                fill: Theme.text-dim;
+                                commands: "M 1 6 L 9 6 L 5 1 Z";
+                            }
+                            up-ta := TouchArea {
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down) {
+                                        Controls.set-value(root.perm-up-idx, 1);
+                                    } else if (e.kind == PointerEventKind.up || e.kind == PointerEventKind.cancel) {
+                                        Controls.set-value(root.perm-up-idx, 0);
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Reset tempo to 0.0%
+                    HorizontalLayout {
+                        alignment: center;
+                        Rectangle {
+                            width: 96px;
+                            height: 28px;
+                            border-radius: 6px;
+                            background: rst-ta.pressed ? Theme.control-pressed : transparent;
+                            Text {
+                                text: "Reset";
+                                color: #ef4444;
+                                font-size: 13px;
+                                font-weight: 600;
+                            }
+                            rst-ta := TouchArea {
+                                clicked => {
+                                    Controls.set-value(root.rate-zero-idx, 1);
+                                    Controls.reset(root.rate-idx);
+                                }
+                            }
+                        }
+                    }
+
+                    // Range ± selector
+                    VerticalLayout {
+                        spacing: 6px;
+                        Text {
+                            text: "Range ±";
+                            color: Theme.text-dim;
+                            font-size: 12px;
+                            font-weight: 600;
+                        }
+                        Segments {
+                            height: 34px;
+                            font-size: 12px;
+                            choices: ["6%", "8%", "16%", "50%", "100%"];
+                            chosen: root.range-choice;
+                            picked(i) => {
+                                Controls.set-value(
+                                    root.rate-range-set-idx,
+                                    i == 0 ? 0.06 : i == 1 ? 0.08 : i == 2 ? 0.16 : i == 3 ? 0.50 : 1.0
+                                );
+                            }
+                        }
+                    }
+
+                    // Invert slider toggle row
+                    HorizontalLayout {
+                        height: 32px;
+                        Text {
+                            text: "Invert slider";
+                            color: Theme.text;
+                            font-size: 13px;
+                            font-weight: 500;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                width: 46px;
+                                height: 26px;
+                                border-radius: 13px;
+                                background: root.inverted ? root.tint : Theme.control;
+                                border-width: 1px;
+                                border-color: root.inverted ? root.tint : Theme.border;
+                                Rectangle {
+                                    x: root.inverted ? parent.width - self.width - 3px : 3px;
+                                    y: 3px;
+                                    width: 20px;
+                                    height: 20px;
+                                    border-radius: 10px;
+                                    background: #ffffff;
+                                }
+                                TouchArea {
+                                    clicked => {
+                                        Controls.set-value(root.rate-dir-idx, root.inverted ? 1 : -1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // ===== TAB 1: EDIT BPM =====
+                if root.tab == 1: VerticalLayout {
+                    spacing: 10px;
+
+                    // Direct decimal BPM input
+                    Rectangle {
+                        height: 44px;
+                        border-radius: 8px;
+                        background: Theme.well;
+                        border-width: 1px;
+                        border-color: bpm-edit-input.has-focus ? root.tint : Theme.border;
+                        bpm-edit-input := TextInput {
+                            x: 10px;
+                            width: parent.width - 20px;
+                            height: 100%;
+                            horizontal-alignment: center;
+                            vertical-alignment: center;
+                            color: Theme.text;
+                            font-size: 18px;
+                            font-weight: 700;
+                            input-type: decimal;
+                            single-line: true;
+                            init => {
+                                self.text = root.cur-bpm > 0 ? root.cur-bpm.to-fixed(1) : "";
+                            }
+                            changed has-focus => {
+                                if self.has-focus {
+                                    self.select-all();
+                                } else {
+                                    self.text = root.cur-bpm > 0 ? root.cur-bpm.to-fixed(1) : "";
+                                }
+                            }
+                            accepted => {
+                                if self.text.is-float() && self.text.to-float() >= 20 && self.text.to-float() <= 300 {
+                                    root.set-bpm(root.deck, self.text.to-float());
+                                }
+                                self.clear-focus();
+                            }
+                        }
+                        property <float> shown-bpm: root.cur-bpm;
+                        changed shown-bpm => {
+                            if !bpm-edit-input.has-focus {
+                                bpm-edit-input.text = shown-bpm > 0 ? shown-bpm.to-fixed(1) : "";
+                            }
+                        }
+                    }
+
+                    // Quick fine BPM adjustment buttons
+                    HorizontalLayout {
+                        height: 38px;
+                        spacing: 6px;
+                        for step in [
+                            { label: "−1", delta: -1.0 },
+                            { label: "−0.1", delta: -0.1 },
+                            { label: "+0.1", delta: 0.1 },
+                            { label: "+1", delta: 1.0 },
+                        ]: PhoneButton {
+                            horizontal-stretch: 1;
+                            text: step.label;
+                            font-size: 13px;
+                            clicked => {
+                                if root.cur-bpm > 0 {
+                                    root.set-bpm(root.deck, clamp(root.cur-bpm + step.delta, 20.0, 300.0));
+                                }
+                            }
+                        }
+                    }
+
+                    // Half / Double / TAP / Reset Grid
+                    HorizontalLayout {
+                        height: 38px;
+                        spacing: 6px;
+                        PhoneButton {
+                            horizontal-stretch: 1;
+                            text: "÷2";
+                            font-size: 13px;
+                            down => { Controls.set-value(root.half-idx, 1); }
+                            up => { Controls.set-value(root.half-idx, 0); }
+                        }
+                        PhoneButton {
+                            horizontal-stretch: 1;
+                            text: "×2";
+                            font-size: 13px;
+                            down => { Controls.set-value(root.double-idx, 1); }
+                            up => { Controls.set-value(root.double-idx, 0); }
+                        }
+                        PhoneButton {
+                            horizontal-stretch: 1;
+                            text: "TAP";
+                            lit: true;
+                            tint: root.tint;
+                            font-size: 13px;
+                            down => { Controls.set-value(root.bpm-tap-idx, 1); }
+                            up => { Controls.set-value(root.bpm-tap-idx, 0); }
+                        }
+                        PhoneButton {
+                            horizontal-stretch: 1;
+                            text: "Reset";
+                            font-size: 12px;
+                            down => { Controls.set-value(root.reset-grid-idx, 1); }
+                            up => { Controls.set-value(root.reset-grid-idx, 0); }
+                        }
+                    }
+                }
             }
         }
     }
@@ -789,12 +1263,17 @@ component PhonePadDeck inherits Rectangle {
 component PhoneMixerStage inherits Rectangle {
     in property <bool> portrait;
     in property <bool> external-mixer;
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
     background: Theme.panel;
 
     if root.external-mixer: VerticalLayout {
         alignment: center;
         spacing: 8px;
-        padding: 12px;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        padding-left: 12px + root.inset-left;
+        padding-right: 12px + root.inset-right;
         Text {
             text: "EXTERNAL MIXER ACTIVE · DECK A (1-2) · DECK B (3-4)";
             color: Theme.accent;
@@ -835,7 +1314,10 @@ component PhoneMixerStage inherits Rectangle {
 
     // Landscape internal mixer: Deck A 2x2 EQ/Filter | Ch A Fader + Meters + Mode + Ch B Fader | Deck B 2x2 EQ/Filter
     if !root.external-mixer && !root.portrait: HorizontalLayout {
-        padding: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+        padding-left: 8px + root.inset-left;
+        padding-right: 8px + root.inset-right;
         spacing: 12px;
         // Deck A EQ / Filter 2x2 grid
         VerticalLayout {
@@ -1169,6 +1651,9 @@ component PhoneFxRow inherits Rectangle {
 component PhoneFxStage inherits Rectangle {
     in property <bool> portrait;
     in property <[FxChoice]> choices;
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
+    in property <length> inset-bottom: 0px;
     in-out property <int> fx-deck: 0;
     property <string> picking-fx: "";
     out property <bool> picker-open: root.picking-fx != "";
@@ -1177,7 +1662,10 @@ component PhoneFxStage inherits Rectangle {
     background: Theme.panel;
 
     if !root.portrait: HorizontalLayout {
-        padding: 6px;
+        padding-top: 6px;
+        padding-bottom: 6px + root.inset-bottom;
+        padding-left: 6px + root.inset-left;
+        padding-right: 6px + root.inset-right;
         spacing: 8px;
         for d in 2: VerticalLayout {
             horizontal-stretch: 1;
@@ -1195,7 +1683,10 @@ component PhoneFxStage inherits Rectangle {
     }
 
     if root.portrait: VerticalLayout {
-        padding: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px + root.inset-bottom;
+        padding-left: 8px + root.inset-left;
+        padding-right: 8px + root.inset-right;
         spacing: 8px;
         Segments {
             height: 32px;
@@ -1307,9 +1798,14 @@ component PhoneFxStage inherits Rectangle {
 // Opened by tapping either deck's album art or turning the EP-136 browse knob.
 // Uses touch-interactive Flickable so all 100+ songs scroll smoothly.
 component PhoneLibraryScreen inherits Rectangle {
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
+    in property <length> inset-top: 0px;
+    in property <length> inset-bottom: 0px;
     in property <[Folder]> folders;
     in property <int> current-folder;
     in property <[TrackRow]> rows;
+    in property <[TrackRow]> history-rows;
     in-out property <int> selected;
     in property <int> target-deck: 0;
     in property <string> folder-name;
@@ -1326,6 +1822,8 @@ component PhoneLibraryScreen inherits Rectangle {
     callback close();
     callback select-folder(int);
     callback load(int);
+    callback load-history(int, int);
+    callback clear-history();
     callback queue-add(int);
     callback queue-remove(int, int);
     callback automix-toggle();
@@ -1335,11 +1833,14 @@ component PhoneLibraryScreen inherits Rectangle {
     callback rescan();
     callback analyze-library();
     callback sort-library(int);
+    callback search-library(string);
     in property <int> scroll-token: 0;
     in property <int> scroll-index: -1;
-    // 0 = Songs, 1 = Folders, 2 = Automix
+    // 0 = Songs, 1 = Played, 2 = Folders, 3 = Automix
     in-out property <int> sub-tab: 0;
     property <bool> sort-menu-open: false;
+    property <bool> search-open: false;
+    property <string> search-query: "";
     property <length> row-h: 56px;
     background: Theme.browser;
 
@@ -1368,11 +1869,12 @@ component PhoneLibraryScreen inherits Rectangle {
     VerticalLayout {
         // Top header bar: [X]  Songs / Folder  [Folder] [Rescan]
         Rectangle {
-            height: 44px;
+            height: 44px + root.inset-top;
             background: Theme.panel;
             HorizontalLayout {
-                padding-left: 8px;
-                padding-right: 8px;
+                padding-top: root.inset-top;
+                padding-left: 8px + root.inset-left;
+                padding-right: 8px + root.inset-right;
                 spacing: 8px;
                 VerticalLayout {
                     alignment: center;
@@ -1406,14 +1908,21 @@ component PhoneLibraryScreen inherits Rectangle {
                     alignment: center;
                     spacing: 1px;
                     Text {
-                        text: root.folder-name != "" ? root.folder-name : "Songs";
+                        text: root.sub-tab == 1 ? "Previously Played"
+                            : root.sub-tab == 2 ? "Folders"
+                            : root.sub-tab == 3 ? "Automix"
+                            : (root.folder-name != "" ? root.folder-name : "Songs");
                         color: Theme.text;
                         font-size: 15px;
                         font-weight: 700;
                         overflow: elide;
                     }
                     Text {
-                        text: root.status != "" ? root.status : (root.rows.length + " Songs" + (root.duration != "" ? " · " + root.duration : "") + " · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"));
+                        text: root.status != "" ? root.status
+                            : root.sub-tab == 1 ? (root.history-rows.length + " Played · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"))
+                            : root.sub-tab == 2 ? (root.folders.length + " Folders")
+                            : root.sub-tab == 3 ? (root.automix-status != "" ? root.automix-status : root.automix-total)
+                            : (root.rows.length + " Songs" + (root.duration != "" ? " · " + root.duration : "") + " · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"));
                         color: Theme.text-dim;
                         font-size: 11px;
                         overflow: elide;
@@ -1449,7 +1958,57 @@ component PhoneLibraryScreen inherits Rectangle {
                         }
                     }
                 }
-                VerticalLayout {
+                if root.sub-tab == 0: VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 34px;
+                        height: 30px;
+                        border-radius: Theme.radius;
+                        border-width: 1px;
+                        border-color: (root.search-open || root.search-query != "") ? Theme.accent : Theme.border;
+                        background: search-btn-ta.pressed ? Theme.control-pressed
+                            : (root.search-open || root.search-query != "") ? Theme.accent.with-alpha(0.18) : Theme.control;
+                        // Magnifying glass icon
+                        Path {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 14px;
+                            height: 14px;
+                            viewbox-width: 14;
+                            viewbox-height: 14;
+                            stroke: (root.search-open || root.search-query != "") ? Theme.accent : Theme.text;
+                            stroke-width: 1.7px;
+                            commands: "M 6 1.5 A 4.5 4.5 0 1 0 6 10.5 A 4.5 4.5 0 1 0 6 1.5 Z M 9.4 9.4 L 12.8 12.8";
+                        }
+                        search-btn-ta := TouchArea {
+                            clicked => {
+                                root.sort-menu-open = false;
+                                if root.search-open {
+                                    root.search-open = false;
+                                    if root.search-query != "" {
+                                        root.search-query = "";
+                                        root.search-library("");
+                                    }
+                                } else {
+                                    root.search-open = true;
+                                }
+                            }
+                        }
+                    }
+                }
+                if root.sub-tab == 1 && root.history-rows.length > 0: VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: "Clear";
+                        width: 58px;
+                        min-height: 30px;
+                        font-size: 12px;
+                        down => {
+                            root.clear-history();
+                        }
+                    }
+                }
+                if root.sub-tab == 0: VerticalLayout {
                     alignment: center;
                     PhoneButton {
                         text: root.analyzing ? "Stop" : "Analyze";
@@ -1463,7 +2022,7 @@ component PhoneLibraryScreen inherits Rectangle {
                         }
                     }
                 }
-                if root.can-pick-folder: VerticalLayout {
+                if root.sub-tab == 0 && root.can-pick-folder: VerticalLayout {
                     alignment: center;
                     PhoneButton {
                         text: "Folder";
@@ -1475,7 +2034,7 @@ component PhoneLibraryScreen inherits Rectangle {
                         }
                     }
                 }
-                VerticalLayout {
+                if root.sub-tab == 0: VerticalLayout {
                     alignment: center;
                     PhoneButton {
                         text: "Rescan";
@@ -1491,10 +2050,124 @@ component PhoneLibraryScreen inherits Rectangle {
         }
         Rectangle { height: 1px; background: Theme.edge; }
 
+        // Collapsible live search bar for Songs
+        if root.sub-tab == 0 && root.search-open: Rectangle {
+            height: 44px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-left: 10px + root.inset-left;
+                padding-right: 10px + root.inset-right;
+                padding-top: 6px;
+                padding-bottom: 6px;
+                spacing: 8px;
+                Rectangle {
+                    horizontal-stretch: 1;
+                    border-radius: 7px;
+                    background: Theme.well;
+                    border-width: 1px;
+                    border-color: lib-search-input.has-focus ? Theme.accent : Theme.border;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 6px;
+                        spacing: 6px;
+                        VerticalLayout {
+                            alignment: center;
+                            Path {
+                                width: 13px;
+                                height: 13px;
+                                viewbox-width: 14;
+                                viewbox-height: 14;
+                                stroke: Theme.text-dim;
+                                stroke-width: 1.6px;
+                                commands: "M 6 1.5 A 4.5 4.5 0 1 0 6 10.5 A 4.5 4.5 0 1 0 6 1.5 Z M 9.4 9.4 L 12.8 12.8";
+                            }
+                        }
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            if root.search-query == "": Text {
+                                width: 100%;
+                                height: 100%;
+                                text: "Search song, artist, BPM, key…";
+                                color: Theme.text-dim;
+                                font-size: 13px;
+                                vertical-alignment: center;
+                                overflow: elide;
+                            }
+                            lib-search-input := TextInput {
+                                width: 100%;
+                                height: 100%;
+                                text <=> root.search-query;
+                                color: Theme.text;
+                                font-size: 13px;
+                                single-line: true;
+                                vertical-alignment: center;
+                                init => {
+                                    self.focus();
+                                }
+                                edited => {
+                                    root.search-library(self.text);
+                                }
+                                accepted => {
+                                    self.clear-focus();
+                                }
+                            }
+                        }
+                        if root.search-query != "": VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                width: 24px;
+                                height: 24px;
+                                border-radius: 12px;
+                                background: clr-ta.pressed ? Theme.control-pressed : Theme.control;
+                                Path {
+                                    x: (parent.width - self.width) / 2;
+                                    y: (parent.height - self.height) / 2;
+                                    width: 8px;
+                                    height: 8px;
+                                    viewbox-width: 10;
+                                    viewbox-height: 10;
+                                    stroke: Theme.text-dim;
+                                    stroke-width: 1.8px;
+                                    commands: "M 2 2 L 8 8 M 8 2 L 2 8";
+                                }
+                                clr-ta := TouchArea {
+                                    clicked => {
+                                        root.search-query = "";
+                                        root.search-library("");
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                PhoneButton {
+                    text: "Cancel";
+                    width: 62px;
+                    min-height: 30px;
+                    font-size: 12px;
+                    clicked => {
+                        root.search-open = false;
+                        if root.search-query != "" {
+                            root.search-query = "";
+                            root.search-library("");
+                        }
+                    }
+                }
+            }
+        }
+        if root.sub-tab == 0 && root.search-open: Rectangle { height: 1px; background: Theme.edge; }
+
+        // Single content stack so hidden Songs never reserves vertical space
+        // above Played, Folders, or Automix.
+        Rectangle {
+            vertical-stretch: 1;
+            clip: true;
+
         // Sub-tab 0: Scrollable track list
         Rectangle {
             visible: root.sub-tab == 0;
-            vertical-stretch: 1;
+            width: 100%;
+            height: 100%;
             clip: true;
             if root.rows.length == 0: VerticalLayout {
                 alignment: center;
@@ -1531,8 +2204,8 @@ component PhoneLibraryScreen inherits Rectangle {
                     border-width: i == root.selected ? 1px : 0px;
                     border-color: Theme.accent;
                     HorizontalLayout {
-                        padding-left: 10px;
-                        padding-right: 16px;
+                        padding-left: 10px + root.inset-left;
+                        padding-right: 16px + root.inset-right;
                         spacing: 10px;
                         Rectangle {
                             horizontal-stretch: 1;
@@ -1662,9 +2335,175 @@ component PhoneLibraryScreen inherits Rectangle {
             }
         }
 
-        // Sub-tab 1: Folder list (scrollable Flickable)
-        if root.sub-tab == 1: Flickable {
-            vertical-stretch: 1;
+        // Sub-tab 1: Previously Played tracks (most recent first)
+        if root.sub-tab == 1: Rectangle {
+            width: 100%;
+            height: 100%;
+            clip: true;
+            if root.history-rows.length == 0: VerticalLayout {
+                alignment: center;
+                padding: 24px;
+                spacing: 8px;
+                Text {
+                    text: "No tracks played yet";
+                    color: Theme.text;
+                    font-size: 15px;
+                    font-weight: 600;
+                    horizontal-alignment: center;
+                }
+                Text {
+                    text: "Tracks you play on Deck A or Deck B will appear here automatically.";
+                    color: Theme.text-dim;
+                    font-size: 12px;
+                    horizontal-alignment: center;
+                    wrap: word-wrap;
+                }
+            }
+            if root.history-rows.length > 0: Flickable {
+                width: 100%;
+                height: 100%;
+                interactive: true;
+                content-width: self.width;
+                content-height: max(self.height, root.history-rows.length * root.row-h);
+                for row[i] in root.history-rows: Rectangle {
+                    x: 0px;
+                    y: i * root.row-h;
+                    width: parent.width;
+                    height: root.row-h;
+                    background: mod(i, 2) == 0 ? Theme.browser : Theme.panel;
+                    HorizontalLayout {
+                        padding-left: 10px + root.inset-left;
+                        padding-right: 16px + root.inset-right;
+                        spacing: 10px;
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            HorizontalLayout {
+                                spacing: 10px;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Rectangle {
+                                        width: 42px;
+                                        height: 42px;
+                                        border-radius: 5px;
+                                        background: Theme.well;
+                                        clip: true;
+                                        if row.has-cover: Image {
+                                            width: 100%;
+                                            height: 100%;
+                                            source: row.cover;
+                                            image-fit: cover;
+                                        }
+                                        if !row.has-cover && (row.deck == 0 || row.deck == 1): Text {
+                                            text: row.deck == 0 ? "A" : "B";
+                                            color: row.deck == 0 ? Theme.deck1 : Theme.deck2;
+                                            font-size: 14px;
+                                            font-weight: 700;
+                                        }
+                                        if !row.has-cover && row.deck != 0 && row.deck != 1: Rectangle {
+                                            width: 24px;
+                                            height: 24px;
+                                            border-radius: 12px;
+                                            border-width: 1.5px;
+                                            border-color: Theme.text-dim.with-alpha(0.45);
+                                            background: transparent;
+                                            Rectangle {
+                                                width: 6px;
+                                                height: 6px;
+                                                border-radius: 3px;
+                                                background: Theme.text-dim.with-alpha(0.55);
+                                            }
+                                        }
+                                    }
+                                }
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: row.title;
+                                        color: row.deck == 0 ? Theme.deck1 : row.deck == 1 ? Theme.deck2 : Theme.text;
+                                        font-size: 13px;
+                                        font-weight: 600;
+                                        overflow: elide;
+                                    }
+                                    Text {
+                                        text: row.artist != "" ? row.artist : "Unknown artist";
+                                        color: Theme.text-dim;
+                                        font-size: 11px;
+                                        overflow: elide;
+                                    }
+                                }
+                                VerticalLayout {
+                                    width: 78px;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: row.bpm != "" ? row.bpm + " BPM" : "";
+                                        color: Theme.text;
+                                        font-size: 11px;
+                                        font-weight: 600;
+                                        horizontal-alignment: right;
+                                    }
+                                    HorizontalLayout {
+                                        alignment: end;
+                                        spacing: 6px;
+                                        if row.key != "": Text {
+                                            text: row.key;
+                                            color: row.key-match ? Theme.automix : Theme.accent;
+                                            font-size: 11px;
+                                            font-weight: 700;
+                                        }
+                                        Text {
+                                            text: row.length;
+                                            color: Theme.text-dim;
+                                            font-size: 11px;
+                                        }
+                                    }
+                                }
+                            }
+                            TouchArea {
+                                clicked => {
+                                    root.load-history(i, root.target-deck);
+                                }
+                            }
+                        }
+                        VerticalLayout {
+                            alignment: center;
+                            HorizontalLayout {
+                                spacing: 6px;
+                                PhoneButton {
+                                    text: "A";
+                                    width: 36px;
+                                    min-height: 34px;
+                                    lit: row.deck == 0;
+                                    tint: Theme.deck1;
+                                    font-size: 12px;
+                                    clicked => {
+                                        root.load-history(i, 0);
+                                    }
+                                }
+                                PhoneButton {
+                                    text: "B";
+                                    width: 36px;
+                                    min-height: 34px;
+                                    lit: row.deck == 1;
+                                    tint: Theme.deck2;
+                                    font-size: 12px;
+                                    clicked => {
+                                        root.load-history(i, 1);
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Sub-tab 2: Folder list (scrollable Flickable)
+        if root.sub-tab == 2: Flickable {
+            width: 100%;
+            height: 100%;
             interactive: true;
             content-width: self.width;
             content-height: max(self.height, root.folders.length * 46px);
@@ -1675,8 +2514,8 @@ component PhoneLibraryScreen inherits Rectangle {
                 height: 46px;
                 background: i == root.current-folder ? Theme.control : transparent;
                 HorizontalLayout {
-                    padding-left: 14px + f.depth * 16px;
-                    padding-right: 14px;
+                    padding-left: 14px + root.inset-left + f.depth * 16px;
+                    padding-right: 14px + root.inset-right;
                     Text {
                         text: f.name;
                         color: i == root.current-folder ? Theme.accent : Theme.text;
@@ -1701,10 +2540,14 @@ component PhoneLibraryScreen inherits Rectangle {
             }
         }
 
-        // Sub-tab 2: Automix queue (scrollable Flickable)
-        if root.sub-tab == 2: VerticalLayout {
-            vertical-stretch: 1;
-            padding: 8px;
+        // Sub-tab 3: Automix queue (scrollable Flickable)
+        if root.sub-tab == 3: VerticalLayout {
+            width: 100%;
+            height: 100%;
+            padding-top: 8px;
+            padding-bottom: 8px;
+            padding-left: 8px + root.inset-left;
+            padding-right: 8px + root.inset-right;
             spacing: 8px;
             HorizontalLayout {
                 height: 36px;
@@ -1774,19 +2617,23 @@ component PhoneLibraryScreen inherits Rectangle {
                 }
             }
         }
+        }
 
         Rectangle { height: 1px; background: Theme.edge; }
-        // Bottom Library sub-tabs (Songs | Folders | Automix), djay Pro style
+        // Bottom Library sub-tabs (Songs | Played | Folders | Automix), djay Pro style
         Rectangle {
-            height: 42px;
+            height: 42px + root.inset-bottom;
             background: Theme.panel;
             HorizontalLayout {
-                padding: 5px;
+                padding-top: 5px;
+                padding-bottom: 5px + root.inset-bottom;
+                padding-left: 5px + root.inset-left;
+                padding-right: 5px + root.inset-right;
                 Segments {
                     horizontal-stretch: 1;
                     height: 32px;
                     font-size: 12px;
-                    choices: ["Songs", "Folders", "Automix"];
+                    choices: ["Songs", "Played", "Folders", "Automix"];
                     chosen: root.sub-tab;
                     picked(i) => {
                         root.sub-tab = i;
@@ -1810,8 +2657,8 @@ component PhoneLibraryScreen inherits Rectangle {
             }
         }
         Rectangle {
-            x: max(8px, parent.width - self.width - 14px);
-            y: 48px;
+            x: max(8px + root.inset-left, parent.width - self.width - 14px - root.inset-right);
+            y: 48px + root.inset-top;
             width: 168px;
             height: 5 * 38px + 12px;
             border-radius: 10px;
@@ -1866,11 +2713,547 @@ component PhoneLibraryScreen inherits Rectangle {
     }
 }
 
+// Helper card container for grouped settings sections.
+component SettingsCard inherits Rectangle {
+    in property <string> heading;
+    border-radius: 10px;
+    background: Theme.panel;
+    border-width: 1px;
+    border-color: Theme.border;
+    VerticalLayout {
+        padding: 12px;
+        spacing: 10px;
+        if root.heading != "": Text {
+            text: root.heading;
+            color: Theme.label;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        @children
+    }
+}
+
+// Full-screen professional Settings screen (sidebar in Landscape, category bar in Portrait).
+component PhoneSettingsScreen inherits Rectangle {
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
+    in property <length> inset-top: 0px;
+    in property <length> inset-bottom: 0px;
+    in property <bool> portrait: false;
+    in property <string> controllers;
+    in property <bool> phones;
+    in property <string> audio-device;
+    in property <int> audio-channels: 2;
+    in property <int> audio-master;
+    in property <int> audio-phones: -1;
+    in property <int> audio-buffer: 1;
+    in property <bool> audio-external-mixer: false;
+    in property <int> wave-style;
+    in property <int> wave-palette;
+    in property <string> folder;
+    in property <int> track-count: 0;
+    in property <int> history-count: 0;
+    in property <bool> can-pick-folder;
+    in property <bool> analyzing: false;
+    callback close();
+    callback audio-pick(int, int, int, bool);
+    callback wave-look(int, int);
+    callback pick-folder();
+    callback rescan();
+    callback analyze-library();
+    callback clear-history();
+
+    // 0 = Audio, 1 = Controllers, 2 = Waveforms, 3 = Library, 4 = About
+    property <int> section: 0;
+    background: Theme.browser;
+
+    // Swallow background taps so nothing behind Settings can trigger.
+    TouchArea { }
+
+    VerticalLayout {
+        // Top navigation bar
+        Rectangle {
+            height: 46px + root.inset-top;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding-top: root.inset-top;
+                padding-left: 12px + root.inset-left;
+                padding-right: 12px + root.inset-right;
+                spacing: 10px;
+                VerticalLayout {
+                    alignment: center;
+                    Image {
+                        source: @image-url("../../app/ui/icons/opendj-mark.svg");
+                        width: 22px;
+                        height: 19px;
+                    }
+                }
+                Text {
+                    text: "Settings";
+                    color: Theme.text;
+                    font-size: 16px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: "Done";
+                        width: 68px;
+                        min-height: 30px;
+                        lit: true;
+                        tint: Theme.accent;
+                        font-size: 12px;
+                        down => {
+                            root.close();
+                        }
+                    }
+                }
+            }
+        }
+        Rectangle { height: 1px; background: Theme.edge; }
+
+        // Portrait category tabs
+        if root.portrait: Rectangle {
+            height: 44px;
+            background: Theme.panel;
+            HorizontalLayout {
+                padding: 6px;
+                Segments {
+                    horizontal-stretch: 1;
+                    height: 32px;
+                    font-size: 11px;
+                    choices: ["Audio", "MIDI", "Wave", "Library", "About"];
+                    chosen: root.section;
+                    picked(i) => {
+                        root.section = i;
+                    }
+                }
+            }
+        }
+        if root.portrait: Rectangle { height: 1px; background: Theme.edge; }
+
+        // Main body: Landscape sidebar + scrollable detail pane, or Portrait detail pane
+        HorizontalLayout {
+            vertical-stretch: 1;
+
+            if !root.portrait: Rectangle {
+                width: 168px + root.inset-left;
+                background: Theme.panel;
+                VerticalLayout {
+                    padding-top: 8px;
+                    padding-bottom: 8px + root.inset-bottom;
+                    padding-left: 8px + root.inset-left;
+                    padding-right: 8px;
+                    spacing: 4px;
+                    for item[idx] in [
+                        { name: "Audio", active: root.audio-channels >= 4 || root.phones || root.audio-external-mixer, dot: true },
+                        { name: "Controllers", active: root.controllers != "", dot: true },
+                        { name: "Waveforms", active: false, dot: false },
+                        { name: "Library", active: false, dot: false },
+                        { name: "About", active: false, dot: false },
+                    ]: Rectangle {
+                        height: 38px;
+                        border-radius: 7px;
+                        background: root.section == idx ? Theme.accent.with-alpha(0.18)
+                            : nav-ta.pressed ? Theme.control-pressed : transparent;
+                        border-width: root.section == idx ? 1px : 0px;
+                        border-color: Theme.accent.with-alpha(0.6);
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 10px;
+                            spacing: 8px;
+                            Text {
+                                text: item.name;
+                                color: root.section == idx ? Theme.text : Theme.text-dim;
+                                font-size: 13px;
+                                font-weight: root.section == idx ? 700 : 500;
+                                vertical-alignment: center;
+                                horizontal-stretch: 1;
+                            }
+                            if item.dot: VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 7px;
+                                    height: 7px;
+                                    border-radius: 3.5px;
+                                    background: item.active ? Theme.automix : Theme.text-dim.with-alpha(0.35);
+                                }
+                            }
+                        }
+                        nav-ta := TouchArea {
+                            pointer-event(e) => {
+                                if (e.kind == PointerEventKind.down) {
+                                    root.section = idx;
+                                }
+                            }
+                        }
+                    }
+                    Rectangle { vertical-stretch: 1; }
+                    Text {
+                        text: root.audio-external-mixer ? "Ext Mixer · 4ch"
+                            : root.audio-channels >= 4 ? "USB Audio · 4ch"
+                            : "Stereo Output";
+                        color: Theme.text-dim;
+                        font-size: 10px;
+                        horizontal-alignment: center;
+                    }
+                }
+            }
+            if !root.portrait: Rectangle { width: 1px; background: Theme.edge; }
+
+            Flickable {
+                horizontal-stretch: 1;
+                vertical-stretch: 1;
+                interactive: true;
+                content-width: self.width;
+                content-height: max(self.height, detail-col.preferred-height);
+                detail-col := VerticalLayout {
+                    width: parent.width;
+                    padding-top: 14px;
+                    padding-bottom: 14px + root.inset-bottom;
+                    padding-left: 14px + (root.portrait ? root.inset-left : 0px);
+                    padding-right: 14px + root.inset-right;
+                    spacing: 12px;
+                    alignment: start;
+
+                    // ===== SECTION 0: AUDIO =====
+                    if root.section == 0: SettingsCard {
+                        heading: "AUDIO OUTPUT";
+                        HorizontalLayout {
+                            spacing: 10px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text {
+                                    text: root.audio-device != "" ? root.audio-device : "Android Audio";
+                                    color: Theme.text;
+                                    font-size: 14px;
+                                    font-weight: 700;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: root.audio-channels >= 4
+                                        ? (root.audio-external-mixer
+                                            ? "Deck A on USB 1-2 · Deck B on USB 3-4 for hardware mixers"
+                                            : "Master on 1-2 · Headphones cue on 3-4")
+                                        : "Connect a 4-channel USB interface (EP-136, DDJ-FLX4) to unlock 4ch routing.";
+                                    color: Theme.text-dim;
+                                    font-size: 12px;
+                                    wrap: word-wrap;
+                                }
+                            }
+                            VerticalLayout {
+                                alignment: start;
+                                Rectangle {
+                                    height: 24px;
+                                    width: 68px;
+                                    border-radius: 12px;
+                                    background: root.audio-channels >= 4 ? Theme.automix.with-alpha(0.2) : Theme.control;
+                                    border-width: 1px;
+                                    border-color: root.audio-channels >= 4 ? Theme.automix : Theme.border;
+                                    Text {
+                                        text: root.audio-channels + " CH";
+                                        color: root.audio-channels >= 4 ? Theme.automix : Theme.text-dim;
+                                        font-size: 11px;
+                                        font-weight: 700;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if root.section == 0 && root.audio-channels >= 4: SettingsCard {
+                        heading: "CHANNEL ROUTING";
+                        Segments {
+                            height: 36px;
+                            font-size: 12px;
+                            choices: ["Controller (Master+Cue)", "External Mixer (A/B)"];
+                            chosen: root.audio-external-mixer ? 1 : 0;
+                            picked(i) => {
+                                root.audio-pick(root.audio-master, root.audio-phones, root.audio-buffer, i == 1);
+                            }
+                        }
+                        if !root.audio-external-mixer: VerticalLayout {
+                            spacing: 6px;
+                            Text { text: "Master Output Pair"; color: Theme.text-dim; font-size: 11px; font-weight: 600; }
+                            Segments {
+                                height: 34px;
+                                font-size: 12px;
+                                choices: ["Channels 1-2", "Channels 3-4"];
+                                chosen: root.audio-master;
+                                picked(i) => {
+                                    root.audio-pick(i, i == root.audio-phones ? -1 : root.audio-phones, root.audio-buffer, false);
+                                }
+                            }
+                        }
+                        if !root.audio-external-mixer: VerticalLayout {
+                            spacing: 6px;
+                            Text { text: "Headphones Cue Pair"; color: Theme.text-dim; font-size: 11px; font-weight: 600; }
+                            Segments {
+                                height: 34px;
+                                font-size: 12px;
+                                choices: ["Off", "Channels 1-2", "Channels 3-4"];
+                                chosen: root.audio-phones + 1;
+                                picked(i) => {
+                                    root.audio-pick(i - 1 == root.audio-master ? 1 - root.audio-master : root.audio-master, i - 1, root.audio-buffer, false);
+                                }
+                            }
+                        }
+                    }
+
+                    if root.section == 0: SettingsCard {
+                        heading: "LATENCY & BUFFER SIZE";
+                        Segments {
+                            height: 36px;
+                            font-size: 12px;
+                            choices: ["128 · 3 ms", "256 · 5 ms", "512 · 11 ms"];
+                            chosen: root.audio-buffer;
+                            picked(i) => {
+                                root.audio-pick(root.audio-master, root.audio-phones, i, root.audio-external-mixer);
+                            }
+                        }
+                        Text {
+                            text: "AAudio Low-Latency MMAP @ 48 kHz. Lower buffers tighten cue and pad response; increase if you hear crackles.";
+                            color: Theme.text-dim;
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    // ===== SECTION 1: CONTROLLERS =====
+                    if root.section == 1: SettingsCard {
+                        heading: "CONNECTED MIDI CONTROLLERS";
+                        HorizontalLayout {
+                            spacing: 10px;
+                            VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 10px;
+                                    height: 10px;
+                                    border-radius: 5px;
+                                    background: root.controllers != "" ? Theme.automix : Theme.text-dim.with-alpha(0.4);
+                                }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text {
+                                    text: root.controllers != "" ? root.controllers : "No controller connected";
+                                    color: root.controllers != "" ? Theme.automix : Theme.text;
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    wrap: word-wrap;
+                                }
+                                Text {
+                                    text: root.controllers != ""
+                                        ? "Active and mapped automatically."
+                                        : "Plug in a USB MIDI controller via OTG cable or pair a BLE MIDI device in Android settings.";
+                                    color: Theme.text-dim;
+                                    font-size: 12px;
+                                    wrap: word-wrap;
+                                }
+                            }
+                        }
+                    }
+
+                    if root.section == 1: SettingsCard {
+                        heading: "SUPPORTED HARDWARE MAPPINGS";
+                        for hw in [
+                            { name: "Teenage Engineering EP-136 K.O. Sidekick", detail: "4ch USB audio + transport, cues, loops, browse & FX" },
+                            { name: "Pioneer DJ DDJ-FLX4", detail: "Dual-deck MIDI control, jogs, EQ, pads & 4ch USB audio" },
+                            { name: "Allen & Heath Xone:K2", detail: "Modular deck, mixer, loop & library browse mapping" },
+                        ]: HorizontalLayout {
+                            spacing: 8px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 1px;
+                                Text { text: hw.name; color: Theme.text; font-size: 13px; font-weight: 600; }
+                                Text { text: hw.detail; color: Theme.text-dim; font-size: 11px; wrap: word-wrap; }
+                            }
+                        }
+                    }
+
+                    // ===== SECTION 2: WAVEFORMS =====
+                    if root.section == 2: SettingsCard {
+                        heading: "WAVEFORM STYLE";
+                        Segments {
+                            height: 36px;
+                            font-size: 12px;
+                            choices: ["RGB", "3-Band", "Mono"];
+                            chosen: root.wave-style;
+                            picked(i) => {
+                                root.wave-look(i, root.wave-palette);
+                            }
+                        }
+                        Text {
+                            text: root.wave-style == 0
+                                ? "Color-codes bass, mids, and highs into a single blended waveform."
+                                : root.wave-style == 1
+                                ? "Layers bass, mid, and high frequency bands for clear kick/vocal separation."
+                                : "Clean single-tone waveform with minimal visual distraction.";
+                            color: Theme.text-dim;
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    if root.section == 2 && root.wave-style == 0: SettingsCard {
+                        heading: "RGB COLOR PALETTE";
+                        Segments {
+                            height: 36px;
+                            font-size: 12px;
+                            choices: ["Red-Amber", "Red-Green-Blue"];
+                            chosen: root.wave-palette;
+                            picked(i) => {
+                                root.wave-look(0, i);
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 6px;
+                            height: 10px;
+                            Rectangle { horizontal-stretch: 1; border-radius: 3px; background: #e03c31; }
+                            Rectangle { horizontal-stretch: 1; border-radius: 3px; background: root.wave-palette == 0 ? #f59e0b : #22c55e; }
+                            Rectangle { horizontal-stretch: 1; border-radius: 3px; background: root.wave-palette == 0 ? #fbbf24 : #3b82f6; }
+                        }
+                    }
+
+                    // ===== SECTION 3: LIBRARY =====
+                    if root.section == 3: SettingsCard {
+                        heading: "MUSIC FOLDER";
+                        HorizontalLayout {
+                            spacing: 10px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text {
+                                    text: root.folder != "" ? root.folder : "Music";
+                                    color: Theme.text;
+                                    font-size: 14px;
+                                    font-weight: 600;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: root.track-count + " tracks indexed in current folder";
+                                    color: Theme.text-dim;
+                                    font-size: 12px;
+                                }
+                            }
+                        }
+                        HorizontalLayout {
+                            spacing: 8px;
+                            if root.can-pick-folder: PhoneButton {
+                                horizontal-stretch: 1;
+                                text: "Pick Folder";
+                                min-height: 36px;
+                                font-size: 12px;
+                                down => {
+                                    root.close();
+                                    root.pick-folder();
+                                }
+                            }
+                            PhoneButton {
+                                horizontal-stretch: 1;
+                                text: "Rescan Folder";
+                                min-height: 36px;
+                                font-size: 12px;
+                                down => {
+                                    root.close();
+                                    root.rescan();
+                                }
+                            }
+                        }
+                    }
+
+                    if root.section == 3: SettingsCard {
+                        heading: "ANALYSIS & PLAY HISTORY";
+                        HorizontalLayout {
+                            spacing: 8px;
+                            PhoneButton {
+                                horizontal-stretch: 1;
+                                text: root.analyzing ? "Stop Analysis" : "Analyze Library";
+                                lit: root.analyzing;
+                                tint: Theme.accent;
+                                min-height: 36px;
+                                font-size: 12px;
+                                down => {
+                                    root.analyze-library();
+                                }
+                            }
+                            PhoneButton {
+                                horizontal-stretch: 1;
+                                text: "Clear Played (" + root.history-count + ")";
+                                min-height: 36px;
+                                font-size: 12px;
+                                down => {
+                                    root.clear-history();
+                                }
+                            }
+                        }
+                        Text {
+                            text: "Fast parallel DSP analysis caches BPM, Camelot key, beat grids, and waveforms on-device.";
+                            color: Theme.text-dim;
+                            font-size: 11px;
+                            wrap: word-wrap;
+                        }
+                    }
+
+                    // ===== SECTION 4: ABOUT =====
+                    if root.section == 4: SettingsCard {
+                        heading: "";
+                        HorizontalLayout {
+                            spacing: 12px;
+                            Rectangle {
+                                width: 48px;
+                                height: 48px;
+                                border-radius: 12px;
+                                background: Theme.well;
+                                border-width: 1px;
+                                border-color: Theme.border;
+                                Image {
+                                    x: (parent.width - self.width) / 2;
+                                    y: (parent.height - self.height) / 2;
+                                    source: @image-url("../../app/ui/icons/opendj-mark.svg");
+                                    width: 28px;
+                                    height: 24px;
+                                }
+                            }
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                alignment: center;
+                                spacing: 2px;
+                                Text { text: "openDJ"; color: Theme.text; font-size: 16px; font-weight: 700; }
+                                Text { text: "Android Edition · Real-Time DJ Engine"; color: Theme.text-dim; font-size: 12px; }
+                            }
+                        }
+                        Rectangle { height: 1px; background: Theme.edge; }
+                        for spec in [
+                            { k: "Audio Engine", v: "AAudio Low-Latency MMAP · 48 kHz" },
+                            { k: "USB Routing", v: "4-Channel Controller & External Mixer" },
+                            { k: "Controls", v: "Multi-Touch Performance UI + USB/BLE MIDI" },
+                        ]: HorizontalLayout {
+                            spacing: 8px;
+                            Text { text: spec.k; color: Theme.text-dim; font-size: 12px; width: 100px; }
+                            Text { text: spec.v; color: Theme.text; font-size: 12px; font-weight: 600; horizontal-stretch: 1; overflow: elide; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 // Complete Phone Layout (auto-adapts cleanly to Landscape and Portrait!).
 export component PhoneLayout inherits Rectangle {
+    in property <length> inset-left: 0px;
+    in property <length> inset-right: 0px;
+    in property <length> inset-top: 0px;
+    in property <length> inset-bottom: 0px;
     in property <bool> portrait: false;
     in property <[DeckView]> decks: [{}, {}];
     in property <[TrackRow]> rows;
+    in property <[TrackRow]> history-rows;
     in-out property <int> selected: -1;
     in property <[Folder]> folders;
     in property <int> current-folder;
@@ -1903,13 +3286,17 @@ export component PhoneLayout inherits Rectangle {
     callback play(int);
     callback cue(int, bool);
     callback sync(int);
+    callback set-deck-bpm(int, float);
     callback seek(int, float);
     callback select-folder(int);
     callback load(int);
+    callback load-history(int, int);
+    callback clear-history();
     callback rescan();
     callback pick-folder();
     callback analyze-library();
     callback sort-library(int);
+    callback search-library(string);
     callback make-hq(int);
     callback queue-add(int);
     callback queue-remove(int, int);
@@ -1934,7 +3321,9 @@ export component PhoneLayout inherits Rectangle {
     property <bool> fx-picker-open: false;
     // Settings overlay sheet
     property <bool> settings-open: false;
-    property <bool> any-modal: root.library-open || root.settings-open || (root.mode == 3 && root.fx-picker-open);
+    // Active deck in Tempo / Edit BPM modal (-1 = closed, 0 = A, 1 = B)
+    property <int> tempo-menu-deck: -1;
+    property <bool> any-modal: root.library-open || root.settings-open || root.tempo-menu-deck >= 0 || (root.mode == 3 && root.fx-picker-open);
     property <int> mixer-mode: Controls.value(Controls.resolve("[Mixer]", "mode"), Controls.tick);
     property <bool> mt-pending: false;
 
@@ -1978,16 +3367,27 @@ export component PhoneLayout inherits Rectangle {
         }
     }
 
-    background: Theme.background;
+    background: Theme.panel;
+
+    // Comfortable inner breathing room on top of hardware safe-area insets
+    // so controls stay well clear of rounded display corners.
+    property <length> edge-l: root.inset-left + (root.portrait ? 4px : 10px);
+    property <length> edge-r: root.inset-right + (root.portrait ? 4px : 10px);
+    property <length> edge-t: root.inset-top + (root.portrait ? 0px : 4px);
+    property <length> edge-b: root.inset-bottom + (root.portrait ? 4px : 6px);
 
     VerticalLayout {
         // ===== PORTRAIT TOP LOGO BAR =====
         if root.portrait: Rectangle {
-            height: 40px;
+            height: 40px + root.edge-t;
             background: Theme.panel;
             HorizontalLayout {
-                padding-left: 10px;
-                padding-right: 10px;
+                x: 0px;
+                y: root.edge-t;
+                width: parent.width;
+                height: 40px;
+                padding-left: 10px + root.edge-l;
+                padding-right: 10px + root.edge-r;
                 alignment: space-between;
                 HorizontalLayout {
                     spacing: 6px;
@@ -2009,15 +3409,6 @@ export component PhoneLayout inherits Rectangle {
                     TouchArea {
                         clicked => {
                             root.settings-open = true;
-                        }
-                    }
-                }
-                VerticalLayout {
-                    alignment: center;
-                    LogoSettingsButton {
-                        active: root.controllers != "" || root.audio-channels >= 4;
-                        clicked => {
-                            root.settings-open = !root.settings-open;
                         }
                     }
                 }
@@ -2045,59 +3436,84 @@ export component PhoneLayout inherits Rectangle {
                     }
                 }
             }
+            // Locked to exact safe-area center so it aligns with the deck
+            // divider and waveform needle regardless of left/right text width.
+            LogoSettingsButton {
+                x: root.edge-l + (parent.width - root.edge-l - root.edge-r - self.width) / 2;
+                y: root.edge-t + (40px - self.height) / 2;
+                active: root.controllers != "" || root.audio-channels >= 4;
+                clicked => {
+                    root.settings-open = !root.settings-open;
+                }
+            }
         }
 
         // ===== DUAL DECK HEADER STRIP (BOTH ORIENTATIONS) =====
+        // Deck A, center logo/divider, and Deck B are explicitly positioned
+        // around the exact safe-area center so song title length never shifts
+        // the openDJ logo away from the waveform needle or deck divider.
         Rectangle {
-            height: root.portrait ? 74px : 46px;
+            property <length> top-pad: root.portrait ? 0px : root.edge-t;
+            property <length> body-h: root.portrait ? 74px : 46px;
+            property <length> safe-w: max(0px, self.width - root.edge-l - root.edge-r);
+            property <length> mid-w: root.portrait ? 1px : 36px;
+            property <length> deck-w: max(0px, (self.safe-w - self.mid-w - 32px) / 2);
+            height: self.body-h + self.top-pad;
             background: Theme.panel;
-            HorizontalLayout {
-                padding-left: 8px;
-                padding-right: 8px;
-                padding-top: 4px;
-                padding-bottom: 4px;
-                spacing: 8px;
-                PhoneDeckHeader {
-                    horizontal-stretch: 1;
-                    deck: root.decks[0];
-                    letter: "A";
-                    tint: Theme.deck1;
-                    tall: root.portrait;
-                    seek(at) => {
-                        root.seek(0, at);
-                    }
-                    open-library => {
-                        root.library-target = 0;
-                        root.library-open = true;
-                    }
+            PhoneDeckHeader {
+                x: root.edge-l + 8px;
+                y: parent.top-pad + 4px;
+                width: parent.deck-w;
+                height: parent.body-h - 8px;
+                deck: root.decks[0];
+                letter: "A";
+                tint: Theme.deck1;
+                tall: root.portrait;
+                seek(at) => {
+                    root.seek(0, at);
                 }
-                if !root.portrait: VerticalLayout {
-                    alignment: center;
-                    LogoSettingsButton {
-                        active: root.controllers != "" || root.audio-channels >= 4;
-                        clicked => {
-                            root.settings-open = !root.settings-open;
-                        }
-                    }
+                open-library => {
+                    root.library-target = 0;
+                    root.library-open = true;
                 }
-                if root.portrait: Rectangle {
-                    width: 1px;
-                    background: Theme.edge;
+                open-bpm => {
+                    root.tempo-menu-deck = 0;
                 }
-                PhoneDeckHeader {
-                    horizontal-stretch: 1;
-                    deck: root.decks[1];
-                    letter: "B";
-                    tint: Theme.deck2;
-                    mirrored: true;
-                    tall: root.portrait;
-                    seek(at) => {
-                        root.seek(1, at);
-                    }
-                    open-library => {
-                        root.library-target = 1;
-                        root.library-open = true;
-                    }
+            }
+            if !root.portrait: LogoSettingsButton {
+                x: root.edge-l + (parent.safe-w - self.width) / 2;
+                y: parent.top-pad + (parent.body-h - self.height) / 2;
+                active: root.controllers != "" || root.audio-channels >= 4;
+                clicked => {
+                    root.settings-open = !root.settings-open;
+                }
+            }
+            if root.portrait: Rectangle {
+                x: root.edge-l + (parent.safe-w - self.width) / 2;
+                y: parent.top-pad + 4px;
+                width: 1px;
+                height: parent.body-h - 8px;
+                background: Theme.edge;
+            }
+            PhoneDeckHeader {
+                x: root.edge-l + parent.safe-w - 8px - parent.deck-w;
+                y: parent.top-pad + 4px;
+                width: parent.deck-w;
+                height: parent.body-h - 8px;
+                deck: root.decks[1];
+                letter: "B";
+                tint: Theme.deck2;
+                mirrored: true;
+                tall: root.portrait;
+                seek(at) => {
+                    root.seek(1, at);
+                }
+                open-library => {
+                    root.library-target = 1;
+                    root.library-open = true;
+                }
+                open-bpm => {
+                    root.tempo-menu-deck = 1;
                 }
             }
         }
@@ -2108,8 +3524,8 @@ export component PhoneLayout inherits Rectangle {
             height: 36px;
             background: Theme.panel;
             HorizontalLayout {
-                padding-left: 8px;
-                padding-right: 8px;
+                padding-left: 8px + root.edge-l;
+                padding-right: 8px + root.edge-r;
                 padding-top: 3px;
                 padding-bottom: 3px;
                 spacing: 8px;
@@ -2143,41 +3559,38 @@ export component PhoneLayout inherits Rectangle {
             clip: true;
 
             // --- MODE 0: WAVEFORMS ---
-            if root.mode == 0 && !root.portrait: HorizontalLayout {
-                PhoneTempoRail {
-                    group: "[Channel1]";
-                    deck: root.decks[0];
-                    tint: Theme.deck1;
-                    sync => {
-                        root.sync(0);
-                    }
-                }
-                Rectangle { width: 1px; background: Theme.edge; }
-                VerticalLayout {
-                    horizontal-stretch: 1;
-                    PhoneWaveform {
-                        vertical-stretch: 1;
-                        deck: root.decks[0];
-                        group: "[Channel1]";
-                        letter: "A";
-                        tint: Theme.deck1;
-                    }
-                    Rectangle { height: 1px; background: Theme.edge; }
-                    PhoneWaveform {
-                        vertical-stretch: 1;
-                        deck: root.decks[1];
-                        group: "[Channel2]";
-                        letter: "B";
-                        tint: Theme.deck2;
-                    }
-                }
-                Rectangle { width: 1px; background: Theme.edge; }
-                PhoneTempoRail {
-                    group: "[Channel2]";
-                    deck: root.decks[1];
-                    tint: Theme.deck2;
-                    sync => {
-                        root.sync(1);
+            // Tempo sliders now live in the BPM/Tempo menu, giving full-width
+            // waveforms in Landscape and taller waveforms in Portrait.
+            if root.mode == 0 && !root.portrait: Rectangle {
+                width: 100%;
+                height: 100%;
+                background: Theme.wave-well;
+                HorizontalLayout {
+                    padding-left: root.edge-l;
+                    padding-right: root.edge-r;
+                    VerticalLayout {
+                        horizontal-stretch: 1;
+                        PhoneWaveform {
+                            vertical-stretch: 1;
+                            deck: root.decks[0];
+                            group: "[Channel1]";
+                            letter: "A";
+                            tint: Theme.deck1;
+                            open-bpm => {
+                                root.tempo-menu-deck = 0;
+                            }
+                        }
+                        Rectangle { height: 1px; background: Theme.edge; }
+                        PhoneWaveform {
+                            vertical-stretch: 1;
+                            deck: root.decks[1];
+                            group: "[Channel2]";
+                            letter: "B";
+                            tint: Theme.deck2;
+                            open-bpm => {
+                                root.tempo-menu-deck = 1;
+                            }
+                        }
                     }
                 }
             }
@@ -2189,6 +3602,9 @@ export component PhoneLayout inherits Rectangle {
                     group: "[Channel1]";
                     letter: "A";
                     tint: Theme.deck1;
+                    open-bpm => {
+                        root.tempo-menu-deck = 0;
+                    }
                 }
                 Rectangle { height: 1px; background: Theme.edge; }
                 PhoneWaveform {
@@ -2197,43 +3613,30 @@ export component PhoneLayout inherits Rectangle {
                     group: "[Channel2]";
                     letter: "B";
                     tint: Theme.deck2;
+                    open-bpm => {
+                        root.tempo-menu-deck = 1;
+                    }
                 }
                 Rectangle { height: 1px; background: Theme.edge; }
-                // Loop steppers + tempo sliders below waveforms in Portrait
+                // Loop steppers below waveforms in Portrait (tempo sliders moved to BPM menu)
                 Rectangle {
-                    height: 76px;
+                    height: 44px;
                     background: Theme.panel;
-                    VerticalLayout {
-                        padding: 6px;
-                        spacing: 6px;
-                        HorizontalLayout {
-                            spacing: 8px;
-                            PhoneLoopStepper {
-                                horizontal-stretch: 1;
-                                group: "[Channel1]";
-                                size: root.decks[0].loop-size;
-                            }
-                            PhoneLoopStepper {
-                                horizontal-stretch: 1;
-                                group: "[Channel2]";
-                                size: root.decks[1].loop-size;
-                            }
+                    HorizontalLayout {
+                        padding-top: 6px;
+                        padding-bottom: 6px;
+                        padding-left: 6px + root.edge-l;
+                        padding-right: 6px + root.edge-r;
+                        spacing: 8px;
+                        PhoneLoopStepper {
+                            horizontal-stretch: 1;
+                            group: "[Channel1]";
+                            size: root.decks[0].loop-size;
                         }
-                        HorizontalLayout {
-                            spacing: 12px;
-                            height: 28px;
-                            HorizontalLayout {
-                                horizontal-stretch: 1;
-                                spacing: 6px;
-                                Text { text: root.decks[0].tempo != "" ? root.decks[0].tempo : "+0.0%"; color: Theme.deck1; font-size: 11px; font-weight: 600; vertical-alignment: center; width: 42px; }
-                                ControlFader { horizontal-stretch: 1; vertical: false; center-mark: true; ticks: 7; group: "[Channel1]"; key: "rate"; tint: Theme.deck1; look: 1; lit-track: false; }
-                            }
-                            HorizontalLayout {
-                                horizontal-stretch: 1;
-                                spacing: 6px;
-                                ControlFader { horizontal-stretch: 1; vertical: false; center-mark: true; ticks: 7; group: "[Channel2]"; key: "rate"; tint: Theme.deck2; look: 1; lit-track: false; }
-                                Text { text: root.decks[1].tempo != "" ? root.decks[1].tempo : "+0.0%"; color: Theme.deck2; font-size: 11px; font-weight: 600; vertical-alignment: center; width: 42px; horizontal-alignment: right; }
-                            }
+                        PhoneLoopStepper {
+                            horizontal-stretch: 1;
+                            group: "[Channel2]";
+                            size: root.decks[1].loop-size;
                         }
                     }
                 }
@@ -2245,74 +3648,92 @@ export component PhoneLayout inherits Rectangle {
                 height: 100%;
                 portrait: root.portrait;
                 external-mixer: root.audio-external-mixer;
+                inset-left: root.edge-l;
+                inset-right: root.edge-r;
             }
 
             // --- MODE 2: PADS ---
-            if root.mode == 2 && !root.portrait: HorizontalLayout {
-                spacing: 2px;
-                PhonePadDeck {
-                    horizontal-stretch: 1;
-                    group: "[Channel1]";
-                    tint: Theme.deck1;
-                    info: root.decks[0].info;
-                    tab <=> root.pads-tab-a;
-                    bank <=> root.pads-bank-a;
-                    make-hq => {
-                        root.make-hq(0);
+            if root.mode == 2 && !root.portrait: Rectangle {
+                width: 100%;
+                height: 100%;
+                background: Theme.key-bed;
+                HorizontalLayout {
+                    padding-left: root.edge-l;
+                    padding-right: root.edge-r;
+                    padding-bottom: root.edge-b;
+                    spacing: 2px;
+                    PhonePadDeck {
+                        horizontal-stretch: 1;
+                        group: "[Channel1]";
+                        tint: Theme.deck1;
+                        info: root.decks[0].info;
+                        tab <=> root.pads-tab-a;
+                        bank <=> root.pads-bank-a;
+                        make-hq => {
+                            root.make-hq(0);
+                        }
                     }
-                }
-                Rectangle { width: 1px; background: Theme.edge; }
-                PhonePadDeck {
-                    horizontal-stretch: 1;
-                    group: "[Channel2]";
-                    tint: Theme.deck2;
-                    info: root.decks[1].info;
-                    tab <=> root.pads-tab-b;
-                    bank <=> root.pads-bank-b;
-                    make-hq => {
-                        root.make-hq(1);
+                    Rectangle { width: 1px; background: Theme.edge; }
+                    PhonePadDeck {
+                        horizontal-stretch: 1;
+                        group: "[Channel2]";
+                        tint: Theme.deck2;
+                        info: root.decks[1].info;
+                        tab <=> root.pads-tab-b;
+                        bank <=> root.pads-bank-b;
+                        make-hq => {
+                            root.make-hq(1);
+                        }
                     }
                 }
             }
 
-            if root.mode == 2 && root.portrait: VerticalLayout {
-                spacing: 4px;
-                padding-top: 4px;
-                HorizontalLayout {
-                    height: 32px;
-                    padding-left: 8px;
-                    padding-right: 8px;
-                    Segments {
-                        horizontal-stretch: 1;
-                        height: 30px;
-                        font-size: 12px;
-                        choices: ["Deck A Pads", "Deck B Pads"];
-                        chosen: root.pads-deck;
-                        picked(i) => {
-                            root.pads-deck = i;
+            if root.mode == 2 && root.portrait: Rectangle {
+                width: 100%;
+                height: 100%;
+                background: Theme.key-bed;
+                VerticalLayout {
+                    padding-top: 4px;
+                    padding-left: root.edge-l;
+                    padding-right: root.edge-r;
+                    padding-bottom: root.edge-b;
+                    spacing: 4px;
+                    HorizontalLayout {
+                        height: 32px;
+                        padding-left: 8px;
+                        padding-right: 8px;
+                        Segments {
+                            horizontal-stretch: 1;
+                            height: 30px;
+                            font-size: 12px;
+                            choices: ["Deck A Pads", "Deck B Pads"];
+                            chosen: root.pads-deck;
+                            picked(i) => {
+                                root.pads-deck = i;
+                            }
                         }
                     }
-                }
-                if root.pads-deck == 0: PhonePadDeck {
-                    vertical-stretch: 1;
-                    group: "[Channel1]";
-                    tint: Theme.deck1;
-                    info: root.decks[0].info;
-                    tab <=> root.pads-tab-a;
-                    bank <=> root.pads-bank-a;
-                    make-hq => {
-                        root.make-hq(0);
+                    if root.pads-deck == 0: PhonePadDeck {
+                        vertical-stretch: 1;
+                        group: "[Channel1]";
+                        tint: Theme.deck1;
+                        info: root.decks[0].info;
+                        tab <=> root.pads-tab-a;
+                        bank <=> root.pads-bank-a;
+                        make-hq => {
+                            root.make-hq(0);
+                        }
                     }
-                }
-                if root.pads-deck == 1: PhonePadDeck {
-                    vertical-stretch: 1;
-                    group: "[Channel2]";
-                    tint: Theme.deck2;
-                    info: root.decks[1].info;
-                    tab <=> root.pads-tab-b;
-                    bank <=> root.pads-bank-b;
-                    make-hq => {
-                        root.make-hq(1);
+                    if root.pads-deck == 1: PhonePadDeck {
+                        vertical-stretch: 1;
+                        group: "[Channel2]";
+                        tint: Theme.deck2;
+                        info: root.decks[1].info;
+                        tab <=> root.pads-tab-b;
+                        bank <=> root.pads-bank-b;
+                        make-hq => {
+                            root.make-hq(1);
+                        }
                     }
                 }
             }
@@ -2323,6 +3744,9 @@ export component PhoneLayout inherits Rectangle {
                 height: 100%;
                 portrait: root.portrait;
                 choices: root.effects;
+                inset-left: root.edge-l;
+                inset-right: root.edge-r;
+                inset-bottom: root.edge-b;
                 fx-deck <=> root.fx-deck;
                 picker-changed(open) => {
                     root.fx-picker-open = open;
@@ -2333,15 +3757,15 @@ export component PhoneLayout inherits Rectangle {
         if root.mode == 0 || root.mode == 1: Rectangle { height: 1px; background: Theme.edge; }
 
         // ===== BOTTOM TRANSPORT & CROSSFADER DOCK (Wave & Mix only) =====
-        // Landscape dock: Play A | CUE | Crossfader | CUE | Play B
+        // Landscape dock: Play A | CUE | BPM A | Crossfader | BPM B | CUE | Play B
         if (root.mode == 0 || root.mode == 1) && !root.portrait: Rectangle {
-            height: 54px;
+            height: 54px + root.edge-b;
             background: Theme.panel;
             HorizontalLayout {
-                padding-left: 10px;
-                padding-right: 10px;
+                padding-left: 10px + root.edge-l;
+                padding-right: 10px + root.edge-r;
                 padding-top: 5px;
-                padding-bottom: 5px;
+                padding-bottom: 5px + root.edge-b;
                 spacing: 8px;
                 PhonePlayButton {
                     deck-id: "0";
@@ -2352,7 +3776,7 @@ export component PhoneLayout inherits Rectangle {
                     }
                 }
                 PhoneButton {
-                    width: 60px;
+                    width: 56px;
                     text: "CUE";
                     cue-deck-id: "0";
                     lit: root.decks[0].cue-lit;
@@ -2365,6 +3789,51 @@ export component PhoneLayout inherits Rectangle {
                     }
                 }
                 Rectangle {
+                    width: 72px;
+                    border-radius: Theme.radius;
+                    background: lbpm-a.pressed ? Theme.control-pressed : Theme.control;
+                    border-width: 1px;
+                    border-color: Theme.border;
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 0px;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 4px;
+                            Text {
+                                text: root.decks[0].bpm != "" ? root.decks[0].bpm : "BPM";
+                                color: Theme.deck1;
+                                font-size: 12px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Path {
+                                    width: 7px;
+                                    height: 4px;
+                                    viewbox-width: 8;
+                                    viewbox-height: 5;
+                                    stroke: Theme.deck1;
+                                    stroke-width: 1.4px;
+                                    commands: "M 1 1 L 4 4 L 7 1";
+                                }
+                            }
+                        }
+                        Text {
+                            text: root.decks[0].tempo != "" ? root.decks[0].tempo : "+0.0%";
+                            color: Theme.text-dim;
+                            font-size: 9px;
+                            horizontal-alignment: center;
+                        }
+                    }
+                    lbpm-a := TouchArea {
+                        clicked => {
+                            root.tempo-menu-deck = 0;
+                        }
+                    }
+                }
+                Rectangle {
                     horizontal-stretch: 1;
                     Crossfader {
                         x: 10px;
@@ -2373,8 +3842,53 @@ export component PhoneLayout inherits Rectangle {
                         height: 34px;
                     }
                 }
+                Rectangle {
+                    width: 72px;
+                    border-radius: Theme.radius;
+                    background: lbpm-b.pressed ? Theme.control-pressed : Theme.control;
+                    border-width: 1px;
+                    border-color: Theme.border;
+                    VerticalLayout {
+                        alignment: center;
+                        spacing: 0px;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 4px;
+                            Text {
+                                text: root.decks[1].bpm != "" ? root.decks[1].bpm : "BPM";
+                                color: Theme.deck2;
+                                font-size: 12px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Path {
+                                    width: 7px;
+                                    height: 4px;
+                                    viewbox-width: 8;
+                                    viewbox-height: 5;
+                                    stroke: Theme.deck2;
+                                    stroke-width: 1.4px;
+                                    commands: "M 1 1 L 4 4 L 7 1";
+                                }
+                            }
+                        }
+                        Text {
+                            text: root.decks[1].tempo != "" ? root.decks[1].tempo : "+0.0%";
+                            color: Theme.text-dim;
+                            font-size: 9px;
+                            horizontal-alignment: center;
+                        }
+                    }
+                    lbpm-b := TouchArea {
+                        clicked => {
+                            root.tempo-menu-deck = 1;
+                        }
+                    }
+                }
                 PhoneButton {
-                    width: 60px;
+                    width: 56px;
                     text: "CUE";
                     cue-deck-id: "1";
                     lit: root.decks[1].cue-lit;
@@ -2402,10 +3916,13 @@ export component PhoneLayout inherits Rectangle {
         // Row 2: CUE | CUE
         // Row 3: Play A | Crossfader | Play B
         if (root.mode == 0 || root.mode == 1) && root.portrait: Rectangle {
-            height: 142px;
+            height: 142px + root.edge-b;
             background: Theme.panel;
             VerticalLayout {
-                padding: 8px;
+                padding-top: 8px;
+                padding-bottom: 8px + root.edge-b;
+                padding-left: 8px + root.edge-l;
+                padding-right: 8px + root.edge-r;
                 spacing: 6px;
                 HorizontalLayout {
                     height: 34px;
@@ -2418,23 +3935,71 @@ export component PhoneLayout inherits Rectangle {
                             root.sync(0);
                         }
                     }
-                    Text {
-                        text: root.decks[0].bpm != "" ? root.decks[0].bpm + " BPM" : "—";
-                        color: Theme.deck1;
-                        font-size: 13px;
-                        font-weight: 700;
-                        horizontal-alignment: center;
-                        vertical-alignment: center;
+                    Rectangle {
                         horizontal-stretch: 1;
+                        border-radius: 6px;
+                        background: pbpm-a.pressed ? Theme.control-pressed : transparent;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 5px;
+                            Text {
+                                text: root.decks[0].bpm != "" ? root.decks[0].bpm + " BPM" : "— BPM";
+                                color: Theme.deck1;
+                                font-size: 13px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Path {
+                                    width: 7px;
+                                    height: 4px;
+                                    viewbox-width: 8;
+                                    viewbox-height: 5;
+                                    stroke: Theme.deck1;
+                                    stroke-width: 1.5px;
+                                    commands: "M 1 1 L 4 4 L 7 1";
+                                }
+                            }
+                        }
+                        pbpm-a := TouchArea {
+                            clicked => {
+                                root.tempo-menu-deck = 0;
+                            }
+                        }
                     }
-                    Text {
-                        text: root.decks[1].bpm != "" ? root.decks[1].bpm + " BPM" : "—";
-                        color: Theme.deck2;
-                        font-size: 13px;
-                        font-weight: 700;
-                        horizontal-alignment: center;
-                        vertical-alignment: center;
+                    Rectangle {
                         horizontal-stretch: 1;
+                        border-radius: 6px;
+                        background: pbpm-b.pressed ? Theme.control-pressed : transparent;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 5px;
+                            Text {
+                                text: root.decks[1].bpm != "" ? root.decks[1].bpm + " BPM" : "— BPM";
+                                color: Theme.deck2;
+                                font-size: 13px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Path {
+                                    width: 7px;
+                                    height: 4px;
+                                    viewbox-width: 8;
+                                    viewbox-height: 5;
+                                    stroke: Theme.deck2;
+                                    stroke-width: 1.5px;
+                                    commands: "M 1 1 L 4 4 L 7 1";
+                                }
+                            }
+                        }
+                        pbpm-b := TouchArea {
+                            clicked => {
+                                root.tempo-menu-deck = 1;
+                            }
+                        }
                     }
                     PhoneSyncButton {
                         group: "[Channel2]";
@@ -2513,11 +4078,16 @@ export component PhoneLayout inherits Rectangle {
     if root.library-open: PhoneLibraryScreen {
         width: 100%;
         height: 100%;
+        inset-left: root.edge-l;
+        inset-right: root.edge-r;
+        inset-top: root.edge-t;
+        inset-bottom: root.edge-b;
         scroll-token: root.scroll-token;
         scroll-index: root.scroll-index;
         folders: root.folders;
         current-folder: root.current-folder;
         rows: root.rows;
+        history-rows: root.history-rows;
         selected <=> root.selected;
         target-deck: root.library-target;
         folder-name: root.folder;
@@ -2540,6 +4110,13 @@ export component PhoneLayout inherits Rectangle {
         load(d) => {
             root.load(d);
             root.library-open = false;
+        }
+        load-history(r, d) => {
+            root.load-history(r, d);
+            root.library-open = false;
+        }
+        clear-history => {
+            root.clear-history();
         }
         queue-add(r) => {
             root.queue-add(r);
@@ -2568,12 +4145,30 @@ export component PhoneLayout inherits Rectangle {
         sort-library(c) => {
             root.sort-library(c);
         }
+        search-library(q) => {
+            root.search-library(q);
+        }
+    }
+
+    // ===== TEMPO & EDIT BPM MENU (opened by tapping BPM) =====
+    if root.tempo-menu-deck >= 0: PhoneTempoMenu {
+        deck <=> root.tempo-menu-deck;
+        decks: root.decks;
+        close => {
+            root.tempo-menu-deck = -1;
+        }
+        sync(d) => {
+            root.sync(d);
+        }
+        set-bpm(d, bpm) => {
+            root.set-deck-bpm(d, bpm);
+        }
     }
 
     // Brief floating status toast on the main deck screen (e.g. load-lock warning)
     if !root.library-open && !root.settings-open && root.status != "": Rectangle {
         x: (parent.width - self.width) / 2;
-        y: root.portrait ? 46px : 52px;
+        y: (root.portrait ? 46px : 52px) + root.inset-top;
         width: min(parent.width - 32px, 360px);
         height: 28px;
         border-radius: 14px;
@@ -2594,187 +4189,50 @@ export component PhoneLayout inherits Rectangle {
         }
     }
 
-    // ===== SETTINGS / AUDIO / CONTROLLER MODAL SHEET =====
-    if root.settings-open: Rectangle {
+    // ===== FULL-SCREEN PROFESSIONAL SETTINGS SCREEN =====
+    if root.settings-open: PhoneSettingsScreen {
         width: 100%;
         height: 100%;
-        background: #000000b0;
-        TouchArea {
-            clicked => {
-                root.settings-open = false;
-            }
+        inset-left: root.edge-l;
+        inset-right: root.edge-r;
+        inset-top: root.edge-t;
+        inset-bottom: root.edge-b;
+        portrait: root.portrait;
+        controllers: root.controllers;
+        phones: root.phones;
+        audio-device: root.audio-device;
+        audio-channels: root.audio-channels;
+        audio-master: root.audio-master;
+        audio-phones: root.audio-phones;
+        audio-buffer: root.audio-buffer;
+        audio-external-mixer: root.audio-external-mixer;
+        wave-style: root.wave-style;
+        wave-palette: root.wave-palette;
+        folder: root.folder;
+        track-count: root.rows.length;
+        history-count: root.history-rows.length;
+        can-pick-folder: root.can-pick-folder;
+        analyzing: root.analyzing;
+        close => {
+            root.settings-open = false;
         }
-        Rectangle {
-            width: min(parent.width - 28px, 440px);
-            height: min(parent.height - 24px, 460px);
-            x: (parent.width - self.width) / 2;
-            y: (parent.height - self.height) / 2;
-            background: Theme.pill-list;
-            border-radius: 12px;
-            border-width: 1px;
-            border-color: Theme.border;
-            clip: true;
-            // Swallow background taps inside the card
-            TouchArea { }
-            VerticalLayout {
-                HorizontalLayout {
-                    height: 42px;
-                    padding-left: 14px;
-                    padding-right: 10px;
-                    Text {
-                        text: "openDJ · Audio & MIDI";
-                        color: Theme.text;
-                        font-size: 15px;
-                        font-weight: 700;
-                        vertical-alignment: center;
-                        horizontal-stretch: 1;
-                    }
-                    PhoneButton {
-                        text: "Done";
-                        width: 64px;
-                        min-height: 28px;
-                        lit: true;
-                        down => {
-                            root.settings-open = false;
-                        }
-                    }
-                }
-                Rectangle { height: 1px; background: Theme.edge; }
-                Flickable {
-                    vertical-stretch: 1;
-                    content-height: sheet-content.preferred-height;
-                    sheet-content := VerticalLayout {
-                        width: parent.width;
-                        padding: 14px;
-                        spacing: 10px;
-
-                        Text { text: "MIDI CONTROLLER"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        Text {
-                            text: root.controllers != "" ? root.controllers : "None connected (plug USB MIDI or pair BLE MIDI)";
-                            color: root.controllers != "" ? Theme.automix : Theme.text-dim;
-                            font-size: 13px;
-                            wrap: word-wrap;
-                        }
-
-                        Rectangle { height: 1px; background: Theme.edge; }
-
-                        Text { text: "AUDIO OUTPUT"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        Text {
-                            text: (root.audio-device != "" ? root.audio-device : "Android audio") + " · " + root.audio-channels + " channels";
-                            color: Theme.text;
-                            font-size: 14px;
-                            font-weight: 600;
-                        }
-                        Text {
-                            text: root.audio-channels >= 4
-                                ? (root.audio-external-mixer
-                                    ? "Deck A plays on USB 1-2 and Deck B on USB 3-4 for a hardware mixer."
-                                    : "Master plays on 1-2 and headphones cue on 3-4, or switch to External Mixer for EP-136 / hardware mixers.")
-                                : "Plug in a 4-channel USB interface (EP-136, DDJ-FLX4) to unlock 4ch routing.";
-                            color: Theme.text-dim;
-                            font-size: 12px;
-                            wrap: word-wrap;
-                        }
-
-                        if root.audio-channels >= 4: Text { text: "ROUTING"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        if root.audio-channels >= 4: Segments {
-                            height: 36px;
-                            font-size: 12px;
-                            choices: ["Controller (Master+Cue)", "External Mixer (A/B)"];
-                            chosen: root.audio-external-mixer ? 1 : 0;
-                            picked(i) => {
-                                root.audio-pick(root.audio-master, root.audio-phones, root.audio-buffer, i == 1);
-                            }
-                        }
-
-                        if !root.audio-external-mixer && root.audio-channels >= 4: Text { text: "MASTER PAIR"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        if !root.audio-external-mixer && root.audio-channels >= 4: Segments {
-                            height: 34px;
-                            font-size: 12px;
-                            choices: ["1-2", "3-4"];
-                            chosen: root.audio-master;
-                            picked(i) => {
-                                root.audio-pick(i, i == root.audio-phones ? -1 : root.audio-phones, root.audio-buffer, false);
-                            }
-                        }
-
-                        if !root.audio-external-mixer && root.audio-channels >= 4: Text { text: "HEADPHONES PAIR"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        if !root.audio-external-mixer && root.audio-channels >= 4: Segments {
-                            height: 34px;
-                            font-size: 12px;
-                            choices: ["Off", "1-2", "3-4"];
-                            chosen: root.audio-phones + 1;
-                            picked(i) => {
-                                root.audio-pick(i - 1 == root.audio-master ? 1 - root.audio-master : root.audio-master, i - 1, root.audio-buffer, false);
-                            }
-                        }
-
-                        Text { text: "BUFFER SIZE"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        Segments {
-                            height: 34px;
-                            font-size: 12px;
-                            choices: ["128 · 3 ms", "256 · 5 ms", "512 · 11 ms"];
-                            chosen: root.audio-buffer;
-                            picked(i) => {
-                                root.audio-pick(root.audio-master, root.audio-phones, i, root.audio-external-mixer);
-                            }
-                        }
-
-                        Rectangle { height: 1px; background: Theme.edge; }
-
-                        Text { text: "WAVEFORM STYLE"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        Segments {
-                            height: 34px;
-                            font-size: 12px;
-                            choices: ["RGB", "3-Band", "Mono"];
-                            chosen: root.wave-style;
-                            picked(i) => {
-                                root.wave-look(i, root.wave-palette);
-                            }
-                        }
-                        if root.wave-style == 0: Segments {
-                            height: 34px;
-                            font-size: 12px;
-                            choices: ["Red-Amber", "Red-Green-Blue"];
-                            chosen: root.wave-palette;
-                            picked(i) => {
-                                root.wave-look(0, i);
-                            }
-                        }
-
-                        Rectangle { height: 1px; background: Theme.edge; }
-
-                        Text { text: "MUSIC FOLDER"; color: Theme.label; font-size: 11px; font-weight: 600; }
-                        HorizontalLayout {
-                            spacing: 8px;
-                            Text {
-                                text: root.folder;
-                                color: Theme.text;
-                                font-size: 13px;
-                                vertical-alignment: center;
-                                overflow: elide;
-                                horizontal-stretch: 1;
-                            }
-                            if root.can-pick-folder: PhoneButton {
-                                text: "Pick Folder";
-                                width: 92px;
-                                down => {
-                                    root.settings-open = false;
-                                    root.pick-folder();
-                                }
-                            }
-                            PhoneButton {
-                                text: "Rescan";
-                                width: 72px;
-                                down => {
-                                    root.settings-open = false;
-                                    root.rescan();
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+        audio-pick(m, p, b, e) => {
+            root.audio-pick(m, p, b, e);
+        }
+        wave-look(s, p) => {
+            root.wave-look(s, p);
+        }
+        pick-folder => {
+            root.pick-folder();
+        }
+        rescan => {
+            root.rescan();
+        }
+        analyze-library => {
+            root.analyze-library();
+        }
+        clear-history => {
+            root.clear-history();
         }
     }
 }

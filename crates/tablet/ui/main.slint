@@ -489,6 +489,20 @@ component DeckPanel inherits Rectangle {
                 background: #00000066;
                 visible: root.deck.loaded;
             }
+            // Cue point & hot cue markers on the overview bar.
+            for m in root.deck.cues: Rectangle {
+                x: parent.width * m.ov - 1px;
+                width: 2px;
+                height: 100%;
+                background: m.color;
+                Rectangle {
+                    x: -1px;
+                    y: 0px;
+                    width: 4px;
+                    height: 5px;
+                    background: m.color;
+                }
+            }
             Rectangle {
                 x: parent.width * root.deck.playhead - 1px;
                 width: 2px;
@@ -623,6 +637,38 @@ component Waveform inherits Rectangle {
         width: 1px;
         height: 100%;
         background: Theme.loop.with-alpha(0.7);
+    }
+    for m in root.deck.cues: Rectangle {
+        property <float> pos: 0.5 + (m.sec - root.deck.seconds) / 8.0;
+        visible: self.pos >= -0.05 && self.pos <= 1.05;
+        x: parent.width * self.pos - 1px;
+        y: 0px;
+        width: 18px;
+        height: 100%;
+        background: transparent;
+        Rectangle {
+            x: 0px;
+            y: 0px;
+            width: 2px;
+            height: 100%;
+            background: m.color;
+        }
+        Rectangle {
+            x: 0px;
+            y: parent.height - 15px;
+            width: 16px;
+            height: 14px;
+            border-radius: 2px;
+            background: m.color;
+            Text {
+                text: m.label;
+                color: #ffffff;
+                font-size: 9px;
+                font-weight: 700;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+        }
     }
     Rectangle {
         x: parent.width / 2 - 1px;
@@ -887,6 +933,7 @@ export component AppWindow inherits Window {
     preferred-height: 834px;
     in property <[DeckView]> decks: [{}, {}];
     in property <[TrackRow]> rows;
+    in property <[TrackRow]> history-rows;
     in-out property <int> selected: -1;
     // The tree beside the track list, and the folder open in it.
     in property <[Folder]> folders;
@@ -914,12 +961,15 @@ export component AppWindow inherits Window {
     callback play(int);
     callback cue(int, bool);
     callback sync(int);
+    callback set-deck-bpm(int, float);
     callback seek(int, float);
     callback select-folder(int);
     callback toggle-folder(int);
     // A track double-tapped: on the deck that isn't playing.
     callback activate(int);
     callback load(int);
+    callback load-history(int, int);
+    callback clear-history();
     callback rescan();
     callback pick-folder();
     in property <bool> analyzing: false;
@@ -927,6 +977,7 @@ export component AppWindow inherits Window {
     in property <int> library-sort: 0;
     in property <bool> library-sort-desc: false;
     callback sort-library(int);
+    callback search-library(string);
     // The waveforms' look: style 0 RGB, 1 3-Band, 2 Mono; RGB's palette.
     in property <int> wave-style;
     in property <int> wave-palette;
@@ -967,10 +1018,12 @@ export component AppWindow inherits Window {
     property <int> scroll-index: -1;
 
     if root.phone-mode: PhoneLayout {
-        x: root.safe-area-insets.left;
-        y: root.safe-area-insets.top;
-        width: root.width - root.safe-area-insets.left - root.safe-area-insets.right;
-        height: root.height - root.safe-area-insets.top - root.safe-area-insets.bottom;
+        width: 100%;
+        height: 100%;
+        inset-left: root.safe-area-insets.left;
+        inset-right: root.safe-area-insets.right;
+        inset-top: root.safe-area-insets.top;
+        inset-bottom: root.safe-area-insets.bottom;
         portrait: root.portrait;
         mode <=> root.phone-stage;
         library-open <=> root.phone-library-open;
@@ -978,6 +1031,7 @@ export component AppWindow inherits Window {
         scroll-index: root.scroll-index;
         decks: root.decks;
         rows: root.rows;
+        history-rows: root.history-rows;
         selected <=> root.selected;
         folders: root.folders;
         current-folder: root.current-folder;
@@ -1009,13 +1063,17 @@ export component AppWindow inherits Window {
         play(d) => { root.play(d); }
         cue(d, down) => { root.cue(d, down); }
         sync(d) => { root.sync(d); }
+        set-deck-bpm(d, bpm) => { root.set-deck-bpm(d, bpm); }
         seek(d, at) => { root.seek(d, at); }
         select-folder(i) => { root.select-folder(i); }
         load(d) => { root.load(d); }
+        load-history(r, d) => { root.load-history(r, d); }
+        clear-history => { root.clear-history(); }
         rescan => { root.rescan(); }
         pick-folder => { root.pick-folder(); }
         analyze-library => { root.analyze-library(); }
         sort-library(c) => { root.sort-library(c); }
+        search-library(q) => { root.search-library(q); }
         make-hq(d) => { root.make-hq(d); }
         queue-add(r) => { root.queue-add(r); }
         queue-remove(a, b) => { root.queue-remove(a, b); }

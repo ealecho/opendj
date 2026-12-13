@@ -229,11 +229,19 @@ fn initials(track: &Track) -> String {
         .collect()
 }
 
+/// Cue & hot cue marker colors matching `Theme.cue` and `Theme.hotcues`.
+const CUE_COLOR: u32 = 0xff9f0a;
+const HOTCUE_COLORS: [u32; 8] = [
+    0x0064c8, 0x04bc00, 0xdcb800, 0xc45800, 0xc0002c, 0xc42874, 0x7838c4, 0x10bcbc,
+];
+
 /// The controls one deck is played with.
 struct DeckControls {
     play: ControlHandle,
     cue: ControlHandle,
     cue_lit: ControlHandle,
+    cue_point: ControlHandle,
+    hotcues: Vec<(usize, ControlHandle, ControlHandle)>,
     sync_enabled: ControlHandle,
     sync_leader: ControlHandle,
     position: ControlHandle,
@@ -257,10 +265,21 @@ impl DeckControls {
             reg.get(&g, item)
                 .unwrap_or_else(|| panic!("the engine has no {g},{item}"))
         };
+        let hotcues = (1..=16)
+            .filter_map(|n| {
+                Some((
+                    n,
+                    reg.get(&g, &format!("hotcue_{n}_enabled"))?,
+                    reg.get(&g, &format!("hotcue_{n}_position"))?,
+                ))
+            })
+            .collect();
         Self {
             play: get("play"),
             cue: get("cue_default"),
             cue_lit: get("cue_indicator"),
+            cue_point: get("cue_point"),
+            hotcues,
             sync_enabled: get("sync_enabled"),
             sync_leader: get("sync_leader"),
             position: get("playposition"),
@@ -275,6 +294,47 @@ impl DeckControls {
             loop_end: get("loop_end_position"),
             load: reg.free(&g, "LoadSelectedTrack"),
         }
+    }
+
+    fn cue_version(&self) -> u64 {
+        let mut v = self.cue_point.version() as u64;
+        for (_, en, pos) in &self.hotcues {
+            v = v
+                .wrapping_add(en.version() as u64)
+                .wrapping_add(pos.version() as u64);
+        }
+        v
+    }
+
+    fn cue_marks(&self, track: &Track) -> Vec<CueMark> {
+        let dur = track.duration.max(1e-6);
+        let mut marks = Vec::with_capacity(1 + self.hotcues.len());
+        let cue_sec = self.cue_point.get();
+        if cue_sec.is_finite() && cue_sec >= 0.0 && cue_sec <= track.duration + 0.05 {
+            marks.push(CueMark {
+                label: "C".into(),
+                color: slint::Color::from_argb_encoded(0xff00_0000 | CUE_COLOR),
+                ov: (cue_sec / dur).clamp(0.0, 1.0) as f32,
+                sec: cue_sec as f32,
+            });
+        }
+        for (n, en, pos) in &self.hotcues {
+            if !en.get_bool() {
+                continue;
+            }
+            let sec = pos.get();
+            if !sec.is_finite() || sec < 0.0 {
+                continue;
+            }
+            let rgb = HOTCUE_COLORS[(n - 1) % HOTCUE_COLORS.len()];
+            marks.push(CueMark {
+                label: n.to_string().into(),
+                color: slint::Color::from_argb_encoded(0xff00_0000 | rgb),
+                ov: (sec / dur).clamp(0.0, 1.0) as f32,
+                sec: sec as f32,
+            });
+        }
+        marks
     }
 }
 
@@ -437,15 +497,19 @@ fn bind_controls(
     let (g, bump) = (get.clone(), bump_tick.clone());
     controls.on_set_parameter(move |i, p| {
         if let Some(c) = g(i) {
-            c.set_parameter(p as f64);
-            bump();
+            if (c.get_parameter() - p as f64).abs() > 1e-9 {
+                c.set_parameter(p as f64);
+                bump();
+            }
         }
     });
     let (g, bump) = (get.clone(), bump_tick.clone());
     controls.on_set_value(move |i, v| {
         if let Some(c) = g(i) {
-            c.set(v as f64);
-            bump();
+            if (c.get() - v as f64).abs() > 1e-9 {
+                c.set(v as f64);
+                bump();
+            }
         }
     });
     let (g, bump) = (get.clone(), bump_tick.clone());
@@ -667,6 +731,11 @@ struct State {
     covers: [(usize, Option<Image>); DECKS],
     /// Each deck's cached stem info (refreshed on track load or periodically).
     stems: [(usize, DeckInfo); DECKS],
+    /// Persistent Slint models for each deck's cue & hotcue waveform markers,
+    /// plus the `(track addr, cue_version)` they were last populated for so we
+    /// never call `set_vec` (which resets Slint's repeater tree) during playback.
+    cue_models: [Rc<VecModel<CueMark>>; DECKS],
+    cue_models_key: [(usize, u64); DECKS],
     status: Option<(String, Instant)>,
     /// The folder the tracks are in.
     folder: PathBuf,
@@ -681,6 +750,10 @@ struct State {
     cover_job: u64,
     /// Cancellation flag for an active Library batch analysis job.
     analyze_cancel: Option<Arc<AtomicBool>>,
+    /// Recently played track paths (most recent first) for the Library Played tab.
+    played: Vec<PathBuf>,
+    /// Last track pointer recorded into `played` for each deck.
+    last_recorded_deck: [usize; DECKS],
 }
 
 /// The tracks Automix plays next. Each gets its own id when it is added,
@@ -828,6 +901,21 @@ impl State {
         let i = *self.listing.shown.get(usize::try_from(row).ok()?)?;
         self.tracks.get(i)
     }
+
+    /// The track on Previously Played row `row` (matching `rows_for_paths` order).
+    fn picked_history(&self, row: i32) -> Option<&Arc<Track>> {
+        let row = usize::try_from(row).ok()?;
+        let mut seen = 0usize;
+        for p in &self.played {
+            if let Some(t) = self.tracks.iter().find(|t| path_of(t) == Some(p.as_path())) {
+                if seen == row {
+                    return Some(t);
+                }
+                seen += 1;
+            }
+        }
+        None
+    }
 }
 
 /// Lists the open folder's tracks, and the tree beside them.
@@ -835,6 +923,10 @@ fn show_library(w: &AppWindow, s: &mut State) {
     w.set_folders(s.listing.tree());
     w.set_current_folder(s.listing.current as i32);
     w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+    w.set_history_rows(
+        s.listing
+            .rows_for_paths(&s.played, &s.tracks, &s.cloud, &s.on_decks),
+    );
     w.set_folder(s.listing.name().into());
     w.set_duration(s.listing.duration(&s.tracks));
     let n = s.listing.shown.len() as i32;
@@ -1012,6 +1104,12 @@ fn load_library_covers(
                 if changed {
                     let s = &mut *guard;
                     w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+                    w.set_history_rows(s.listing.rows_for_paths(
+                        &s.played,
+                        &s.tracks,
+                        &s.cloud,
+                        &s.on_decks,
+                    ));
                 }
             }
             if disconnected {
@@ -1198,6 +1296,12 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                 let mut guard = state.borrow_mut();
                 let s = &mut *guard;
                 w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+                w.set_history_rows(s.listing.rows_for_paths(
+                    &s.played,
+                    &s.tracks,
+                    &s.cloud,
+                    &s.on_decks,
+                ));
             }
             if let Some((done, total, cancelled)) = finished {
                 keep.stop();
@@ -1368,6 +1472,8 @@ pub fn run() -> Result<(), slint::PlatformError> {
         waves: Default::default(),
         covers: Default::default(),
         stems: Default::default(),
+        cue_models: std::array::from_fn(|_| Rc::new(VecModel::default())),
+        cue_models_key: [(0, u64::MAX); DECKS],
         status: None,
         folder: music_folder(),
         cloud: HashSet::new(),
@@ -1375,6 +1481,8 @@ pub fn run() -> Result<(), slint::PlatformError> {
         queue: Queue::default(),
         cover_job: 0,
         analyze_cancel: None,
+        played: settings::played_history(),
+        last_recorded_deck: [0; DECKS],
     }));
     let cue_store = Rc::new(RefCell::new(cues::CueStore::open()));
     // The waveforms' look, as the desktop's Wave panel.
@@ -1401,36 +1509,36 @@ pub fn run() -> Result<(), slint::PlatformError> {
     }
     let mut cue_keeper = cues::CueKeeper::new(&registry, DECKS);
 
-    let load = {
-        let (engine, state, window, decks) = (
+    let load_track = {
+        let (engine, state, window, decks, cue_store) = (
             engine.clone(),
             state.clone(),
             window.as_weak(),
             decks.clone(),
+            cue_store.clone(),
         );
-        let cue_store = cue_store.clone();
-        move |deck: usize| {
+        move |deck: usize, track: Arc<Track>| {
             let Some(w) = window.upgrade() else {
                 return;
             };
-            let track = {
+            {
                 let mut s = state.borrow_mut();
-                let Some(track) = s.picked(w.get_selected()).cloned() else {
-                    return;
-                };
                 if let Some(path) = path_of(&track).filter(|p| s.cloud.contains(*p)) {
                     folder::download(path);
                     show_notice(&w, &mut s, "That track is still downloading from iCloud");
                     return;
                 }
-                track
-            };
+            }
             let loaded_tracks = engine.loaded_tracks();
             let tracks = loaded_tracks.read().map(|t| t.clone()).unwrap_or_default();
             let deck_has_track = tracks.get(deck).and_then(|t| t.as_ref()).is_some();
             if decks[deck].play.get_bool() {
                 if deck_has_track {
-                    show_notice(&w, &mut state.borrow_mut(), "That deck is playing: pause it first");
+                    show_notice(
+                        &w,
+                        &mut state.borrow_mut(),
+                        "That deck is playing: pause it first",
+                    );
                     return;
                 }
                 // Empty deck with play latched on (e.g. accidental tap): clear
@@ -1462,7 +1570,24 @@ pub fn run() -> Result<(), slint::PlatformError> {
             // With the hot cues saved for it.
             let track = with_cues(&track, &cue_store.borrow());
             if !engine.load_track(deck, track) {
-                show_notice(&w, &mut state.borrow_mut(), "That deck is playing: pause it first");
+                show_notice(
+                    &w,
+                    &mut state.borrow_mut(),
+                    "That deck is playing: pause it first",
+                );
+            }
+        }
+    };
+
+    let load = {
+        let (state, window, load_track) = (state.clone(), window.as_weak(), load_track.clone());
+        move |deck: usize| {
+            let Some(w) = window.upgrade() else {
+                return;
+            };
+            let track = state.borrow().picked(w.get_selected()).cloned();
+            if let Some(track) = track {
+                load_track(deck, track);
             }
         }
     };
@@ -1590,6 +1715,28 @@ pub fn run() -> Result<(), slint::PlatformError> {
         window.on_load(move |d| load(d as usize));
     }
     {
+        let (state, load_track) = (state.clone(), load_track.clone());
+        window.on_load_history(move |row, d| {
+            let track = state.borrow().picked_history(row).cloned();
+            if let Some(track) = track {
+                load_track(d as usize, track);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_clear_history(move || {
+            let mut guard = state.borrow_mut();
+            guard.played.clear();
+            guard.last_recorded_deck = [0; DECKS];
+            settings::set_played_history(&[]);
+            if let Some(w) = window_weak.upgrade() {
+                w.set_history_rows(ModelRc::new(VecModel::default()));
+                show_notice(&w, &mut guard, "Play history cleared");
+            }
+        });
+    }
+    {
         let (window_weak, state) = (window.as_weak(), state.clone());
         window.on_rescan(move || scan(window_weak.clone(), state.clone()));
     }
@@ -1615,6 +1762,59 @@ pub fn run() -> Result<(), slint::PlatformError> {
             if !s.listing.shown.is_empty() {
                 w.set_selected(0);
                 w.invoke_show_row(0);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_search_library(move |query| {
+            let Some(w) = window_weak.upgrade() else {
+                return;
+            };
+            let mut guard = state.borrow_mut();
+            let s = &mut *guard;
+            s.listing.set_query(&query, &s.folder, &s.tracks);
+            w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+            w.set_duration(s.listing.duration(&s.tracks));
+            let n = s.listing.shown.len() as i32;
+            w.set_selected(if n == 0 { -1 } else { 0 });
+            if n > 0 {
+                w.invoke_show_row(0);
+            }
+        });
+    }
+    {
+        let (decks, loaded, window_weak) =
+            (decks.clone(), engine.loaded_tracks(), window.as_weak());
+        window.on_set_deck_bpm(move |d, target| {
+            let d = d as usize;
+            if d >= DECKS || !target.is_finite() || target < 20.0 || target > 300.0 {
+                return;
+            }
+            let base_bpm = loaded
+                .read()
+                .ok()
+                .and_then(|t| t.get(d).cloned().flatten())
+                .map(|t| t.bpm)
+                .unwrap_or(0.0);
+            if base_bpm <= 0.0 {
+                return;
+            }
+            let ratio = target as f64 / base_bpm - 1.0;
+            let mut range = decks[d].rate_range.get().max(0.01);
+            if ratio.abs() > range {
+                range = (ratio.abs() + 0.02).min(1.0);
+                decks[d].rate_range_set.set(range);
+            }
+            let dir = if decks[d].rate_dir.get() < 0.0 {
+                -1.0
+            } else {
+                1.0
+            };
+            decks[d].rate.set((ratio / range * dir).clamp(-1.0, 1.0));
+            if let Some(w) = window_weak.upgrade() {
+                let c = w.global::<Controls>();
+                c.set_tick(c.get_tick().wrapping_add(1));
             }
         });
     }
@@ -1694,6 +1894,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
         let mut last_deck_ms = [i64::MIN; DECKS];
         let mut last_deck_playing = [false; DECKS];
         let mut last_deck_cue = [false; DECKS];
+        let mut last_deck_cue_ver = [u64::MAX; DECKS];
         let mut last_deck_ver = u64::MAX;
         let mut last_phone_stage = -1i32;
         frame.start(
@@ -1893,7 +2094,27 @@ pub fn run() -> Result<(), slint::PlatformError> {
                     let (seconds, _) = visual.position(d, now);
                     let ms = (seconds * 1000.0).round() as i64;
                     let playing = c.play.get_bool();
+                    if playing {
+                        let mut guard = state.borrow_mut();
+                        if guard.last_recorded_deck[d] != id {
+                            guard.last_recorded_deck[d] = id;
+                            if let Some(p) = path_of(track).map(|p| p.to_path_buf()) {
+                                guard.played.retain(|existing| existing != &p);
+                                guard.played.insert(0, p);
+                                guard.played.truncate(150);
+                                settings::set_played_history(&guard.played);
+                                let s = &mut *guard;
+                                w.set_history_rows(s.listing.rows_for_paths(
+                                    &s.played,
+                                    &s.tracks,
+                                    &s.cloud,
+                                    &s.on_decks,
+                                ));
+                            }
+                        }
+                    }
                     let cue_lit = c.cue_lit.get_bool();
+                    let cue_ver = c.cue_version();
                     let finest = track.waveform.levels.first().map_or(0, Vec::len);
                     let overview_stale = {
                         let s = state.borrow();
@@ -1908,10 +2129,20 @@ pub fn run() -> Result<(), slint::PlatformError> {
                             || *wh != wave_height
                             || *wlen != finest
                     };
+                    let time_due = if phone_lib {
+                        false
+                    } else if wave_visible {
+                        playing || (ms - last_deck_ms[d]).abs() >= 16
+                    } else {
+                        // On Mix, Pads, and FX tabs only the compact header
+                        // clock & overview playhead move with time; 15 Hz is
+                        // smooth while keeping Pads/FX touch response instant.
+                        (ms - last_deck_ms[d]).abs() >= 66
+                    };
                     let needs_update = id != last_deck_loaded[d]
-                        || playing
-                        || (ms - last_deck_ms[d]).abs() >= 16
+                        || time_due
                         || cue_lit != last_deck_cue[d]
+                        || cue_ver != last_deck_cue_ver[d]
                         || playing != last_deck_playing[d]
                         || controls_changed
                         || overview_stale
@@ -1925,6 +2156,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
                     last_deck_ms[d] = ms;
                     last_deck_playing[d] = playing;
                     last_deck_cue[d] = cue_lit;
+                    last_deck_cue_ver[d] = cue_ver;
 
                     let mut guard = state.borrow_mut();
                     let s = &mut *guard;
@@ -2000,6 +2232,11 @@ pub fn run() -> Result<(), slint::PlatformError> {
                         } else {
                             (0.0, 0.0, 0.0, 0.0)
                         };
+                    if s.cue_models_key[d] != (id, cue_ver) {
+                        s.cue_models[d].set_vec(c.cue_marks(track));
+                        s.cue_models_key[d] = (id, cue_ver);
+                    }
+                    let cues = ModelRc::from(s.cue_models[d].clone());
                     drop(guard);
                     decks_model.set_row_data(
                         d,
@@ -2023,6 +2260,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
                             loop_end_ov,
                             loop_start_wave,
                             loop_end_wave,
+                            cues,
                             count,
                             cue_lit,
                             has_cover: cover_img.is_some(),
@@ -2034,6 +2272,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
                             } else {
                                 0.0
                             },
+                            seconds: seconds as f32,
                             info,
                             wave: wave_img,
                         },
@@ -2084,6 +2323,12 @@ pub fn run() -> Result<(), slint::PlatformError> {
                     if rows_dirty {
                         let s = &mut *s;
                         w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+                        w.set_history_rows(s.listing.rows_for_paths(
+                            &s.played,
+                            &s.tracks,
+                            &s.cloud,
+                            &s.on_decks,
+                        ));
                     }
                 }
                 {

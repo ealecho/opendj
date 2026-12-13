@@ -123,6 +123,8 @@ pub struct Listing {
     /// Current sort column and direction.
     pub sort_by: SortBy,
     pub sort_desc: bool,
+    /// Active search query (case-insensitive substring over title, artist, BPM, key).
+    pub query: String,
     /// Cached Slint cover textures by track path so refreshing deck highlights
     /// or analyzed BPM/Key never re-copies/re-uploads every track's artwork.
     covers: HashMap<PathBuf, Image>,
@@ -161,18 +163,36 @@ impl Listing {
         }
     }
 
+    /// Updates the live search filter and re-lists the open folder.
+    pub fn set_query(&mut self, query: &str, root: &Path, tracks: &[Arc<Track>]) {
+        self.query = query.trim().to_lowercase();
+        self.list(root, tracks);
+    }
+
     fn list(&mut self, root: &Path, tracks: &[Arc<Track>]) {
         let folder = self
             .current
             .checked_sub(1)
             .and_then(|i| self.folders.get(i));
+        let q = self.query.as_str();
         self.shown = (0..tracks.len())
             .filter(|&i| {
-                folder.is_none_or(|f| {
+                let in_folder = folder.is_none_or(|f| {
                     path_of(&tracks[i])
                         .and_then(|p| p.strip_prefix(root).ok())
                         .is_some_and(|p| p.starts_with(f))
-                })
+                });
+                if !in_folder {
+                    return false;
+                }
+                if q.is_empty() {
+                    return true;
+                }
+                let t = &tracks[i];
+                t.title.to_lowercase().contains(q)
+                    || t.artist.to_lowercase().contains(q)
+                    || t.key.to_lowercase().contains(q)
+                    || (t.bpm > 0.0 && format!("{:.0}", t.bpm).contains(q))
             })
             .collect();
         self.sort(tracks);
@@ -321,6 +341,46 @@ impl Listing {
                     }
                 });
                 track_row(t, in_cloud, deck, cover)
+            })
+            .collect();
+        ModelRc::new(VecModel::from(rows))
+    }
+
+    /// Builds `TrackRow`s for an ordered list of track paths (e.g. Previously
+    /// Played history), reusing cached cover textures and live deck highlights.
+    pub fn rows_for_paths(
+        &mut self,
+        paths: &[PathBuf],
+        tracks: &[Arc<Track>],
+        cloud: &HashSet<PathBuf>,
+        on_decks: &[Option<PathBuf>],
+    ) -> ModelRc<TrackRow> {
+        let by_path: HashMap<&Path, &Arc<Track>> = tracks
+            .iter()
+            .filter_map(|t| Some((path_of(t)?, t)))
+            .collect();
+        let rows: Vec<TrackRow> = paths
+            .iter()
+            .filter_map(|p| {
+                let t = by_path.get(p.as_path())?;
+                let in_cloud = cloud.contains(p);
+                let deck = on_decks
+                    .iter()
+                    .position(|d| d.as_deref() == Some(p.as_path()))
+                    .map_or(-1, |d| d as i32);
+                let cover = t.cover.as_ref().map(|c| {
+                    self.covers
+                        .entry(p.clone())
+                        .or_insert_with(|| {
+                            let mut px = slint::SharedPixelBuffer::<slint::Rgba8Pixel>::new(
+                                c.width, c.height,
+                            );
+                            px.make_mut_bytes().copy_from_slice(&c.rgba);
+                            Image::from_rgba8(px)
+                        })
+                        .clone()
+                });
+                Some(track_row(t, in_cloud, deck, cover))
             })
             .collect();
         ModelRc::new(VecModel::from(rows))
