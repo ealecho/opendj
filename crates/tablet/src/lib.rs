@@ -1510,6 +1510,14 @@ pub fn run() -> Result<(), slint::PlatformError> {
     // folder (the Xone:K2 mapping asks which pane has focus; 3 is tracks).
     registry.free("[Library]", "focused_widget").set(3.0);
 
+    // Enable Key Lock (Master Tempo) by default on all decks so tempo and Sync
+    // adjustments preserve musical key unless toggled off in the Tempo menu.
+    for d in 1..=DECKS {
+        if let Some(kl) = registry.get(&format!("[Channel{d}]"), "keylock") {
+            kl.set_bool(true);
+        }
+    }
+
     let controllers = match controllers_dir() {
         Some(dir) => Some(opendj_controllers::Controllers::start(
             registry.clone(),
