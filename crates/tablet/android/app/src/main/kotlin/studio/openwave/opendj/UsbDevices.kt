@@ -50,6 +50,48 @@ object UsbDevices {
         return best?.let { it to bestCh }
     }
 
+    /** Finds any plugged-in USB audio output device (for On-The-Go headphone cue). */
+    fun findAnyUsbOutput(am: AudioManager): Pair<AudioDeviceInfo, String>? {
+        val outputs = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        val best = outputs.firstOrNull { isUsbOutput(it) && it.type == AudioDeviceInfo.TYPE_USB_DEVICE }
+            ?: outputs.firstOrNull { isUsbOutput(it) }
+            ?: return null
+        val name = best.productName?.toString()?.trim().orEmpty().ifEmpty { "USB Audio" }
+        return best to name
+    }
+
+    fun findOnTheGoOutput(am: AudioManager): Pair<AudioDeviceInfo, String>? {
+        val outputs = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
+        val priority = buildList {
+            add(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)
+            if (Build.VERSION.SDK_INT >= 33) {
+                add(AudioDeviceInfo.TYPE_BLE_SPEAKER)
+            }
+            if (Build.VERSION.SDK_INT >= 31) {
+                add(AudioDeviceInfo.TYPE_BLE_HEADSET)
+            }
+            add(AudioDeviceInfo.TYPE_WIRED_HEADPHONES)
+            add(AudioDeviceInfo.TYPE_WIRED_HEADSET)
+            add(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER)
+        }
+        for (type in priority) {
+            val found = outputs.firstOrNull { it.isSink && !isUsbOutput(it) && it.type == type }
+            if (found != null) {
+                val raw = found.productName?.toString()?.trim().orEmpty()
+                val name = raw.ifEmpty {
+                    when (type) {
+                        AudioDeviceInfo.TYPE_BLUETOOTH_A2DP -> "Bluetooth speaker"
+                        AudioDeviceInfo.TYPE_WIRED_HEADPHONES, AudioDeviceInfo.TYPE_WIRED_HEADSET -> "Wired headphones"
+                        AudioDeviceInfo.TYPE_BUILTIN_SPEAKER -> "Phone speaker"
+                        else -> "Bluetooth audio"
+                    }
+                }
+                return found to name
+            }
+        }
+        return null
+    }
+
     fun activeDefaultOutputName(am: AudioManager): String {
         val outputs = am.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
         val priority = listOf(

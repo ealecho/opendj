@@ -156,6 +156,25 @@ pub fn set_buffer(frames: u32) {
     });
 }
 
+/// Switches Android audio routing between normal (4ch USB audio when plugged)
+/// and On-The-Go mode (Bluetooth speaker / phone speaker while USB MIDI
+/// controllers stay connected over USB-C).
+pub fn set_on_the_go(enabled: bool) {
+    with_activity(|env, activity| {
+        if env
+            .call_method(
+                activity,
+                "setOnTheGoMode",
+                "(Z)V",
+                &[JValue::Bool(u8::from(enabled))],
+            )
+            .is_err()
+        {
+            let _ = env.exception_clear();
+        }
+    });
+}
+
 pub fn request_folder_pick() {
     call_activity_void("openFolderPicker");
 }

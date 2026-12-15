@@ -71,6 +71,8 @@ class MainActivity : NativeActivity() {
     @Volatile
     private var engineReady = false
     @Volatile
+    private var onTheGoMode = false
+    @Volatile
     private var multiTouchWanted = true
     private var activityResumed = false
     private var touchPopup: PopupWindow? = null
@@ -242,6 +244,17 @@ class MainActivity : NativeActivity() {
         }
     }
 
+    /** Called from Rust over JNI when the user toggles On-The-Go Mode in Settings. */
+    @Suppress("unused")
+    fun setOnTheGoMode(enabled: Boolean) {
+        if (onTheGoMode == enabled) return
+        onTheGoMode = enabled
+        mainHandler.post {
+            UsbPlayer.stop()
+            syncUsbAudio()
+        }
+    }
+
     /** Called from Rust over JNI when the user changes buffer size in AUDIO menu. */
     @Suppress("unused")
     fun onBufferFramesChanged(frames: Int) {
@@ -310,6 +323,39 @@ class MainActivity : NativeActivity() {
     private fun syncUsbAudio() {
         if (!engineReady) return
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        if (onTheGoMode) {
+            val target = UsbDevices.findOnTheGoOutput(am)
+            val usbCue = UsbDevices.findAnyUsbOutput(am)
+            if (target != null && usbCue != null) {
+                val (btDev, btLabel) = target
+                val (usbDev, usbLabel) = usbCue
+                if (UsbPlayer.isRunning() && UsbPlayer.activeId() == btDev.id && UsbPlayer.activeCueId() == usbDev.id) {
+                    return
+                }
+                val res = UsbPlayer.startOnTheGoDual(this, btDev, btLabel, usbDev, usbLabel)
+                if (res.ok) {
+                    nativeOnUsbAudioState(true, res.channels, res.deviceName)
+                    return
+                }
+                UsbPlayer.stop()
+            } else if (target != null) {
+                val (device, label) = target
+                if (UsbPlayer.isRunning() && UsbPlayer.activeId() == device.id && UsbPlayer.activeCueId() == 0) {
+                    return
+                }
+                val res = UsbPlayer.startStereoOnDevice(this, device, label)
+                if (res.ok) {
+                    nativeOnUsbAudioState(true, 2, "${res.deviceName} · On-The-Go")
+                    return
+                }
+                UsbPlayer.stop()
+            } else if (UsbPlayer.isRunning()) {
+                UsbPlayer.stop()
+            }
+            val fallbackName = UsbDevices.activeDefaultOutputName(am)
+            nativeOnUsbAudioState(false, 2, fallbackName)
+            return
+        }
         val best = UsbDevices.findBestMultiChannel(am)
         if (best != null) {
             val (device, maxCh) = best

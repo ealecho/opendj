@@ -973,7 +973,16 @@ export component AppWindow inherits Window {
     callback rescan();
     callback pick-folder();
     in property <bool> analyzing: false;
+    in property <string> analyze-progress;
+    in property <bool> analysis-accurate: true;
+    in property <int> bpm-range: 0;
+    in property <int> fx-style: 0;
+    in property <bool> on-the-go: false;
     callback analyze-library();
+    callback set-analysis-accurate(bool);
+    callback set-bpm-range(int);
+    callback set-fx-style(int);
+    callback set-on-the-go(bool);
     in property <int> library-sort: 0;
     in property <bool> library-sort-desc: false;
     callback sort-library(int);
@@ -1040,6 +1049,11 @@ export component AppWindow inherits Window {
         folder: root.folder;
         can-pick-folder: root.can-pick-folder;
         analyzing: root.analyzing;
+        analyze-progress: root.analyze-progress;
+        analysis-accurate: root.analysis-accurate;
+        bpm-range: root.bpm-range;
+        fx-style: root.fx-style;
+        on-the-go: root.on-the-go;
         library-sort: root.library-sort;
         library-sort-desc: root.library-sort-desc;
         controllers: root.controllers;
@@ -1072,6 +1086,10 @@ export component AppWindow inherits Window {
         rescan => { root.rescan(); }
         pick-folder => { root.pick-folder(); }
         analyze-library => { root.analyze-library(); }
+        set-analysis-accurate(on) => { root.set-analysis-accurate(on); }
+        set-bpm-range(i) => { root.set-bpm-range(i); }
+        set-fx-style(s) => { root.set-fx-style(s); }
+        set-on-the-go(on) => { root.set-on-the-go(on); }
         sort-library(c) => { root.sort-library(c); }
         search-library(q) => { root.search-library(q); }
         make-hq(d) => { root.make-hq(d); }

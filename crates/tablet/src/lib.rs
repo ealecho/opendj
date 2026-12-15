@@ -160,7 +160,23 @@ fn audio_setup(channels: u16) -> AudioSetup {
         // pinning 48 kHz avoids sample-rate switches on USB hotplug.
         setup.sample_rate = Some(48_000);
     }
-    if audio.external_mixer && channels >= 4 {
+    if settings::on_the_go() && channels >= 4 {
+        // Dual-output On-The-Go mode: ch 0-1 (Master) -> Bluetooth speaker,
+        // ch 2-3 (Headphones Cue) -> K.O. / USB headphones.
+        setup.external_mixer = false;
+        setup.routes = vec![
+            Route {
+                role: Role::Master,
+                device: String::new(),
+                pair: 0,
+            },
+            Route {
+                role: Role::Headphones,
+                device: String::new(),
+                pair: 1,
+            },
+        ];
+    } else if audio.external_mixer && channels >= 4 {
         setup.external_mixer = true;
         setup.routes = vec![
             Route {
@@ -1165,6 +1181,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
         if let Some(cancel) = s.analyze_cancel.take() {
             cancel.store(true, Ordering::Release);
             w.set_analyzing(false);
+            w.set_analyze_progress(SharedString::new());
             show_notice(&w, &mut s, "Analysis stopped");
             return;
         }
@@ -1196,9 +1213,14 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
 
     let total = work.len();
     let cancel = Arc::new(AtomicBool::new(false));
-    state.borrow_mut().analyze_cancel = Some(cancel.clone());
+    let accurate = settings::analysis_accurate();
+    {
+        let mut s = state.borrow_mut();
+        s.analyze_cancel = Some(cancel.clone());
+        show_notice(&w, &mut s, format!("Analyzing {total} tracks…"));
+    }
     w.set_analyzing(true);
-    w.set_status(format!("Analyzing 0/{total}…").into());
+    w.set_analyze_progress(format!("Analyzing 0/{total}…").into());
 
     enum Msg {
         Progress {
@@ -1219,9 +1241,10 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
     let (tx, rx) = std::sync::mpsc::channel();
     let queue = Arc::new(Mutex::new(VecDeque::from(work)));
     let done_count = Arc::new(AtomicUsize::new(0));
+    let max_workers = if accurate { 2 } else { 4 };
     let workers = std::thread::available_parallelism()
-        .map(|n| n.get().clamp(2, 4))
-        .unwrap_or(3)
+        .map(|n| n.get().clamp(1, max_workers))
+        .unwrap_or(2)
         .min(total);
     std::thread::spawn(move || {
         let mut handles = Vec::with_capacity(workers);
@@ -1242,7 +1265,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                     };
                     let path = path_of(&track).map(|p| p.to_path_buf());
                     let title = track.title.clone();
-                    let result = opendj_engine::loader::analyse_file(&track, false);
+                    let result = opendj_engine::loader::analyse_file(&track, accurate);
                     let done = done_count.fetch_add(1, Ordering::AcqRel) + 1;
                     if let (Ok(analysed), Some(path)) = (result, path) {
                         let key = opendj_engine::key::Key::parse(&analysed.key)
@@ -1310,7 +1333,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                             *entry = Arc::new(updated);
                             rows_dirty = true;
                         }
-                        w.set_status(format!("Analyzing {done}/{total} · {title}").into());
+                        w.set_analyze_progress(format!("Analyzing {done}/{total} · {title}").into());
                     }
                     Ok(Msg::Finished {
                         done,
@@ -1343,6 +1366,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                 let mut s = state.borrow_mut();
                 s.analyze_cancel = None;
                 w.set_analyzing(false);
+                w.set_analyze_progress(SharedString::new());
                 if cancelled {
                     show_notice(&w, &mut s, format!("Analysis stopped ({done}/{total})"));
                 } else {
@@ -1404,14 +1428,26 @@ pub fn run() -> Result<(), slint::PlatformError> {
     // High-quality stems only when asked for (+ HQ on the Stems pads): on a
     // tablet they take minutes of GPU and memory the decks need.
     opendj_engine::separation::set_hq_auto(false);
-    // Use fast DSP beat/tempo/key analysis on mobile rather than the heavy
-    // CPU neural Beat This! model (which takes ~15s + 8 cores per track).
-    opendj_engine::beatthis::set_enabled(false);
+    // Apply persisted analysis accuracy (Neural Beat This! on by default for
+    // accuracy over speed) and BPM range.
+    let accurate = settings::analysis_accurate();
+    opendj_engine::beatthis::set_enabled(accurate);
+    let bpm_range_idx = settings::bpm_range_index();
+    let (bpm_lo, bpm_hi) = settings::BPM_RANGES[bpm_range_idx];
+    opendj_engine::analysis::set_bpm_range(bpm_lo as f64, bpm_hi as f64);
     let mut channels = session::channels();
     let registry = ControlRegistry::new();
     let initial_setup = audio_setup(channels);
     let engine = Rc::new(start_engine(registry.clone(), initial_setup.clone()));
     apply_external_mixer_control(&registry, &initial_setup);
+    // Sensible headphone cue defaults (80% volume, 50/50 Master/Cue blend)
+    // so plugging in headphones or using On-The-Go Cue works immediately.
+    if let Some(c) = registry.get("[Master]", "headGain") {
+        c.set(0.8);
+    }
+    if let Some(c) = registry.get("[Master]", "headMix") {
+        c.set(0.0);
+    }
     // Default deck FX slots: Slot 1 = Echo (1), Slot 2 = Reverb (2), Slot 3 = Filter (3),
     // routed per deck with full unit mix so each slot's D/W knob and ON button work immediately.
     for d in 1..=DECKS {
@@ -1433,8 +1469,25 @@ pub fn run() -> Result<(), slint::PlatformError> {
             }
         }
     }
+    // Default CDJ Beat FX unit (EffectUnit5): Echo loaded, routed to Master,
+    // level at 50% so switching to CDJ FX mode works out of the box.
+    if let Some(c) = registry.get("[EffectRack1_EffectUnit5]", "group_[Master]_enable") {
+        c.set(1.0);
+    }
+    if let Some(c) = registry.get("[EffectRack1_EffectUnit5]", "mix") {
+        c.set(1.0);
+    }
+    if let Some(c) = registry.get("[EffectRack1_EffectUnit5_Effect1]", "loaded_effect") {
+        c.set(1.0);
+    }
+    if let Some(c) = registry.get("[EffectRack1_EffectUnit5_Effect1]", "meta") {
+        c.set(0.5);
+    }
     #[cfg(target_os = "android")]
-    android::register_external_output(engine.external_output());
+    {
+        android::set_on_the_go(settings::on_the_go());
+        android::register_external_output(engine.external_output());
+    }
 
     // The browser's controls, before any controller mapping looks for them.
     let decks: [DeckControls; DECKS] = std::array::from_fn(|d| DeckControls::new(&registry, d));
@@ -1479,6 +1532,53 @@ pub fn run() -> Result<(), slint::PlatformError> {
     show_effects(&window);
     let mut last_version = u64::MAX;
     window.set_can_pick_folder(folder::CAN_PICK);
+    window.set_analysis_accurate(accurate);
+    window.set_bpm_range(bpm_range_idx as i32);
+    window.set_fx_style(settings::fx_style());
+    window.set_on_the_go(settings::on_the_go());
+    {
+        let window_weak = window.as_weak();
+        window.on_set_on_the_go(move |on| {
+            settings::set_on_the_go(on);
+            #[cfg(target_os = "android")]
+            android::set_on_the_go(on);
+            if let Some(w) = window_weak.upgrade() {
+                w.set_on_the_go(on);
+            }
+        });
+    }
+    {
+        let window_weak = window.as_weak();
+        window.on_set_analysis_accurate(move |on| {
+            settings::set_analysis_accurate(on);
+            opendj_engine::beatthis::set_enabled(on);
+            if let Some(w) = window_weak.upgrade() {
+                w.set_analysis_accurate(on);
+            }
+        });
+    }
+    {
+        let window_weak = window.as_weak();
+        window.on_set_bpm_range(move |idx| {
+            let i = (idx.max(0) as usize).min(settings::BPM_RANGES.len() - 1);
+            settings::set_bpm_range_index(i);
+            let (lo, hi) = settings::BPM_RANGES[i];
+            opendj_engine::analysis::set_bpm_range(lo as f64, hi as f64);
+            if let Some(w) = window_weak.upgrade() {
+                w.set_bpm_range(i as i32);
+            }
+        });
+    }
+    {
+        let window_weak = window.as_weak();
+        window.on_set_fx_style(move |style| {
+            let s = style.clamp(0, 1);
+            settings::set_fx_style(s);
+            if let Some(w) = window_weak.upgrade() {
+                w.set_fx_style(s);
+            }
+        });
+    }
     show_audio(&window, channels);
     {
         let (engine, registry, window_weak) = (engine.clone(), registry.clone(), window.as_weak());

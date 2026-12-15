@@ -55,6 +55,8 @@ Captured on Android (`SM-S9420`, landscape and portrait):
   - Requests `ENCODING_PCM_FLOAT` + `channelIndexMask` first so Samsung/Qualcomm USB audio stacks route through the reconfigured mixer instead of `direct_pcm` (which fails `start()` with native `status -32`).
   - Verifies each candidate `AudioTrack` by playing silence and confirming `playbackHeadPosition > 0`, avoids advancing the engine on stalled `write()` calls, runs at `THREAD_PRIORITY_URGENT_AUDIO`, and applies a `-0.3 dBFS` per-stereo-pair peak limiter.
   - Live USB hotplug handling with automatic fallback to low-latency AAudio (`cpal` realtime) when unplugged.
+  - **On-The-Go Mode (Dual-Output Bluetooth Master + USB Headphone Cue)**: Toggle **Settings → Audio → On-The-Go Mode** to pin the Master stereo mix (ch 1–2) to a Bluetooth A2DP speaker (or phone speakers) via `AudioTrack.setPreferredDevice()` while simultaneously routing low-latency Headphone Cue (ch 3–4) to your plugged-in EP-136 / USB controller — keeping full USB MIDI control active with zero Bluetooth delay in your headphones.
+  - **Headphone Cue Mix (`MSTR ◄──●──► CUE`)**: Constant-power Cue/Master bias slider (`[Master],headMix`) right in the **Mix** tab and **Settings → Audio**, plus Cue Volume (`headGain`) and Split Cue (`headSplit`).
 - **Android compilation & platform guards** (`crates/engine/Cargo.toml`, `crates/engine/src/midi_clock.rs`, `crates/controllers/Cargo.toml`, `crates/controllers/src/hid.rs`, `crates/separation/Cargo.toml`): Enabled `cpal` realtime support on Android and guarded desktop-only `hidapi`, virtual MIDI ports, and Burn Vulkan backends off on Android.
 
 ### 2. Teenage Engineering EP-136 K.O. Sidekick & Android MIDI
@@ -67,7 +69,7 @@ Captured on Android (`SM-S9420`, landscape and portrait):
 ### 3. Responsive Phone UI (Landscape & Portrait)
 - **Dedicated phone layout** (`crates/tablet/ui/phone.slint`, `crates/tablet/ui/main.slint`, `crates/tablet/ui/types.slint`):
   - Adapts cleanly between **Landscape** and **Portrait** orientations without cramping, with edge-to-edge surface colors behind the camera punch-hole, comfortable inner corner padding, and the openDJ logo locked dead-center with the deck divider and waveform playhead needle.
-  - Four switchable performance stages: **Wave**, **Mix** (EQ, filter, channel faders, VU meters, cue), **Pads** (Hot Cues, Beat Loop, Beat Jump, Loop Roll, Pad FX, Instant/HQ Stems), and **FX** (3 effects per deck).
+  - Four switchable performance stages: **Wave**, **Mix** (EQ, filter, channel faders, VU meters, cue, and `MSTR ◄──●──► CUE` headphone bias slider), **Pads** (Hot Cues, Beat Loop, Beat Jump, Loop Roll, Pad FX, Instant/HQ Stems), and **FX** — switchable in **Settings → Audio → Effects Style** between **Deck FX (Manual)** (3 slots/deck) and **CDJ Beat FX + Sound Color FX** (global Beat FX with `CH A` / `CH B` / `MASTER` assign + per-channel Color FX).
   - **Multi-touch performance controls** (`crates/tablet/src/multitouch.rs`): Simultaneous two-finger fader/knob/pad control, double-tap to reset knobs/faders, and drag-to-scrub on scrolling waveforms.
   - **Cue & Hot Cue waveform markers**: Renders the main cue (`C`) and active hot cues (`1`–`16`) on both the overview bars and scrolling detail waveforms with zero frame-time model churn.
   - **Tempo & Edit BPM menu**: Tap any deck's BPM readout to open a djay-style Tempo / Edit BPM modal with Deck A/B switching, horizontal tempo fader, Key Lock, Range ± (`6%`–`100%`), Invert slider, direct BPM input, `−1`/`−0.1`/`+0.1`/`+1`, `÷2`/`×2`, and `TAP` BPM—freeing up full-width waveforms in Landscape and taller waveforms in Portrait.
@@ -76,7 +78,7 @@ Captured on Android (`SM-S9420`, landscape and portrait):
   - **Full-screen Settings screen**: Categorized sidebar (Landscape) and top tabs (Portrait) for **Audio**, **Controllers**, **Waveforms**, **Library**, and **About**.
   - **Auto-clearing status toasts** (`crates/tablet/src/lib.rs`): All UI status notices (deck-protect warnings, sync prompts, analysis status) use `show_notice()` and clear automatically after 2 seconds.
 - **Full-screen Library** (`crates/tablet/ui/library.slint`, `crates/tablet/src/library.rs`, `crates/tablet/src/settings.rs`):
-  - Progressive album art loading, deck A/B load indicators, **Songs / Played / Folders / Automix** tabs, live **Search** (title, artist, BPM, key), sort dropdown (Artist, Title, BPM, Key, Time), persistent **Previously Played** history, and a parallel DSP **Analyze** button for batch BPM/key detection.
+  - Progressive album art loading, deck A/B load indicators, **Songs / Played / Folders / Automix** tabs, always-visible live **Search** bar (title, artist, BPM, key) with one-tap `×` reset, sort dropdown (Artist, Title, BPM, Key, Time), persistent **Previously Played** history, and batch **Analyze** supporting **High Accuracy (Neural `Beat This!`)** or **Fast (DSP)** mode with selectable **BPM Detection Ranges** (`60–180`, `68–135`, `78–155`, `98–195`).
 
 ### 4. Android App Packaging & Platform Integration
 - **Gradle + `cargo-ndk` build pipeline** (`crates/tablet/android/`): `studio.openwave.opendj` (`minSdk 29`, `targetSdk 35`, `arm64-v8a`), syncing bundled controller mappings from `crates/tablet/controllers.txt` into APK assets automatically.
@@ -108,5 +110,11 @@ Pass `--release` to `build-apk.sh` for a full release build (`cargo --release` +
 
 ### Using a 4-channel USB controller
 1. Connect your class-compliant 4-channel USB controller/audio interface (e.g., **Teenage Engineering EP-136 K.O. Sidekick** or **Pioneer DDJ-FLX4**) via USB-C.
-2. Open the **openDJ logo** button at the top to open **Audio & MIDI** and verify the detected 4-channel USB output and MIDI controller.
+2. Open the **openDJ logo** button at the top to open **Settings → Audio** and verify the detected 4-channel USB output and MIDI controller.
 3. Master plays on outputs **1–2** and headphone cue plays on outputs **3–4**. On **Android 14+**, openDJ requests a 4-channel USB mixer via `setPreferredMixerAttributes` automatically.
+
+### Using On-The-Go Mode (Bluetooth Speaker + USB MIDI Controller)
+1. Connect your Bluetooth speaker (e.g., Sony SRS-XB13) to your phone and plug in your **EP-136 K.O. Sidekick** via USB-C in controller mode (with headphones plugged into the K.O. if you want cueing).
+2. Open **Settings (center openDJ logo) → Audio** and turn **ON-THE-GO MODE** **ON**.
+3. **Master** plays out of your Bluetooth speaker while **Headphone Cue** plays through your K.O. headphones (with full USB MIDI control). Use the **`MSTR ◄───●───► CUE`** slider in the **Mix** tab (or Settings → Audio) to blend Master and Cued track inside your headphones with zero Bluetooth latency.
+4. Flip **ON-THE-GO MODE** **OFF** anytime to switch immediately back to 4-channel USB audio on the EP-136.

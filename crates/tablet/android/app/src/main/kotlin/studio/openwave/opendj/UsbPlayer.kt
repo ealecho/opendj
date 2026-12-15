@@ -56,10 +56,12 @@ object UsbPlayer {
     private var framesPerBlock = 256
     private var thread: Thread? = null
     private var track: AudioTrack? = null
+    private var cueTrack: AudioTrack? = null
     private var audioManager: AudioManager? = null
     private var preferredDevice: AudioDeviceInfo? = null
     private var preferredAttributes: AudioAttributes? = null
     private var activeDeviceId = 0
+    private var activeCueDeviceId = 0
     private var activeDeviceName = ""
     @Volatile
     private var unexpectedStopListener: ((Int, String) -> Unit)? = null
@@ -72,6 +74,8 @@ object UsbPlayer {
     fun isRunning(): Boolean = running
 
     fun activeId(): Int = activeDeviceId
+
+    fun activeCueId(): Int = activeCueDeviceId
 
     fun setUnexpectedStopListener(listener: ((id: Int, name: String) -> Unit)?) {
         unexpectedStopListener = listener
@@ -129,6 +133,249 @@ object UsbPlayer {
         )
     }
 
+    /**
+     * Starts a 2-channel stereo AudioTrack explicitly pinned to [device]
+     * (e.g. a Bluetooth A2DP speaker or built-in phone speaker) via
+     * `setPreferredDevice`, so Android never hijacks audio back to a plugged-in
+     * USB MIDI/audio controller like the EP-136 K.O. Sidekick.
+     */
+    @Synchronized
+    fun startStereoOnDevice(context: Context, device: AudioDeviceInfo, label: String): StartResult {
+        stop()
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audioManager = am
+        val isBt = device.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP ||
+            (Build.VERSION.SDK_INT >= 31 && device.type == AudioDeviceInfo.TYPE_BLE_HEADSET) ||
+            (Build.VERSION.SDK_INT >= 33 && device.type == AudioDeviceInfo.TYPE_BLE_SPEAKER)
+        val attrs = mediaAttributes()
+        var opened: AudioTrack? = null
+        for (enc in intArrayOf(AudioFormat.ENCODING_PCM_FLOAT, AudioFormat.ENCODING_PCM_16BIT)) {
+            val fmt = AudioFormat.Builder()
+                .setSampleRate(SAMPLE_RATE)
+                .setEncoding(enc)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                .build()
+            val minBytes = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_STEREO, enc)
+            if (minBytes <= 0) continue
+            val bytesPerFrame = 2 * if (enc == AudioFormat.ENCODING_PCM_FLOAT) 4 else 2
+            val targetFrames = max(framesPerBlock, if (isBt) 512 else 256) * 4
+            val bufBytes = max(minBytes, targetFrames * bytesPerFrame)
+            try {
+                val builder = AudioTrack.Builder()
+                    .setAudioAttributes(attrs)
+                    .setAudioFormat(fmt)
+                    .setTransferMode(AudioTrack.MODE_STREAM)
+                    .setBufferSizeInBytes(bufBytes)
+                if (!isBt && Build.VERSION.SDK_INT >= 26) {
+                    builder.setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+                }
+                val candidate = builder.build()
+                if (candidate.state != AudioTrack.STATE_INITIALIZED) {
+                    candidate.release()
+                    continue
+                }
+                candidate.setPreferredDevice(device)
+                candidate.play()
+                opened = candidate
+                break
+            } catch (e: Exception) {
+                Log.w(TAG, "on-the-go stereo enc=$enc failed: $e")
+            }
+        }
+        val t = opened ?: return StartResult(false, 0, 0, "", "Could not open stereo track on $label")
+        track = t
+        val encoding = t.audioFormat
+        activeDeviceId = device.id
+        activeDeviceName = label
+        running = true
+        thread = Thread({ loop(2, encoding) }, "opendj-onthego-audio").apply {
+            priority = Thread.MAX_PRIORITY
+            start()
+        }
+        Log.i(TAG, "on-the-go start: 2ch ${encodingName(encoding)} @${t.sampleRate}Hz -> $label (type ${device.type})")
+        return StartResult(
+            ok = true,
+            channels = 2,
+            deviceId = activeDeviceId,
+            deviceName = activeDeviceName,
+        )
+    }
+
+    /**
+     * Dual-output On-The-Go mode:
+     *  - Master stereo mix (engine ch 1-2) -> [masterDevice] (Bluetooth speaker)
+     *  - Headphone cue mix (engine ch 3-4) -> [cueDevice] (EP-136 / USB headphones)
+     *
+     * The USB cue track paces the 48 kHz render loop with blocking writes for
+     * tight headphone timing while the Bluetooth track uses non-blocking writes
+     * into a deeper buffer so Bluetooth jitter never stalls USB cue audio.
+     */
+    @Synchronized
+    fun startOnTheGoDual(
+        context: Context,
+        masterDevice: AudioDeviceInfo,
+        masterLabel: String,
+        cueDevice: AudioDeviceInfo,
+        cueLabel: String,
+    ): StartResult {
+        stop()
+        val am = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+        audioManager = am
+        val btTrack = openStereoPinned(masterDevice, isBluetooth = true)
+            ?: return StartResult(false, 0, 0, "", "Could not open Bluetooth track on $masterLabel")
+        val usbCueTrack = openStereoPinned(cueDevice, isBluetooth = false)
+        if (usbCueTrack == null) {
+            // Fall back cleanly to Bluetooth-only stereo if USB cue refused to open.
+            btTrack.release()
+            return startStereoOnDevice(context, masterDevice, masterLabel)
+        }
+        track = btTrack
+        cueTrack = usbCueTrack
+        val btEnc = btTrack.audioFormat
+        val cueEnc = usbCueTrack.audioFormat
+        activeDeviceId = masterDevice.id
+        activeCueDeviceId = cueDevice.id
+        activeDeviceName = "$masterLabel + $cueLabel Cue"
+        running = true
+        thread = Thread({ loopDual(btEnc, cueEnc) }, "opendj-onthego-dual").apply {
+            priority = Thread.MAX_PRIORITY
+            start()
+        }
+        Log.i(
+            TAG,
+            "on-the-go dual start: Master -> $masterLabel (${encodingName(btEnc)}) | Cue -> $cueLabel (${encodingName(cueEnc)})",
+        )
+        return StartResult(
+            ok = true,
+            channels = 4,
+            deviceId = activeDeviceId,
+            deviceName = activeDeviceName,
+        )
+    }
+
+    private fun openStereoPinned(device: AudioDeviceInfo, isBluetooth: Boolean): AudioTrack? {
+        val attrs = mediaAttributes()
+        for (enc in intArrayOf(AudioFormat.ENCODING_PCM_FLOAT, AudioFormat.ENCODING_PCM_16BIT)) {
+            val fmt = AudioFormat.Builder()
+                .setSampleRate(SAMPLE_RATE)
+                .setEncoding(enc)
+                .setChannelMask(AudioFormat.CHANNEL_OUT_STEREO)
+                .build()
+            val minBytes = AudioTrack.getMinBufferSize(SAMPLE_RATE, AudioFormat.CHANNEL_OUT_STEREO, enc)
+            if (minBytes <= 0) continue
+            val bytesPerFrame = 2 * if (enc == AudioFormat.ENCODING_PCM_FLOAT) 4 else 2
+            val targetFrames = max(framesPerBlock, if (isBluetooth) 512 else 256) * if (isBluetooth) 6 else 3
+            val bufBytes = max(minBytes, targetFrames * bytesPerFrame)
+            try {
+                val builder = AudioTrack.Builder()
+                    .setAudioAttributes(attrs)
+                    .setAudioFormat(fmt)
+                    .setTransferMode(AudioTrack.MODE_STREAM)
+                    .setBufferSizeInBytes(bufBytes)
+                if (!isBluetooth && Build.VERSION.SDK_INT >= 26) {
+                    builder.setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY)
+                }
+                val candidate = builder.build()
+                if (candidate.state != AudioTrack.STATE_INITIALIZED) {
+                    candidate.release()
+                    continue
+                }
+                candidate.setPreferredDevice(device)
+                candidate.play()
+                return candidate
+            } catch (e: Exception) {
+                Log.w(TAG, "openStereoPinned(${device.productName}, enc=$enc) failed: $e")
+            }
+        }
+        return null
+    }
+
+    private fun loopDual(btEnc: Int, cueEnc: Int) {
+        android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_URGENT_AUDIO)
+        val bt = track ?: return
+        val cue = cueTrack ?: return
+        val block = framesPerBlock
+        val rawBuf = ByteBuffer.allocateDirect(block * 4 * 4).order(ByteOrder.nativeOrder())
+        val rawFloats = rawBuf.asFloatBuffer()
+        val masterFloats = FloatArray(block * 2)
+        val cueFloats = FloatArray(block * 2)
+        val masterShorts = if (btEnc == AudioFormat.ENCODING_PCM_16BIT) ShortArray(block * 2) else null
+        val cueShorts = if (cueEnc == AudioFormat.ENCODING_PCM_16BIT) ShortArray(block * 2) else null
+        var gainMaster = 1.0f
+        var gainCue = 1.0f
+        var stalls = 0
+
+        while (running) {
+            rawBuf.clear()
+            MainActivity.nativeUsbRender(rawBuf, block, 4)
+            rawFloats.rewind()
+            for (f in 0 until block) {
+                val i4 = f * 4
+                val i2 = f * 2
+                val ml = rawFloats.get(i4)
+                val mr = rawFloats.get(i4 + 1)
+                val cl = rawFloats.get(i4 + 2)
+                val cr = rawFloats.get(i4 + 3)
+                val pm = max(abs(ml), abs(mr))
+                val gm = if (pm > LIMIT_CEILING) LIMIT_CEILING / pm else 1.0f
+                gainMaster = if (gm < gainMaster) gm else min(1.0f, gainMaster + LIMIT_RELEASE)
+                masterFloats[i2] = (ml * gainMaster).coerceIn(-1.0f, 1.0f)
+                masterFloats[i2 + 1] = (mr * gainMaster).coerceIn(-1.0f, 1.0f)
+
+                val pc = max(abs(cl), abs(cr))
+                val gc = if (pc > LIMIT_CEILING) LIMIT_CEILING / pc else 1.0f
+                gainCue = if (gc < gainCue) gc else min(1.0f, gainCue + LIMIT_RELEASE)
+                cueFloats[i2] = (cl * gainCue).coerceIn(-1.0f, 1.0f)
+                cueFloats[i2 + 1] = (cr * gainCue).coerceIn(-1.0f, 1.0f)
+            }
+
+            // Feed Bluetooth Master non-blocking so BT wireless jitter never stalls USB cue.
+            val btW = if (masterShorts != null) {
+                for (i in masterFloats.indices) {
+                    masterShorts[i] = (masterFloats[i] * 32767.0f).toInt().coerceIn(-32768, 32767).toShort()
+                }
+                bt.write(masterShorts, 0, masterShorts.size, AudioTrack.WRITE_NON_BLOCKING)
+            } else {
+                bt.write(masterFloats, 0, masterFloats.size, AudioTrack.WRITE_NON_BLOCKING)
+            }
+            if (btW < 0) {
+                Log.w(TAG, "on-the-go dual BT write error: $btW")
+                signalUnexpectedStop()
+                return
+            }
+
+            // Pace the 48 kHz loop using blocking writes on the wired USB Cue track.
+            val cueW = if (cueShorts != null) {
+                for (i in cueFloats.indices) {
+                    cueShorts[i] = (cueFloats[i] * 32767.0f).toInt().coerceIn(-32768, 32767).toShort()
+                }
+                cue.write(cueShorts, 0, cueShorts.size, AudioTrack.WRITE_BLOCKING)
+            } else {
+                cue.write(cueFloats, 0, cueFloats.size, AudioTrack.WRITE_BLOCKING)
+            }
+            if (cueW < 0) {
+                Log.w(TAG, "on-the-go dual USB cue write error: $cueW")
+                signalUnexpectedStop()
+                return
+            }
+            if (cueW == 0) {
+                stalls++
+                if (stalls > MAX_STALLS) {
+                    Log.w(TAG, "on-the-go dual USB cue stalled")
+                    signalUnexpectedStop()
+                    return
+                }
+                try {
+                    Thread.sleep(STALL_SLEEP_MS)
+                } catch (_: InterruptedException) {
+                    return
+                }
+            } else {
+                stalls = 0
+            }
+        }
+    }
+
     @Synchronized
     fun stop() {
         running = false
@@ -142,7 +389,16 @@ object UsbPlayer {
         }
         track?.release()
         track = null
+        try {
+            cueTrack?.pause()
+            cueTrack?.flush()
+            cueTrack?.stop()
+        } catch (_: Exception) {
+        }
+        cueTrack?.release()
+        cueTrack = null
         activeDeviceId = 0
+        activeCueDeviceId = 0
         activeDeviceName = ""
         clearPreferred()
     }

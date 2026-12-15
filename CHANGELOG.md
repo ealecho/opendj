@@ -2,7 +2,19 @@
 
 All notable changes to the Android port of openDJ are documented in this file.
 
-## [Unreleased] — 2026-12-13
+## [Unreleased] — 2026-12-15
+
+### Added
+- **On-The-Go Mode (Bluetooth Master + USB MIDI Controller + K.O. Headphone Cue)**: Toggle in **Settings → Audio** routes Master stereo audio (ch 1–2) to a connected Bluetooth A2DP speaker (or phone speakers) via `AudioTrack.setPreferredDevice()` while simultaneously routing low-latency Headphone Cue (ch 3–4) to a plugged-in EP-136 / USB audio device and keeping full USB MIDI control active.
+- **Headphone Cue / Master Bias Slider (`MSTR ◄──●──► CUE`)**: Added constant-power Cue/Master mix slider (`[Master],headMix`) to the **Mix** tab (Landscape & Portrait) and **Settings → Audio**, alongside **Cue Volume** (`headGain`, default 80%) and **Split Cue** (`headSplit`).
+- **CDJ Beat FX + Sound Color FX Mode Toggle**: New **Settings → Audio → Effects Style** switcher lets you choose between **Deck FX (Manual)** (3 slots per deck) and **CDJ Beat FX + Color FX** (global Beat FX with `CH A` / `CH B` / `MASTER` assign, beat stepper, Level knob, big ON/OFF button, plus per-channel Sound Color FX presets and Color knobs).
+- **High-Accuracy Neural Analysis & BPM Range Settings**: Enabled **Beat This!** neural beat/downbeat analysis by default in **Settings → Library** (`Fast (DSP)` vs `High Accuracy (Neural)`) with selectable **BPM Detection Ranges** (`60–180`, `68–135`, `78–155`, `98–195`).
+
+### Fixed
+- **Library Search Bleed-Through & Sticky Filter**: Added a full-screen touch blocker to `PhoneLibraryScreen` so tapping empty space below search results never moves the waveforms underneath, hoisted `library-query` to `PhoneLayout`, and kept the Search bar always visible in `Songs` with a one-tap `×` reset.
+- **Analysis Progress Toast Lingering**: Kept live per-track analysis progress inside Library & Settings instead of holding the main deck screen's floating toast open.
+
+## [2026-12-13] — Cue Markers, Library Search & Played, Tempo/BPM Menu, Settings & Sync
 
 ### Added
 - **Cue & Hot Cue Waveform Markers**: Main cue (`C`, amber) and active hot cues (`1`–`16`, color-coded) now render on both overview waveform bars and scrolling detail waveforms (phone and desktop/tablet).

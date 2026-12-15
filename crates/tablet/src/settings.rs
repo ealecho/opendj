@@ -82,6 +82,45 @@ pub fn set_played_history(paths: &[PathBuf]) {
     save(|v| v["played_history"] = json!(list));
 }
 
+/// High-accuracy neural Beat This! analysis (default true: accuracy over speed).
+pub fn analysis_accurate() -> bool {
+    load()["analysis_accurate"].as_bool().unwrap_or(true)
+}
+
+pub fn set_analysis_accurate(on: bool) {
+    save(|v| v["analysis_accurate"] = json!(on));
+}
+
+/// Selectable BPM analysis ranges: (lo, hi).
+pub const BPM_RANGES: [(u64, u64); 4] = [(60, 180), (68, 135), (78, 155), (98, 195)];
+
+pub fn bpm_range_index() -> usize {
+    (load()["bpm_range"].as_u64().unwrap_or(0) as usize).min(BPM_RANGES.len() - 1)
+}
+
+pub fn set_bpm_range_index(i: usize) {
+    save(|v| v["bpm_range"] = json!(i.min(BPM_RANGES.len() - 1)));
+}
+
+/// FX stage style: 0 = Deck FX (Manual 3-slot per deck), 1 = CDJ Beat FX + Color FX.
+pub fn fx_style() -> i32 {
+    load()["fx_style"].as_i64().unwrap_or(0).clamp(0, 1) as i32
+}
+
+pub fn set_fx_style(style: i32) {
+    save(|v| v["fx_style"] = json!(style.clamp(0, 1)));
+}
+
+/// On-The-Go Mode (Android): route Master audio to Bluetooth speaker (or phone
+/// speakers) while keeping a USB MIDI controller (e.g. EP-136) plugged in.
+pub fn on_the_go() -> bool {
+    load()["on_the_go"].as_bool().unwrap_or(false)
+}
+
+pub fn set_on_the_go(on: bool) {
+    save(|v| v["on_the_go"] = json!(on));
+}
+
 /// Where the sound goes, picked in the AUDIO menu.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Audio {
