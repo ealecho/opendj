@@ -219,24 +219,22 @@ play. Set them up in **Settings › Library › Stages**:
 
 - **Inbox**: the folder where new music arrives, such as Downloads, a
   Soulseek folder, or where purchases land.
-- **In Prep**: where tracks you are preparing are kept. Its
-  subfolders are **prep crates** (for example `Yoga STG` or
-  `Journey STG`), for sorting tracks by where they'll go.
+- **In Prep**: where tracks you are preparing are kept.
 - **Play Ready**: where prepared tracks are kept. Its subfolders
   (such as `Albums`) stay as they are.
 
-Once the In Prep and Play Ready folders are set, **Inbox**, **In Prep**
-and **Play Ready** show under **All Tracks** at the top of the tree, after
-**Wanted**, each with its track count and subfolders. Every track gets the
-stage of the folder it is in.
+Every track gets the stage of the folder it is in. What's still to do is
+under **Intake** in [Library Health](library-health.md): **Wanted**,
+**Inbox** and **In Prep**, each with its track count. To see one stage in
+any list, use the **Stage** chip on the filter bar: set it to **Play
+Ready** for a gig and it stays so, even after a restart.
 
-Right-click tracks to move them along, or drag them onto a stage. The
-track menu shows **Inbox › In Prep › Play Ready** with the track's stage
-lit; click another stage to move it there, or use the lines below it, whose
-arrows say whether a track goes back or forward:
+Right-click tracks and point at **Prepare** to move them along: **To
+Inbox**, **To Prep** or **To Play Ready**. The Intake pages have the same
+as buttons for every track listed, and you can drag tracks onto a stage
+there.
 
-1. **Send to In Prep** (or **Send to In Prep › a crate**) for inbox
-   tracks worth keeping. Tracks you don't want go to
+1. **To Prep** for inbox tracks worth keeping. Tracks you don't want go to
    [Quarantine](library-health.md#quarantine).
 2. In In Prep, prepare each track: tags, cover, rating, tempo and key. Show
    the **Prep** column (right-click a column heading) for a dot each for
@@ -247,10 +245,9 @@ arrows say whether a track goes back or forward:
    sections, or detected), **Cues** (how many hot cues), **Tags** (✓ with a
    genre and at least one of your tags) and **Cover**. Pick other columns
    from the header's menu as in any list; In Prep keeps its own set.
-3. **Send to Play Ready** when it's ready. A track from a prep crate also
-   joins the list named after the crate (`Yoga STG` goes to **Yoga**).
+3. **To Play Ready** when it's ready.
 
-**Back to In Prep** and **Back to Inbox** move a track back a stage, and
+**To Prep** and **To Inbox** also move a track back a stage, and
 **⌘Z** (Ctrl+Z on Windows and Linux), or **Edit › Undo** on a Mac, takes
 back the last change.
 
@@ -278,6 +275,16 @@ quality stems, tracks played from your servers, everything else, and how
 much is free. **Manage** clears the analysis results, the stems or the
 played tracks, each after saying what it costs, and **Show cache folder**
 opens the folder they are kept in.
+
+**Analysis cache** in **Settings › Library › Analysis** picks how much of
+each analysis is kept on disk. **Fast loading** keeps the detailed waveform.
+**Save space** keeps a smaller waveform with the same tempo, grid, key,
+loudness and beats, about 85% less disk, and rebuilds the detail in a second
+or so when a track loads; the deck shows the smaller waveform until then.
+**Compact existing** shrinks tracks analysed before; it stops while a deck
+plays and carries on where it left off when run again. Older openDJ releases
+analyse compact tracks again when they load them. Stems have their own
+storage setting.
 
 Grids, keys and cues brought in from VirtualDJ are used as they are, so
 those tracks don't wait for analysis.
@@ -328,8 +335,12 @@ labels** in the drop-down on the waveforms button.
 
 **Lock** (key **L** in Prep) keeps a grid as it is: a locked grid can't be edited,
 and analysing the track again leaves it alone. Grids imported from another
-app come in locked; **Unlock** in the Edit Grid popover frees one.
-**Reset** throws away your edits or the imported grid and uses openDJ's own. A detected grid that fits the beats poorly says **Check
+app come in locked (from Mixxx, only the ones you locked there); **Unlock**
+in the Edit Grid popover frees one, and so does starting to edit it.
+**Reset** throws away your edits or the imported grid and uses openDJ's own.
+For many tracks at once, right-click them and pick **Grid › Use openDJ's
+Grid**: openDJ analyses them again and replaces imported or edited grids
+with its own, locked so the next import sync leaves them alone. A detected grid that fits the beats poorly says **Check
 by ear** in the Edit Grid popover.
 
 To check a grid by ear, turn on the click (key **M** in Prep): the deck
@@ -376,7 +387,9 @@ pencil opened it, and Prep shows deck 1's. At each outer edge are the grid
   one a little earlier or later: the beats either side stretch to meet it.
 - **Grid**: **Set** puts a beat at the play line, **Clear** takes the grid
   away (for a track with no steady beat; Undo or **Reset** brings it back),
-  and the arrows nudge the whole grid a little earlier or later.
+  the arrows nudge the whole grid a little earlier or later, and **½**
+  between them moves it half a beat, for a grid sitting on the off-beat
+  hats instead of the kick.
 
 Point at a button to see what it does, and its key.
 
@@ -437,10 +450,10 @@ in the top bar: **Overview** for the bars, **Waveform** for the flags,
 
 ## Bringing in a VirtualDJ library
 
-Open **Settings › Library › Import**. It lists every DJ app openDJ can
-bring a library in from: the ones you set up first, then the ones found on
-this computer. Click **VirtualDJ** to open
-its options under it:
+Open **Settings › Library › Import**. It lists the imports you set up,
+one line each. Press **Add import…** and pick **VirtualDJ** (apps found on
+this computer come first). Its page opens in place, with **‹ Imports** to
+go back:
 
 - **VirtualDJ library.** openDJ looks for `database.xml` in
   `~/Library/Application Support/VirtualDJ` (or `~/.vdj` on Linux). Choose
@@ -448,10 +461,11 @@ its options under it:
 - **Bring in.** **Everything**; **Tracks and lists**, which leaves cues,
   loops and grids out for prepping again here; or **Prep only**, which puts
   cues, loops and grids on tracks you already have and adds no tracks or
-  lists. **Custom** shows when your ticks match none of them.
-- **What comes in.** A switch for each part VirtualDJ keeps: new tracks,
-  hot cues, saved loops, beat grids, colors, ratings and plays (rekordbox
-  adds memory cues and phrases). A part you switch off later leaves what
+  lists. When your ticks under What comes in match none of them, none is
+  picked and What comes in says **Custom**.
+- **What comes in** opens a page with a switch for each part VirtualDJ
+  keeps: new tracks, hot cues, saved loops, beat grids, colors, ratings and
+  plays (rekordbox adds memory cues and phrases). A part you switch off later leaves what
   already came in as it is.
 - **Lists › Choose…** Every playlist, virtual folder, filter folder (as a
   smart list) and history session is in a tree with a tick box. Ticking a
@@ -462,13 +476,14 @@ its options under it:
 - **Updates.** **Keep in sync** reads VirtualDJ's library again each time
   openDJ starts after it changed. **Import once** reads it now, and again
   only when you press **Import again**, for moving over for good.
-- **When tags differ:** VirtualDJ's titles, ratings and colors win while you
-  still use it, or openDJ's.
-- **Cues:** **Merge** keeps cues you set in openDJ and takes VirtualDJ's on
-  the rest. **VirtualDJ** replaces yours. **openDJ** only takes VirtualDJ's
-  on tracks with no cues.
-- **Beat grids:** VirtualDJ's unless you edited the grid here, or
-  **openDJ**, which only takes VirtualDJ's on tracks with no grid.
+- **When both changed** opens a page for a track changed in both apps:
+  - **When tags differ:** VirtualDJ's titles, ratings and colors win while
+    you still use it, or openDJ's.
+  - **Cues:** **Merge** keeps cues you set in openDJ and takes VirtualDJ's
+    on the rest. **VirtualDJ** replaces yours. **openDJ** only takes
+    VirtualDJ's on tracks with no cues.
+  - **Beat grids:** VirtualDJ's unless you edited the grid here, or
+    **openDJ**, which only takes VirtualDJ's on tracks with no grid.
 
 Press **Import**. Each track keeps VirtualDJ's tags, stars, color, comment,
 play count, dates, BPM, beat grid, key, hot cues with their names and
@@ -523,7 +538,8 @@ New ones join at each import; tracks you take off stay off. History is
 never added: what you played isn't always what you want to keep.
 
 The Wanted list holds only what you put there: tracks you clicked Buy on
-and tracks you added with **Add to Wanted**. While the stores are off, it's under All Tracks. The search
+and tracks you added with **Add to Wanted**. It's under **Intake** in
+Library Health, and in the stores' tree while the stores are on. The search
 box narrows it. A track leaves the list once your library has it; to
 take tracks off by hand, pick them (⌘A picks all) and right-click for
 **Remove from Wanted**.
@@ -653,6 +669,11 @@ smart crates (off at first) as the tracks they last held, and each History
 session as a day of history. Tracks streamed from Spotify, TIDAL and other
 services show in their lists as streamed tracks.
 
+When `master.sqlite` can't be read, openDJ reads the older files Serato
+still writes when it quits: `database V2` and the crates in `Music/_Serato_`
+and in the `_Serato_` folder of each connected drive. Those have no History,
+and the preview line says so.
+
 ## Bringing in an iTunes or Music library
 
 **Import from iTunes** works the same way for iTunes and the Music app on a
@@ -697,9 +718,10 @@ it added and leaves the track as it was.
 
 The library's tree has these parts:
 
-- **All Tracks**, with how many tracks you have. Select it for all of
-  them; open it for **Wanted** (tracks you went to buy or added with **Add to
-  Wanted**) and the stages.
+- **All Tracks**, with how many tracks you have. The **Stage** chip on the
+  filter bar narrows it (or any list) to Inbox, In Prep, Play Ready or
+  tracks with no stage; **Wanted** and the stages' to-do lists are under
+  Intake in [Library Health](library-health.md).
 - **Crates**: lists for sorting your music, such as Yoga, Journeys, Dance
   or a style. A crate has no order of its own (it sorts like
   All Tracks) and holds each track once. The **+** beside the heading adds
@@ -731,8 +753,8 @@ crate, playlist or folder starts at the top of the folder or section you
 make it in, with its name ready to type over. **Delete…** on a list's
 menu asks first and says what goes with it; the tracks stay in your
 library.
-- **Imported**: other apps' lists (a folder per app) and **Groupings and
-  Tags**. They are read-only, because the app's next import makes them
+- **Imported**: other apps' lists (a folder per app) and **Tags** (one
+  list per hashtag the files carry). They are read-only, because the app's next import makes them
   again, so they show a padlock and dimmer names. To keep an app's lists as
   your own (say, once you stop using that app), right-click any of them and
   pick **Make These Lists Mine**: they move to Playlists and can be changed, and that
@@ -740,8 +762,7 @@ library.
   Turning the import off and on again brings its lists back.
 
 Everything starts closed, and the tree remembers which folders you left
-open. Drag tracks onto a crate or playlist to add them, or onto a stage to
-move them there. Or right-click tracks and point at **Add to playlist**: a
+open. Drag tracks onto a crate or playlist to add them. Or right-click tracks and point at **Add to playlist**: a
 panel opens beside the menu with the lists you added to most recently at
 the top. Type to find one, or pick **New crate** to make one with the
 tracks in it. **Show in playlist** lists the crates and playlists a track
@@ -1009,10 +1030,7 @@ merges the two into one. **×** deletes a tag from every track.
 Each group's name works as a search word (`mood:uplifting`,
 `vibe:"peak time"`), and so does its place (`tag1:uplifting` for the first
 group); `tag:` searches every group. The `#` in front of a tag is optional
-when searching. On the same tab, give Grouping the name you use it for, such
-as Trip Stage (`tripstage:"4 peak"`). **Copy into a tag group** there
-makes a group of that name with each track's grouping as a tag, so a track
-can then have more than one (the Grouping tag itself stays as it is).
+when searching. Grouping is a plain text field like Comment (`grouping:`).
 
 Tags from other apps come into your groups: VirtualDJ's User 1 and User 2
 each fill a group (each word a tag, the `#` dropped), and each rekordbox My

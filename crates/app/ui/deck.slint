@@ -10,7 +10,7 @@ import { Controls, HoverTip, SyncButton, TipWatch } from "controls.slint";
 import { TourMark } from "tourmark.slint";
 import { RemixPanel } from "remix.slint";
 import { GuitarUi, InstrumentsUi } from "instruments.slint";
-import { SessionTrackFace, SessionUi } from "session.slint";
+import { SessionUi } from "session.slint";
 import { GrooveBox } from "deck_groove.slint";
 import { Header } from "deck_header.slint";
 import { GuitarRack, InstrumentRack, LivePanel } from "deck_instrument.slint";
@@ -27,7 +27,7 @@ export { Cover, Header, PhraseCounter } from "deck_header.slint";
 export { LiveStrip } from "deck_instrument.slint";
 export { GridModePicker, Jog } from "deck_jog.slint";
 export { HotcueCell, LoopSection, LoopStepper, PadCell, PadEffect, PadFxButton, Pads, StemPad, StemPadSpec, StepperPart } from "deck_pads.slint";
-export { BeatCount, BeatCounter, DeckActions, DeckInfo, EffectList, FxGroup, FxRow, FxTag, GrooveGenre, GrooveKit, GrooveName, GrooveUi, PadsUi, PhraseBars, PhraseBlock, PhraseTip, PhraseView, SmartCuesUi, CueNames } from "deck_state.slint";
+export { BeatCount, BeatCounter, DeckClock, DeckClocks, DeckActions, DeckInfo, EffectList, FxGroup, FxRow, FxTag, GrooveGenre, GrooveKit, GrooveName, GrooveUi, PadsUi, PhraseBars, PhraseBlock, PhraseTip, PhraseView, SmartCuesUi, CueNames } from "deck_state.slint";
 export { KeyLockIcon, TempoPanelMenu, TempoRangeRow } from "deck_tempo.slint";
 export { PadTab, PlayButton } from "deck_widgets.slint";
 
@@ -73,10 +73,11 @@ component BarSegment inherits Rectangle {
 }
 
 // The 2-Deck deck's bar along its foot, from the tempo column to the jog:
-// SYNC under the tempo fader, the Smart Cues icon (Hot cues only), then
-// the loop and Instrumental | Acapella on the inner side. Segments keep
+// SYNC under the tempo fader, then under the pads, in the same order on
+// both decks: the Smart Cues icon (Hot cues only) under the pads' side
+// column, the space, the loop and Instrumental | Acapella. Segments keep
 // their widths; the space between them takes the rest, and labels go when
-// it runs out. Deck B is the mirror image.
+// it runs out. Deck B's tempo column is on its right, so only SYNC moves.
 component DeckBar inherits Rectangle {
     in property <int> deck;
     in property <string> group;
@@ -87,19 +88,20 @@ component DeckBar inherits Rectangle {
     // The tempo column's width, so SYNC sits under the fader.
     in property <length> sync-w: 82px;
     property <bool> compact: root.width < 410px;
+    // The Smart Cues key is square, as wide as the pads' side column
+    // (PadSideColumn) above it.
     property <length> auto-w: 30px;
     property <length> right-w: 136px + 1px + 73px;
-    height: 30px;
-    // Raised keys lit from above; the space between the two groups sunk.
+    // The part under the pads: from x0 to x1.
+    property <length> x0: mirrored ? 0px : root.sync-w + 1px;
+    property <length> x1: mirrored ? root.width - root.sync-w - 1px : root.width;
+    height: root.auto-w + 1px;
+    // Raised keys lit from above, the space between the two groups too:
+    // one bar along the deck's foot.
     background: Theme.flat ? Theme.pad-fill-empty : @linear-gradient(180deg, Theme.pad-fill.brighter(0.12) 0%, Theme.pad-fill-empty 100%);
-    Rectangle {
-        x: root.mirrored ? root.right-w + 1px : root.sync-w + 1px + (root.hotcues ? root.auto-w + 1px : 0px);
-        width: root.width - root.right-w - 1px - root.sync-w - 1px - (root.hotcues ? root.auto-w + 1px : 0px);
-        background: Theme.key-bed;
-    }
     Rectangle { y: 1px; height: 1px; background: Theme.key-hi; }
     Rectangle { y: 0px; height: 1px; background: Theme.key-bed; }
-    // SYNC and Smart Cues from the outer edge in.
+    // SYNC under the tempo fader.
     SyncButton {
         x: mirrored ? root.width - root.sync-w : 0px;
         y: 1px;
@@ -113,8 +115,9 @@ component DeckBar inherits Rectangle {
         tour-id: group + ",sync_enabled";
     }
     Rectangle { x: mirrored ? root.width - root.sync-w - 1px : root.sync-w; y: 1px; width: 1px; background: Theme.key-bed; }
+    // Smart Cues under the pads' side column.
     if hotcues: BarSegment {
-        x: mirrored ? root.width - root.sync-w - 1px - root.auto-w : root.sync-w + 1px;
+        x: root.x0;
         y: 1px;
         width: root.auto-w;
         height: root.height - 1px;
@@ -129,7 +132,7 @@ component DeckBar inherits Rectangle {
     // Right-click the Smart Cues button: the shown bank's menu.
     property <int> bank: Controls.value(Controls.resolve(group, "hotcue_page"), Controls.tick);
     bank-menu := PopupWindow {
-        x: mirrored ? root.width - root.sync-w - 1px - 200px : root.sync-w + 1px;
+        x: root.x0;
         y: -4px * 24 - 12px;
         width: 200px;
         Rectangle {
@@ -148,20 +151,20 @@ component DeckBar inherits Rectangle {
             PanelMenuItem { text: "Clear bank " + (bank == 1 ? "B" : "A"); picked => { SmartCuesUi.bank(deck, 3); } }
         }
     }
-    if hotcues: Rectangle { x: mirrored ? root.width - root.sync-w - 2px - root.auto-w : root.sync-w + 1px + root.auto-w; y: 1px; width: 1px; background: Theme.key-bed; }
-    // The loop and the stem buttons on the inner side.
-    Rectangle { x: mirrored ? root.right-w : root.width - root.right-w - 1px; y: 1px; width: 1px; background: Theme.key-bed; }
+    if hotcues: Rectangle { x: root.x0 + root.auto-w; y: 1px; width: 1px; background: Theme.key-bed; }
+    // The loop and the stem buttons at the pads' far end.
+    Rectangle { x: root.x1 - root.right-w - 1px; y: 1px; width: 1px; background: Theme.key-bed; }
     LoopUnit {
-        x: mirrored ? 74px : root.width - root.right-w;
+        x: root.x1 - root.right-w;
         y: 1px;
         height: root.height - 1px;
         flat: true;
         group: group;
         info: info;
     }
-    Rectangle { x: mirrored ? 73px : root.width - 74px; y: 1px; width: 1px; background: Theme.key-bed; }
+    Rectangle { x: root.x1 - 74px; y: 1px; width: 1px; background: Theme.key-bed; }
     StemMixButtons {
-        x: mirrored ? 0px : root.width - 73px;
+        x: root.x1 - 73px;
         y: 1px;
         height: root.height - 1px;
         flat: true;
@@ -202,12 +205,13 @@ export component Deck inherits Rectangle {
     }
     property <int> live: info.loaded || groove || looper || remix ? 0 : InstrumentsUi.live(deck);
     property <bool> mixer: live == InstrumentsUi.mixer-live;
+    // A Session track it plays on its own, with the Session open: its
+    // instrument shows on the same face as an instrument slot's.
+    property <bool> session-face: live == InstrumentsUi.session-track-live && deck < SessionUi.deck-faces.length && SessionUi.deck-faces[deck].track >= 0;
     // The instrument slot the deck shows (0 for `[Instrument1]`), -1 none.
-    property <int> inst: InstrumentsUi.slot-of(live);
+    property <int> inst: session-face ? InstrumentsUi.session-slot(deck) : InstrumentsUi.slot-of(live);
     property <bool> plugin: inst >= 0;
     property <bool> plugin-ready: plugin && Controls.value(Controls.resolve(InstrumentsUi.group-of(inst), "input_configured"), Controls.tick) > 0;
-    // A Session track it plays on its own, with the Session open.
-    property <bool> session-face: live == InstrumentsUi.session-track-live && deck < SessionUi.deck-faces.length && SessionUi.deck-faces[deck].track >= 0;
     // The Mixer deck shows the instrument's panel instead of its strips.
     property <bool> mixer-keys: mixer && InstrumentsUi.mixer-view == 1 && InstrumentsUi.in-mixer("[Instrument1]", Controls.tick);
     // Or its Groove Box's panel, while a channel plays it.
@@ -265,10 +269,7 @@ export component Deck inherits Rectangle {
             property <bool> params: InstrumentsUi.panel-open && InstrumentsUi.panel-slot == root.inst;
             if plugin && plugin-ready && !(inst == 0 && GuitarUi.playing()) && !params: InstrumentRack { inst: root.inst; x: 6px; y: 6px; width: parent.width - 12px; height: parent.height - 12px; group: group; }
             if plugin && plugin-ready && !(inst == 0 && GuitarUi.playing()) && params: DeckParams { inst: root.inst; tint: StripColors.palette(InstrumentsUi.color-index(root.inst)); x: 6px; y: 6px; width: parent.width - 12px; height: parent.height - 12px; }
-            // A Session track on its own: its chain and the picked device's
-            // knobs, like an instrument deck.
-            if session-face: SessionTrackFace { x: 6px; y: 6px; width: parent.width - 12px; height: parent.height - 12px; deck: deck; short: parent.height < 232px; tiny: parent.height < 182px; }
-            if live > 0 && !mixer-groove-shown && !(plugin && plugin-ready) && !session-face: LivePanel { x: mixer ? 4px : 8px; y: mixer ? 4px : 8px; width: parent.width - (mixer ? 8px : 16px); height: parent.height - (mixer ? 8px : 16px); live: mixer-keys ? 3 : live; titled: plugin; group: group; tint: tint; }
+            if live > 0 && !mixer-groove-shown && !(plugin && plugin-ready): LivePanel { x: mixer ? 4px : 8px; y: mixer ? 4px : 8px; width: parent.width - (mixer ? 8px : 16px); height: parent.height - (mixer ? 8px : 16px); live: mixer-keys ? 3 : live; titled: plugin; group: group; tint: tint; }
             // The flush deck: the tempo column, the pad block and the bar
             // under both, edge to edge with 1px lines; the jog with Play
             // and CUE in its own section beside the mixer. 2-Deck always

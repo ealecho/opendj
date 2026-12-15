@@ -1,7 +1,7 @@
-//! The stages in the browser (see [`opendj_library::stages`]): Inbox, Triage
-//! and Collection at the top of the tree with their counts, each stage's
-//! subfolders under it (triage crates such as "Yoga STG"), and moving
-//! tracks between them from the track menu or by dropping them on a stage.
+//! The stages in the browser (see [`opendj_library::stages`]): Inbox, In
+//! Prep and Play Ready, listed under Library Health's Intake, and moving
+//! tracks between them from the track menu, a Health page's buttons or by
+//! dropping them on a stage.
 
 use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
@@ -9,62 +9,20 @@ use std::sync::Arc;
 
 use opendj_engine::{Source, Track};
 use opendj_library::query::Indexed;
-use opendj_library::stages::{self, Folders, Stage};
-use opendj_library::{Change, PlaylistKind};
-use slint::{ModelRc, SharedString, VecModel};
+use opendj_library::stages::{self, Stage};
+use opendj_library::Change;
 
-use super::{
-    file_path, is_browsed, Browser, Contents, Node, Undo, KIND_FOLDER, KIND_INBOX, KIND_READY,
-    KIND_TRIAGE,
-};
+use super::{file_path, is_browsed, Browser, Contents, Node, Undo, KIND_INBOX, KIND_TRIAGE};
 use crate::analysis_queue::AnalysisQueue;
 use crate::{settings, LibraryEdit};
 
-/// The tree's stage nodes: each stage, with its folder's subfolders under
-/// Triage and Collection.
-pub(super) fn stage_nodes(folders: &Folders) -> Vec<Node> {
-    let mut nodes = Vec::new();
-    for (stage, kind) in [
-        (Stage::Inbox, KIND_INBOX),
-        (Stage::Triage, KIND_TRIAGE),
-        (Stage::Collection, KIND_READY),
-    ] {
-        nodes.push(Node::new(
-            stage.title(),
-            0,
-            kind,
-            Contents::Stage(stage, None),
-        ));
-        if stage == Stage::Inbox {
-            continue;
-        }
-        let Some(dir) = folders.folder(stage) else {
-            continue;
-        };
-        for name in folders.crates(stage) {
-            let sub = dir.join(&name);
-            nodes.push(Node::new(
-                name,
-                1,
-                KIND_FOLDER,
-                Contents::Stage(stage, Some(sub)),
-            ));
-        }
-    }
-    nodes
-}
-
-/// The name of the list a triage crate's tracks join in the collection:
-/// the folder's name without a trailing " STG" ("Yoga STG" goes to "Yoga").
-fn crate_list_name(folder: &str) -> &str {
-    let trimmed = folder.trim();
-    let lower = trimmed.to_lowercase();
-    for suffix in [" stg", " staging"] {
-        if lower.ends_with(suffix) && trimmed.len() > suffix.len() {
-            return trimmed[..trimmed.len() - suffix.len()].trim_end();
-        }
-    }
-    trimmed
+/// The stages with work left, as Library Health's Intake lists them:
+/// Play Ready is where tracks end up, a filter on the track list.
+pub(super) fn stage_nodes() -> Vec<Node> {
+    [(Stage::Inbox, KIND_INBOX), (Stage::Triage, KIND_TRIAGE)]
+        .into_iter()
+        .map(|(stage, kind)| Node::new(stage.title(), 0, kind, Contents::Stage(stage)))
+        .collect()
 }
 
 /// The number `LibraryEdit.stage-of` gives a stage.
@@ -86,13 +44,12 @@ fn stage_from_number(n: i32) -> Option<Stage> {
     }
 }
 
-/// What the undo line calls a change.
-fn change_label(stage: Stage, crate_name: Option<&str>) -> String {
-    match (stage, crate_name) {
-        (Stage::Triage, Some(c)) => format!("Send to In Prep › {c}"),
-        (Stage::Triage, None) => "Send to In Prep".into(),
-        (Stage::Collection, _) => "Send to Play Ready".into(),
-        (Stage::Inbox, _) => "Back to Inbox".into(),
+/// What the menu and the undo line call a change.
+pub(super) fn change_label(stage: Stage) -> &'static str {
+    match stage {
+        Stage::Inbox => "To Inbox",
+        Stage::Triage => "To Prep",
+        Stage::Collection => "To Play Ready",
     }
 }
 
@@ -117,35 +74,22 @@ impl Browser {
             stage.get()
         });
         let w = with.clone();
-        edit.on_set_stage(move |first, last, stage, crate_index| {
+        edit.on_set_stage(move |first, last, stage| {
             w(&|b| {
                 let Some(stage) = stage_from_number(stage) else {
                     return;
                 };
-                let dir = usize::try_from(crate_index).ok().and_then(|i| {
-                    let name = b.folders.crates(Stage::Triage).into_iter().nth(i)?;
-                    Some(b.folders.triage.as_ref()?.join(name))
-                });
                 let indices = b.chosen_tracks(first.max(0) as usize, last.max(0) as usize);
-                b.change_stage(&indices, stage, dir.as_deref());
+                b.change_stage(&indices, stage);
             })
         });
         let w = with.clone();
         edit.on_undo_stage(move || w(&|b| b.undo_stage()));
     }
 
-    /// Whether `t` is at `stage` (and headed for the subfolder `dir`, when
-    /// given: where its file is, or will be once its move is made).
-    pub(super) fn at_stage(&self, t: &Track, stage: Stage, dir: Option<&Path>) -> bool {
-        t.info.stage == stage.name()
-            && !is_browsed(t)
-            && dir.is_none_or(|d| {
-                self.pending_moves
-                    .get(&t.id)
-                    .map(PathBuf::as_path)
-                    .or_else(|| file_path(t))
-                    .is_some_and(|p| p.starts_with(d))
-            })
+    /// Whether `t` is at `stage`.
+    pub(super) fn at_stage(&self, t: &Track, stage: Stage) -> bool {
+        t.info.stage == stage.name() && !is_browsed(t)
     }
 
     /// Reads which files are waiting to move, and where to.
@@ -160,42 +104,33 @@ impl Browser {
             .collect();
     }
 
-    /// The stage a row of the tree stands for, and its subfolder.
-    pub(super) fn stage_at(&self, row: usize) -> Option<(Stage, Option<PathBuf>)> {
+    /// The stage a row of the tree stands for.
+    pub(super) fn stage_at(&self, row: usize) -> Option<Stage> {
         match &self.nodes.get(*self.visible_nodes.get(row)?)?.contents {
-            Contents::Stage(stage, dir) => Some((*stage, dir.clone())),
+            Contents::Stage(stage) => Some(*stage),
             _ => None,
         }
     }
 
-    /// Moves library tracks (indices into `library`) to `stage`, into the
-    /// subfolder `dir` of its folder when given (a triage crate). The
+    /// Moves library tracks (indices into `library`) to `stage`. The
     /// stage is saved at once; files move now if the DJ has file moves on,
     /// else their moves wait (see [`opendj_library::Library::apply_moves`]).
     /// Going from the inbox to triage, a file is renamed "Artist - Title
-    /// (Remix)"; going from a triage crate to the collection, the track
-    /// joins the list named after the crate.
-    pub(super) fn change_stage(&mut self, indices: &[usize], stage: Stage, dir: Option<&Path>) {
+    /// (Remix)". A file already somewhere in the stage's folder stays.
+    pub(super) fn change_stage(&mut self, indices: &[usize], stage: Stage) {
         if !self.folders.is_set() || !self.saved() {
             return;
         }
         self.adopt(indices);
-        let crate_name = dir
-            .and_then(Path::file_name)
-            .map(|n| n.to_string_lossy().into_owned());
         let rename = stage == Stage::Triage && settings::rename_to_triage();
         let mut planned: HashSet<PathBuf> = HashSet::new();
         let mut picked: Vec<(usize, Option<PathBuf>)> = Vec::new();
-        let mut crate_lists: HashMap<String, Vec<usize>> = HashMap::new();
         for &i in indices {
             let Some(t) = self.library.get(i).filter(|t| !is_browsed(t)) else {
                 continue;
             };
             let Some(path) = file_path(t) else { continue };
-            let here = self.folders.stage_of(path) == Some(stage)
-                && crate_name
-                    .as_deref()
-                    .is_none_or(|c| self.folders.crate_of(stage, path).as_deref() == Some(c));
+            let here = self.folders.stage_of(path) == Some(stage);
             let to = if here {
                 None
             } else {
@@ -203,22 +138,12 @@ impl Browser {
                 let name = (rename && from_inbox)
                     .then(|| stages::clean_name(t, path))
                     .flatten();
-                stages::destination(
-                    &self.folders,
-                    stage,
-                    crate_name.as_deref(),
-                    path,
-                    name.as_deref(),
-                    |p| p.exists() || planned.contains(p) || self.path_index.contains_key(p),
-                )
+                stages::destination(&self.folders, stage, path, name.as_deref(), |p| {
+                    p.exists() || planned.contains(p) || self.path_index.contains_key(p)
+                })
             };
             if let Some(to) = &to {
                 planned.insert(to.clone());
-            }
-            if stage == Stage::Collection {
-                if let Some(c) = self.folders.crate_of(Stage::Triage, path) {
-                    crate_lists.entry(c).or_default().push(t.id);
-                }
             }
             picked.push((i, to));
         }
@@ -258,29 +183,6 @@ impl Browser {
         } else {
             HashSet::new()
         };
-        let mut lists_changed = false;
-        for (name, ids) in crate_lists {
-            let name = crate_list_name(&name);
-            let existing = db.playlists().ok().and_then(|lists| {
-                lists
-                    .into_iter()
-                    .find(|p| {
-                        matches!(p.kind, PlaylistKind::List | PlaylistKind::Crate)
-                            && p.name.eq_ignore_ascii_case(name)
-                    })
-                    .map(|p| p.id)
-            });
-            let list = match existing {
-                Some(id) => Ok(id),
-                None => {
-                    lists_changed = true;
-                    db.create_crate(name, None)
-                }
-            };
-            if let Err(e) = list.and_then(|id| db.add_to_playlist(id, &ids)) {
-                eprintln!("can't add to the {name} list: {e}");
-            }
-        }
         let moving = settings::move_files();
         for (i, to) in &picked {
             let mut t = (*self.library[*i]).clone();
@@ -297,7 +199,7 @@ impl Browser {
             self.library[*i] = Arc::new(t);
         }
         self.read_pending_moves();
-        let label = change_label(stage, crate_name.as_deref());
+        let label = change_label(stage);
         let n = picked.len();
         self.undo = Some(Undo {
             batch: Some(batch),
@@ -314,11 +216,7 @@ impl Browser {
                 .collect();
             self.analysis.add(&tracks);
         }
-        if lists_changed {
-            self.reload_tree(None);
-        } else {
-            self.refresh_tree();
-        }
+        self.refresh_tree();
         self.refresh_rows();
         self.refresh_prep();
     }
@@ -404,18 +302,7 @@ impl Browser {
 
     /// Shows the track menu's stage lines as things are now.
     pub(super) fn refresh_stage_ui(&self, edit: &LibraryEdit) {
-        let on = self.folders.is_set() && self.saved();
-        edit.set_stages(on);
-        let crates: Vec<SharedString> = if on {
-            self.folders
-                .crates(Stage::Triage)
-                .into_iter()
-                .map(SharedString::from)
-                .collect()
-        } else {
-            Vec::new()
-        };
-        edit.set_triage_crates(ModelRc::new(VecModel::from(crates)));
+        edit.set_stages(self.folders.is_set() && self.saved());
         let undo = self.undo.as_ref().map_or("", |u| u.text.as_str());
         edit.set_undo_text(undo.into());
         crate::app_menu::set_undo_text(undo);
@@ -426,7 +313,7 @@ impl Browser {
         let triage: Vec<Arc<Track>> = self
             .library
             .iter()
-            .filter(|t| self.at_stage(t, Stage::Triage, None) && AnalysisQueue::needs(t))
+            .filter(|t| self.at_stage(t, Stage::Triage) && AnalysisQueue::needs(t))
             .cloned()
             .collect();
         self.analysis.add(&triage);
@@ -477,11 +364,16 @@ mod tests {
     use super::*;
 
     #[test]
-    fn crate_lists_drop_the_staging_suffix() {
-        assert_eq!(crate_list_name("Yoga STG"), "Yoga");
-        assert_eq!(crate_list_name("Journey stg"), "Journey");
-        assert_eq!(crate_list_name("Vault Staging"), "Vault");
-        assert_eq!(crate_list_name("Albums"), "Albums");
-        assert_eq!(crate_list_name("STG"), "STG");
+    fn changes_are_named_by_where_tracks_go() {
+        assert_eq!(change_label(Stage::Inbox), "To Inbox");
+        assert_eq!(change_label(Stage::Triage), "To Prep");
+        assert_eq!(change_label(Stage::Collection), "To Play Ready");
+    }
+
+    #[test]
+    fn intake_lists_the_stages_with_work_left() {
+        let stages: Vec<_> = stage_nodes().into_iter().map(|n| n.contents).collect();
+        assert_eq!(stages.len(), 2);
+        assert!(matches!(stages[1], Contents::Stage(Stage::Triage)));
     }
 }

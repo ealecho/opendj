@@ -4,7 +4,7 @@
   "name": "Denon MC3000 v0.995",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon MC3000.midi.xml",
+  "mapping": "Denon MC3000.opendj-mapping",
   "controls": {
     "deck1.efx1_knob": {"kind": "knob", "label": "EFX.1", "midi": "B0 55", "mode": "Flanger period"},
     "deck1.efx1_knob.samp_sampler_1_gain": {"kind": "knob", "midi": "B0 30", "of": "deck1.efx1_knob", "mode": "SAMP: sampler 1 gain"},

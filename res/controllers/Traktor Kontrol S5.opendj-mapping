@@ -1,0 +1,32 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Traktor Kontrol S5",
+  "author": "openDJ",
+  "description": "openDJ's partial HID mapping for the Traktor Kontrol S5: two deck sections played as in Traktor (effect units, hot cue, slicer and sample pads, touch strips, transport) and the four-channel mixer. Written from an incomplete published HID report layout: the browse and loop encoders and channel D's LOW and FILTER knobs don't do anything yet. Its displays stay dark.",
+  "controller": {
+    "name": "Traktor Kontrol S5",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "17cc:1420",
+        "interface": 3
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Traktor-Kontrol-Deck-Section.js"
+    },
+    {
+      "file": "Traktor-Kontrol-S5-S8.js"
+    },
+    {
+      "file": "Traktor-Kontrol-S5.js",
+      "prefix": "TraktorS5"
+    }
+  ]
+}

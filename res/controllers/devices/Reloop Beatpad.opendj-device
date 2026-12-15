@@ -4,7 +4,7 @@
   "name": "Reloop Beatpad",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Beatpad.midi.xml",
+  "mapping": "Reloop Beatpad.opendj-mapping",
   "controls": {
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 0B"},
     "deck1.knob_2": {"kind": "knob", "label": "FILTER HIGH", "midi": "B0 0C"},

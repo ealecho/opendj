@@ -1,0 +1,162 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer CDJ-350 CH2",
+  "author": "Kazuaki and DJ Tiger",
+  "description": "This is an incomplete mapping for a single Pioneer CDJ 350, for the Channel2 (Deck2)",
+  "controller": {
+    "name": "Pioneer CDJ-350 CH2",
+    "ports": [
+      "USB Audio Device (2)"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-CDJ-350-scripts.js",
+      "prefix": "PioneerCDJ350"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 10",
+      "js": "PioneerCDJ350.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 16",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "90 00",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel2],end"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel2],start"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "90 2E",
+      "js": "PioneerCDJ350.toggle_playlist",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 00",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 32",
+      "js": "PioneerCDJ350.exit_playlist",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 02",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 33",
+      "js": "PioneerCDJ350.select_push",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 03",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 10",
+      "js": "PioneerCDJ350.tempo_btn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "80 06",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "80 07",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "80 08",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "B0 4F",
+      "js": "PioneerCDJ350.select_turn",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "B0 30",
+      "js": "PioneerCDJ350.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 11",
+      "bind": "[Channel2],keylock"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=1917",
+  "mixxx_manual": "pioneer_cdj_350"
+}

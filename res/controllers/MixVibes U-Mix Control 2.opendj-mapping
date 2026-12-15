@@ -1,0 +1,342 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "MixVibes U-Mix Control 2",
+  "author": "peper",
+  "description": "A beta v0.2 preset for the MixVibes U-Mix Control 2.",
+  "controller": {
+    "name": "MixVibes U-Mix Control 2",
+    "ports": [
+      "MixVibes U-MIX CONTROL 2 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "rows": [
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 02",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 03",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "80 04",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 05",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "94 7F",
+      "bind": "[Channel2],hotcue_6_clear"
+    },
+    {
+      "midi": "80 08",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "93 7F",
+      "bind": "[Channel1],hotcue_6_clear"
+    },
+    {
+      "midi": "80 0E",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 10",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "94 0A",
+      "bind": "[Channel2],hotcue_1_clear"
+    },
+    {
+      "midi": "94 0B",
+      "bind": "[Channel2],hotcue_2_clear"
+    },
+    {
+      "midi": "94 0C",
+      "bind": "[Channel2],hotcue_3_clear"
+    },
+    {
+      "midi": "93 0A",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "93 0B",
+      "bind": "[Channel1],hotcue_2_clear"
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "93 0C",
+      "bind": "[Channel1],hotcue_3_clear"
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "94 18",
+      "bind": "[Channel2],hotcue_4_clear"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "94 19",
+      "bind": "[Channel2],hotcue_5_clear"
+    },
+    {
+      "midi": "91 08",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "91 0A",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "91 0B",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "midi": "93 18",
+      "bind": "[Channel1],hotcue_4_clear"
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],scratch_enable"
+    },
+    {
+      "midi": "93 19",
+      "bind": "[Channel1],hotcue_5_clear"
+    },
+    {
+      "midi": "91 0E",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "91 12",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "91 14",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "91 18",
+      "bind": "[Channel2],hotcue_4_activate"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "91 19",
+      "bind": "[Channel2],hotcue_5_activate"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "91 1A",
+      "bind": "[Channel2],hotcue_6_activate"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],hotcue_4_activate"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],hotcue_5_activate"
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],hotcue_6_activate"
+    },
+    {
+      "midi": "E0",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "E1",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B2 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B2 03",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B2 04",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "B1 0F",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B1 11",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B1 12",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B1 13",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],reloop_exit",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B1 16",
+      "bind": "[Channel2],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterLow"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4469",
+  "mixxx_manual": "mixvibes_u_mix_control_2"
+}

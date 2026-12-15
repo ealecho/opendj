@@ -1,0 +1,686 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Soundless joyMIDI",
+  "author": "Ozzy Chiu",
+  "description": "Soundless Portable MIDI Controller",
+  "controller": {
+    "name": "Soundless joyMIDI",
+    "ports": [
+      "Soundless"
+    ],
+    "category": "assignable"
+  },
+  "scripts": [
+    {
+      "file": "Soundless_joyMIDI_scripts.js",
+      "prefix": "joyMIDI"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 01",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B0 02",
+      "js": "joyMIDI.fsr",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 10",
+      "js": "joyMIDI.joystick",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "joyMIDI.joystick",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 12",
+      "js": "joyMIDI.joystick",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 13",
+      "js": "joyMIDI.joystick",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 14",
+      "js": "joyMIDI.gsensor",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 15",
+      "js": "joyMIDI.gsensor",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "joyMIDI.gsensor",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 17",
+      "js": "joyMIDI.gsensor",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "joyMIDI.wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "joyMIDI.wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 24",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 24",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 25",
+      "js": "joyMIDI.syncButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 25",
+      "js": "joyMIDI.syncButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 26",
+      "js": "joyMIDI.cueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 26",
+      "js": "joyMIDI.cueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 27",
+      "js": "joyMIDI.playButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 27",
+      "js": "joyMIDI.playButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "joyMIDI.scratchButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2C",
+      "js": "joyMIDI.scratchButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "joyMIDI.keyButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2D",
+      "js": "joyMIDI.keyButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "joyMIDI.beatgridButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2E",
+      "js": "joyMIDI.beatgridButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "joyMIDI.volumeButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2F",
+      "js": "joyMIDI.volumeButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 34",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 35",
+      "js": "joyMIDI.filterLowButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 35",
+      "js": "joyMIDI.filterLowButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 36",
+      "js": "joyMIDI.filterMiddleButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 36",
+      "js": "joyMIDI.filterMiddleButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 37",
+      "js": "joyMIDI.filterHighButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 37",
+      "js": "joyMIDI.filterHighButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3C",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3D",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3D",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3E",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3E",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3F",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3F",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 44",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 45",
+      "js": "joyMIDI.reloopToggleButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 45",
+      "js": "joyMIDI.reloopToggleButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 46",
+      "js": "joyMIDI.loopInButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 46",
+      "js": "joyMIDI.loopInButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 47",
+      "js": "joyMIDI.loopOutButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 47",
+      "js": "joyMIDI.loopOutButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "joyMIDI.loop0p125Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4C",
+      "js": "joyMIDI.loop0p125Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4D",
+      "js": "joyMIDI.loop0p25Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4D",
+      "js": "joyMIDI.loop0p25Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "joyMIDI.loop0p5Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4E",
+      "js": "joyMIDI.loop0p5Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4F",
+      "js": "joyMIDI.loop1Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4F",
+      "js": "joyMIDI.loop1Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 54",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 54",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 55",
+      "js": "joyMIDI.loadButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 55",
+      "js": "joyMIDI.loadButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 5C",
+      "js": "joyMIDI.sampler1Button",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "80 5C",
+      "js": "joyMIDI.sampler1Button",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "90 5D",
+      "js": "joyMIDI.sampler2Button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "80 5D",
+      "js": "joyMIDI.sampler2Button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "90 5E",
+      "js": "joyMIDI.fx1Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 5E",
+      "js": "joyMIDI.fx1Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 5F",
+      "js": "joyMIDI.fx2Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 5F",
+      "js": "joyMIDI.fx2Button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 28",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 28",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 29",
+      "js": "joyMIDI.syncButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 29",
+      "js": "joyMIDI.syncButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "joyMIDI.cueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2A",
+      "js": "joyMIDI.cueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "joyMIDI.playButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2B",
+      "js": "joyMIDI.playButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 30",
+      "js": "joyMIDI.scratchButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 30",
+      "js": "joyMIDI.scratchButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 31",
+      "js": "joyMIDI.keyButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 31",
+      "js": "joyMIDI.keyButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 32",
+      "js": "joyMIDI.beatgridButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 32",
+      "js": "joyMIDI.beatgridButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 33",
+      "js": "joyMIDI.volumeButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 33",
+      "js": "joyMIDI.volumeButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 38",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 38",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 39",
+      "js": "joyMIDI.filterLowButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 39",
+      "js": "joyMIDI.filterLowButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "joyMIDI.filterMiddleButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3A",
+      "js": "joyMIDI.filterMiddleButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "joyMIDI.filterHighButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3B",
+      "js": "joyMIDI.filterHighButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 40",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 40",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 41",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 41",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 42",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 42",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 43",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 43",
+      "js": "joyMIDI.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 48",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 48",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 49",
+      "js": "joyMIDI.reloopToggleButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 49",
+      "js": "joyMIDI.reloopToggleButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "joyMIDI.loopInButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 4A",
+      "js": "joyMIDI.loopInButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "joyMIDI.loopOutButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 4B",
+      "js": "joyMIDI.loopOutButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 50",
+      "js": "joyMIDI.loop0p125Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 50",
+      "js": "joyMIDI.loop0p125Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 51",
+      "js": "joyMIDI.loop0p25Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 51",
+      "js": "joyMIDI.loop0p25Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 52",
+      "js": "joyMIDI.loop0p5Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 52",
+      "js": "joyMIDI.loop0p5Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 53",
+      "js": "joyMIDI.loop1Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 53",
+      "js": "joyMIDI.loop1Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 58",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 58",
+      "js": "joyMIDI.shiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 59",
+      "js": "joyMIDI.loadButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 59",
+      "js": "joyMIDI.loadButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 60",
+      "js": "joyMIDI.sampler3Button",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "80 60",
+      "js": "joyMIDI.sampler3Button",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "90 61",
+      "js": "joyMIDI.sampler4Button",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "80 61",
+      "js": "joyMIDI.sampler4Button",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "90 62",
+      "js": "joyMIDI.fx1Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 62",
+      "js": "joyMIDI.fx1Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 63",
+      "js": "joyMIDI.fx2Button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 63",
+      "js": "joyMIDI.fx2Button",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=13166",
+  "mixxx_manual": "soundless_studio_joymidi"
+}

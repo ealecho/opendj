@@ -3,6 +3,7 @@
 // The app (room_eq.rs) fills RoomEqUi and finds which dot a press, a
 // scroll or a double-click is on.
 import { Theme } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 import { Switch } from "controls.slint";
 import { MenuField } from "mixer.slint";
 import { InfoButton } from "info_button.slint";
@@ -154,20 +155,20 @@ export component RoomEqEditor inherits VerticalLayout {
         if RoomEqUi.naming: HorizontalLayout {
             spacing: 6px;
             Rectangle {
+                clip: true;
                 width: 200px;
                 height: 26px;
                 border-radius: Theme.radius;
                 background: Theme.well;
                 border-width: 1px;
                 border-color: Theme.accent;
-                name := TextInput {
-                    x: 8px;
-                    width: parent.width - 16px;
+                name := FieldInput {
+                    inset: 8px;
+                    room: parent.width - 16px;
                     text: RoomEqUi.name-hint;
                     color: Theme.text;
                     font-size: 12px;
                     vertical-alignment: center;
-                    single-line: true;
                     init => {
                         self.select-all();
                         self.focus();

@@ -23,7 +23,8 @@ it offers new versions itself when it starts.
 
 ## Linux
 
-x86_64, glibc 2.36 or newer (Debian 12+, Ubuntu 24.04+, Mint 22+, Fedora 37+). openDJ
+x86_64, or ARM64 (experimental), with glibc 2.36 or newer (Debian 12+, Ubuntu
+24.04+, Mint 22+, Fedora 37+). openDJ
 needs PipeWire's client library, ALSA and a Vulkan driver, which most desktops
 already have. Where PipeWire runs, Settings › Audio lists each of its outputs
 and inputs by name, shared with your other apps; raw sound cards follow under
@@ -38,6 +39,12 @@ and inputs by name, shared with your other apps; raw sound cards follow under
   `chmod +x`, and run it.
 - **Tarball:** download `opendj-…-linux-x86_64.tar.gz`, unpack it anywhere and
   run `bin/opendj`.
+
+On an ARM64 computer (Asahi Linux on an Apple Silicon Mac, a Raspberry Pi 5,
+an ARM laptop), take the same files with `arm64` or `aarch64` in place of
+`amd64` or `x86_64`. They are experimental: built the same way but not yet
+tested on hardware, so please
+[tell us](https://github.com/openwave-studio/opendj/issues) how they run.
 
 ## Windows
 

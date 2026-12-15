@@ -1,0 +1,133 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Console Mac Edition",
+  "author": "Daniel Svensson",
+  "description": "MIDI Mapping for Hercules DJ Console (Mac Edition)",
+  "controller": {
+    "name": "Hercules DJ Console Mac Edition",
+    "ports": [
+      "Hercules DJ Console Mac Edition"
+    ],
+    "category": "decks"
+  },
+  "rows": [
+    {
+      "midi": "B1 28",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B1 2B",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B1 27",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B1 26",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B1 25",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B1 29",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B1 2D",
+      "bind": "[Channel1],jog"
+    },
+    {
+      "midi": "B1 08",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B1 09",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B1 0B",
+      "bind": "[Channel1],PrevTrack"
+    },
+    {
+      "midi": "B1 0C",
+      "bind": "[Channel1],NextTrack"
+    },
+    {
+      "midi": "B1 0A",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "B1 13",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "midi": "B1 2C",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B1 24",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B1 23",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B1 22",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B1 2A",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B1 2E",
+      "bind": "[Channel2],jog"
+    },
+    {
+      "midi": "B1 02",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "B1 03",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B1 19",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B1 05",
+      "bind": "[Channel2],PrevTrack"
+    },
+    {
+      "midi": "B1 06",
+      "bind": "[Channel2],NextTrack"
+    },
+    {
+      "midi": "B1 04",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "B1 17",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "B1 18",
+      "bind": "[Channel2],rate_temp_down"
+    }
+  ],
+  "mixxx_manual": "hercules_dj_console_mac_edition"
+}

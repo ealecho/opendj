@@ -1,0 +1,855 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJControl Starlight",
+  "author": "DJ Phatso for Hercules Technical Support, contributions by Kerrick Staley",
+  "description": "MIDI Preset for Hercules DJControl Starlight",
+  "controller": {
+    "name": "Hercules DJControl Starlight",
+    "ports": [
+      "DJControl Starlight"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Hercules-DJControl-Starlight-scripts.js",
+      "prefix": "DJCStarlight"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 03",
+      "js": "DJCStarlight.shiftButton",
+      "group": "[Master]",
+      "description": "Shift button"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel1],play",
+      "description": "Play button"
+    },
+    {
+      "midi": "91 06",
+      "bind": "[Channel1],cue_default",
+      "description": "Cue button"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel1],sync_enabled",
+      "description": "Sync button"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel1],pfl",
+      "description": "PFL button"
+    },
+    {
+      "midi": "91 03",
+      "js": "DJCStarlight.vinylButton",
+      "group": "[Master]",
+      "description": "Vinyl"
+    },
+    {
+      "midi": "91 08",
+      "js": "DJCStarlight.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Jog Wheel Touch Deck A"
+    },
+    {
+      "midi": "92 07",
+      "bind": "[Channel2],play",
+      "description": "Play button"
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel2],cue_default",
+      "description": "Cue button"
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel2],sync_enabled",
+      "description": "Sync button"
+    },
+    {
+      "midi": "92 0C",
+      "bind": "[Channel2],pfl",
+      "description": "PFL button"
+    },
+    {
+      "midi": "92 08",
+      "js": "DJCStarlight.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Jog Wheel Touch Deck B"
+    },
+    {
+      "midi": "94 07",
+      "bind": "[Channel1],play_stutter",
+      "description": "SHIFT + Play: Play Stutter"
+    },
+    {
+      "midi": "94 06",
+      "bind": "[Channel1],start",
+      "description": "SHIFT + Cue: REWIND to beginning"
+    },
+    {
+      "midi": "94 05",
+      "bind": "[Channel1],sync_leader",
+      "description": "SHIFT + Sync: Sync Master"
+    },
+    {
+      "midi": "94 0C",
+      "js": "DJCStarlight.cueMaster",
+      "group": "[Master]",
+      "description": "CUE Master"
+    },
+    {
+      "midi": "94 08",
+      "js": "DJCStarlight.wheelTouchShift",
+      "group": "[Channel1]",
+      "description": "Jog Wheel Shift Touch Deck A"
+    },
+    {
+      "midi": "95 07",
+      "bind": "[Channel2],play_stutter",
+      "description": "SHIFT + Play: Play Stutter"
+    },
+    {
+      "midi": "95 06",
+      "bind": "[Channel2],start",
+      "description": "SHIFT + Cue: REWIND to beginning"
+    },
+    {
+      "midi": "95 05",
+      "bind": "[Channel2],sync_leader",
+      "description": "SHIFT + Sync: Sync Master"
+    },
+    {
+      "midi": "95 0C",
+      "js": "DJCStarlight.cueMix",
+      "group": "[Master]",
+      "description": "Headphone CUE + MIX"
+    },
+    {
+      "midi": "95 08",
+      "js": "DJCStarlight.wheelTouchShift",
+      "group": "[Channel2]",
+      "description": "Jog Wheel Shift Touch Deck B"
+    },
+    {
+      "midi": "96 00",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "96 08",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "96 09",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "96 0A",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "96 0B",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "96 10",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "description": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "midi": "96 11",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "description": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "midi": "96 12",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "midi": "96 13",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "midi": "B4 01",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "description": "SHIFT + Filter"
+    },
+    {
+      "midi": "B4 02",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "description": "SHIFT + Bass"
+    },
+    {
+      "midi": "96 20",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "description": "(Pad 1)"
+    },
+    {
+      "midi": "96 21",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "description": "(Pad 2)"
+    },
+    {
+      "midi": "96 22",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "description": "(Pad 3)"
+    },
+    {
+      "midi": "96 23",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "description": "(Pad 4)"
+    },
+    {
+      "midi": "96 28",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],effect_selector",
+      "description": "SHIFT + (Pad 1)"
+    },
+    {
+      "midi": "96 29",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],effect_selector",
+      "description": "SHIFT + (Pad 2)"
+    },
+    {
+      "midi": "96 2A",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],effect_selector",
+      "description": "SHIFT + (Pad 3)"
+    },
+    {
+      "midi": "96 30",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "96 31",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "96 32",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "96 33",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "97 00",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "97 01",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "97 02",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "97 03",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "97 0A",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "97 0B",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "97 10",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "description": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "midi": "97 11",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "description": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "midi": "B5 01",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "description": "SHIFT + Filter"
+    },
+    {
+      "midi": "B5 02",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "description": "SHIFT + Bass"
+    },
+    {
+      "midi": "97 20",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "description": "(Pad 1)"
+    },
+    {
+      "midi": "97 21",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "description": "(Pad 2)"
+    },
+    {
+      "midi": "97 22",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "description": "(Pad 3)"
+    },
+    {
+      "midi": "97 23",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "description": "(Pad 4)"
+    },
+    {
+      "midi": "97 28",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],effect_selector",
+      "description": "SHIFT +(Pad 1)"
+    },
+    {
+      "midi": "97 29",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],effect_selector",
+      "description": "SHIFT +(Pad 2)"
+    },
+    {
+      "midi": "97 2A",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],effect_selector",
+      "description": "SHIFT +(Pad 3)"
+    },
+    {
+      "midi": "97 30",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 1"
+    },
+    {
+      "midi": "97 31",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 2"
+    },
+    {
+      "midi": "97 32",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 3"
+    },
+    {
+      "midi": "97 33",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 4"
+    },
+    {
+      "midi": "B0 00",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader"
+    },
+    {
+      "midi": "B1 00",
+      "bind": "[Channel1],volume",
+      "description": "Volume Deck A"
+    },
+    {
+      "midi": "B1 02",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "EQ LOW Deck A"
+    },
+    {
+      "midi": "B1 01",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "Filter Deck A"
+    },
+    {
+      "midi": "B1 08+B1 28",
+      "bind": "[Channel1],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B1 0A",
+      "js": "DJCStarlight.scratchWheel",
+      "group": "[Channel1]",
+      "description": "Jog-Wheel Scratch (Held down)"
+    },
+    {
+      "midi": "B4 0A",
+      "js": "DJCStarlight.scratchWheelShift",
+      "group": "[Channel1]",
+      "description": "Jog-Wheel Seek (Held down + Shift)"
+    },
+    {
+      "midi": "B1 09",
+      "js": "DJCStarlight.bendWheel",
+      "group": "[Channel1]",
+      "description": "Jog-Wheel Pitch Bend"
+    },
+    {
+      "midi": "B2 00",
+      "bind": "[Channel2],volume",
+      "description": "Volume Deck A"
+    },
+    {
+      "midi": "B2 02",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "EQ LOW Deck B"
+    },
+    {
+      "midi": "B2 01",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "Filter Deck A"
+    },
+    {
+      "midi": "B2 08+B2 28",
+      "bind": "[Channel2],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B2 0A",
+      "js": "DJCStarlight.scratchWheel",
+      "group": "[Channel2]",
+      "description": "Jog-Wheel Scratch (Held down)"
+    },
+    {
+      "midi": "B5 0A",
+      "js": "DJCStarlight.scratchWheelShift",
+      "group": "[Channel1]",
+      "description": "Jog-Wheel Seek (Held down + Shift)"
+    },
+    {
+      "midi": "B2 09",
+      "js": "DJCStarlight.bendWheel",
+      "group": "[Channel2]",
+      "description": "Jog-Wheel Pitch Bend"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "91 07",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PLAY LED Deck A"
+    },
+    {
+      "midi": "91 06",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "CUE LED Deck A"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "SYNC LED Deck A"
+    },
+    {
+      "midi": "93 05",
+      "bind": "[Channel1],sync_leader",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "SYNC LED Deck A(SHIFT mode)"
+    },
+    {
+      "midi": "92 07",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PLAY LED Deck B"
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PLAY LED Deck B"
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "SYNC LED Deck B"
+    },
+    {
+      "midi": "94 05",
+      "bind": "[Channel2],sync_leader",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "SYNC LED Deck B(SHIFT mode)"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PFL LED DECK A"
+    },
+    {
+      "midi": "92 0C",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PFL LED DECK B"
+    },
+    {
+      "midi": "96 00",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 1 (Pad 1)"
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 2 (Pad 2)"
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 3 (Pad 3)"
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 4 (Pad 4)"
+    },
+    {
+      "midi": "97 00",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 1 (Pad 1)"
+    },
+    {
+      "midi": "97 01",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 2 (Pad 2)"
+    },
+    {
+      "midi": "97 02",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 3 (Pad 3)"
+    },
+    {
+      "midi": "97 03",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 4 (Pad 4)"
+    },
+    {
+      "midi": "96 08",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 1 (Pad 1)"
+    },
+    {
+      "midi": "96 09",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 2 (Pad 2)"
+    },
+    {
+      "midi": "96 0A",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 3 (Pad 3)"
+    },
+    {
+      "midi": "96 0B",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 4 (Pad 4)"
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 1 (Pad 1)"
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 2 (Pad 2)"
+    },
+    {
+      "midi": "97 0A",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 3 (Pad 3)"
+    },
+    {
+      "midi": "97 0B",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5,
+      "on_value": 126,
+      "note": "Hotcue 4 (Pad 4)"
+    },
+    {
+      "midi": "96 10",
+      "bind": "[Channel1],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "midi": "96 11",
+      "bind": "[Channel1],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "midi": "96 12",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "midi": "96 13",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "midi": "97 10",
+      "bind": "[Channel2],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 1 Beat (Pad 1)"
+    },
+    {
+      "midi": "97 11",
+      "bind": "[Channel2],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 2 Beat (Pad 2)"
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 4 Beat (Pad 3)"
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "Loop 8 Beat (Pad 4)"
+    },
+    {
+      "midi": "96 20",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 1)"
+    },
+    {
+      "midi": "96 21",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 2)"
+    },
+    {
+      "midi": "96 22",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 3)"
+    },
+    {
+      "midi": "96 23",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 4)"
+    },
+    {
+      "midi": "97 20",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 1)"
+    },
+    {
+      "midi": "97 21",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 2)"
+    },
+    {
+      "midi": "97 22",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 3)"
+    },
+    {
+      "midi": "97 23",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 4)"
+    },
+    {
+      "midi": "96 30",
+      "bind": "[Sampler1],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 1 DECK A)"
+    },
+    {
+      "midi": "96 31",
+      "bind": "[Sampler2],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 2 DECK A)"
+    },
+    {
+      "midi": "96 32",
+      "bind": "[Sampler3],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 3 DECK A)"
+    },
+    {
+      "midi": "96 33",
+      "bind": "[Sampler4],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 4 DECK A)"
+    },
+    {
+      "midi": "97 30",
+      "bind": "[Sampler5],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 1 DECK B)"
+    },
+    {
+      "midi": "97 31",
+      "bind": "[Sampler6],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 2 DECK B)"
+    },
+    {
+      "midi": "97 32",
+      "bind": "[Sampler7],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 3 DECK B)"
+    },
+    {
+      "midi": "97 33",
+      "bind": "[Sampler8],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "note": "(Pad 4 DECK B)"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/hercules-djcontrol-starlight/17833",
+  "mixxx_manual": "hercules_djcontrol_starlight"
+}

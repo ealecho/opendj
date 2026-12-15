@@ -1,0 +1,10 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.mono"
+name = "Mono"
+version = "1.0.0"
+author = "openDJ"
+description = "Plain greys with a white accent, flat corners and a high-contrast scheme."
+license = "CC0-1.0"
+skin_api = 1
+base = "dark"
+schemes = ["schemes/mono.toml", "schemes/mono-light.toml", "schemes/mono-contrast.toml"]

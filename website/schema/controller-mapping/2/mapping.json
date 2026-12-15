@@ -23,7 +23,23 @@
         "name": { "type": "string" },
         "ports": { "type": "array", "items": { "type": "string" } },
         "layout": { "type": "string" },
-        "category": { "$ref": "device.json#/$defs/category" }
+        "category": { "$ref": "device.json#/$defs/category" },
+        "hid": {
+          "type": "array",
+          "description": "The USB HID devices an all-script HID mapping runs on (Mixxx <info><devices><product>).",
+          "items": {
+            "type": "object",
+            "required": ["usb"],
+            "properties": {
+              "usb": { "type": "string", "pattern": "^[0-9a-f]{4}:[0-9a-f]{4}$", "description": "vendor:product in lower-case hex." },
+              "usage_page": { "type": "string", "pattern": "^[0-9a-f]{1,4}$" },
+              "usage": { "type": "string", "pattern": "^[0-9a-f]{1,4}$" },
+              "interface": { "type": "integer", "minimum": 0, "maximum": 255 },
+              "keys": { "enum": ["midi"], "description": "A keyboard whose keys come in over its own MIDI port." }
+            },
+            "additionalProperties": true
+          }
+        }
       },
       "additionalProperties": true
     },
@@ -51,6 +67,9 @@
       },
       "additionalProperties": true
     },
+    "clock": { "type": "boolean", "description": "2.1: send MIDI clock to the controller (true), or not even when its device file asks (false)." },
+    "on_connect": { "type": "array", "items": { "$ref": "device.json#/$defs/message" }, "description": "Whole MIDI messages (hex, SysEx included) sent in order when an app opens the controller for a mapping." },
+    "on_disconnect": { "type": "array", "items": { "$ref": "device.json#/$defs/message" }, "description": "Whole MIDI messages sent when the app lets the controller go." },
     "scripts": {
       "type": "array",
       "items": {
@@ -172,7 +191,7 @@
         { "anyOf": [{ "required": ["control"] }, { "required": ["midi"] }] },
         {
           "if": { "not": { "anyOf": [{ "required": ["off"] }, { "required": ["remove"] }] } },
-          "then": { "anyOf": [{ "required": ["bind"] }, { "required": ["js"] }, { "required": ["script"] }] }
+          "then": { "anyOf": [{ "required": ["bind"] }, { "required": ["js"] }, { "required": ["script"] }, { "required": ["text"] }] }
         }
       ],
       "properties": {
@@ -196,6 +215,15 @@
         "smooth": { "type": "number", "minimum": 0, "maximum": 0.9, "description": "How much a fader or knob's moves are smoothed." },
         "speed": { "type": "number", "minimum": 0, "description": "An encoder's steps times this; 0 for as sent." },
         "steps": { "type": "boolean" },
+        "fine": { "type": "string", "description": "A condition: while it holds, an encoder moves a tenth as far." },
+        "repeat": { "type": "string", "pattern": "^[0-9.]+ ?(ms|s|beats?|bars?)$", "description": "2.1: a press row acts again this often while held (\"80 ms\", \"1 beat\")." },
+        "repeat_delay": { "type": "string", "pattern": "^[0-9.]+ ?(ms|s|beats?|bars?)$", "description": "2.1: how long a held press waits before repeating; 400 ms if left out." },
+        "accel": { "type": "number", "minimum": 0, "maximum": 1, "description": "2.1: for encoders, how much faster turns multiply the clicks; 0 for none." },
+        "velocity": { "type": "boolean", "description": "2.1: a pad's press hands its velocity (0 to 1) to the bound control, or {velocity} to the script, instead of 1." },
+        "curve": {
+          "oneOf": [{ "enum": ["linear", "log", "exp"] }, { "type": "number", "exclusiveMinimum": 0, "maximum": 10 }],
+          "description": "2.1: for faders and knobs, the response: log (0.5), exp (2) or a power, applied before range."
+        },
         "by_position": { "type": "boolean" },
         "off": { "type": "boolean" },
         "remove": { "type": "boolean" },
@@ -213,7 +241,7 @@
         { "anyOf": [{ "required": ["control"] }, { "required": ["midi"] }] },
         {
           "if": { "not": { "anyOf": [{ "required": ["off"] }, { "required": ["remove"] }] } },
-          "then": { "anyOf": [{ "required": ["bind"] }, { "required": ["js"] }, { "required": ["script"] }] }
+          "then": { "anyOf": [{ "required": ["bind"] }, { "required": ["js"] }, { "required": ["script"] }, { "required": ["text"] }, { "required": ["draw"] }] }
         }
       ],
       "properties": {
@@ -234,7 +262,16 @@
         "off": { "type": "boolean" },
         "remove": { "type": "boolean" },
         "original": { "type": "string" },
-        "note": { "type": "string" }
+        "note": { "type": "string" },
+        "text": { "type": "string", "description": "On a screen control: \"touched\" (the name and value of the parameter last moved) or fixed words." },
+        "pickup": { "type": "boolean", "description": "With text touched: the value reads \"Raise to 64%\" or \"Lower to\" while a knob or fader hasn't caught its parameter." },
+        "hold_ms": { "type": "integer", "minimum": 0, "description": "How long touched text stays (1500)." },
+        "resting": { "type": "string", "description": "Words shown once touched text has gone." },
+        "show": { "const": "value", "description": "The light shows the bound control's value: brightness (value squared on RGB lights) or, on single lights, on above half way." },
+        "color": { "type": "string", "description": "With show: value: #RRGGBB, page (the macro page's colour, RGB lights) or a colour of the light's palette." },
+        "draw": { "enum": ["deck", "jog", "waveform", "fx", "macros", "browser"], "description": "2.1. On a display control: what the app draws there." },
+        "deck": { "type": "integer", "minimum": 1, "maximum": 4, "description": "2.1. With draw: which deck, effect unit or instrument (1)." },
+        "fps": { "type": "number", "minimum": 1, "maximum": 60, "description": "2.1. With draw: most pictures a second (30)." }
       },
       "additionalProperties": true
     }

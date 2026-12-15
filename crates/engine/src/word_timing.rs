@@ -58,17 +58,164 @@ pub fn time_words(path: &Path, lines: &[Line], report: Report) -> Result<Vec<Lin
 }
 
 /// The words Whisper hears in the track at `path`.
+///
+/// Whisper hears only the stretches where someone sings, cut together:
+/// across a long silence or an instrumental part it tends to put the next
+/// word's start where the last one ended, or hear words that aren't there.
+/// The times it gives are mapped back to the track, and each word's start
+/// is then moved on to where the voice comes in.
 pub fn hear(path: &Path, report: Report) -> Result<Vec<Heard>, String> {
     if crate::separation::model(MODEL).is_none() {
         report(Stage::Downloading);
     }
     let model = crate::separation::model_or_fetch(MODEL, &MODELS)?;
     let samples = vocals(path, &report)?;
+    let level = envelope(&samples);
+    let cut = Cut::new(&sung_parts(&level));
+    let listened = cut.apply(&samples);
     report(Stage::Listening(0));
     let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        listen(&model, &samples, move |p| report(Stage::Listening(p)))
+        listen(&model, &listened, move |p| report(Stage::Listening(p)))
     }));
-    result.unwrap_or_else(|_| Err("Whisper crashed".into()))
+    let mut heard = result.unwrap_or_else(|_| Err("Whisper crashed".into()))?;
+    for h in &mut heard {
+        h.start = cut.to_song(h.start);
+        h.end = cut.to_song(h.end).max(h.start);
+    }
+    snap_to_voice(&mut heard, &level);
+    Ok(heard)
+}
+
+/// Levels of the vocals a second, for [`envelope`].
+const LEVELS: f64 = 100.0;
+
+/// How loud the vocals are, [`LEVELS`] times a second (RMS of each 10 ms).
+pub fn envelope(samples: &[f32]) -> Vec<f32> {
+    let step = (RATE as f64 / LEVELS) as usize;
+    samples
+        .chunks(step)
+        .map(|c| (c.iter().map(|s| s * s).sum::<f32>() / c.len().max(1) as f32).sqrt())
+        .collect()
+}
+
+/// A level that counts as singing: a share of the loud end of the vocals,
+/// so a quiet mix and a loud one are treated alike.
+fn singing_level(level: &[f32]) -> f32 {
+    let mut sorted: Vec<f32> = level.iter().copied().filter(|l| *l > 0.0).collect();
+    if sorted.is_empty() {
+        return f32::MAX;
+    }
+    sorted.sort_by(f32::total_cmp);
+    let loud = sorted[(sorted.len() - 1) * 95 / 100];
+    loud * 0.12
+}
+
+/// The stretches someone sings, in seconds: where the vocals are above
+/// [`singing_level`], each widened by 0.3 s either side and joined to the
+/// one before when less than a second apart. The whole track when nothing
+/// stands out.
+pub fn sung_parts(level: &[f32]) -> Vec<(f64, f64)> {
+    const PAD: f64 = 0.3;
+    const JOIN: f64 = 1.0;
+    let length = level.len() as f64 / LEVELS;
+    let at = singing_level(level);
+    let mut parts: Vec<(f64, f64)> = Vec::new();
+    let mut from = None;
+    for (i, l) in level.iter().chain(std::iter::once(&0.0)).enumerate() {
+        match (from, *l >= at) {
+            (None, true) => from = Some(i),
+            (Some(f), false) => {
+                from = None;
+                let a = (f as f64 / LEVELS - PAD).max(0.0);
+                let b = (i as f64 / LEVELS + PAD).min(length);
+                match parts.last_mut() {
+                    Some(last) if a - last.1 < JOIN => last.1 = b,
+                    _ => parts.push((a, b)),
+                }
+            }
+            _ => {}
+        }
+    }
+    // A blip or two isn't singing: drop parts too short to hold a word.
+    parts.retain(|p| p.1 - p.0 >= 0.8);
+    if parts.is_empty() {
+        vec![(0.0, length)]
+    } else {
+        parts
+    }
+}
+
+/// The sung parts of a track cut together, and the way back from a time
+/// in the cut to the track.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Cut {
+    /// Each part: where it starts in the track and in the cut, and how long
+    /// it is, in seconds.
+    parts: Vec<(f64, f64, f64)>,
+}
+
+impl Cut {
+    pub fn new(parts: &[(f64, f64)]) -> Self {
+        let mut at = 0.0;
+        let parts = parts
+            .iter()
+            .map(|&(a, b)| {
+                let part = (a, at, b - a);
+                at += b - a;
+                part
+            })
+            .collect();
+        Self { parts }
+    }
+
+    /// The samples of the parts, one after the other.
+    pub fn apply(&self, samples: &[f32]) -> Vec<f32> {
+        let index = |t: f64| ((t * RATE as f64) as usize).min(samples.len());
+        self.parts
+            .iter()
+            .flat_map(|&(song, _, len)| &samples[index(song)..index(song + len)])
+            .copied()
+            .collect()
+    }
+
+    /// The time in the track of `t` seconds into the cut.
+    pub fn to_song(&self, t: f64) -> f64 {
+        let i = self.parts.partition_point(|p| p.1 <= t).saturating_sub(1);
+        match self.parts.get(i) {
+            Some(&(song, cut, len)) => song + (t - cut).min(len),
+            None => t,
+        }
+    }
+}
+
+/// Moves each word's start on to where the voice comes in: the first
+/// moment from a little before Whisper's start, and before the word ends,
+/// where the vocals reach a third of the word's loudest. Whisper's starts
+/// run early more often than late, so a start only moves later.
+pub fn snap_to_voice(heard: &mut [Heard], level: &[f32]) {
+    let frame = |t: f64| ((t * LEVELS).max(0.0) as usize).min(level.len());
+    let next: Vec<f64> = heard
+        .iter()
+        .skip(1)
+        .map(|h| h.start)
+        .chain(std::iter::once(f64::MAX))
+        .collect();
+    for (h, next) in heard.iter_mut().zip(next) {
+        let until = h.end.min(next).max(h.start);
+        let (a, b) = (frame(h.start), frame(until));
+        if b <= a + 1 {
+            continue;
+        }
+        let peak = level[a..b].iter().copied().fold(0.0f32, f32::max);
+        if peak <= 0.0 {
+            continue;
+        }
+        let from = frame(h.start - 0.05);
+        if let Some(i) = level[from..b].iter().position(|l| *l >= peak / 3.0) {
+            let voice = (from + i) as f64 / LEVELS;
+            h.start = h.start.max(voice).min((until - 0.05).max(h.start));
+        }
+    }
 }
 
 /// The track's vocals at 16 kHz, mono.
@@ -107,10 +254,24 @@ fn listen(
     samples: &[f32],
     mut progress: impl FnMut(i32) + 'static,
 ) -> Result<Vec<Heard>, String> {
-    use whisper_rs::{FullParams, SamplingStrategy, WhisperContext, WhisperContextParameters};
+    use whisper_rs::{
+        DtwMode, DtwModelPreset, DtwParameters, FullParams, SamplingStrategy, WhisperContext,
+        WhisperContextParameters,
+    };
     let model = model.to_str().ok_or("the model's path isn't text")?;
-    let ctx = WhisperContext::new_with_params(model, WhisperContextParameters::default())
+    // Times from the attention to each word (dynamic time warping) rather
+    // than from timestamp tokens, which put a word's start where the word
+    // before ended.
+    let mut context = WhisperContextParameters::default();
+    context.dtw_parameters(DtwParameters {
+        mode: DtwMode::ModelPreset {
+            model_preset: DtwModelPreset::LargeV3Turbo,
+        },
+        ..DtwParameters::default()
+    });
+    let ctx = WhisperContext::new_with_params(model, context)
         .map_err(|e| format!("couldn't load Whisper: {e}"))?;
+    let eot = ctx.token_eot();
     let mut state = ctx.create_state().map_err(|e| e.to_string())?;
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
     params.set_language(Some("auto"));
@@ -137,10 +298,21 @@ fn listen(
         if text.is_empty() {
             continue;
         }
+        // whisper.cpp times are in hundredths of a second. The word starts
+        // at its first text token's time by DTW, when there is one.
+        let start = segment.start_timestamp() as f64 / 100.0;
+        let end = segment.end_timestamp() as f64 / 100.0;
+        let dtw = (0..segment.n_tokens())
+            .filter_map(|i| segment.get_token(i))
+            .map(|t| t.token_data())
+            .find(|d| d.id < eot && d.t_dtw >= 0)
+            .map(|d| d.t_dtw as f64 / 100.0);
+        let start = dtw
+            .filter(|t| *t >= start - 1.0 && *t <= end)
+            .unwrap_or(start);
         heard.push(Heard {
-            // whisper.cpp times are in hundredths of a second.
-            start: segment.start_timestamp() as f64 / 100.0,
-            end: segment.end_timestamp() as f64 / 100.0,
+            start,
+            end: end.max(start),
             text: text.to_owned(),
         });
     }
@@ -424,6 +596,85 @@ pub fn lines_from(heard: &[Heard]) -> Vec<Line> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Levels: silence, then singing from 2 s to 4 s and 4.5 s to 6 s,
+    /// then silence to 10 s.
+    fn sung() -> Vec<f32> {
+        (0..1000)
+            .map(|i| {
+                let t = i as f64 / LEVELS;
+                if (2.0..4.0).contains(&t) || (4.5..6.0).contains(&t) {
+                    0.5
+                } else {
+                    0.001
+                }
+            })
+            .collect()
+    }
+
+    #[test]
+    fn finds_the_sung_parts_and_joins_close_ones() {
+        let parts = sung_parts(&sung());
+        assert_eq!(parts.len(), 1, "{parts:?}");
+        assert!(
+            (parts[0].0 - 1.7).abs() < 0.02 && (parts[0].1 - 6.3).abs() < 0.02,
+            "{parts:?}"
+        );
+        // Nothing stands out: the whole track.
+        assert_eq!(sung_parts(&[0.0; 300]), vec![(0.0, 3.0)]);
+    }
+
+    #[test]
+    fn cut_times_map_back_to_the_track() {
+        let cut = Cut::new(&[(2.0, 4.0), (10.0, 13.0)]);
+        assert_eq!(cut.to_song(0.0), 2.0);
+        assert_eq!(cut.to_song(1.5), 3.5);
+        assert_eq!(cut.to_song(2.0), 10.0);
+        assert_eq!(cut.to_song(4.5), 12.5);
+        let samples: Vec<f32> = (0..RATE * 14).map(|i| i as f32).collect();
+        let cut_samples = cut.apply(&samples);
+        assert_eq!(cut_samples.len(), (RATE * 5) as usize);
+        assert_eq!(cut_samples[0], (RATE * 2) as f32);
+        assert_eq!(cut_samples[(RATE * 2) as usize], (RATE * 10) as f32);
+    }
+
+    #[test]
+    fn early_starts_move_on_to_the_voice() {
+        let level = sung();
+        let mut heard = vec![
+            // Whisper put the start in the silence before the voice.
+            Heard {
+                start: 1.2,
+                end: 2.6,
+                text: "early".into(),
+            },
+            // Already on the voice: stays.
+            Heard {
+                start: 4.6,
+                end: 5.0,
+                text: "on".into(),
+            },
+        ];
+        snap_to_voice(&mut heard, &level);
+        assert!((heard[0].start - 2.0).abs() < 0.02, "{:?}", heard[0]);
+        assert!((heard[1].start - 4.6).abs() < 1e-9, "{:?}", heard[1]);
+        // A start is never moved earlier.
+        let mut late = vec![Heard {
+            start: 3.0,
+            end: 3.5,
+            text: "late".into(),
+        }];
+        snap_to_voice(&mut late, &level);
+        assert_eq!(late[0].start, 3.0);
+    }
+
+    #[test]
+    fn envelope_is_a_level_every_10_ms() {
+        let samples = vec![0.5f32; RATE as usize];
+        let level = envelope(&samples);
+        assert_eq!(level.len(), 100);
+        assert!((level[0] - 0.5).abs() < 1e-6);
+    }
 
     fn line(text: &str) -> Line {
         Line {

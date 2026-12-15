@@ -36,7 +36,29 @@ pub fn install(clock: MidiClock, registry: &ControlRegistry) {
     if let Some(c) = registry.get(GROUP, "keep_running") {
         c.set_bool(settings::flag(KEEP_RUNNING_KEY, false));
     }
+    follow_controllers(clock.clone());
     let _ = CLOCK.set(clock);
+}
+
+/// Controllers whose mappings ask for clock (mapping spec 2.1 `clock`) get
+/// it on their outputs too, as they come and go.
+fn follow_controllers(clock: MidiClock) {
+    let spawned = std::thread::Builder::new()
+        .name("clock-controllers".into())
+        .spawn(move || {
+            let mut seen = u64::MAX;
+            loop {
+                let (generation, ports) = opendj_controllers::clock_ports();
+                if generation != seen {
+                    seen = generation;
+                    clock.set_controller_outputs(ports);
+                }
+                std::thread::sleep(std::time::Duration::from_millis(500));
+            }
+        });
+    if let Err(e) = spawned {
+        eprintln!("could not follow controllers for MIDI clock: {e}");
+    }
 }
 
 fn saved() -> Vec<OutputConfig> {

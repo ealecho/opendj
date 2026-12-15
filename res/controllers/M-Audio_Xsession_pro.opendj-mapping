@@ -1,0 +1,165 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "M-Audio X-Session Pro",
+  "author": "Karli",
+  "description": "MIDI Mapping for M-Audio X-Session Pro",
+  "controller": {
+    "name": "M-Audio X-Session Pro",
+    "ports": [
+      "M-Audio Xsession pro"
+    ],
+    "category": "assignable"
+  },
+  "rows": [
+    {
+      "midi": "B0 11",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 20",
+      "bind": "[Master],balance"
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 2E",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 3A",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 45",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 38",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 39",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 2D",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 3B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 22",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 1F",
+      "bind": "[Channel2],pregain"
+    }
+  ],
+  "mixxx_manual": "m_audio_x_session_pro"
+}

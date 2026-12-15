@@ -7,7 +7,7 @@
   "category": "assignable",
   "match": {"midi_ports": ["XONE:K2"]},
   "channel": 15,
-  "mapping": "Allen and Heath Xone K2.midi.xml",
+  "mapping": "Allen and Heath Xone K2.opendj-mapping",
   "controls": {
     "enc1": {"kind": "encoder", "label": "ENCODER 1", "midi": "BE 00", "encoding": "twos"},
     "enc1.press": {"kind": "button", "midi": "9E 34", "of": "enc1", "mode": "Press", "light": {"midi": "9E 34", "type": "palette", "palette": "grid", "color_notes": true}},

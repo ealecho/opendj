@@ -2417,3 +2417,108 @@ fn mono_keeps_its_tint_on_a_bright_mix() {
     assert!(b > 150, "lit: {r} {g} {b}");
     assert!(b - g > 40, "still lilac, not white: {r} {g} {b}");
 }
+
+/// Follow EQ: a killed band leaves the scrolling waveform, which shrinks
+/// to what is left, over a faint grey outline of the shape as analysed;
+/// flat EQ draws it as without; the overview never follows.
+#[test]
+fn follows_the_eq() {
+    let Some((device, queue)) = gpu() else {
+        eprintln!("no GPU adapter; skipping");
+        return;
+    };
+    let renderer = WaveformRenderer::new(&device, &queue);
+    // Mostly bass, a little mids and highs.
+    let base = (0..10_000)
+        .map(|_| [220, 90, 70, 225, 210, 80, 60, 215])
+        .collect();
+    let track = Arc::new(GpuTrack::new(
+        &device,
+        &queue,
+        &renderer,
+        1,
+        &levels(base),
+        1000.0,
+    ));
+    let (w, h) = (256u32, 100u32);
+    let frame = Frame {
+        play_seconds: 5.0,
+        visible_seconds: 4.0,
+        duration: 10.0,
+        first_bar_beat: 0.0,
+        grid: [None; opendj_waveform::GRID_SECTIONS],
+        cue: None,
+        loop_range: None,
+        loop_marking: None,
+        hotcues: [None; 16],
+        memory: Vec::new(),
+        slip: None,
+        gain: 1.0,
+        tempos: Vec::new(),
+        keys: Vec::new(),
+        phrases: vec![],
+    };
+    let draw = |mode: Mode, style: Style, eq: Option<[f32; 3]>| {
+        let mut view = WaveformView::new(&device, mode, w, h);
+        view.set_style(style);
+        view.set_eq(eq);
+        view.set_track(&device, &renderer, Some(&track));
+        view.render(&device, &queue, &renderer, Some(&frame), 1.0);
+        read_back(&device, &queue, &view)
+    };
+    let at = |px: &[u8], y: u32| -> [u8; 3] {
+        let i = ((y * w + 60) * 4) as usize;
+        [px[i], px[i + 1], px[i + 2]]
+    };
+    // Rows down the column at x = 60 in colour (one channel well apart
+    // from another) and rows lit at all (the grey outline included).
+    let colored = |px: &[u8]| {
+        (0..h)
+            .filter(|&y| {
+                let c = at(px, y);
+                c.iter().max().unwrap() - c.iter().min().unwrap() > 40
+            })
+            .count()
+    };
+    let lit = |px: &[u8]| {
+        (0..h)
+            .filter(|&y| at(px, y).iter().any(|&v| v > 45))
+            .count()
+    };
+    for style in [Style::Rgb, Style::Bands, Style::Tone] {
+        let off = draw(Mode::Scrolling, style, None);
+        let flat = draw(Mode::Scrolling, style, Some([1.0, 1.0, 1.0]));
+        assert_eq!(
+            colored(&off),
+            colored(&flat),
+            "{style:?}: flat EQ as analysed"
+        );
+        let killed = draw(Mode::Scrolling, style, Some([0.0, 1.0, 1.0]));
+        assert!(
+            colored(&killed) * 2 < colored(&off),
+            "{style:?}: low killed shrinks the shape: {} of {}",
+            colored(&killed),
+            colored(&off)
+        );
+        assert!(
+            lit(&killed) + 4 >= lit(&off),
+            "{style:?}: the grey outline keeps the full shape: {} of {}",
+            lit(&killed),
+            lit(&off)
+        );
+        let half = draw(Mode::Scrolling, style, Some([0.5, 1.0, 1.0]));
+        assert!(
+            colored(&killed) < colored(&half) && colored(&half) < colored(&off),
+            "{style:?}: a turned-down knob shrinks it part way: {} {} {}",
+            colored(&killed),
+            colored(&half),
+            colored(&off)
+        );
+    }
+    let overview = draw(Mode::Overview, Style::Rgb, None);
+    let overview_killed = draw(Mode::Overview, Style::Rgb, Some([0.0, 1.0, 1.0]));
+    assert_eq!(
+        overview, overview_killed,
+        "the overview keeps the whole track"
+    );
+}

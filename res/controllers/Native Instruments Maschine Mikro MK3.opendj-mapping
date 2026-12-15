@@ -1,0 +1,25 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Maschine Mikro MK3",
+  "author": "openDJ",
+  "description": "Plays and edits openDJ's Groove Box: steps, live play with recording, grooves and kits on the 16 pads, with the screen, encoder and touch strip.",
+  "controller": {
+    "name": "Native Instruments Maschine Mikro MK3",
+    "ports": [
+      "MikroMK3"
+    ],
+    "category": "pads",
+    "hid": [
+      {
+        "usb": "17cc:1700"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Native-Instruments-Maschine-Mikro-MK3.js",
+      "prefix": "MikroMK3"
+    }
+  ]
+}

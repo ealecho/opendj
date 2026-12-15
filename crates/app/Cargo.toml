@@ -25,7 +25,7 @@ opendj-studio-engine = { path = "../studio-engine", default-features = false }
 # Ableton Push 2 on the Session deck, as in openDJ Studio.
 opendj-push = { path = "../push" }
 rtrb = "0.4"
-opendj-library = { version = "0.9.8-dev", path = "../library" }
+opendj-library = { version = "0.9.9-dev", path = "../library" }
 opendj-export = { path = "../export" }
 opendj-plugins = { path = "../plugins" }
 opendj-remote = { path = "../remote" }

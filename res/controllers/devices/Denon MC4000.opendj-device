@@ -4,7 +4,7 @@
   "name": "Denon MC4000",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon MC4000.midi.xml",
+  "mapping": "Denon MC4000.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "knob", "label": "FX 1", "midi": "B8 00"},
     "deck1.fx1_on": {"kind": "button", "label": "ON", "midi": "98 00", "light": {"midi": "98 00"}},

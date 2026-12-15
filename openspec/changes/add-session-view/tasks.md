@@ -21,6 +21,7 @@
 - [x] 2.8 The Session header across the Jam view, from the rail over the search: the Session's name opens a menu with New Session, Open Live set… and the 8 sets opened lately; Sessions stay out of the Jam tree
 - [x] 2.9 Jam always has a Session: the one open last time, or a new one (2 MIDI tracks, 2 audio tracks, returns A and B, Main); File › New Session
 - [x] 2.10 Returns A (reverb) and B (delay) with a send knob for each on every track, and their strips beside Main; a Live set's own returns come in later
+- [x] 2.11 The Session bar in the header in place of the Session | Instrument tabs: set menu, BPM (follows the master deck), key, launch quantize, play, stop, record, bar.beat.sixteenth position with beat lights, and Session | Arrange (Arrange greyed until it exists)
 
 ## 3. Adding to the Session
 

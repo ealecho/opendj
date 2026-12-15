@@ -103,27 +103,27 @@ fn err(e: rusqlite::Error) -> String {
 
 /// One track as Serato keeps it, in `asset` or `history_entry`.
 #[derive(Clone, Debug, Default)]
-struct Asset {
-    portable_id: String,
-    artist: String,
-    title: String,
-    album: String,
-    genre: String,
-    key: String,
-    bpm: f64,
-    length_ms: i64,
-    color: Option<i64>,
-    rating: f64,
-    comment: String,
-    grouping: String,
-    label: String,
-    composer: String,
-    remixer: String,
-    year: String,
-    track_number: String,
-    added: i64,
-    play_count: i64,
-    locked: bool,
+pub(super) struct Asset {
+    pub(super) portable_id: String,
+    pub(super) artist: String,
+    pub(super) title: String,
+    pub(super) album: String,
+    pub(super) genre: String,
+    pub(super) key: String,
+    pub(super) bpm: f64,
+    pub(super) length_ms: i64,
+    pub(super) color: Option<i64>,
+    pub(super) rating: f64,
+    pub(super) comment: String,
+    pub(super) grouping: String,
+    pub(super) label: String,
+    pub(super) composer: String,
+    pub(super) remixer: String,
+    pub(super) year: String,
+    pub(super) track_number: String,
+    pub(super) added: i64,
+    pub(super) play_count: i64,
+    pub(super) locked: bool,
 }
 
 const ASSET_COLUMNS: &str = "portable_id, artist, name, album, genre, key, \
@@ -436,7 +436,7 @@ pub fn read(
     Ok(ImportedLibrary { tracks, lists })
 }
 
-fn track(a: &Asset, file: PathBuf) -> Track {
+pub(super) fn track(a: &Asset, file: PathBuf) -> Track {
     let mut t = Track {
         id: 0,
         artist: a.artist.clone(),

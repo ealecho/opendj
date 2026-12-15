@@ -733,29 +733,61 @@ export component TrackList inherits Rectangle {
     // Right-click on the header: which columns to show.
     property <length> column-menu-x;
     column-menu := PopupWindow {
-        x: min(column-menu-x, root.width - 220px);
+        x: max(0px, min(column-menu-x, root.width - 590px));
         y: 66px;
-        width: 210px;
+        width: 586px;
         close-policy: close-on-click-outside;
         MenuBackground {}
         VerticalLayout {
             padding: 6px;
             spacing: 1px;
-            Text { x: 10px; height: 24px; text: "Columns"; color: Theme.text-dim; font-size: 12px; vertical-alignment: center; }
+            // Headed groups in three columns: Track and Music, My Tags and
+            // Prep, History and Health.
             ScrollView {
-                height: min(ColumnUi.all.length * 26px, 420px);
-                VerticalLayout {
-                    for name[i] in ColumnUi.all: Rectangle {
-                        height: 26px;
-                        border-radius: Theme.corner(4px);
-                        background: cta.has-hover ? Theme.n-38373d : transparent;
-                        Text { x: 10px; width: 18px; text: i < ColumnUi.all-shown.length && ColumnUi.all-shown[i] ? "✓" : ""; color: Theme.lilac-text; font-size: 13px; vertical-alignment: center; }
-                        Text { x: 30px; text: name; color: name == "Title" ? Theme.text-dim : Theme.text; font-size: 13px; vertical-alignment: center; }
-                        cta := TouchArea { clicked => { ColumnUi.toggle(i); } }
+                height: min(column-cols.preferred-height, LibraryEdit.window-height - 160px);
+                column-cols := HorizontalLayout {
+                    alignment: start;
+                    spacing: 6px;
+                    for c in 3: VerticalLayout {
+                        width: 186px;
+                        alignment: start;
+                        spacing: 1px;
+                        for g in [c * 2, c * 2 + 1]: VerticalLayout {
+                            // None: the other groups' rows are there, 0 high.
+                            spacing: 0px;
+                            Text {
+                                x: 10px;
+                                height: 24px;
+                                text: g == 0 ? "TRACK" : g == 1 ? "MUSIC" : g == 2 ? "MY TAGS" : g == 3 ? "PREP" : g == 4 ? "HISTORY" : "HEALTH";
+                                color: Theme.text-dim;
+                                font-size: 10px;
+                                font-weight: 700;
+                                letter-spacing: 0.8px;
+                                vertical-alignment: bottom;
+                            }
+                            for name[i] in ColumnUi.all: Rectangle {
+                                property <bool> here: i < ColumnUi.all-groups.length && ColumnUi.all-groups[i] == g;
+                                height: here ? 26px : 0px;
+                                visible: here;
+                                border-radius: Theme.corner(4px);
+                                background: cta.has-hover ? Theme.n-38373d : transparent;
+                                Text { x: 10px; width: 18px; text: i < ColumnUi.all-shown.length && ColumnUi.all-shown[i] ? "✓" : ""; color: Theme.lilac-text; font-size: 13px; vertical-alignment: center; }
+                                Text { x: 30px; width: parent.width - 36px; text: name; color: name == "Title" ? Theme.text-dim : Theme.text; font-size: 13px; vertical-alignment: center; overflow: elide; }
+                                cta := TouchArea { enabled: here; clicked => { ColumnUi.toggle(i); } }
+                            }
+                        }
                     }
                 }
             }
             MenuSeparator {}
+            Rectangle {
+                height: 26px;
+                border-radius: Theme.corner(4px);
+                background: art-ta.has-hover ? Theme.n-38373d : transparent;
+                Text { x: 10px; width: 18px; text: ColumnUi.show-art ? "✓" : ""; color: Theme.lilac-text; font-size: 13px; vertical-alignment: center; }
+                Text { x: 30px; text: "Show Artwork"; color: Theme.text; font-size: 13px; vertical-alignment: center; }
+                art-ta := TouchArea { clicked => { ColumnUi.set-show-art(!ColumnUi.show-art); } }
+            }
             MenuLine {
                 text: "Reset columns";
                 clicked => {
@@ -857,13 +889,14 @@ export component TrackList inherits Rectangle {
                 // Short: the list's name is already on the left.
                 placeholder-text: AlbumsUi.opened ? "Search album" : folder-name != "" && folder-name.character-count <= 20 ? "Search " + folder-name : "Search";
                 text <=> search-text;
+                clearable: true;
                 edited(t) => {
                     search(t);
                     FilterUi.highlight = -1;
                     FilterUi.find(t);
                 }
-                // Esc clears the search, or with nothing typed hands the
-                // keys back to the list; ↓ goes down into the list. While
+                // Esc clears the search and hands the keys back to the
+                // list; ↓ goes down into the list. While
                 // values that match show under the field, ↓ and ↑ move
                 // through them and Return adds the one picked as a filter.
                 key-pressed(e) => {
@@ -910,10 +943,10 @@ export component TrackList inherits Rectangle {
                         if search-text != "" {
                             search-text = "";
                             search("");
-                        } else {
-                            list-keys.focus();
-                            took-focus();
+                            FilterUi.find("");
                         }
+                        list-keys.focus();
+                        took-focus();
                         return accept;
                     }
                     if e.text == Key.DownArrow && rows.length > 0 {
@@ -1010,7 +1043,7 @@ export component TrackList inherits Rectangle {
             spacing: 8px;
             padding-left: 6px;
             padding-right: 14px;
-            Rectangle { width: w-art; }
+            if ColumnUi.show-art: Rectangle { width: w-art; }
             Rectangle { width: w-deck; }
             if results: Rectangle { width: w-action; }
             for col[c] in ColumnUi.columns: HeaderCell {
@@ -1150,8 +1183,8 @@ export component TrackList inherits Rectangle {
                     padding-left: 6px;
                     // As the header, so the columns line up.
                     padding-right: 14px;
-                    // Album art, first.
-                    VerticalLayout {
+                    // Album art, first (unless hidden from the header's menu).
+                    if ColumnUi.show-art: VerticalLayout {
                         alignment: center;
                         Rectangle {
                             width: w-art;
@@ -1264,7 +1297,7 @@ export component TrackList inherits Rectangle {
                             Text {
                                 min-width: self.preferred-width;
                                 text: c < r.cells.length ? r.cells[c] : "";
-                                color: selected ? Theme.on-row-selection : r.played != "" ? Theme.text-dim : r.key-match ? Theme.lilac-text : Theme.text;
+                                color: selected ? Theme.on-row-selection : r.played != "" ? Theme.text-dim : Theme.list-key-color(r.key-wheel, r.key-match);
                                 font-size: 15px * ListText.scale;
                                 vertical-alignment: center;
                             }

@@ -1,0 +1,16 @@
+#:schema https://opendj.app/schema/skin/1/layout.json
+# Phosphor Scope: tall waveforms on top, the FX bar under the decks.
+name = "Phosphor Scope"
+base = "2-deck"
+bands = ["top-bar", "waveforms", "decks", "fx-bar", "tools", "library"]
+
+[band.waveforms]
+height = "xl"
+
+[[option]]
+id = "waves"
+label = "Waveforms"
+kind = "choice"
+choices = ["large", "xl"]
+default = "xl"
+controls = "band.waveforms.height"

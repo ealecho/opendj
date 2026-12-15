@@ -1,0 +1,249 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Yaeltex MiniMixxx",
+  "author": "Owen Williams",
+  "description": "A compact DJ controller specifically designed for Mixxx.",
+  "controller": {
+    "name": "Yaeltex MiniMixxx",
+    "ports": [
+      "MiniMixxx"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Yaeltex-MiniMixxx-scripts.js",
+      "prefix": "MiniMixxx"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <group label=\"Controller Behavior\">\n        <row orientation=\"vertical\">\n            <option\n                variable=\"shiftPitch\"\n                type=\"boolean\"\n                default=\"false\"\n                label=\"Only adjust pitch when shift button is held\">\n                <description>\n                    When set to true, only allows adjustments to pitch when shift is held. Useful for preventing accidental adjustments.\n                </description>\n            </option>\n        </row>\n    </group>\n  </settings>"
+  },
+  "rows": [
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 08",
+      "js": "MiniMixxx.pitchSliderHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "MiniMixxx.pitchSliderHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "B0 00",
+      "js": "MiniMixxx.encoderHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 01",
+      "js": "MiniMixxx.encoderHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "MiniMixxx.encoderHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 03",
+      "js": "MiniMixxx.encoderHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 00",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 01",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 02",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 03",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 00",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 01",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 02",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 03",
+      "js": "MiniMixxx.encoderButtonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 05",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 06",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 08",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 09",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0A",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 10",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 11",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 12",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 13",
+      "js": "MiniMixxx.buttonHandler",
+      "group": "[Channel2]"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    }
+  ]
+}

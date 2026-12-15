@@ -4,7 +4,7 @@
 
 ```toml
 #:schema https://opendj.app/schema/skin/1/layout.json
-name = "Performance"          # shown in the layout menu as "<skin>: Performance"
+name = "Performance"          # shown dim beside its base's name in the layout menu
 base = "2-deck"               # 2-deck | 4-deck | lite | player
 
 bands = ["top-bar", "fx-bar", "waveforms", "decks", "sampler", "mic", "library"]

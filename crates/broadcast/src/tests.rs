@@ -225,3 +225,30 @@ fn station_status_summary() {
     assert_eq!(summary(&[s(State::Failed), s(State::Failed)]), 3.0);
     assert_eq!(summary(&[s(State::Connecting), s(State::Failed)]), 1.0);
 }
+
+/// Nothing goes on air while a deck holds a track a streaming service lent
+/// to be heard only, and a broadcast running goes off air when one loads.
+#[test]
+fn a_protected_track_keeps_the_stream_off_air() {
+    let l = TcpListener::bind("127.0.0.1:0").unwrap();
+    let port = l.local_addr().unwrap().port();
+    let reg = ControlRegistry::new();
+    let (source, _) = tone(48_000);
+    let b = Broadcaster::new(&reg, 48_000, source, Arc::new(|| None));
+    b.configure(Settings {
+        targets: vec![station(port, Format::Mp3)],
+        ..Settings::default()
+    });
+    let protected = reg.get("[Master]", "protected").unwrap();
+    protected.set_bool(true);
+    assert_eq!(b.start().unwrap_err(), crate::PROTECTED);
+    assert!(!b.is_on_air());
+
+    protected.set_bool(false);
+    b.start().unwrap();
+    let (_, first) = accept_source(&l, 0.3);
+    assert!(!first.is_empty());
+    protected.set_bool(true);
+    assert!(wait_for(|| !b.is_on_air()));
+    assert_eq!(b.last_error(), crate::PROTECTED);
+}

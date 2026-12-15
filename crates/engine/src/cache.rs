@@ -9,21 +9,27 @@
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::UNIX_EPOCH;
 
 use flate2::read::ZlibDecoder;
 use flate2::write::ZlibEncoder;
 use flate2::Compression;
 
-use crate::analysis::Analysis;
+use crate::analysis::{Analysis, WaveformMaker};
 use crate::beats::{BeatGrid, GridMarker};
 use crate::gridfit::GridMode;
 use crate::key::{Detector, Key};
 use crate::loudness::Loudness;
-use crate::track::{Chroma, KeyTimeline, OverviewSlice, Waveform, WaveformBin};
+use crate::track::{
+    Audio, Chroma, KeyTimeline, OverviewSlice, Waveform, WaveformBin, WAVEFORM_RATE,
+};
 
 /// Changes whenever the analysis or this format changes, so old entries are ignored.
 const MAGIC: &[u8; 8] = b"MXRSAN08";
+/// A compact entry wraps the native payload. Older readers treat it as a
+/// cache miss, and a future change to MAGIC also invalidates compact entries.
+const COMPACT_MAGIC: &[u8; 8] = b"MXRSCM01";
 
 /// Starts each stored overview, followed by the analysis's own [`MAGIC`],
 /// so overviews of an older analysis are made again too.
@@ -31,6 +37,18 @@ const OVERVIEW_MAGIC: &[u8; 8] = b"ODJOVW02";
 
 /// Slices in a stored overview: the library's mini waveforms.
 pub const OVERVIEW_SLICES: usize = 256;
+/// Store the existing 125 Hz level of a 1 kHz waveform in compact mode.
+const COMPACT_LEVEL: usize = 3;
+const COMPACT_RATE: f64 = WAVEFORM_RATE / (1 << COMPACT_LEVEL) as f64;
+static COMPACT_ANALYSIS: AtomicBool = AtomicBool::new(false);
+
+pub fn set_compact_analysis(compact: bool) {
+    COMPACT_ANALYSIS.store(compact, Ordering::Relaxed);
+}
+
+pub fn compact_analysis_enabled() -> bool {
+    COMPACT_ANALYSIS.load(Ordering::Relaxed)
+}
 
 /// Where tests keep their cache, instead of the user's: one folder for the
 /// whole test run, so a test never stores in one and loads from another.
@@ -378,23 +396,62 @@ fn decode_overview(data: &[u8]) -> Option<Vec<OverviewSlice>> {
 
 /// The stored analysis of `path`, if it has one for the file as it is now.
 pub fn load(path: &Path) -> Option<Analysis> {
-    let file = fs::File::open(entry(path)?).ok()?;
+    read_analysis(fs::File::open(entry(path)?).ok()?)
+}
+
+fn read_analysis(reader: impl Read) -> Option<Analysis> {
+    decode(&read_payload(reader).ok()?)
+}
+
+fn read_payload(reader: impl Read) -> std::io::Result<Vec<u8>> {
     let mut data = Vec::new();
-    ZlibDecoder::new(file).read_to_end(&mut data).ok()?;
-    decode(&data)
+    ZlibDecoder::new(reader).read_to_end(&mut data)?;
+    Ok(data)
+}
+
+fn compressed(analysis: &Analysis, compact: bool) -> std::io::Result<Vec<u8>> {
+    compress_payload(&encode(analysis, compact))
+}
+
+fn compress_payload(payload: &[u8]) -> std::io::Result<Vec<u8>> {
+    let mut writer = ZlibEncoder::new(Vec::new(), Compression::fast());
+    writer.write_all(payload)?;
+    writer.finish()
+}
+
+// Shared with headless writers so an existing-cache conversion never
+// replaces analysis that another process wrote after we read it.
+fn analysis_lock(dir: &Path) -> std::io::Result<fs::File> {
+    let file = fs::File::options()
+        .read(true)
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(dir.with_extension("lock"))?;
+    file.lock()?;
+    Ok(file)
+}
+
+fn replace_analysis(entry: &Path, bytes: &[u8]) -> std::io::Result<()> {
+    let tmp = entry.with_extension(format!("tmp{}", std::process::id()));
+    let result = (|| {
+        fs::write(&tmp, bytes)?;
+        fs::rename(&tmp, entry)
+    })();
+    if result.is_err() {
+        let _ = fs::remove_file(tmp);
+    }
+    result
 }
 
 /// Stores `analysis` of `path`. Failures are ignored: the cache only saves time.
 pub fn store(path: &Path, analysis: &Analysis) {
     let Some(entry) = entry(path) else { return };
     let write = || -> std::io::Result<()> {
-        fs::create_dir_all(entry.parent().unwrap())?;
-        // Write aside and rename, so a reader never sees half an entry.
-        let tmp = entry.with_extension(format!("tmp{}", std::process::id()));
-        let mut z = ZlibEncoder::new(fs::File::create(&tmp)?, Compression::fast());
-        z.write_all(&encode(analysis))?;
-        z.finish()?;
-        fs::rename(&tmp, &entry)
+        let dir = entry.parent().unwrap();
+        fs::create_dir_all(dir)?;
+        let _lock = analysis_lock(dir)?;
+        replace_analysis(&entry, &compressed(analysis, compact_analysis_enabled())?)
     };
     if let Err(e) = write() {
         eprintln!("could not cache analysis of {}: {e}", path.display());
@@ -405,13 +462,27 @@ pub fn store(path: &Path, analysis: &Analysis) {
     }
 }
 
-fn encode(a: &Analysis) -> Vec<u8> {
-    let finest = a.waveform.levels.first().map_or(&[][..], |l| &l[..]);
+fn encode(a: &Analysis, compact: bool) -> Vec<u8> {
+    let level = if compact
+        && a.waveform.bins_per_second == WAVEFORM_RATE
+        && a.waveform.levels.len() > COMPACT_LEVEL
+    {
+        COMPACT_LEVEL
+    } else {
+        0
+    };
+    let finest = a.waveform.levels.get(level).map_or(&[][..], |l| &l[..]);
+    // The existing format carries the waveform rate. Both rates use the
+    // same format and the same musical results.
+    let rate = a.waveform.bins_per_second / (1 << level) as f64;
     let mut out = Vec::with_capacity(40 + finest.len() * 8);
+    if rate == COMPACT_RATE {
+        out.extend_from_slice(COMPACT_MAGIC);
+    }
     out.extend_from_slice(MAGIC);
     out.extend_from_slice(&a.bpm.to_le_bytes());
     out.extend_from_slice(&a.first_beat.to_le_bytes());
-    out.extend_from_slice(&a.waveform.bins_per_second.to_le_bytes());
+    out.extend_from_slice(&rate.to_le_bytes());
     // The key's index (0xff for none), and above it the detector's number;
     // entries from before there was a choice of detector say u64::MAX.
     let key = a.key.map_or(0xff, |k| k.index() as u64) | (a.key_detector.id() as u64) << 8;
@@ -464,7 +535,156 @@ fn encode(a: &Analysis) -> Vec<u8> {
     out
 }
 
+/// Replace just the waveform in a native record. Leave the analysis bytes
+/// before and after it alone, including optional fields appended by readers
+/// of the same native format that are newer than this build.
+fn compact_payload(data: &[u8]) -> Option<Vec<u8>> {
+    const RATE: usize = 24;
+    const MARKERS: usize = 56;
+    let analysis = decode_native(data)?;
+    if analysis.waveform.bins_per_second != WAVEFORM_RATE {
+        return None;
+    }
+    let bins = analysis.waveform.levels.get(COMPACT_LEVEL)?;
+    // Number of markers, 16 bytes per marker, then the grid flags.
+    let markers = u64::from_le_bytes(data.get(MARKERS..MARKERS + 8)?.try_into().ok()?);
+    let count = usize::try_from(markers)
+        .ok()?
+        .checked_mul(16)?
+        .checked_add(MARKERS + 16)?;
+    let old_end = analysis
+        .waveform
+        .levels
+        .first()?
+        .len()
+        .checked_mul(8)?
+        .checked_add(count + 8)?;
+    let mut result = Vec::new();
+    result.extend_from_slice(COMPACT_MAGIC);
+    result.extend_from_slice(data.get(..RATE)?);
+    result.extend_from_slice(&COMPACT_RATE.to_le_bytes());
+    result.extend_from_slice(data.get(RATE + 8..count)?);
+    result.extend_from_slice(&(bins.len() as u64).to_le_bytes());
+    result.extend(bins.iter().flatten());
+    result.extend_from_slice(data.get(old_end..)?);
+    Some(result)
+}
+
+/// Rebuild only the display data; keep the cached chroma and musical results.
+pub fn restore_file_waveform_detail(analysis: &mut Analysis, path: &Path) -> Result<(), String> {
+    if needs_waveform_detail(&analysis.waveform) {
+        let audio = crate::decode::decode(path)?;
+        restore_waveform_detail(&mut analysis.waveform, &audio, || true);
+    }
+    Ok(())
+}
+
+pub(crate) fn needs_waveform_detail(waveform: &Waveform) -> bool {
+    waveform.bins_per_second < WAVEFORM_RATE && !waveform.is_empty()
+}
+
+pub(crate) fn restore_waveform_detail(
+    waveform: &mut Waveform,
+    audio: &Audio,
+    keep_going: impl Fn() -> bool,
+) -> bool {
+    if !needs_waveform_detail(waveform) {
+        return false;
+    }
+    let mut maker = WaveformMaker::new(audio.sample_rate, WAVEFORM_RATE);
+    for chunk in audio.decoded_chunks() {
+        if !keep_going() {
+            return false;
+        }
+        for frame in chunk {
+            maker.push(*frame);
+        }
+    }
+    let mut full = maker.finish();
+    full.chroma = std::mem::take(&mut waveform.chroma);
+    full.keys = std::mem::take(&mut waveform.keys);
+    *waveform = full;
+    true
+}
+
+/// Rewrites readable full-resolution cache files, retaining the smaller
+/// existing overviews. Stops between entries when `keep_going` says to stop.
+pub fn compact_existing_analysis(
+    keep_going: impl Fn() -> bool,
+) -> std::io::Result<(usize, u64, usize)> {
+    let Some(dir) = analysis_dir().filter(|dir| dir.exists()) else {
+        return Ok((0, 0, 0));
+    };
+    compact_analysis_dir(&dir, keep_going)
+}
+
+fn compact_analysis_dir(
+    dir: &Path,
+    keep_going: impl Fn() -> bool,
+) -> std::io::Result<(usize, u64, usize)> {
+    let (mut count, mut saved, mut skipped) = (0, 0, 0);
+    for entry in fs::read_dir(dir)? {
+        if !keep_going() {
+            break;
+        }
+        let entry = entry?;
+        let name = entry.file_name();
+        let name = name.as_encoded_bytes();
+        if name.len() != 16
+            || !name.iter().all(u8::is_ascii_hexdigit)
+            || !entry.file_type()?.is_file()
+        {
+            continue;
+        }
+        let path = entry.path();
+        let _lock = analysis_lock(dir)?;
+        let result = (|| -> std::io::Result<Option<u64>> {
+            let file = fs::File::open(&path)?;
+            let before = file.metadata()?;
+            let payload = read_payload(file)?;
+            if payload.starts_with(COMPACT_MAGIC) {
+                return Ok(None);
+            }
+            if !payload.starts_with(MAGIC) {
+                return Err(std::io::Error::other("unreadable or older cache entry"));
+            }
+            let Some(compact) = compact_payload(&payload) else {
+                return Ok(None);
+            };
+            let bytes = compress_payload(&compact)?;
+            if (bytes.len() as u64) >= before.len() {
+                return Ok(None);
+            }
+            // A previous release does not take the writer lock. Skip entries
+            // it has already replaced while we were compressing.
+            let current = fs::metadata(&path)?;
+            if current.len() != before.len() || current.modified()? != before.modified()? {
+                return Ok(None);
+            }
+            replace_analysis(&path, &bytes)?;
+            Ok(Some(before.len() - bytes.len() as u64))
+        })();
+        match result {
+            Ok(Some(bytes)) => {
+                count += 1;
+                saved += bytes;
+            }
+            Ok(None) => {}
+            Err(_) => skipped += 1,
+        }
+    }
+    Ok((count, saved, skipped))
+}
+
 fn decode(data: &[u8]) -> Option<Analysis> {
+    if let Some(payload) = data.strip_prefix(COMPACT_MAGIC) {
+        let analysis = decode_native(payload)?;
+        return (analysis.waveform.bins_per_second == COMPACT_RATE).then_some(analysis);
+    }
+    decode_native(data)
+}
+
+fn decode_native(data: &[u8]) -> Option<Analysis> {
     let (magic, rest) = data.split_first_chunk::<8>()?;
     if magic != MAGIC {
         return None;
@@ -660,7 +880,7 @@ mod tests {
         fs::write(&track, b"first version").unwrap();
         let mut a = analyse(&synth::render_with(124.0, 0.2, 20.0, 1), None);
 
-        let data = encode(&a);
+        let data = encode(&a, false);
         let b = decode(&data).unwrap();
         assert_eq!((b.bpm, b.first_beat, b.key), (a.bpm, a.first_beat, a.key));
         assert!(a.loudness.is_some());
@@ -692,7 +912,7 @@ mod tests {
         a.beats = vec![0.5, 1.0, 1.5];
         a.downbeats = vec![0.5];
         a.grid_mode = crate::gridfit::GridMode::Flexible;
-        let data = encode(&a);
+        let data = encode(&a, false);
         let b = decode(&data).unwrap();
         assert_eq!((&b.beats, &b.downbeats), (&a.beats, &a.downbeats));
         assert_eq!(b.grid_mode, a.grid_mode);
@@ -704,9 +924,9 @@ mod tests {
 
         // Which detector found the key, and keys from before there was a choice.
         a.key_detector = Detector::Neural;
-        let b = decode(&encode(&a)).unwrap();
+        let b = decode(&encode(&a, false)).unwrap();
         assert_eq!((b.key, b.key_detector), (a.key, Detector::Neural));
-        let mut old = encode(&a);
+        let mut old = encode(&a, false);
         old[32..40].copy_from_slice(&u64::MAX.to_le_bytes());
         let b = decode(&old).unwrap();
         assert_eq!((b.key, b.key_detector), (None, Detector::Standard));
@@ -728,5 +948,95 @@ mod tests {
         fs::write(&track, b"second, longer version").unwrap();
         assert_ne!(entry(&track).unwrap(), first);
         fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn compact_cache_keeps_results_and_can_restore_waveform_detail() {
+        let audio = synth::render_with(124.0, 0.2, 5.0, 1);
+        let mut full = analyse(&audio, None);
+        full.beats = vec![0.5, 1.0];
+        full.downbeats = vec![0.5];
+        let full_bytes = compressed(&full, false).unwrap();
+        let compact_bytes = compressed(&full, true).unwrap();
+        assert!(compact_bytes.len() * 2 < full_bytes.len());
+
+        let mut compact = read_analysis(compact_bytes.as_slice()).unwrap();
+        assert_eq!(compact.waveform.bins_per_second, 125.0);
+        assert_eq!(
+            compact.waveform.levels[0],
+            full.waveform.levels[COMPACT_LEVEL]
+        );
+        assert_eq!(compact.waveform.chroma, full.waveform.chroma);
+        assert_eq!(compact.waveform.keys, full.waveform.keys);
+        assert_eq!(compact.grid, full.grid);
+        assert_eq!(compact.loudness, full.loudness);
+        assert_eq!(compact.beats, full.beats);
+        assert_eq!(compact.downbeats, full.downbeats);
+        assert_eq!(
+            (compact.bpm, compact.first_beat, compact.key),
+            (full.bpm, full.first_beat, full.key)
+        );
+
+        assert!(restore_waveform_detail(
+            &mut compact.waveform,
+            &audio,
+            || true
+        ));
+        assert_eq!(compact.waveform.levels, full.waveform.levels);
+        assert_eq!(compact.waveform.chroma, full.waveform.chroma);
+        assert_eq!(compact.waveform.keys, full.waveform.keys);
+        assert!(!restore_waveform_detail(
+            &mut compact.waveform,
+            &audio,
+            || true
+        ));
+        assert_eq!(
+            read_analysis(compressed(&compact, false).unwrap().as_slice())
+                .unwrap()
+                .waveform
+                .levels,
+            full.waveform.levels,
+        );
+    }
+
+    #[test]
+    fn compact_entries_are_a_miss_for_old_readers_and_keep_native_extensions() {
+        let full = analyse(&synth::render_with(124.0, 0.2, 5.0, 1), None);
+        let mut native = encode(&full, false);
+        assert!(decode_native(&native).is_some());
+        let future_extension = b"future optional analysis data";
+        native.extend_from_slice(future_extension);
+        let mut compact = compact_payload(&native).unwrap();
+        assert!(compact.starts_with(COMPACT_MAGIC));
+        assert!(compact.ends_with(future_extension));
+        assert!(decode_native(&compact).is_none());
+        assert_eq!(decode(&compact).unwrap().waveform.keys, full.waveform.keys);
+        // A new native epoch invalidates full and wrapped entries alike.
+        compact[COMPACT_MAGIC.len()] ^= 0xff;
+        assert!(decode(&compact).is_none());
+        assert!(compact_payload(&compact).is_none());
+    }
+
+    #[test]
+    fn compaction_can_be_retried_and_leaves_unknown_entries() {
+        let dir = test_dir().join("compact-analysis");
+        fs::create_dir_all(&dir).unwrap();
+        let full = analyse(&synth::render_with(124.0, 0.2, 5.0, 1), None);
+        let bytes = compressed(&full, false).unwrap();
+        let original = dir.join("0000000000000001");
+        let unknown = dir.join("0000000000000002");
+        fs::write(&original, &bytes).unwrap();
+        fs::write(&unknown, b"unknown format").unwrap();
+
+        assert_eq!(compact_analysis_dir(&dir, || false).unwrap(), (0, 0, 0));
+        let (updated, saved, skipped) = compact_analysis_dir(&dir, || true).unwrap();
+        assert_eq!((updated, skipped), (1, 1));
+        assert!(saved > 0);
+        assert_eq!(fs::read(&unknown).unwrap(), b"unknown format");
+        assert_eq!(compact_analysis_dir(&dir, || true).unwrap(), (0, 0, 1));
+        let decoded = read_analysis(fs::File::open(original).unwrap()).unwrap();
+        assert_eq!(decoded.waveform.bins_per_second, 125.0);
+        assert_eq!(decoded.grid, full.grid);
+        fs::remove_dir_all(dir).unwrap();
     }
 }

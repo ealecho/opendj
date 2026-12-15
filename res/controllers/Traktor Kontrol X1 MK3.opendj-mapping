@@ -1,0 +1,25 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Traktor Kontrol X1 MK3",
+  "author": "openDJ",
+  "description": "openDJ's HID mapping for the Traktor Kontrol X1 MK3: two effect units or the mixer on top, browse and loop encoders, hot cues and transport, played as in Traktor. Written from the controller's published HID report layout. Its displays stay dark.",
+  "controller": {
+    "name": "Traktor Kontrol X1 MK3",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "17cc:2200"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Traktor-Kontrol-X1-MK3.js",
+      "prefix": "TraktorX1MK3"
+    }
+  ]
+}

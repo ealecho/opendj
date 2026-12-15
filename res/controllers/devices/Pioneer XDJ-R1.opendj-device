@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-R1",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-R1.midi.xml",
+  "mapping": "Pioneer-XDJ-R1.opendj-mapping",
   "controls": {
     "deck1.track_rev": {"kind": "button", "label": "TRACK SEARCH ◀◀", "midi": "90 0A"},
     "deck1.track_fwd": {"kind": "button", "label": "TRACK SEARCH ▶▶", "midi": "90 09"},

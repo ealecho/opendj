@@ -1,0 +1,197 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Korg nanoKONTROL",
+  "author": "ePoxi",
+  "description": "You must load the scene file first. Download it from the forums.",
+  "controller": {
+    "name": "Korg nanoKONTROL",
+    "ports": [
+      "nanoKONTROL MIDI 1"
+    ],
+    "category": "surfaces"
+  },
+  "rows": [
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Channel1],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1E",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1F",
+      "bind": "[Channel2],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 22",
+      "bind": "[Channel1],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Channel1],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 26",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 27",
+      "bind": "[Channel2],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 28",
+      "bind": "[Channel2],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 29",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel2],rate"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=1999",
+  "mixxx_manual": "korg_nanokontrol"
+}

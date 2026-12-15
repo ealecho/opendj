@@ -1,6 +1,6 @@
 # Proposal
 
-Planned for: **v1.x · after 1.0**. A user request, issue #1457, 2026-12-07 (vector graphics for skins). Layer 3 of the skin format in add-skin-format's design; builds on add-skin-format and add-studio-skins.
+Planned for: **v0.9.8** (moved from later releases 2026-12-12, as it shipped on main). A user request, issue #1457, 2026-12-07 (vector graphics for skins). Layer 3 of the skin format in add-skin-format's design; builds on add-skin-format and add-studio-skins.
 
 ## Why
 

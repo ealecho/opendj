@@ -1,0 +1,271 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Korg nanoKONTROL2",
+  "author": "Rob K",
+  "description": "Controller mapping for the Korg Nanokontrol 2.  Intended to supplement a standard DJ controller setup.  Dedicated volume faders, and a\n        large variety of controls for eight decks.  Gives access to a lot of controls that wouldn't normally have room to be mapped onto a standard controller.\n        Created Feb 2013 for Mixxx 1.11.",
+  "controller": {
+    "name": "Korg nanoKONTROL2",
+    "ports": [
+      "NK2"
+    ],
+    "category": "surfaces"
+  },
+  "scripts": [
+    {
+      "file": "Korg-nanoKONTROL-2-scripts.js",
+      "prefix": "NK2"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 00",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Sampler1],volume"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Sampler2],volume"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Sampler3],volume"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Sampler4],volume"
+    },
+    {
+      "midi": "B0 10",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 12",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 13",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 14",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 15",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 17",
+      "js": "NK2.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 20",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 21",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 22",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 23",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 24",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 25",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 26",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 27",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 30",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 31",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 32",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 34",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 37",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 40",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 41",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 42",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 43",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 44",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 45",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 46",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 47",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2E",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3D",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3E",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2B",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2C",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 29",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2D",
+      "js": "NK2.button",
+      "group": "[Channel1]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4759",
+  "mixxx_manual": "korg_nanokontrol2"
+}

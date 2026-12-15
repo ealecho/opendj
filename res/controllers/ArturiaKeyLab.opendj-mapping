@@ -1,0 +1,311 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Arturia KeyLab Mk 1",
+  "author": "Sam Whited",
+  "description": "MIDI mapping for the original Arturia KeyLab Mk 1",
+  "controller": {
+    "name": "Arturia KeyLab Mk 1",
+    "ports": [
+      "ArturiaKeyLabMk1"
+    ],
+    "category": "keys"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Arturia-KeyLab-Mk1-scripts.js",
+      "prefix": "KeyLabMk1"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <group label=\"Pots\">\n      <option variable=\"soft_takeover\" type=\"boolean\" default=\"true\"\n              label=\"Soft Takover\">\n        <description>\n          Enables soft takeover on all encoders and faders.\n        </description>\n      </option>\n    </group>\n    <group label=\"System\">\n      <option variable=\"output_delay\" type=\"integer\" min=\"0\" default=\"100\" label=\"Output Delay (ms)\">\n        <description>\n          The delay in milliseconds before setting output LEDs or the screen.\n          This is needed because the keyboard sets its own LEDs for some buttons\n          and occasionally decides to show something on the screen in response\n          to a button press that may overwrite whatever we were trying to write.\n          If you notice the screen or buttons briefly flashing to the expected\n          value, then changing, increase this number.\n        </description>\n      </option>\n    </group>\n    <group label=\"Drum Pads\">\n      <option variable=\"pads_disabled\" type=\"boolean\" default=\"false\" label=\"Disable Pads\">\n        <description>\n          Disables using the drum pads to load and play back samples.\n          Enable this if you want to use the drum pads with an external synth.\n        </description>\n      </option>\n      <option variable=\"defaultPadLayout\" type=\"enum\" label=\"Default Pad Layout\">\n        <value label=\"Intro/Outro + 12 hotcues\" default=\"true\">default</value>\n        <value label=\"Hotcues\">hotcue</value>\n        <value label=\"Sampler\">sampler</value>\n        <description>\n          Define the default layout used for the pads.\n        </description>\n      </option>\n    </group>\n  </settings>"
+  },
+  "rows": [
+    {
+      "midi": "B0 07",
+      "js": "KeyLabMk1.controller.mainGain.input",
+      "group": "[Master]",
+      "description": "Volume encoder on bank 1 controls main gain."
+    },
+    {
+      "midi": "B0 00",
+      "js": "KeyLabMk1.controller.headGain.input",
+      "group": "[Master]",
+      "description": "Volume encoder on bank 2 controls headphone gain."
+    },
+    {
+      "midi": "B0 01",
+      "js": "KeyLabMk1.controller.activeDeck.stopButton.input",
+      "group": "[Channel1]",
+      "description": "Stop active deck and seek to start."
+    },
+    {
+      "midi": "B0 02",
+      "js": "KeyLabMk1.controller.activeDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Play/pause active deck."
+    },
+    {
+      "midi": "B0 04",
+      "js": "KeyLabMk1.controller.activeDeck.forwardButton.input",
+      "group": "[Channel1]",
+      "description": "Jump forward on the active deck."
+    },
+    {
+      "midi": "B0 05",
+      "js": "KeyLabMk1.controller.activeDeck.backButton.input",
+      "group": "[Channel1]",
+      "description": "Jump back on the active deck."
+    },
+    {
+      "midi": "B0 06",
+      "js": "KeyLabMk1.controller.recordButton.input",
+      "group": "[Recording]",
+      "description": "Start/stop recording."
+    },
+    {
+      "midi": "B0 37",
+      "js": "KeyLabMk1.controller.activeDeck.loopButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.radioGroup[0].input",
+      "group": "[Channel1]",
+      "description": "Select the default pad mode (intro/outro + hotcues)."
+    },
+    {
+      "midi": "B0 17",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.radioGroup[1].input",
+      "group": "[Channel1]",
+      "description": "Set drum pads to be hotcues."
+    },
+    {
+      "midi": "B0 18",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.radioGroup[2].input",
+      "group": "[Channel1]",
+      "description": "Set drum pads to be samplers."
+    },
+    {
+      "midi": "B0 4A",
+      "js": "KeyLabMk1.controller.activeDeck.pregainPot.input",
+      "group": "[Channel1]",
+      "description": "Sets the pregain on the active deck."
+    },
+    {
+      "midi": "B0 47",
+      "js": "KeyLabMk1.controller.activeDeck.highFilterGainPot.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the high filter gain on the active deck."
+    },
+    {
+      "midi": "B0 4C",
+      "js": "KeyLabMk1.controller.activeDeck.midFilterGainPot.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the mid filter gain on the active deck."
+    },
+    {
+      "midi": "B0 4D",
+      "js": "KeyLabMk1.controller.activeDeck.lowFilterGainPot.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the low filter gain on the active deck."
+    },
+    {
+      "midi": "B0 5D",
+      "js": "KeyLabMk1.controller.activeDeck.quickEffectPot.input",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Adjusts the quick effect super knob on the active deck."
+    },
+    {
+      "midi": "B0 70",
+      "js": "KeyLabMk1.controller.paramEncoder.input",
+      "group": "[Channel1]",
+      "description": "Select a parameter to adjust with the value encoder."
+    },
+    {
+      "midi": "B0 71",
+      "js": "KeyLabMk1.controller.paramButton.input",
+      "group": "[Channel1]",
+      "description": "Enter a submenu on the parameter menu."
+    },
+    {
+      "midi": "B0 72",
+      "js": "KeyLabMk1.controller.activeDeck.valueEncoder.input",
+      "group": "[Channel1]",
+      "description": "Perform operation selected in the menu."
+    },
+    {
+      "midi": "B0 73",
+      "js": "KeyLabMk1.controller.activeDeck.valueButton.input",
+      "group": "[Channel1]",
+      "description": "Perform operation selected in the menu."
+    },
+    {
+      "midi": "B0 76",
+      "js": "KeyLabMk1.controller.deck1Button.input",
+      "group": "[Channel1]",
+      "description": "Select Deck 1."
+    },
+    {
+      "midi": "B0 77",
+      "js": "KeyLabMk1.controller.deck2Button.input",
+      "group": "[Channel2]",
+      "description": "Select Deck 2."
+    },
+    {
+      "midi": "B0 4B",
+      "js": "KeyLabMk1.controller.faders[1].input",
+      "group": "[Channel1]",
+      "description": "F2 controls the first deck."
+    },
+    {
+      "midi": "B0 4F",
+      "js": "KeyLabMk1.controller.faders[2].input",
+      "group": "[Channel2]",
+      "description": "F3 controls the second deck."
+    },
+    {
+      "midi": "B0 49",
+      "js": "KeyLabMk1.controller.faders[0].input",
+      "group": "[Channel3]",
+      "description": "F1 controls the third deck."
+    },
+    {
+      "midi": "B0 48",
+      "js": "KeyLabMk1.controller.faders[3].input",
+      "group": "[Channel4]",
+      "description": "F4 controls the fourth deck."
+    },
+    {
+      "midi": "B0 51",
+      "js": "KeyLabMk1.controller.faders[5].input",
+      "group": "[Channel1]",
+      "description": "F2 controls the first deck."
+    },
+    {
+      "midi": "B0 52",
+      "js": "KeyLabMk1.controller.faders[6].input",
+      "group": "[Channel2]",
+      "description": "F3 controls the second deck."
+    },
+    {
+      "midi": "B0 50",
+      "js": "KeyLabMk1.controller.faders[4].input",
+      "group": "[Channel3]",
+      "description": "F1 controls the third deck."
+    },
+    {
+      "midi": "B0 53",
+      "js": "KeyLabMk1.controller.faders[7].input",
+      "group": "[Channel4]",
+      "description": "F4 controls the fourth deck."
+    },
+    {
+      "midi": "B0 55",
+      "js": "KeyLabMk1.controller.faders[8].input",
+      "group": "[Master]",
+      "description": "F9 controls the crossfade."
+    },
+    {
+      "midi": "99 30",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 31",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 32",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 33",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2C",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2D",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2E",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2F",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 28",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 29",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2A",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 2B",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 24",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 25",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 26",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    },
+    {
+      "midi": "99 27",
+      "js": "KeyLabMk1.controller.activeDeck.padGrid.input",
+      "group": "",
+      "description": "Configurable samplers or hotcues."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/arturia-keylab-mk1/31080",
+  "mixxx_manual": "arturia_keylab_mk1"
+}

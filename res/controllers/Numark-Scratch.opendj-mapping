@@ -1,0 +1,512 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Scratch",
+  "author": "Al Hadebe(NotYourAverageAl)",
+  "description": "Mapping for the Numark Scratch Mixer",
+  "device": "Numark Scratch",
+  "controller": {
+    "name": "Numark Scratch",
+    "ports": [
+      "Numark-Scratch"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-Scratch-scripts.js",
+      "prefix": "NumarkScratch"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <group label=\"Alternative Mapping\">\n      <option\n        variable=\"invertLoopEncoderFunction\"\n        type=\"boolean\"\n        default=\"false\"\n        label=\"Invert the Loop Encoder functionality\">\n        <description>\n          By default the Encoder manages looping and Shift + Encoder scrolls the library/loads track.\n          If this option is selected the Encoder scrolls the library/loads track and Shift + Encoder manages looping.\n        </description>\n      </option>\n    </group>\n    <group label=\"Mixer Lighting\">\n      <option\n        variable=\"inactiveLightsAlwaysBacklit\"\n        type=\"boolean\"\n        default=\"true\"\n        label=\"Keep LEDs dimmed instead of off when inactive\">\n        <description>\n          This will consistently ensure buttons are backlit, which can be helpful in low-light environments.\n          Please note the PAD MODE and CUE buttons are hardware controlled and always dim when inactive.\n        </description>\n      </option>\n    </group>\n    <group label=\"Beatloop Roll Size\">\n      <row orientation=\"vertical\">\n          <option\n              variable=\"beatLoopRollsSize1\"\n              type=\"enum\"\n              label=\"First Pad\">\n              <value label=\"1/32\">0.03125</value>\n              <value label=\"1/16\">0.0625</value>\n              <value label=\"1/8\">0.125</value>\n              <value label=\"1/4\" default=\"true\">0.25</value>\n              <value label=\"1/2\">0.5</value>\n              <value label=\"1\">1</value>\n              <value label=\"2\">2</value>\n              <value label=\"4\">4</value>\n              <value label=\"8\">8</value>\n              <description>The first pad.</description>\n          </option>\n          <option\n              variable=\"beatLoopRollsSize2\"\n              type=\"enum\"\n              label=\"Second Pad\">\n              <value label=\"1/32\">0.03125</value>\n              <value label=\"1/16\">0.0625</value>\n              <value label=\"1/8\">0.125</value>\n              <value label=\"1/4\">0.25</value>\n              <value label=\"1/2\" default=\"true\">0.5</value>\n              <value label=\"1\">1</value>\n              <value label=\"2\">2</value>\n              <value label=\"4\">4</value>\n              <value label=\"8\">8</value>\n              <description>The second pad.</description>\n          </option>\n          <option\n              variable=\"beatLoopRollsSize3\"\n              type=\"enum\"\n              label=\"Third Pad\">\n              <value label=\"1/32\">0.03125</value>\n              <value label=\"1/16\">0.0625</value>\n              <value label=\"1/8\">0.125</value>\n              <value label=\"1/4\">0.25</value>\n              <value label=\"1/2\">0.5</value>\n              <value label=\"1\" default=\"true\">1</value>\n              <value label=\"2\">2</value>\n              <value label=\"4\">4</value>\n              <value label=\"8\">8</value>\n              <description>The third pad.</description>\n          </option>\n          <option\n              variable=\"beatLoopRollsSize4\"\n              type=\"enum\"\n              label=\"Fourth Pad\">\n              <value label=\"1/32\">0.03125</value>\n              <value label=\"1/16\">0.0625</value>\n              <value label=\"1/8\">0.125</value>\n              <value label=\"1/4\">0.25</value>\n              <value label=\"1/2\">0.5</value>\n              <value label=\"1\">1</value>\n              <value label=\"2\" default=\"true\">2</value>\n              <value label=\"4\">4</value>\n              <value label=\"8\">8</value>\n              <description>The fourth pad.</description>\n          </option>\n      </row>\n  </group>\n  </settings>"
+  },
+  "rows": [
+    {
+      "midi": "8F 57",
+      "js": "NumarkScratch.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 1 PC"
+    },
+    {
+      "control": "deck1.input",
+      "js": "NumarkScratch.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 1 LINE/PHONO"
+    },
+    {
+      "midi": "8F 60",
+      "js": "NumarkScratch.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 2 PC"
+    },
+    {
+      "control": "deck2.input",
+      "js": "NumarkScratch.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 2 LINE/PHONO"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "NumarkScratch.xfader.crossfader.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "cue_mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "js": "NumarkScratch.deck[0].gain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "js": "NumarkScratch.deck[1].gain.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.hi",
+      "js": "NumarkScratch.deck[0].treble.input",
+      "group": "[EqualizerRack1_[Channel1]]"
+    },
+    {
+      "control": "deck2.hi",
+      "js": "NumarkScratch.deck[1].treble.input",
+      "group": "[EqualizerRack1_[Channel2]]"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "NumarkScratch.deck[0].mid.input",
+      "group": "[EqualizerRack1_[Channel1]]"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "NumarkScratch.deck[1].mid.input",
+      "group": "[EqualizerRack1_[Channel2]]"
+    },
+    {
+      "control": "deck1.low",
+      "js": "NumarkScratch.deck[0].bass.input",
+      "group": "[EqualizerRack1_[Channel1]]"
+    },
+    {
+      "control": "deck2.low",
+      "js": "NumarkScratch.deck[1].bass.input",
+      "group": "[EqualizerRack1_[Channel2]]"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "NumarkScratch.deck[0].filter.input",
+      "group": "[QuickEffectRack1_[Channel1]]"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "NumarkScratch.deck[1].filter.input",
+      "group": "[QuickEffectRack1_[Channel2]]"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "js": "NumarkScratch.deck[0].volume.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "js": "NumarkScratch.deck[1].volume.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "xf_reverse",
+      "js": "NumarkScratch.xfader.xFaderReverse.input",
+      "group": "[Mixer Profile]"
+    },
+    {
+      "midi": "8F 1E",
+      "js": "NumarkScratch.xfader.xFaderReverse.input",
+      "group": "[Mixer Profile]"
+    },
+    {
+      "control": "xf_slope",
+      "js": "NumarkScratch.xfader.setCurve",
+      "group": "[Mixer Profile]"
+    },
+    {
+      "control": "shift",
+      "js": "NumarkScratch.shiftButton.input",
+      "group": "[Master]"
+    },
+    {
+      "midi": "8F 32",
+      "js": "NumarkScratch.shiftButton.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "pad_mode",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "pad_mode.cue_deck_2",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "pad_mode.sample_deck_1",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "pad_mode.sample_deck_2",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "pad_mode.roll_deck_1",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "pad_mode.roll_deck_2",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 00",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 00",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 07",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 07",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 0B",
+      "js": "NumarkScratch.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 0B",
+      "js": "NumarkScratch.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 14",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 14",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 15",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 15",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 16",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 16",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 17",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 17",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1C",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1C",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1D",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1D",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1E",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1E",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1F",
+      "js": "NumarkScratch.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1F",
+      "js": "NumarkScratch.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "NumarkScratch.deck[0].loopMinus.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.auto.x",
+      "js": "NumarkScratch.deck[0].loopPlus.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "NumarkScratch.deck[1].loopMinus.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.loop.auto.x",
+      "js": "NumarkScratch.deck[1].loopPlus.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto.press",
+      "js": "NumarkScratch.deck[0].loopButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto.press",
+      "js": "NumarkScratch.deck[1].loopButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 3F",
+      "js": "NumarkScratch.deck[0].loopButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 3F",
+      "js": "NumarkScratch.deck[1].loopButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "fx_wet",
+      "js": "NumarkScratch.effect[0].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_wet_2",
+      "js": "NumarkScratch.effect[1].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx1",
+      "js": "NumarkScratch.effect[0].effectButtons[0].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "midi": "88 00",
+      "js": "NumarkScratch.effect[0].effectButtons[0].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx2",
+      "js": "NumarkScratch.effect[0].effectButtons[1].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "midi": "88 01",
+      "js": "NumarkScratch.effect[0].effectButtons[1].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx3",
+      "js": "NumarkScratch.effect[0].effectButtons[2].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "midi": "88 02",
+      "js": "NumarkScratch.effect[0].effectButtons[2].input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx4",
+      "js": "NumarkScratch.effect[1].effectButtons[0].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "89 03",
+      "js": "NumarkScratch.effect[1].effectButtons[0].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx5",
+      "js": "NumarkScratch.effect[1].effectButtons[1].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "89 04",
+      "js": "NumarkScratch.effect[1].effectButtons[1].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx6",
+      "js": "NumarkScratch.effect[1].effectButtons[2].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "89 05",
+      "js": "NumarkScratch.effect[1].effectButtons[2].input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck1.paddle",
+      "js": "NumarkScratch.effect[0].paddle.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.paddle",
+      "js": "NumarkScratch.effect[1].paddle.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "NumarkScratch.deck[0].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "NumarkScratch.deck[1].pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "NumarkScratch.deck[0].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "NumarkScratch.deck[1].pflButton.input",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/numark-scratch-mapping/25186",
+  "mixxx_manual": "https://manual.mixxx.org/latest/en/hardware/controllers/numark_scratch"
+}

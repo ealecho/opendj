@@ -118,7 +118,7 @@ pub fn all(names: &FieldNames) -> Vec<Def> {
         d(BPM, "Bpm", 56.0, true, TEXT),
         d(KEY_ID, "Key", 56.0, false, KEY),
         d(GENRE, "Genre", 110.0, false, DIM),
-        d(GROUPING, &names.grouping, 90.0, false, TEXT),
+        d(GROUPING, "Grouping", 90.0, false, TEXT),
         d(WAVE, "Waveform", 120.0, false, WAVEFORM),
     ];
     for (i, group) in names.tags.iter().enumerate() {
@@ -154,6 +154,35 @@ pub fn all(names: &FieldNames) -> Vec<Def> {
         ]);
     }
     out
+}
+
+/// Which group the header's menu lists column `id` under: 0 Track,
+/// 1 Music, 2 My Tags, 3 Prep, 4 History, 5 Health (its three columns
+/// take two groups each; the names are in `TrackList`'s menu).
+pub fn menu_group(id: i32) -> i32 {
+    match id {
+        BPM | KEY_ID | LENGTH | WAVE => 1,
+        COLOR | RATING_ID | GROUPING | CRATES => 2,
+        id if id >= TAGS => 2,
+        PREP | GRID | CUES | TAGGED | COVER | STEMS | READY | SCORE => 3,
+        PLAYED | ADDED | LAST_PLAYED | ORDER | PLAYED_AT => 4,
+        PROBLEM | FIX => 5,
+        _ => 0,
+    }
+}
+
+/// The name the header's menu gives column `def`: its heading, or a
+/// longer one where the heading alone doesn't say what it is.
+pub fn menu_label(def: &Def) -> String {
+    match def.id {
+        TAGGED => "Tagged".into(),
+        COVER => "Has Cover".into(),
+        READY => "Checklist Done".into(),
+        SCORE => "Prep Score".into(),
+        PROBLEM => "Health Problem".into(),
+        FIX => "Suggested Fix".into(),
+        _ => def.label.clone(),
+    }
 }
 
 /// The columns shown when the DJ hasn't chosen. Genre comes before the
@@ -751,7 +780,7 @@ impl ColumnState {
             .iter()
             .map(|&(id, w)| shown_width(id, w) + SPACING)
             .sum();
-        HEADER_LEAD + HEADER_TRAIL + fixed
+        header_lead() + HEADER_TRAIL + fixed
     }
 
     /// The title's width: like the others, it keeps its own.
@@ -764,9 +793,17 @@ impl ColumnState {
     }
 }
 
-/// How the header lays out: padding before the columns, the album art and
-/// deck badge, and the spacing between cells (as in `TrackList`).
-const HEADER_LEAD: f32 = 6.0 + 26.0 + 8.0 + 22.0 + 8.0;
+/// How the header lays out: padding before the columns, the album art
+/// (unless hidden) and deck badge, and the spacing between cells (as in
+/// `TrackList`).
+fn header_lead() -> f32 {
+    let art = if settings::show_artwork() {
+        26.0 + 8.0
+    } else {
+        0.0
+    };
+    6.0 + art + 22.0 + 8.0
+}
 const HEADER_TRAIL: f32 = 14.0;
 const SPACING: f32 = 8.0;
 /// The title's width until it's resized.
@@ -827,6 +864,11 @@ impl Browser {
                 c.layout.toggle(id, &c.defs);
                 b.columns_changed();
             })
+        });
+        let w = with.clone();
+        ui.on_set_show_art(move |on| {
+            settings::set_show_artwork(on);
+            w(&|b| b.refresh_column_ui());
         });
         let w = with.clone();
         ui.on_set_color_mode(move |mode| {
@@ -913,12 +955,12 @@ impl Browser {
             w(&|b| {
                 // Mark where the heading would land, unless it stays put.
                 let c = &b.columns;
-                let (to, left) = c.layout.slot(x - HEADER_LEAD, c.title_width(), SPACING);
+                let (to, left) = c.layout.slot(x - header_lead(), c.title_width(), SPACING);
                 let from = i.max(0) as usize;
                 let at = if to == from || to == from + 1 {
                     -1.0
                 } else {
-                    HEADER_LEAD + left - SPACING / 2.0
+                    header_lead() + left - SPACING / 2.0
                 };
                 if let Some(app) = b.app.upgrade() {
                     app.global::<ColumnUi>().set_drop_x(at);
@@ -931,7 +973,7 @@ impl Browser {
                 let title = b.columns.title_width();
                 b.columns
                     .layout
-                    .move_to(i.max(0) as usize, x - HEADER_LEAD, title, SPACING);
+                    .move_to(i.max(0) as usize, x - header_lead(), title, SPACING);
                 b.columns_changed();
             })
         });
@@ -978,10 +1020,13 @@ impl Browser {
                 })
             })
             .collect();
+        ui.set_show_art(settings::show_artwork());
         ui.set_min_width(c.min_width());
         ui.set_columns(ModelRc::new(VecModel::from(shown)));
-        let labels: Vec<SharedString> = c.defs.iter().map(|d| d.label.clone().into()).collect();
+        let labels: Vec<SharedString> = c.defs.iter().map(|d| menu_label(d).into()).collect();
         ui.set_all(ModelRc::new(VecModel::from(labels)));
+        let groups: Vec<i32> = c.defs.iter().map(|d| menu_group(d.id)).collect();
+        ui.set_all_groups(ModelRc::new(VecModel::from(groups)));
         let on: Vec<bool> = c.defs.iter().map(|d| c.layout.has(d.id)).collect();
         ui.set_all_shown(ModelRc::new(VecModel::from(on)));
     }
@@ -990,6 +1035,21 @@ impl Browser {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn every_column_has_a_menu_group() {
+        let defs = all(&FieldNames::default());
+        for d in &defs {
+            let g = menu_group(d.id);
+            assert!((0..6).contains(&g), "{}", d.label);
+        }
+        assert_eq!(menu_group(BPM), 1);
+        assert_eq!(menu_group(TAGS + 2), 2);
+        assert_eq!(menu_group(PROBLEM), 5);
+        let fix = defs.iter().find(|d| d.id == FIX).unwrap();
+        assert_eq!(menu_label(fix), "Suggested Fix");
+        assert_eq!(fix.label, "Fix");
+    }
 
     #[test]
     fn fit_follows_the_widest_cell() {

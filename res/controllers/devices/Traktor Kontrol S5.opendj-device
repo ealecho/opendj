@@ -4,7 +4,7 @@
   "name": "Traktor Kontrol S5",
   "generated": true,
   "category": "decks",
-  "mapping": "Traktor Kontrol S5.hid.xml",
+  "mapping": "Traktor Kontrol S5.opendj-mapping",
   "controls": {
     "deck1.fxknob1": {"kind": "knob", "label": "FX KNOB 1", "hid": {"report": 2, "byte": 27, "bits": 16}},
     "deck1.fxbtn1": {"kind": "button", "label": "FX BUTTON 1", "hid": {"report": 1, "byte": 4, "bit": 7}},

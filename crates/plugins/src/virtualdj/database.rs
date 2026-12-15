@@ -144,7 +144,7 @@ fn songs(
 fn path_of(t: &Track) -> PathBuf {
     match &t.source {
         Source::File(p) => p.clone(),
-        Source::Synth { .. } => PathBuf::new(),
+        Source::Synth { .. } | Source::Stream { .. } => PathBuf::new(),
     }
 }
 

@@ -1392,7 +1392,7 @@ fn device(name: &str) -> Option<Device> {
     match name.to_ascii_uppercase().as_str() {
         "PIFLX4" | "DDJ-FLX4" | "DDJFLX4" => Some(Device {
             name: "Pioneer DDJ-FLX4",
-            layout: Layout::for_file("Pioneer-DDJ-FLX4.midi.xml")?,
+            layout: Layout::for_file("Pioneer-DDJ-FLX4.opendj-mapping")?,
             colors: Vec::new(),
             color_notes: false,
             places: flx4_places,
@@ -1402,7 +1402,7 @@ fn device(name: &str) -> Option<Device> {
         }),
         "XONEK2" | "XONE:K2" | "K2" => Some(Device {
             name: "Allen & Heath Xone:K2",
-            layout: Layout::for_file("Allen and Heath Xone K2.midi.xml")?,
+            layout: Layout::for_file("Allen and Heath Xone K2.opendj-mapping")?,
             colors: colors(&[("red", 0), ("orange", 36), ("amber", 36), ("yellow", 36), ("green", 72)]),
             color_notes: true,
             places: k2_places,
@@ -1412,7 +1412,7 @@ fn device(name: &str) -> Option<Device> {
         }),
         "FIGHTERTW" | "MIDIFIGHTERTWISTER" => Some(Device {
             name: "DJ TechTools Midi Fighter Twister",
-            layout: Layout::for_file("DJ TechTools MIDI Fighter Twister.midi.xml")?,
+            layout: Layout::for_file("DJ TechTools MIDI Fighter Twister.opendj-mapping")?,
             colors: colors(&[
                 ("blue", 1),
                 ("cyan", 30),
@@ -1896,7 +1896,7 @@ mod tests {
         assert_eq!(m.name, "DJ Nahuel (VirtualDJ)");
         assert_eq!(
             m.based_on.as_deref(),
-            Some("Allen and Heath Xone K2.midi.xml")
+            Some("Allen and Heath Xone K2.opendj-mapping")
         );
         // Inner fader: column 2 for deck 1, column 3 for deck 2.
         let faders: Vec<_> = m
@@ -1994,7 +1994,8 @@ mod tests {
     #[test]
     fn a_k2_import_runs_over_opendjs_k2_mapping() {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
-        let base = crate::Mapping::load(&dir.join("Allen and Heath Xone K2.midi.xml")).unwrap();
+        let base =
+            crate::Mapping::load(&dir.join("Allen and Heath Xone K2.opendj-mapping")).unwrap();
         let m = &import(K2, "k2.xml").unwrap().mappings[0];
         let built = m.build(Some(&base), &dir);
         // The inner fader of deck 1 now runs the imported row.

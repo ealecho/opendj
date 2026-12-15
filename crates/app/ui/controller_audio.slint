@@ -1,0 +1,61 @@
+import { Theme } from "theme.slint";
+import { Button } from "preferences.slint";
+
+// Asked once per controller with its own sound card, the first time it
+// connects (controller_audio.rs): play the master, and the headphones,
+// through it?
+export global ControllerAudioPrompt {
+    in-out property <bool> open;
+    in-out property <string> title;
+    in-out property <string> text;
+    callback use-it();
+    callback not-now();
+}
+
+export component ControllerAudioDialog inherits Rectangle {
+    background: Theme.s-000000a0;
+    TouchArea { }
+    keys := FocusScope {
+        key-pressed(event) => {
+            // Esc is Not Now; nothing else acts behind the question.
+            if (event.text == Key.Escape) {
+                ControllerAudioPrompt.not-now();
+            }
+            return accept;
+        }
+    }
+    init => { keys.focus(); }
+    Rectangle {
+        width: min(440px, root.width - 64px);
+        height: box.preferred-height;
+        border-radius: Theme.corner(12px);
+        background: Theme.panel;
+        border-width: 1px;
+        border-color: Theme.border;
+        drop-shadow-blur: 40px;
+        drop-shadow-color: Theme.s-000000c0;
+        TouchArea { }
+        box := VerticalLayout {
+            padding: 20px;
+            spacing: 12px;
+            Text {
+                text: ControllerAudioPrompt.title;
+                color: Theme.text;
+                font-size: 16px;
+                font-weight: 700;
+            }
+            Text {
+                text: ControllerAudioPrompt.text;
+                color: Theme.n-c8c8cd;
+                font-size: 13px;
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                alignment: end;
+                spacing: 8px;
+                Button { text: "Not Now"; clicked => { ControllerAudioPrompt.not-now(); } }
+                Button { text: "Use It"; primary: true; clicked => { ControllerAudioPrompt.use-it(); } }
+            }
+        }
+    }
+}

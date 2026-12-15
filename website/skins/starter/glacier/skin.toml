@@ -1,0 +1,10 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.glacier"
+name = "Glacier"
+version = "1.0.0"
+author = "openDJ"
+description = "Ice white and cold blue for daylight sets, thin rings, and a night side."
+license = "CC0-1.0"
+skin_api = 1
+base = "light"
+schemes = ["schemes/glacier.toml", "schemes/glacier-night.toml"]

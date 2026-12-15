@@ -1,0 +1,308 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Stanton SCS.3m",
+  "author": "sbalmer",
+  "description": "Mapping for the Stanton SCS.3m controller. Supports four decks.",
+  "controller": {
+    "name": "Stanton SCS.3m",
+    "ports": [
+      "SCS.3m"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Stanton-SCS3m-scripts.js",
+      "prefix": "SCS3M"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 0C",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 00",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 51",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 51",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 52",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 52",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 53",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 53",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 01",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 54",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 54",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 55",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 55",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 56",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 56",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 08",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 09",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 00",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 00",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 01",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 01",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 05",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 10",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 06",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 03",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0A",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0B",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 04",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0F",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 05",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 02",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 10",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 09",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0A",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 07",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 03",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0E",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 04",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0F",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 08",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 09",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 06",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 02",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0D",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 03",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0E",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 07",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 08",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 05",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0C",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 02",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0D",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 0A",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 06",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 07",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 04",
+      "js": "SCS3M.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0B",
+      "js": "SCS3M.receive",
+      "group": ""
+    }
+  ],
+  "mixxx_manual": "stanton_scs3m"
+}

@@ -2,7 +2,7 @@
 //!
 //! Low draws less for slow graphics: the summary only (no close-up wave,
 //! no white attacks on RGB), the large waveforms at one pixel per point,
-//! and at most 60 frames a second. Auto starts at High, or at Low on a
+//! and at most about 60 frames a second (see `frame_pace`). Auto starts at High, or at Low on a
 //! computer without a GPU or one it chose Low on before, and times the
 //! window's frames over the first seconds a deck plays: when too many miss
 //! 16.7 ms it switches to Low and remembers that for the graphics adapter.
@@ -35,8 +35,6 @@ const MISS_SHARE: f64 = 0.05;
 /// shader's first use), then how long it times.
 const SETTLE: Duration = Duration::from_secs(1);
 const TEST_FOR: Duration = Duration::from_secs(10);
-/// Low redraws moving waveforms at most this often.
-pub const LOW_FRAME: Duration = Duration::from_micros(16_667);
 
 static CHOICE: AtomicUsize = AtomicUsize::new(AUTO);
 /// Auto's pick for this session: Low.
@@ -162,17 +160,6 @@ pub fn frame_drawn(took: Duration, moving: bool, now: Instant) -> bool {
 
 fn too_slow(missed: u32, frames: u32) -> bool {
     frames > 0 && missed as f64 > MISS_SHARE * frames as f64
-}
-
-/// How long to wait before drawing the next moving frame, drawn at
-/// `last`: none at High, or on a display at 60 Hz or slower.
-pub fn next_frame_in(last: Instant, now: Instant, refresh_hz: Option<f64>) -> Option<Duration> {
-    if quality() == Quality::High || refresh_hz.is_none_or(|hz| hz < 65.0) {
-        return None;
-    }
-    // A little early, so the frame still makes the refresh it is due for.
-    let due = last + LOW_FRAME - Duration::from_millis(2);
-    Some(due.saturating_duration_since(now)).filter(|d| !d.is_zero())
 }
 
 #[cfg(test)]

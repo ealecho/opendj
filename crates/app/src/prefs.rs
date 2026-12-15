@@ -6,6 +6,7 @@
 //! a new setting in one section touches only that file. The rest of a
 //! section, still here, moves out as it's next changed.
 
+mod analysis_cache;
 mod audio;
 mod backups;
 mod broadcasting;
@@ -21,7 +22,9 @@ mod privacy;
 mod sources;
 mod storage;
 mod tags;
+mod vinyl;
 
+pub(crate) use analysis_cache::apply_analysis_cache_settings;
 use broadcasting::{
     air_ceiling_item, lastfm_items, loudness_target_item, scrobble_items, station_field,
 };
@@ -108,8 +111,10 @@ const PRIVACY: i32 = 12;
 const INSTRUMENTS: i32 = 13;
 /// The media keys, shown on Controllers › Keyboard.
 const MEDIA_KEYS: i32 = 14;
+/// Timecode vinyl (DVS), on Settings › Audio › Vinyl.
+const VINYL: i32 = 15;
 /// How many parts there are.
-const PARTS: i32 = 15;
+const PARTS: i32 = 16;
 
 // Settings' pages, in the order of the sidebar (PAGE_NAMES).
 /// Settings › Audio, for opening it from elsewhere.
@@ -153,14 +158,16 @@ const PAGE_GROUPS: [&str; 9] = ["Play", "", "", "", "Music", "", "Gear", "", " "
 pub const STAGES_TAB: usize = 0;
 /// Audio › Broadcast.
 const BROADCAST_TAB: usize = 3;
+/// Audio › Vinyl, after Broadcast (neither is in openDJ Lite).
+pub const VINYL_TAB: usize = 4;
 
-/// Whether this build has part `p`: openDJ Lite has no Sources, scrobbling
-/// or Broadcast, and Plugins only when built with `lite-au`.
+/// Whether this build has part `p`: openDJ Lite has no Sources, scrobbling,
+/// Broadcast or timecode vinyl, and Plugins only when built with `lite-au`.
 fn part_offered(p: i32) -> bool {
     if p == AUDIO_PLUGINS {
         return crate::edition::PLUGINS;
     }
-    !crate::edition::LITE || !matches!(p, SOURCES | PLAYER | BROADCAST)
+    !crate::edition::LITE || !matches!(p, SOURCES | PLAYER | BROADCAST | VINYL)
 }
 
 /// A page's tabs, each with the parts it shows and the part's own tab. A
@@ -203,6 +210,7 @@ fn page_tabs(page: i32) -> Vec<(&'static str, Vec<(i32, usize)>)> {
             ("Recording", vec![(AUDIO, 1)]),
             ("Room EQ", vec![(AUDIO, 2)]),
             ("Broadcast", vec![(BROADCAST, 0), (BROADCAST, 1)]),
+            ("Vinyl", vec![(VINYL, 0)]),
         ],
         CONTROLLERS_PAGE => vec![
             ("Controllers", vec![(CONTROLLERS, 0)]),
@@ -308,6 +316,10 @@ const ROOM_EQ: i32 = 24;
 const ACCENT: i32 = 25;
 /// The skins for each appearance and the Skins folder (skins.slint).
 const SKINS: i32 = 26;
+/// A row that opens a page of its own (an app's What comes in on
+/// Settings › Library › Import): `title`, `detail` under it and a chevron;
+/// pressing the row sends id.
+const NAV_ROW: i32 = 28;
 /// The Manage menu's clean-ups, in its order.
 const STORAGE_ACTIONS: [&str; 5] = [
     "Clear analysis cache…",
@@ -337,6 +349,8 @@ const BPM_RANGES: [(f64, f64); 6] = [
 /// Mixxx's cue_mode values for the two CUE behaviours offered: Mixxx's own
 /// (preview while held) and Numark's (set and return only).
 const CUE_MODES: [f64; 2] = [0.0, 3.0];
+/// `hotcue_mode` values for paused hot cues: Hold to preview, Tap to play.
+const HOTCUE_MODES: [f64; 2] = [1.0, 0.0];
 /// Auto gain targets offered, in LUFS.
 /// The recording formats offered, as (format, bits).
 const RECORD_FORMATS: [(RecordFormat, u16, &str); 4] = [
@@ -387,6 +401,11 @@ pub fn apply_saved(registry: &ControlRegistry) {
         set(&g, "cue_mode", settings::number("cue_mode", CUE_MODES[0]));
         set(
             &g,
+            "hotcue_mode",
+            settings::number("hotcue_mode", HOTCUE_MODES[1]),
+        );
+        set(
+            &g,
             "rateRange",
             settings::number("rate_range", DEFAULT_RATE_RANGE),
         );
@@ -424,6 +443,7 @@ pub fn apply_saved(registry: &ControlRegistry) {
         f(settings::flag("head_split", false)),
     );
     set("[Master]", "deck_tap", settings::number("deck_tap", 1.0));
+    set("[VinylControl]", "gain", vinyl::boost_saved());
     // An Auxiliary input taken away since falls back to the mix.
     let source = settings::number("record_source", 0.0) as u8;
     let source = if record_sources(&settings::audio_setup(), &settings::mixer_names())
@@ -474,6 +494,7 @@ pub fn apply_saved(registry: &ControlRegistry) {
     analysis::set_bpm_range(lo, hi);
     key::set_detector(key_detector());
     beatthis::set_enabled(settings::flag("neural_beats", true));
+    apply_analysis_cache_settings();
     opendj_engine::gridfit::set_default_mode(grid_mode());
     separation::set_on_load(settings::flag("stems_on_load", true));
     separation::set_hq_auto(settings::flag("hq_stems_auto", true));
@@ -725,8 +746,6 @@ pub struct Prefs {
     import_note: String,
     /// The tag group whose Remove was pressed, waiting for a second press.
     removing_group: Option<i64>,
-    /// What Copy into a tag group did.
-    grouping_note: String,
     /// The tag group whose tags are listed under it.
     open_group: Option<i64>,
     /// The tag whose × was pressed, waiting for a second press.
@@ -736,6 +755,7 @@ pub struct Prefs {
     storage_pending: Option<usize>,
     /// What the last clean-up freed.
     storage_note: String,
+    analysis_cache: analysis_cache::AnalysisCache,
     /// What the last Back up now or Restore did, shown on its row.
     backup_note: String,
     /// Back up now runs on its own thread; its outcome comes back here.
@@ -794,8 +814,12 @@ pub struct Prefs {
     wizard: Option<WizardState>,
     /// The import whose Remove was pressed once, waiting for a second press.
     removing: Option<String>,
-    /// The app whose import options are open on Settings › Library › Import.
+    /// The app whose import page is open on Settings › Library › Import.
     open_import: Option<String>,
+    /// Which of the open app's import pages shows.
+    import_page: ImportPage,
+    /// Add import's list of apps shows on Settings › Library › Import.
+    adding_import: bool,
     /// What the last change of a shortcut's key did, shown on the page.
     shortcut_note: String,
     /// What Add mapping from file did last (Settings › Controllers).
@@ -818,6 +842,12 @@ pub struct Prefs {
     station_notes: std::collections::HashMap<String, String>,
     tested_tx: Sender<(String, String)>,
     tested_rx: Receiver<(String, String)>,
+    /// The deck Settings › Audio › Vinyl shows (0 to 3).
+    vinyl_deck: usize,
+    /// What went wrong setting that deck's vinyl up, if anything.
+    vinyl_note: String,
+    /// Each deck's `vinylcontrol_status` as last shown.
+    vinyl_shown: [f64; NUM_DECKS],
 }
 
 /// One inputs-table row's menus: its role, the devices ("" for None), and
@@ -828,6 +858,9 @@ type InputMenu = (InputRole, Vec<String>, Vec<(u16, bool)>);
 pub struct InputHooks {
     pub changed: Box<dyn Fn()>,
     pub status: Box<dyn Fn() -> Vec<String>>,
+    /// Sets deck N's timecode vinyl up again as saved (see
+    /// [`crate::vinyl::apply_deck`]).
+    pub vinyl: Box<dyn Fn(usize) -> Result<(), String>>,
 }
 
 impl Prefs {
@@ -885,11 +918,11 @@ impl Prefs {
             cleanup_open: false,
             import_note: String::new(),
             removing_group: None,
-            grouping_note: String::new(),
             open_group: None,
             removing_tag: None,
             storage_pending: None,
             storage_note: String::new(),
+            analysis_cache: analysis_cache::AnalysisCache::default(),
             backup_note: String::new(),
             backup_tx,
             backup_rx,
@@ -917,6 +950,8 @@ impl Prefs {
             wizard: None,
             removing: None,
             open_import: None,
+            import_page: ImportPage::Main,
+            adding_import: false,
             shortcut_note: String::new(),
             mapping_note: String::new(),
             audio_plugins,
@@ -928,6 +963,9 @@ impl Prefs {
             station_notes: Default::default(),
             tested_tx,
             tested_rx,
+            vinyl_deck: 0,
+            vinyl_note: String::new(),
+            vinyl_shown: [0.0; NUM_DECKS],
         }));
         let p = prefs.clone();
         g.on_changed(move || p.borrow_mut().shown());
@@ -1021,6 +1059,10 @@ impl Prefs {
                 self.refresh();
             }
         }
+        if self.analysis_cache.poll() {
+            self.refresh();
+        }
+        self.vinyl_poll();
         let mut tested = crate::storage::take_fresh() | crate::lastfm::take_fresh();
         while let Ok((id, note)) = self.tested_rx.try_recv() {
             self.station_notes.insert(id, note);
@@ -1663,6 +1705,17 @@ fn theirs_row(id: &str, title: &str, theirs_win: bool) -> PrefItem {
             "Whose titles, ratings and colors a track keeps.",
         )
     }
+}
+
+/// The pages of one app's import on Settings › Library › Import.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum ImportPage {
+    /// Its library, preset, updates and lists.
+    Main,
+    /// What comes in: a switch per part.
+    Parts,
+    /// Who wins when both apps changed a track.
+    Rules,
 }
 
 /// The step of the import wizard shown, with its buttons.

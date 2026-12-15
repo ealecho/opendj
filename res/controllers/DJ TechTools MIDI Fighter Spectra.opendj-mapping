@@ -1,0 +1,470 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ TechTools MIDI Fighter Spectra",
+  "author": "Sam Whited",
+  "description": "Multi-layer mappings for the Spectra.",
+  "controller": {
+    "name": "DJ TechTools MIDI Fighter Spectra",
+    "ports": [
+      "dj-techtools-midi-fighter-spectra"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "DJ TechTools-MIDI Fighter Spectra-scripts.js",
+      "prefix": "MidiFighterSpectra"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <option variable=\"defaultLayer\" type=\"enum\" default=\"true\" label=\"Default Layer\">\n      <description>\n        Select the default layer.\n      </description>\n      <value label=\"EQ/Quick Effect Kill Switch\" default=\"true\">eq</value>\n      <value label=\"Hotcues\">hotcues</value>\n      <value label=\"Samplers\">samplers</value>\n      <value label=\"Stems\">stems</value>\n    </option>\n    <option variable=\"groundEffectLed\" type=\"enum\" default=\"true\" label=\"Ground Effect LEDs\">\n      <description>\n        Allows configuring the behavior of the ground effect LEDs.\n      </description>\n      <value label=\"Off\">off</value>\n      <value label=\"Pulse on Track Ending\" default=\"true\">end_of_track</value>\n      <value label=\"Blink on Beat\">beat_active</value>\n    </option>\n    <option variable=\"pulseDeckSelect\" type=\"boolean\" default=\"true\" label=\"Pulse Deck Select on Track Ending\">\n      <description>\n        Pulse the appropriate deck selection button on the hotcue layer when the\n        track on that deck is ending.\n      </description>\n    </option>\n    <group label=\"Button Lighting\">\n      <row orientation=\"vertical\">\n        <option variable=\"deckSelectedColor\" type=\"enum\" label=\"Selected Deck Color\">\n          <description>The color of the selected deck button.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\" default=\"true\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"deckUnselectedColor\" type=\"enum\" label=\"Inactive Deck Color\">\n          <description>The color of the non-active deck selection buttons.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\" default=\"true\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"introOutroColor\" type=\"enum\" label=\"Set intro/outro\">\n          <description>The color of the intro or outro buttons when set.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\" default=\"true\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"unsetIntroOutroColor\" type=\"enum\" label=\"Unset intro/outro\">\n          <description>The color of the intro or outro buttons when unset.</description>\n          <value label=\"Off\" default=\"true\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\" default=\"true\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"eqOffColor\" type=\"enum\" label=\"EQ Kill Switch On Color\">\n          <description>The color of the activated EQ kill switch.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\" default=\"true\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"eqOnColor\" type=\"enum\" label=\"EQ Kill Switch Off Color\">\n          <description>The color of the inactive EQ kill switch.</description>\n          <value label=\"Off\" default=\"true\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"superOnColor\" type=\"enum\" label=\"Quick Effect Switch On Color\">\n          <description>The color of the activated quick effect kill switch.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\" default=\"true\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"superOffColor\" type=\"enum\" label=\"Quick Effect Switch Off Color\">\n          <description>The color of the inactive quick effect kill switch.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\" default=\"true\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"samplerLoadedColor\" type=\"enum\" label=\"Loaded Sampler Color\">\n          <description>The color of a sampler button with a loaded sound.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\" default=\"true\">102</value>\n          <value label=\"Dim Purple\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n        <option variable=\"samplerEmptyColor\" type=\"enum\" label=\"Empty Sampler Color\">\n          <description>The color of a sampler button with no loaded sound.</description>\n          <value label=\"Off\">1</value>\n          <value label=\"Firmware Controlled\">127</value>\n          <value label=\"Red\">18</value>\n          <value label=\"Dim Red\">19</value>\n          <value label=\"Orange\">30</value>\n          <value label=\"Dim Orange\">43</value>\n          <value label=\"Yellow\">42</value>\n          <value label=\"Dim Yellow\">43</value>\n          <value label=\"Lime\">54</value>\n          <value label=\"Dim Lime\">55</value>\n          <value label=\"Green\">66</value>\n          <value label=\"Dim Green\">67</value>\n          <value label=\"Celeste\">78</value>\n          <value label=\"Dim Celeste\">79</value>\n          <value label=\"Blue\">90</value>\n          <value label=\"Dim Blue\">91</value>\n          <value label=\"Purple\">102</value>\n          <value label=\"Dim Purple\" default=\"true\">103</value>\n          <value label=\"Pink\">114</value>\n          <value label=\"Dim Pink\">115</value>\n          <value label=\"White\">121</value>\n        </option>\n      </row>\n    </group>\n  </settings>"
+  },
+  "rows": [
+    {
+      "midi": "92 30",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter3",
+      "options": [
+        "button"
+      ],
+      "description": "High cutoff."
+    },
+    {
+      "midi": "92 31",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3",
+      "options": [
+        "button"
+      ],
+      "description": "High cutoff."
+    },
+    {
+      "midi": "92 32",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3",
+      "options": [
+        "button"
+      ],
+      "description": "High cutoff."
+    },
+    {
+      "midi": "92 33",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter3",
+      "options": [
+        "button"
+      ],
+      "description": "High cutoff."
+    },
+    {
+      "midi": "92 2C",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter2",
+      "options": [
+        "button"
+      ],
+      "description": "Mid cutoff."
+    },
+    {
+      "midi": "92 2D",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "options": [
+        "button"
+      ],
+      "description": "Mid cutoff."
+    },
+    {
+      "midi": "92 2E",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "options": [
+        "button"
+      ],
+      "description": "Mid cutoff."
+    },
+    {
+      "midi": "92 2F",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter2",
+      "options": [
+        "button"
+      ],
+      "description": "Mid cutoff."
+    },
+    {
+      "midi": "92 28",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter1",
+      "options": [
+        "button"
+      ],
+      "description": "Low cutoff."
+    },
+    {
+      "midi": "92 29",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "options": [
+        "button"
+      ],
+      "description": "Low cutoff."
+    },
+    {
+      "midi": "92 2A",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "options": [
+        "button"
+      ],
+      "description": "Low cutoff."
+    },
+    {
+      "midi": "92 2B",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter1",
+      "options": [
+        "button"
+      ],
+      "description": "Low cutoff."
+    },
+    {
+      "midi": "92 24",
+      "bind": "[QuickEffectRack1_[Channel3]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Quick effect cutoff."
+    },
+    {
+      "midi": "92 25",
+      "bind": "[QuickEffectRack1_[Channel1]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Quick effect cutoff."
+    },
+    {
+      "midi": "92 26",
+      "bind": "[QuickEffectRack1_[Channel2]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Quick effect cutoff."
+    },
+    {
+      "midi": "92 27",
+      "bind": "[QuickEffectRack1_[Channel4]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Quick effect cutoff."
+    },
+    {
+      "midi": "92 40",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[0].input",
+      "group": "[Channel1]",
+      "description": "Set intro start marker."
+    },
+    {
+      "midi": "92 41",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[1].input",
+      "group": "[Channel1]",
+      "description": "Set intro end marker."
+    },
+    {
+      "midi": "92 42",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[2].input",
+      "group": "[Channel1]",
+      "description": "Set outro start marker."
+    },
+    {
+      "midi": "92 43",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[3].input",
+      "group": "[Channel1]",
+      "description": "Set outro end marker."
+    },
+    {
+      "midi": "92 3C",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[4].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 1."
+    },
+    {
+      "midi": "92 3D",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[5].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 2."
+    },
+    {
+      "midi": "92 3E",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[6].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 3."
+    },
+    {
+      "midi": "92 3F",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[7].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 4."
+    },
+    {
+      "midi": "92 38",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[8].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 5."
+    },
+    {
+      "midi": "92 39",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[9].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 6."
+    },
+    {
+      "midi": "92 3A",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[10].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 7."
+    },
+    {
+      "midi": "92 3B",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[11].input",
+      "group": "[Channel1]",
+      "description": "Set/activate hotcue 8."
+    },
+    {
+      "midi": "82 3C",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[4].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 1."
+    },
+    {
+      "midi": "82 3D",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[5].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 2."
+    },
+    {
+      "midi": "82 3E",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[6].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 3."
+    },
+    {
+      "midi": "82 3F",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[7].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 4."
+    },
+    {
+      "midi": "82 38",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[8].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 5."
+    },
+    {
+      "midi": "82 39",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[9].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 6."
+    },
+    {
+      "midi": "82 3A",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[10].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 7."
+    },
+    {
+      "midi": "82 3B",
+      "js": "MidiFighterSpectra.controller.activeDeck.cueLayer[11].input",
+      "group": "[Channel1]",
+      "description": "Release hotcue 8."
+    },
+    {
+      "midi": "92 34",
+      "js": "MidiFighterSpectra.controller.selectDeck[0].input",
+      "group": "[Channel1]",
+      "description": "Select deck 1."
+    },
+    {
+      "midi": "92 35",
+      "js": "MidiFighterSpectra.controller.selectDeck[1].input",
+      "group": "[Channel2]",
+      "description": "Select deck 2."
+    },
+    {
+      "midi": "92 36",
+      "js": "MidiFighterSpectra.controller.selectDeck[2].input",
+      "group": "[Channel3]",
+      "description": "Select deck 3."
+    },
+    {
+      "midi": "92 37",
+      "js": "MidiFighterSpectra.controller.selectDeck[3].input",
+      "group": "[Channel4]",
+      "description": "Select deck 4."
+    },
+    {
+      "midi": "92 54",
+      "js": "MidiFighterSpectra.controller.selectDeck[4].input",
+      "group": "[Channel1]",
+      "description": "Select deck 1."
+    },
+    {
+      "midi": "92 55",
+      "js": "MidiFighterSpectra.controller.selectDeck[5].input",
+      "group": "[Channel2]",
+      "description": "Select deck 2."
+    },
+    {
+      "midi": "92 56",
+      "js": "MidiFighterSpectra.controller.selectDeck[6].input",
+      "group": "[Channel3]",
+      "description": "Select deck 3."
+    },
+    {
+      "midi": "92 57",
+      "js": "MidiFighterSpectra.controller.selectDeck[7].input",
+      "group": "[Channel4]",
+      "description": "Select deck 4."
+    },
+    {
+      "midi": "92 50",
+      "js": "MidiFighterSpectra.controller.samplerLayer[0].input",
+      "group": "[Sampler1]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 51",
+      "js": "MidiFighterSpectra.controller.samplerLayer[1].input",
+      "group": "[Sampler2]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 52",
+      "js": "MidiFighterSpectra.controller.samplerLayer[2].input",
+      "group": "[Sampler3]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 53",
+      "js": "MidiFighterSpectra.controller.samplerLayer[3].input",
+      "group": "[Sampler4]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4C",
+      "js": "MidiFighterSpectra.controller.samplerLayer[4].input",
+      "group": "[Sampler5]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4D",
+      "js": "MidiFighterSpectra.controller.samplerLayer[5].input",
+      "group": "[Sampler6]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4E",
+      "js": "MidiFighterSpectra.controller.samplerLayer[6].input",
+      "group": "[Sampler7]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4F",
+      "js": "MidiFighterSpectra.controller.samplerLayer[7].input",
+      "group": "[Sampler8]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 48",
+      "js": "MidiFighterSpectra.controller.samplerLayer[8].input",
+      "group": "[Sampler9]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 49",
+      "js": "MidiFighterSpectra.controller.samplerLayer[9].input",
+      "group": "[Sampler10]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4A",
+      "js": "MidiFighterSpectra.controller.samplerLayer[10].input",
+      "group": "[Sampler11]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 4B",
+      "js": "MidiFighterSpectra.controller.samplerLayer[11].input",
+      "group": "[Sampler12]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 44",
+      "js": "MidiFighterSpectra.controller.samplerLayer[12].input",
+      "group": "[Sampler13]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 45",
+      "js": "MidiFighterSpectra.controller.samplerLayer[13].input",
+      "group": "[Sampler14]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 46",
+      "js": "MidiFighterSpectra.controller.samplerLayer[14].input",
+      "group": "[Sampler15]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 47",
+      "js": "MidiFighterSpectra.controller.samplerLayer[15].input",
+      "group": "[Sampler16]",
+      "description": "Load or play sampler."
+    },
+    {
+      "midi": "92 60",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[0].input",
+      "group": "[Channel1_Stem1]",
+      "description": "Activate/deactivate stem."
+    },
+    {
+      "midi": "92 61",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[1].input",
+      "group": "[Channel1_Stem2]",
+      "description": "Activate/deactivate stem."
+    },
+    {
+      "midi": "92 62",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[2].input",
+      "group": "[Channel1_Stem3]",
+      "description": "Activate/deactivate stem."
+    },
+    {
+      "midi": "92 63",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[3].input",
+      "group": "[Channel1_Stem4]",
+      "description": "Activate/deactivate stem."
+    },
+    {
+      "midi": "92 5C",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[4].input",
+      "group": "[Channel1_Stem1]",
+      "description": "Activate/deactivate stem FX."
+    },
+    {
+      "midi": "92 5D",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[5].input",
+      "group": "[Channel1_Stem2]",
+      "description": "Activate/deactivate stem FX."
+    },
+    {
+      "midi": "92 5E",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[6].input",
+      "group": "[Channel1_Stem3]",
+      "description": "Activate/deactivate stem FX."
+    },
+    {
+      "midi": "92 5F",
+      "js": "MidiFighterSpectra.controller.activeDeck.stemLayer[7].input",
+      "group": "[Channel1_Stem4]",
+      "description": "Activate/deactivate stem FX."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/dj-techtools-midi-fighter-spectra/31554",
+  "mixxx_manual": "dj_techtools_midi_fighter_spectra"
+}

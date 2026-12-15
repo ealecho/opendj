@@ -112,6 +112,8 @@ jobs:
     if: needs.version.outputs.skip != 'true'
     runs-on: macos-15
     env:
+      # The splash screen's Nightly badge (crates/app/src/splash.rs).
+      OPENDJ_NIGHTLY: ${{ needs.version.outputs.nightly }}
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -217,6 +219,8 @@ jobs:
     if: needs.version.outputs.skip != 'true' && github.ref_type != 'tag'
     runs-on: macos-15
     env:
+      # The splash screen's Nightly badge (crates/app/src/splash.rs).
+      OPENDJ_NIGHTLY: ${{ needs.version.outputs.nightly }}
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -297,6 +301,8 @@ jobs:
     if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.testflight)
     runs-on: macos-15
     env:
+      # The splash screen's Nightly badge (crates/app/src/splash.rs).
+      OPENDJ_NIGHTLY: ${{ needs.version.outputs.nightly }}
       APPSTORE_CERTIFICATES: ${{ secrets.APPSTORE_CERTIFICATES }}
       APPSTORE_CERTIFICATES_PASSWORD: ${{ secrets.APPSTORE_CERTIFICATES_PASSWORD }}
       APPSTORE_PROFILE_BASE64: ${{ secrets.APPSTORE_PROFILE }}
@@ -392,9 +398,28 @@ jobs:
     # with glibc 2.36 or newer (Debian 12+, Ubuntu 24.04+, Mint 22+, Fedora
     # 37+). Debian 12 also has PipeWire 0.3.65, new enough for cpal's
     # PipeWire host (needs 0.3.53 headers). Packaging runs on the host.
+    #
+    # Built twice: x86_64, and aarch64 (ARM64: Asahi Linux on Apple Silicon
+    # Macs, Raspberry Pi 5, ARM laptops) on GitHub's ARM runner. The ARM
+    # files are experimental, untested on hardware by the project, so a
+    # failed ARM build doesn't hold back a release or the nightly.
     needs: version
     if: needs.version.outputs.skip != 'true'
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runner: ubuntu-24.04
+            experimental: false
+          - arch: aarch64
+            runner: ubuntu-24.04-arm
+            experimental: true
+    runs-on: ${{ matrix.runner }}
+    env:
+      # The splash screen's Nightly badge (crates/app/src/splash.rs).
+      OPENDJ_NIGHTLY: ${{ needs.version.outputs.nightly }}
+    continue-on-error: ${{ matrix.experimental }}
     steps:
       - uses: actions/checkout@v7
       - run: |
@@ -417,15 +442,15 @@ jobs:
             .cargo-home/registry
             .cargo-home/git
             target
-          key: linux-release-debian12-${{ hashFiles('Cargo.lock') }}
-          restore-keys: linux-release-debian12-
+          key: linux-release-debian12-${{ matrix.arch }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: linux-release-debian12-${{ matrix.arch }}-
       - name: Build in Debian 12
         # The container is capped at 12 GB of memory, with the rest in swap,
         # so the runner's own agent stays resident while rustc swaps (a run
         # without the cap lost the runner), as ci.yml's app-build cgroup.
         run: |
           docker run --rm --memory 12g --memory-swap -1 -v "$PWD:/src" -w /src \
-            -e CARGO_HOME=/src/.cargo-home -e RUSTUP_HOME=/src/.rustup \
+            -e CARGO_HOME=/src/.cargo-home -e RUSTUP_HOME=/src/.rustup -e OPENDJ_NIGHTLY \
             -e HOST_UID="$(id -u)" -e HOST_GID="$(id -g)" \
             debian:12 bash -euc '
               apt-get update
@@ -447,7 +472,7 @@ jobs:
       - run: scripts/bundle-linux.sh target/release/opendj "${{ needs.version.outputs.version }}"
       - uses: actions/upload-artifact@v7
         with:
-          name: release-linux
+          name: release-linux-${{ matrix.arch }}
           path: |
             dist/*.tar.gz
             dist/*.AppImage
@@ -466,6 +491,8 @@ jobs:
     if: needs.version.outputs.skip != 'true'
     runs-on: windows-latest
     env:
+      # The splash screen's Nightly badge (crates/app/src/splash.rs).
+      OPENDJ_NIGHTLY: ${{ needs.version.outputs.nightly }}
       SIGN: ${{ github.event_name != 'pull_request' && secrets.SIGNPATH_API_TOKEN != '' }}
       # The project's ids in SignPath. test-signing uses SignPath's
       # self-signed test certificate; set the variable to release-signing
@@ -475,24 +502,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
-      # cpal's ASIO support needs Steinberg's ASIO SDK. Its build script
-      # downloads the SDK itself but expects the zip's old folder layout;
-      # find the folder with common/ and host/pc/ and point it there.
+      # cpal's ASIO support needs Steinberg's ASIO SDK, in the folder layout
+      # asio-sys expects (see the script).
       - name: ASIO SDK
         shell: pwsh
-        run: |
-          $zip = "$env:RUNNER_TEMP\asiosdk.zip"
-          $dir = "$env:RUNNER_TEMP\asiosdk"
-          Invoke-WebRequest https://www.steinberg.net/asiosdk -OutFile $zip
-          Expand-Archive $zip -DestinationPath $dir
-          $common = Get-ChildItem $dir -Recurse -Directory -Filter common |
-            Where-Object { Test-Path (Join-Path $_.Parent.FullName 'host\pc') } |
-            Select-Object -First 1
-          if (-not $common) {
-            Get-ChildItem $dir -Recurse -Depth 3 | ForEach-Object FullName
-            throw "No common\ next to host\pc\ in the ASIO SDK"
-          }
-          "CPAL_ASIO_DIR=$($common.Parent.FullName)" >> $env:GITHUB_ENV
+        run: scripts/asio-sdk.ps1
       # The runner image version (an environment variable expressions can't read).
       - run: echo "IMAGE_VERSION=$env:ImageVersion" >> $env:GITHUB_ENV
         shell: pwsh

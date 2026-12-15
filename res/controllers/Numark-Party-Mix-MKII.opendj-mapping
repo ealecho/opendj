@@ -1,0 +1,425 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Party Mix MKII",
+  "author": "olaf",
+  "description": "Numark Party Mix MKII and Party Mix Live: the first Party Mix mapping with their pad mode notes, touch jog wheels, filter knobs and second pad notes",
+  "device": "Numark Party Mix MKII",
+  "controller": {
+    "name": "Numark Party Mix MKII",
+    "ports": [
+      "Numark Party Mix MKII"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-Party-Mix.scripts.js",
+      "prefix": "NumarkPartyMix"
+    },
+    {
+      "file": "Numark-Party-Mix-MKII.scripts.js"
+    }
+  ],
+  "rows": [
+    {
+      "control": "master",
+      "bind": "[Master],gain"
+    },
+    {
+      "control": "cue_gain",
+      "bind": "[Master],headGain"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "deck1.pfl",
+      "js": "NumarkPartyMix.deck[0].headphoneButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pfl",
+      "js": "NumarkPartyMix.deck[1].headphoneButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "NumarkPartyMix.deck[0].headphoneButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "NumarkPartyMix.deck[1].headphoneButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.level",
+      "js": "NumarkPartyMix.deck[0].gain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.level",
+      "js": "NumarkPartyMix.deck[1].gain.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.hi",
+      "js": "NumarkPartyMix.deck[0].treble.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.hi",
+      "js": "NumarkPartyMix.deck[1].treble.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.low",
+      "js": "NumarkPartyMix.deck[0].bass.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.low",
+      "js": "NumarkPartyMix.deck[1].bass.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "js": "NumarkPartyMix.deck[0].volume.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "js": "NumarkPartyMix.deck[1].volume.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "NumarkPartyMix.deck[0].pitch.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "NumarkPartyMix.deck[1].pitch.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "NumarkPartyMix.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "NumarkPartyMix.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 02",
+      "js": "NumarkPartyMix.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 02",
+      "js": "NumarkPartyMix.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "NumarkPartyMix.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "NumarkPartyMix.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 01",
+      "js": "NumarkPartyMix.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 01",
+      "js": "NumarkPartyMix.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play",
+      "js": "NumarkPartyMix.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.play",
+      "js": "NumarkPartyMix.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 00",
+      "js": "NumarkPartyMix.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 00",
+      "js": "NumarkPartyMix.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "NumarkPartyMix.deck[0].wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "NumarkPartyMix.deck[1].wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "NumarkPartyMix.deck[0].wheelTurn.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "NumarkPartyMix.deck[1].wheelTurn.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.mode",
+      "js": "NumarkPartyMix.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.mode",
+      "js": "NumarkPartyMix.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.mode.sampler",
+      "js": "NumarkPartyMix.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.mode.sampler",
+      "js": "NumarkPartyMix.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.mode.loop",
+      "js": "NumarkPartyMix.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.mode.loop",
+      "js": "NumarkPartyMix.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.mode.effect",
+      "js": "NumarkPartyMix.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.mode.effect",
+      "js": "NumarkPartyMix.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.pad_mode_held",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.pad_mode_held",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.pad_mode_held",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.pad_mode_held",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3.pad_mode_held",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3.pad_mode_held",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.pad_mode_held",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.pad_mode_held",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 14",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 1C",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 14",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 1C",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 15",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 1D",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 15",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 1D",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 16",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 1E",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 16",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 1E",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 17",
+      "js": "NumarkPartyMix.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 1F",
+      "js": "NumarkPartyMix.deck[0].padSection.padPressSecond",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 17",
+      "js": "NumarkPartyMix.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 1F",
+      "js": "NumarkPartyMix.deck[1].padSection.padPressSecond",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "browse.knob",
+      "js": "NumarkPartyMix.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "NumarkPartyMix.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "8F 07",
+      "js": "NumarkPartyMix.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "deck1.load",
+      "js": "NumarkPartyMix.deck[0].loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.load",
+      "js": "NumarkPartyMix.deck[1].loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=9232"
+}

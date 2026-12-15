@@ -34,6 +34,8 @@ struct Layout {
     name: &'static str,
     views: Vec<(Mode, Style, u32, u32, f64)>,
     quality: Quality,
+    /// The EQ the scrolling views follow (Follow EQ), or none.
+    eq: Option<[f32; 3]>,
 }
 
 fn layouts() -> Vec<Layout> {
@@ -54,26 +56,37 @@ fn layouts() -> Vec<Layout> {
             name: "4 decks RGB",
             views: four(Style::Rgb),
             quality: Quality::High,
+            eq: None,
         },
         Layout {
             name: "4 decks 3-Band",
             views: four(Style::Bands),
             quality: Quality::High,
+            eq: None,
         },
         Layout {
             name: "2 decks RGB close-up",
             views: two_close(),
             quality: Quality::High,
+            eq: None,
         },
         Layout {
             name: "4 decks RGB Low",
             views: four(Style::Rgb),
             quality: Quality::Low,
+            eq: None,
         },
         Layout {
             name: "2 decks RGB close-up Low",
             views: two_close(),
             quality: Quality::Low,
+            eq: None,
+        },
+        Layout {
+            name: "4 decks RGB Follow EQ",
+            views: four(Style::Rgb),
+            quality: Quality::High,
+            eq: Some([0.0, 1.0, 1.0]),
         },
     ]
 }
@@ -111,6 +124,7 @@ fn main() {
                 let mut view = WaveformView::new(&device, mode, w, h);
                 view.set_style(style);
                 view.set_quality(layout.quality);
+                view.set_eq(layout.eq);
                 view.set_palette(match style {
                     Style::Bands => Palette::bands(0),
                     _ => Palette::rgb(0),

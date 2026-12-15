@@ -276,6 +276,12 @@ impl Player {
         };
         self.longs(at, &mut out);
         let [status, number, value] = bytes;
+        // Channel pressure has one data byte: its value.
+        let (number, value) = if status & 0xF0 == 0xD0 {
+            (0, number)
+        } else {
+            (number, value)
+        };
         // Pitch bend's second byte is the low half of its value.
         let k = key(status, if status & 0xF0 == 0xE0 { 0 } else { number });
         let before = self.vars.clone();

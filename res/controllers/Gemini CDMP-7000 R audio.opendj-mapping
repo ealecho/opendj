@@ -1,0 +1,256 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Gemini CDMP-7000 R",
+  "author": "djtrinidad",
+  "description": "Gemini CDMP-7000 mapping for Deck 2",
+  "controller": {
+    "name": "Gemini CDMP-7000 R",
+    "ports": [
+      "gemini"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Gemini-CDMP-7000-scripts.js",
+      "prefix": "cdmp7000"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 0C",
+      "js": "cdmp7000.select_track_knob_neg",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "90 06",
+      "js": "cdmp7000.hotcue_2_activate_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 11",
+      "js": "cdmp7000.loopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0A",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "80 15",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "90 0B",
+      "js": "cdmp7000.select_track_knob_pos",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "80 04",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "90 16",
+      "js": "cdmp7000.fx3_enable_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 05",
+      "js": "cdmp7000.hotcue_1_activate_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 29",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "90 10",
+      "js": "cdmp7000.loopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 09",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 14",
+      "js": "cdmp7000.fx1_enable_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 03",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "90 15",
+      "js": "cdmp7000.fx2_enable_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0E",
+      "js": "cdmp7000.vinyl_mode_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "90 0F",
+      "js": "cdmp7000.LoadTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 14",
+      "js": "cdmp7000.fx1_enable_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0D",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 1F",
+      "js": "cdmp7000.slip_enabled_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "80 23",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 0E",
+      "js": "cdmp7000.vinyl_toggle_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "80 1D",
+      "bind": "[Channel2],quantize"
+    },
+    {
+      "midi": "90 08",
+      "js": "cdmp7000.memoActive_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "90 1E",
+      "js": "cdmp7000.reverse_toggle_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "80 22",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "90 18",
+      "js": "cdmp7000.wheelTouch_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "80 1C",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "90 07",
+      "js": "cdmp7000.hotcue_3_activate_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 20",
+      "js": "cdmp7000.wheelTurn_d2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 12",
+      "js": "cdmp7000.loopExit",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel2],quantize"
+    },
+    {
+      "midi": "80 16",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],cue_default"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],cue_default",
+      "min": 0.5
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],play",
+      "min": 0.5
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/gemini-cdmp-7000-mapping/14482",
+  "mixxx_manual": "gemini_cdmp_7000"
+}

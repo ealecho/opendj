@@ -1,0 +1,1455 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Mixtour Pro",
+  "author": "openDJ",
+  "description": "Reloop Mixtour Pro, written for openDJ from the MIDI notes djay Pro's built-in mapping uses. Four decks, eight pad modes and STEMS EQ.",
+  "device": "Reloop Mixtour Pro",
+  "controller": {
+    "name": "Reloop Mixtour Pro",
+    "ports": [
+      "Reloop Mixtour Pro"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Mixtour-Pro-scripts.js",
+      "prefix": "ReloopMixtourPro"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse.knob",
+      "js": "ReloopMixtourPro.browse",
+      "group": "[Library]",
+      "description": "BROWSE: turn to move through the list"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "ReloopMixtourPro.browseShift",
+      "group": "[Playlist]",
+      "description": "SHIFT + BROWSE: turn to move through the sidebar"
+    },
+    {
+      "control": "browse.knob.press",
+      "bind": "[Library],GoToItem",
+      "description": "BROWSE press: open the folder or load the track"
+    },
+    {
+      "control": "browse.knob.shift_press",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "SHIFT + BROWSE press: back"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader"
+    },
+    {
+      "control": "cuemix",
+      "bind": "[Master],headMix",
+      "description": "CUE MIX: cue or main in the headphones"
+    },
+    {
+      "control": "drywet",
+      "js": "ReloopMixtourPro.dryWet",
+      "group": "[Master]",
+      "description": "FX DRY/WET: every deck's effects"
+    },
+    {
+      "control": "fx_prev",
+      "js": "ReloopMixtourPro.amountDown",
+      "group": "[Master]",
+      "description": "FX left arrow: less of the effects"
+    },
+    {
+      "control": "fx_next",
+      "js": "ReloopMixtourPro.amountUp",
+      "group": "[Master]",
+      "description": "FX right arrow: more of the effects"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "description": "PLAY, deck 1"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE, deck 1"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "description": "SYNC, deck 1"
+    },
+    {
+      "control": "deck1.inout",
+      "js": "ReloopMixtourPro.inOutEx",
+      "group": "[Channel1]",
+      "description": "IN-OUT-EX: loop in, loop out, out of the loop, deck 1"
+    },
+    {
+      "control": "deck1.inout.shift",
+      "js": "ReloopMixtourPro.autoLoop",
+      "group": "[Channel1]",
+      "description": "SHIFT + IN-OUT-EX: auto loop on or off, deck 1"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "bind": "[Channel1],sync_key",
+      "description": "SHIFT + SYNC: match the key, deck 1"
+    },
+    {
+      "control": "deck1.play.shift",
+      "bind": "[Channel1],rate_temp_up",
+      "description": "SHIFT + PLAY: bend the tempo up, deck 1"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "bind": "[Channel1],rate_temp_down",
+      "description": "SHIFT + CUE: bend the tempo down, deck 1"
+    },
+    {
+      "control": "deck1.cue.mode",
+      "bind": "[Channel1],pitch_down",
+      "description": "MODE + CUE: key down a semitone, deck 1"
+    },
+    {
+      "control": "deck1.play.mode",
+      "bind": "[Channel1],pitch_up",
+      "description": "MODE + PLAY: key up a semitone, deck 1"
+    },
+    {
+      "control": "deck1.inout.mode",
+      "bind": "[Channel1],loop_halve",
+      "description": "MODE + IN-OUT-EX: halve the loop, deck 1"
+    },
+    {
+      "control": "deck1.sync.mode",
+      "bind": "[Channel1],loop_double",
+      "description": "MODE + SYNC: double the loop, deck 1"
+    },
+    {
+      "control": "deck1.pfl",
+      "bind": "[Channel1],pfl",
+      "description": "Headphone cue, deck 1"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "Volume fader, deck 1"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain",
+      "description": "GAIN, deck 1"
+    },
+    {
+      "control": "deck1.high",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "HIGH (vocals with STEMS EQ), deck 1"
+    },
+    {
+      "control": "deck1.mid",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "MID (melody with STEMS EQ), deck 1"
+    },
+    {
+      "control": "deck1.low",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "LOW (drums with STEMS EQ), deck 1"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "FILTER, deck 1"
+    },
+    {
+      "control": "browse.knob.mode",
+      "js": "ReloopMixtourPro.seek",
+      "group": "[Channel1]",
+      "description": "MODE + BROWSE: move through the track a beat at a time, deck 1"
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD, deck 1"
+    },
+    {
+      "control": "deck1.stems",
+      "js": "ReloopMixtourPro.stemsEqButton",
+      "group": "[Channel1]",
+      "description": "STEMS EQ: the EQ knobs set stem volumes, deck 1"
+    },
+    {
+      "control": "c_pad1.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 1: HOT CUE pad mode, deck 1"
+    },
+    {
+      "control": "c_pad2.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 2: BOUNCE LOOP pad mode, deck 1"
+    },
+    {
+      "control": "c_pad3.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 3: PITCH CUE pad mode, deck 1"
+    },
+    {
+      "control": "c_pad4.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 4: INSTANT FX pad mode, deck 1"
+    },
+    {
+      "control": "c_pad5.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 5: AUTO LOOP pad mode, deck 1"
+    },
+    {
+      "control": "c_pad6.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 6: SAMPLER pad mode, deck 1"
+    },
+    {
+      "control": "c_pad7.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 7: SAVED LOOPS pad mode, deck 1"
+    },
+    {
+      "control": "c_pad8.mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel1]",
+      "description": "MODE + pad 8: NEURAL MIX pad mode, deck 1"
+    },
+    {
+      "control": "c_pad1",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 1, deck 1"
+    },
+    {
+      "control": "c_pad1.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 1, deck 1"
+    },
+    {
+      "control": "c_pad2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 2, deck 1"
+    },
+    {
+      "control": "c_pad2.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 2, deck 1"
+    },
+    {
+      "control": "c_pad3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 3, deck 1"
+    },
+    {
+      "control": "c_pad3.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 3, deck 1"
+    },
+    {
+      "control": "c_pad4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 4, deck 1"
+    },
+    {
+      "control": "c_pad4.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 4, deck 1"
+    },
+    {
+      "control": "c_pad5",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 5, deck 1"
+    },
+    {
+      "control": "c_pad5.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 5, deck 1"
+    },
+    {
+      "control": "c_pad6",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 6, deck 1"
+    },
+    {
+      "control": "c_pad6.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 6, deck 1"
+    },
+    {
+      "control": "c_pad7",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 7, deck 1"
+    },
+    {
+      "control": "c_pad7.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 7, deck 1"
+    },
+    {
+      "control": "c_pad8",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "Pad 8, deck 1"
+    },
+    {
+      "control": "c_pad8.shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel1]",
+      "description": "SHIFT + pad 8, deck 1"
+    },
+    {
+      "control": "deck1.paddle",
+      "js": "ReloopMixtourPro.paddle",
+      "group": "[Channel1]",
+      "description": "FX paddle: effects on (up) or on while held (down), deck 1"
+    },
+    {
+      "control": "deck1.paddle.shift",
+      "js": "ReloopMixtourPro.backspin",
+      "group": "[Channel1]",
+      "description": "SHIFT + FX paddle: backspin, deck 1"
+    },
+    {
+      "control": "deck1.paddle.amount",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "FX amount, deck 1"
+    },
+    {
+      "control": "fx_prev.shift",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],prev_effect",
+      "description": "SHIFT + FX left arrow: previous effect, deck 1"
+    },
+    {
+      "control": "fx_next.shift",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],next_effect",
+      "description": "SHIFT + FX right arrow: next effect, deck 1"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "description": "PLAY, deck 2"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE, deck 2"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "description": "SYNC, deck 2"
+    },
+    {
+      "control": "deck2.inout",
+      "js": "ReloopMixtourPro.inOutEx",
+      "group": "[Channel2]",
+      "description": "IN-OUT-EX: loop in, loop out, out of the loop, deck 2"
+    },
+    {
+      "control": "deck2.inout.shift",
+      "js": "ReloopMixtourPro.autoLoop",
+      "group": "[Channel2]",
+      "description": "SHIFT + IN-OUT-EX: auto loop on or off, deck 2"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "bind": "[Channel2],sync_key",
+      "description": "SHIFT + SYNC: match the key, deck 2"
+    },
+    {
+      "control": "deck2.play.shift",
+      "bind": "[Channel2],rate_temp_up",
+      "description": "SHIFT + PLAY: bend the tempo up, deck 2"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "bind": "[Channel2],rate_temp_down",
+      "description": "SHIFT + CUE: bend the tempo down, deck 2"
+    },
+    {
+      "control": "deck2.cue.mode",
+      "bind": "[Channel2],pitch_down",
+      "description": "MODE + CUE: key down a semitone, deck 2"
+    },
+    {
+      "control": "deck2.play.mode",
+      "bind": "[Channel2],pitch_up",
+      "description": "MODE + PLAY: key up a semitone, deck 2"
+    },
+    {
+      "control": "deck2.inout.mode",
+      "bind": "[Channel2],loop_halve",
+      "description": "MODE + IN-OUT-EX: halve the loop, deck 2"
+    },
+    {
+      "control": "deck2.sync.mode",
+      "bind": "[Channel2],loop_double",
+      "description": "MODE + SYNC: double the loop, deck 2"
+    },
+    {
+      "control": "deck2.pfl",
+      "bind": "[Channel2],pfl",
+      "description": "Headphone cue, deck 2"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "Volume fader, deck 2"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain",
+      "description": "GAIN, deck 2"
+    },
+    {
+      "control": "deck2.high",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "HIGH (vocals with STEMS EQ), deck 2"
+    },
+    {
+      "control": "deck2.mid",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "MID (melody with STEMS EQ), deck 2"
+    },
+    {
+      "control": "deck2.low",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "LOW (drums with STEMS EQ), deck 2"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "FILTER, deck 2"
+    },
+    {
+      "control": "browse.knob.deck_2_mode",
+      "js": "ReloopMixtourPro.seek",
+      "group": "[Channel2]",
+      "description": "MODE + BROWSE: move through the track a beat at a time, deck 2"
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD, deck 2"
+    },
+    {
+      "control": "deck2.stems",
+      "js": "ReloopMixtourPro.stemsEqButton",
+      "group": "[Channel2]",
+      "description": "STEMS EQ: the EQ knobs set stem volumes, deck 2"
+    },
+    {
+      "control": "c_pad1.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 1: HOT CUE pad mode, deck 2"
+    },
+    {
+      "control": "c_pad2.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 2: BOUNCE LOOP pad mode, deck 2"
+    },
+    {
+      "control": "c_pad3.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 3: PITCH CUE pad mode, deck 2"
+    },
+    {
+      "control": "c_pad4.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 4: INSTANT FX pad mode, deck 2"
+    },
+    {
+      "control": "c_pad5.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 5: AUTO LOOP pad mode, deck 2"
+    },
+    {
+      "control": "c_pad6.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 6: SAMPLER pad mode, deck 2"
+    },
+    {
+      "control": "c_pad7.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 7: SAVED LOOPS pad mode, deck 2"
+    },
+    {
+      "control": "c_pad8.deck_2_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel2]",
+      "description": "MODE + pad 8: NEURAL MIX pad mode, deck 2"
+    },
+    {
+      "control": "c_pad1.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 1, deck 2"
+    },
+    {
+      "control": "c_pad1.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 1, deck 2"
+    },
+    {
+      "control": "c_pad2.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 2, deck 2"
+    },
+    {
+      "control": "c_pad2.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 2, deck 2"
+    },
+    {
+      "control": "c_pad3.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 3, deck 2"
+    },
+    {
+      "control": "c_pad3.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 3, deck 2"
+    },
+    {
+      "control": "c_pad4.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 4, deck 2"
+    },
+    {
+      "control": "c_pad4.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 4, deck 2"
+    },
+    {
+      "control": "c_pad5.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 5, deck 2"
+    },
+    {
+      "control": "c_pad5.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 5, deck 2"
+    },
+    {
+      "control": "c_pad6.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 6, deck 2"
+    },
+    {
+      "control": "c_pad6.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 6, deck 2"
+    },
+    {
+      "control": "c_pad7.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 7, deck 2"
+    },
+    {
+      "control": "c_pad7.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 7, deck 2"
+    },
+    {
+      "control": "c_pad8.deck_2",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "Pad 8, deck 2"
+    },
+    {
+      "control": "c_pad8.deck_2_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel2]",
+      "description": "SHIFT + pad 8, deck 2"
+    },
+    {
+      "control": "deck2.paddle",
+      "js": "ReloopMixtourPro.paddle",
+      "group": "[Channel2]",
+      "description": "FX paddle: effects on (up) or on while held (down), deck 2"
+    },
+    {
+      "control": "deck2.paddle.shift",
+      "js": "ReloopMixtourPro.backspin",
+      "group": "[Channel2]",
+      "description": "SHIFT + FX paddle: backspin, deck 2"
+    },
+    {
+      "control": "deck2.paddle.amount",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "FX amount, deck 2"
+    },
+    {
+      "control": "fx_prev.deck_2_shift",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],prev_effect",
+      "description": "SHIFT + FX left arrow: previous effect, deck 2"
+    },
+    {
+      "control": "fx_next.deck_2_shift",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],next_effect",
+      "description": "SHIFT + FX right arrow: next effect, deck 2"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play",
+      "description": "PLAY, deck 3"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE, deck 3"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "description": "SYNC, deck 3"
+    },
+    {
+      "control": "deck1.inout.deck_3",
+      "js": "ReloopMixtourPro.inOutEx",
+      "group": "[Channel3]",
+      "description": "IN-OUT-EX: loop in, loop out, out of the loop, deck 3"
+    },
+    {
+      "control": "deck1.inout.deck_3_shift",
+      "js": "ReloopMixtourPro.autoLoop",
+      "group": "[Channel3]",
+      "description": "SHIFT + IN-OUT-EX: auto loop on or off, deck 3"
+    },
+    {
+      "control": "deck1.sync.deck_3_shift",
+      "bind": "[Channel3],sync_key",
+      "description": "SHIFT + SYNC: match the key, deck 3"
+    },
+    {
+      "control": "deck1.play.deck_3_shift",
+      "bind": "[Channel3],rate_temp_up",
+      "description": "SHIFT + PLAY: bend the tempo up, deck 3"
+    },
+    {
+      "control": "deck1.cue.deck_3_shift",
+      "bind": "[Channel3],rate_temp_down",
+      "description": "SHIFT + CUE: bend the tempo down, deck 3"
+    },
+    {
+      "control": "deck1.cue.deck_3_mode",
+      "bind": "[Channel3],pitch_down",
+      "description": "MODE + CUE: key down a semitone, deck 3"
+    },
+    {
+      "control": "deck1.play.deck_3_mode",
+      "bind": "[Channel3],pitch_up",
+      "description": "MODE + PLAY: key up a semitone, deck 3"
+    },
+    {
+      "control": "deck1.inout.deck_3_mode",
+      "bind": "[Channel3],loop_halve",
+      "description": "MODE + IN-OUT-EX: halve the loop, deck 3"
+    },
+    {
+      "control": "deck1.sync.deck_3_mode",
+      "bind": "[Channel3],loop_double",
+      "description": "MODE + SYNC: double the loop, deck 3"
+    },
+    {
+      "control": "deck1.pfl.deck_3",
+      "bind": "[Channel3],pfl",
+      "description": "Headphone cue, deck 3"
+    },
+    {
+      "control": "mixer.ch1.volume.deck_3",
+      "bind": "[Channel3],volume",
+      "description": "Volume fader, deck 3"
+    },
+    {
+      "control": "mixer.ch1.gain.deck_3",
+      "bind": "[Channel3],pregain",
+      "description": "GAIN, deck 3"
+    },
+    {
+      "control": "deck1.high.deck_3",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "HIGH (vocals with STEMS EQ), deck 3"
+    },
+    {
+      "control": "deck1.mid.deck_3",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "MID (melody with STEMS EQ), deck 3"
+    },
+    {
+      "control": "deck1.low.deck_3",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "LOW (drums with STEMS EQ), deck 3"
+    },
+    {
+      "control": "mixer.ch1.filter.deck_3",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "description": "FILTER, deck 3"
+    },
+    {
+      "control": "browse.knob.deck_3_mode",
+      "js": "ReloopMixtourPro.seek",
+      "group": "[Channel3]",
+      "description": "MODE + BROWSE: move through the track a beat at a time, deck 3"
+    },
+    {
+      "control": "deck1.load.deck_3",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD, deck 3"
+    },
+    {
+      "control": "deck1.stems.deck_3",
+      "js": "ReloopMixtourPro.stemsEqButton",
+      "group": "[Channel3]",
+      "description": "STEMS EQ: the EQ knobs set stem volumes, deck 3"
+    },
+    {
+      "control": "c_pad1.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 1: HOT CUE pad mode, deck 3"
+    },
+    {
+      "control": "c_pad2.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 2: BOUNCE LOOP pad mode, deck 3"
+    },
+    {
+      "control": "c_pad3.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 3: PITCH CUE pad mode, deck 3"
+    },
+    {
+      "control": "c_pad4.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 4: INSTANT FX pad mode, deck 3"
+    },
+    {
+      "control": "c_pad5.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 5: AUTO LOOP pad mode, deck 3"
+    },
+    {
+      "control": "c_pad6.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 6: SAMPLER pad mode, deck 3"
+    },
+    {
+      "control": "c_pad7.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 7: SAVED LOOPS pad mode, deck 3"
+    },
+    {
+      "control": "c_pad8.deck_3_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel3]",
+      "description": "MODE + pad 8: NEURAL MIX pad mode, deck 3"
+    },
+    {
+      "control": "c_pad1.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 1, deck 3"
+    },
+    {
+      "control": "c_pad1.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 1, deck 3"
+    },
+    {
+      "control": "c_pad2.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 2, deck 3"
+    },
+    {
+      "control": "c_pad2.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 2, deck 3"
+    },
+    {
+      "control": "c_pad3.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 3, deck 3"
+    },
+    {
+      "control": "c_pad3.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 3, deck 3"
+    },
+    {
+      "control": "c_pad4.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 4, deck 3"
+    },
+    {
+      "control": "c_pad4.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 4, deck 3"
+    },
+    {
+      "control": "c_pad5.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 5, deck 3"
+    },
+    {
+      "control": "c_pad5.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 5, deck 3"
+    },
+    {
+      "control": "c_pad6.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 6, deck 3"
+    },
+    {
+      "control": "c_pad6.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 6, deck 3"
+    },
+    {
+      "control": "c_pad7.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 7, deck 3"
+    },
+    {
+      "control": "c_pad7.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 7, deck 3"
+    },
+    {
+      "control": "c_pad8.deck_3",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "Pad 8, deck 3"
+    },
+    {
+      "control": "c_pad8.deck_3_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel3]",
+      "description": "SHIFT + pad 8, deck 3"
+    },
+    {
+      "control": "deck1.paddle.deck_3",
+      "js": "ReloopMixtourPro.paddle",
+      "group": "[Channel3]",
+      "description": "FX paddle: effects on (up) or on while held (down), deck 3"
+    },
+    {
+      "control": "deck1.paddle.deck_3_shift",
+      "js": "ReloopMixtourPro.backspin",
+      "group": "[Channel3]",
+      "description": "SHIFT + FX paddle: backspin, deck 3"
+    },
+    {
+      "control": "deck1.paddle.deck_3_amount",
+      "bind": "[EffectRack1_EffectUnit3],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "FX amount, deck 3"
+    },
+    {
+      "control": "fx_prev.deck_3_shift",
+      "bind": "[EffectRack1_EffectUnit3_Effect1],prev_effect",
+      "description": "SHIFT + FX left arrow: previous effect, deck 3"
+    },
+    {
+      "control": "fx_next.deck_3_shift",
+      "bind": "[EffectRack1_EffectUnit3_Effect1],next_effect",
+      "description": "SHIFT + FX right arrow: next effect, deck 3"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play",
+      "description": "PLAY, deck 4"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE, deck 4"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "description": "SYNC, deck 4"
+    },
+    {
+      "control": "deck2.inout.deck_4",
+      "js": "ReloopMixtourPro.inOutEx",
+      "group": "[Channel4]",
+      "description": "IN-OUT-EX: loop in, loop out, out of the loop, deck 4"
+    },
+    {
+      "control": "deck2.inout.deck_4_shift",
+      "js": "ReloopMixtourPro.autoLoop",
+      "group": "[Channel4]",
+      "description": "SHIFT + IN-OUT-EX: auto loop on or off, deck 4"
+    },
+    {
+      "control": "deck2.sync.deck_4_shift",
+      "bind": "[Channel4],sync_key",
+      "description": "SHIFT + SYNC: match the key, deck 4"
+    },
+    {
+      "control": "deck2.play.deck_4_shift",
+      "bind": "[Channel4],rate_temp_up",
+      "description": "SHIFT + PLAY: bend the tempo up, deck 4"
+    },
+    {
+      "control": "deck2.cue.deck_4_shift",
+      "bind": "[Channel4],rate_temp_down",
+      "description": "SHIFT + CUE: bend the tempo down, deck 4"
+    },
+    {
+      "control": "deck2.cue.deck_4_mode",
+      "bind": "[Channel4],pitch_down",
+      "description": "MODE + CUE: key down a semitone, deck 4"
+    },
+    {
+      "control": "deck2.play.deck_4_mode",
+      "bind": "[Channel4],pitch_up",
+      "description": "MODE + PLAY: key up a semitone, deck 4"
+    },
+    {
+      "control": "deck2.inout.deck_4_mode",
+      "bind": "[Channel4],loop_halve",
+      "description": "MODE + IN-OUT-EX: halve the loop, deck 4"
+    },
+    {
+      "control": "deck2.sync.deck_4_mode",
+      "bind": "[Channel4],loop_double",
+      "description": "MODE + SYNC: double the loop, deck 4"
+    },
+    {
+      "control": "deck2.pfl.deck_4",
+      "bind": "[Channel4],pfl",
+      "description": "Headphone cue, deck 4"
+    },
+    {
+      "control": "mixer.ch2.volume.deck_4",
+      "bind": "[Channel4],volume",
+      "description": "Volume fader, deck 4"
+    },
+    {
+      "control": "mixer.ch2.gain.deck_4",
+      "bind": "[Channel4],pregain",
+      "description": "GAIN, deck 4"
+    },
+    {
+      "control": "deck2.high.deck_4",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "HIGH (vocals with STEMS EQ), deck 4"
+    },
+    {
+      "control": "deck2.mid.deck_4",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "MID (melody with STEMS EQ), deck 4"
+    },
+    {
+      "control": "deck2.low.deck_4",
+      "js": "ReloopMixtourPro.eqKnob",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "LOW (drums with STEMS EQ), deck 4"
+    },
+    {
+      "control": "mixer.ch2.filter.deck_4",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "description": "FILTER, deck 4"
+    },
+    {
+      "control": "browse.knob.deck_4_mode",
+      "js": "ReloopMixtourPro.seek",
+      "group": "[Channel4]",
+      "description": "MODE + BROWSE: move through the track a beat at a time, deck 4"
+    },
+    {
+      "control": "deck2.load.deck_4",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD, deck 4"
+    },
+    {
+      "control": "deck2.stems.deck_4",
+      "js": "ReloopMixtourPro.stemsEqButton",
+      "group": "[Channel4]",
+      "description": "STEMS EQ: the EQ knobs set stem volumes, deck 4"
+    },
+    {
+      "control": "c_pad1.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 1: HOT CUE pad mode, deck 4"
+    },
+    {
+      "control": "c_pad2.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 2: BOUNCE LOOP pad mode, deck 4"
+    },
+    {
+      "control": "c_pad3.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 3: PITCH CUE pad mode, deck 4"
+    },
+    {
+      "control": "c_pad4.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 4: INSTANT FX pad mode, deck 4"
+    },
+    {
+      "control": "c_pad5.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 5: AUTO LOOP pad mode, deck 4"
+    },
+    {
+      "control": "c_pad6.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 6: SAMPLER pad mode, deck 4"
+    },
+    {
+      "control": "c_pad7.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 7: SAVED LOOPS pad mode, deck 4"
+    },
+    {
+      "control": "c_pad8.deck_4_mode",
+      "js": "ReloopMixtourPro.padMode",
+      "group": "[Channel4]",
+      "description": "MODE + pad 8: NEURAL MIX pad mode, deck 4"
+    },
+    {
+      "control": "c_pad1.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 1, deck 4"
+    },
+    {
+      "control": "c_pad1.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 1, deck 4"
+    },
+    {
+      "control": "c_pad2.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 2, deck 4"
+    },
+    {
+      "control": "c_pad2.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 2, deck 4"
+    },
+    {
+      "control": "c_pad3.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 3, deck 4"
+    },
+    {
+      "control": "c_pad3.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 3, deck 4"
+    },
+    {
+      "control": "c_pad4.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 4, deck 4"
+    },
+    {
+      "control": "c_pad4.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 4, deck 4"
+    },
+    {
+      "control": "c_pad5.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 5, deck 4"
+    },
+    {
+      "control": "c_pad5.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 5, deck 4"
+    },
+    {
+      "control": "c_pad6.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 6, deck 4"
+    },
+    {
+      "control": "c_pad6.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 6, deck 4"
+    },
+    {
+      "control": "c_pad7.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 7, deck 4"
+    },
+    {
+      "control": "c_pad7.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 7, deck 4"
+    },
+    {
+      "control": "c_pad8.deck_4",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "Pad 8, deck 4"
+    },
+    {
+      "control": "c_pad8.deck_4_shift",
+      "js": "ReloopMixtourPro.pad",
+      "group": "[Channel4]",
+      "description": "SHIFT + pad 8, deck 4"
+    },
+    {
+      "control": "deck2.paddle.deck_4",
+      "js": "ReloopMixtourPro.paddle",
+      "group": "[Channel4]",
+      "description": "FX paddle: effects on (up) or on while held (down), deck 4"
+    },
+    {
+      "control": "deck2.paddle.deck_4_shift",
+      "js": "ReloopMixtourPro.backspin",
+      "group": "[Channel4]",
+      "description": "SHIFT + FX paddle: backspin, deck 4"
+    },
+    {
+      "control": "deck2.paddle.deck_4_amount",
+      "bind": "[EffectRack1_EffectUnit4],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "FX amount, deck 4"
+    },
+    {
+      "control": "fx_prev.deck_4_shift",
+      "bind": "[EffectRack1_EffectUnit4_Effect1],prev_effect",
+      "description": "SHIFT + FX left arrow: previous effect, deck 4"
+    },
+    {
+      "control": "fx_next.deck_4_shift",
+      "bind": "[EffectRack1_EffectUnit4_Effect1],next_effect",
+      "description": "SHIFT + FX right arrow: next effect, deck 4"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "PLAY LED, deck 1"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "CUE LED, deck 1"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "SYNC LED, deck 1"
+    },
+    {
+      "control": "deck1.inout",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "IN-OUT-EX LED, deck 1"
+    },
+    {
+      "control": "deck1.pfl",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 1,
+      "note": "Headphone cue LED, deck 1"
+    },
+    {
+      "control": "deck1.paddle",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 7,
+      "off_value": 1,
+      "note": "FX paddle LED, deck 1"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "PLAY LED, deck 2"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "CUE LED, deck 2"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "SYNC LED, deck 2"
+    },
+    {
+      "control": "deck2.inout",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "IN-OUT-EX LED, deck 2"
+    },
+    {
+      "control": "deck2.pfl",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 1,
+      "note": "Headphone cue LED, deck 2"
+    },
+    {
+      "control": "deck2.paddle",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 7,
+      "off_value": 1,
+      "note": "FX paddle LED, deck 2"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "PLAY LED, deck 3"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "CUE LED, deck 3"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "SYNC LED, deck 3"
+    },
+    {
+      "control": "deck1.inout.deck_3",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "IN-OUT-EX LED, deck 3"
+    },
+    {
+      "control": "deck1.pfl.deck_3",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 1,
+      "note": "Headphone cue LED, deck 3"
+    },
+    {
+      "control": "deck1.paddle.deck_3",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel3]_enable",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 7,
+      "off_value": 1,
+      "note": "FX paddle LED, deck 3"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "PLAY LED, deck 4"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "CUE LED, deck 4"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "SYNC LED, deck 4"
+    },
+    {
+      "control": "deck2.inout.deck_4",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 6,
+      "off_value": 2,
+      "note": "IN-OUT-EX LED, deck 4"
+    },
+    {
+      "control": "deck2.pfl.deck_4",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 1,
+      "note": "Headphone cue LED, deck 4"
+    },
+    {
+      "control": "deck2.paddle.deck_4",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel4]_enable",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 7,
+      "off_value": 1,
+      "note": "FX paddle LED, deck 4"
+    }
+  ]
+}

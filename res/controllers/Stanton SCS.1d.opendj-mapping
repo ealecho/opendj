@@ -1,0 +1,548 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Stanton SCS.1d (unfinished)",
+  "author": "Sean M. Pappalardo",
+  "description": "This is a work-in-progress preset for a single Stanton SCS.1d turntable controller.\n        Requires scripting and native HSS1394 support on OSX and Windows,\n        or ALSA's HSS1394 MIDI driver on Linux (in the ALSA tree as of 12 November 2012.)",
+  "controller": {
+    "name": "Stanton SCS.1d (unfinished)",
+    "ports": [
+      "Stanton SCS.1d"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Stanton-SCS1d-scripts.js",
+      "prefix": "StantonSCS1d"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 04",
+      "js": "StantonSCS1d.encoderBank",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 04",
+      "js": "StantonSCS1d.encoderBank",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7C",
+      "js": "StantonSCS1d.encoder4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 03",
+      "js": "StantonSCS1d.encoder4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 03",
+      "js": "StantonSCS1d.encoder4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 11",
+      "js": "StantonSCS1d.display4button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 11",
+      "js": "StantonSCS1d.display4button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7D",
+      "js": "StantonSCS1d.encoder3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 02",
+      "js": "StantonSCS1d.encoder3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 02",
+      "js": "StantonSCS1d.encoder3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 10",
+      "js": "StantonSCS1d.display3button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 10",
+      "js": "StantonSCS1d.display3button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7E",
+      "js": "StantonSCS1d.encoder2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 01",
+      "js": "StantonSCS1d.encoder2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 01",
+      "js": "StantonSCS1d.encoder2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 18",
+      "js": "StantonSCS1d.display2button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 18",
+      "js": "StantonSCS1d.display2button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7F",
+      "js": "StantonSCS1d.encoder1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 00",
+      "js": "StantonSCS1d.encoder1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 00",
+      "js": "StantonSCS1d.encoder1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 19",
+      "js": "StantonSCS1d.display1button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 19",
+      "js": "StantonSCS1d.display1button",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 37",
+      "js": "StantonSCS1d.pfl",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 37",
+      "js": "StantonSCS1d.pfl",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 29",
+      "js": "StantonSCS1d.playButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 29",
+      "js": "StantonSCS1d.playButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "StantonSCS1d.cueButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 2B",
+      "js": "StantonSCS1d.cueButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "StantonSCS1d.syncButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 2A",
+      "js": "StantonSCS1d.syncButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 28",
+      "js": "StantonSCS1d.bpmButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 28",
+      "js": "StantonSCS1d.bpmButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "StantonSCS1d.ffwd",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 2E",
+      "js": "StantonSCS1d.ffwd",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "StantonSCS1d.rew",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 2F",
+      "js": "StantonSCS1d.rew",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1E",
+      "js": "StantonSCS1d.EnterButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1E",
+      "js": "StantonSCS1d.EnterButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 40",
+      "js": "StantonSCS1d.DeckChange",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 40",
+      "js": "StantonSCS1d.DeckChange",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1A",
+      "js": "StantonSCS1d.setupButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1A",
+      "js": "StantonSCS1d.setupButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1B",
+      "js": "StantonSCS1d.controlButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "StantonSCS1d.controlButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1C",
+      "js": "StantonSCS1d.browseButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1C",
+      "js": "StantonSCS1d.browseButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1D",
+      "js": "StantonSCS1d.vinylButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1D",
+      "js": "StantonSCS1d.vinylButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 06",
+      "js": "StantonSCS1d.rangeButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 06",
+      "js": "StantonSCS1d.rangeButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 07",
+      "js": "StantonSCS1d.pitchReset",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 07",
+      "js": "StantonSCS1d.pitchReset",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 00",
+      "js": "StantonSCS1d.pitchSlider",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 20",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 20",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 21",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 21",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 22",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 22",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 23",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 23",
+      "js": "StantonSCS1d.pad",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 30",
+      "js": "StantonSCS1d.padTop1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 30",
+      "js": "StantonSCS1d.padTop1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 31",
+      "js": "StantonSCS1d.padTop2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 31",
+      "js": "StantonSCS1d.padTop2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 32",
+      "js": "StantonSCS1d.padTop3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 32",
+      "js": "StantonSCS1d.padTop3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 33",
+      "js": "StantonSCS1d.padTop4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 33",
+      "js": "StantonSCS1d.padTop4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 34",
+      "js": "StantonSCS1d.velocityButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 34",
+      "js": "StantonSCS1d.velocityButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 35",
+      "js": "StantonSCS1d.padBankButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 35",
+      "js": "StantonSCS1d.padBankButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 36",
+      "js": "StantonSCS1d.padBankButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 36",
+      "js": "StantonSCS1d.padBankButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 16",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 16",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 17",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 17",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 05",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 05",
+      "js": "StantonSCS1d.triggerBankSelect",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 08",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 08",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 09",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 09",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0A",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0A",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0B",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0D",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0E",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0F",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0F",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 12",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 12",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 13",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 13",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 14",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 14",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 15",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 15",
+      "js": "StantonSCS1d.triggerButton",
+      "group": "[Master]"
+    }
+  ],
+  "mixxx_manual": "stanton_scs1d"
+}

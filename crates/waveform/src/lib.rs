@@ -509,6 +509,9 @@ struct Params {
     /// of them.
     memory: [[f32; 4]; MAX_MEMORY],
     memory_count: [u32; 4],
+    /// xyz: the deck's low, mid and high EQ gains; w: 1 to follow them
+    /// (see [`WaveformView::set_eq`]).
+    eq: [f32; 4],
 }
 
 /// The colours [`MarkKind::Level`]'s `color` 1 to 8 picks, as sRGB hex.
@@ -1138,6 +1141,8 @@ pub struct WaveformView {
     /// the first frame.
     columns: Option<ColumnTextures>,
     quality: Quality,
+    /// The deck's EQ gains the waveform follows (see [`WaveformView::set_eq`]).
+    eq: Option<[f32; 3]>,
 }
 
 /// A view's column textures (see `columns` in the shader).
@@ -1206,6 +1211,7 @@ impl WaveformView {
             detail_upload: Vec::new(),
             columns: None,
             quality: Quality::High,
+            eq: None,
         }
     }
 
@@ -1281,6 +1287,16 @@ impl WaveformView {
     /// hits), or none.
     pub fn set_lanes(&mut self, lanes: Option<Lanes>) {
         self.lanes = lanes;
+    }
+
+    /// The deck's EQ for a scrolling view to follow, or none to draw the
+    /// track as analysed: the low, mid and high gains (0 for a killed band,
+    /// 1 flat, up to 4). Each band is drawn at its gain and the shape
+    /// shrinks or grows with the level that is left, over a faint grey
+    /// outline of the shape as analysed. Overviews and live decks stay as
+    /// they are.
+    pub fn set_eq(&mut self, gains: Option<[f32; 3]>) {
+        self.eq = gains.map(|g| g.map(|v| v.clamp(0.0, 4.0)));
     }
 
     /// How a live instrument deck's waveform is drawn (scrolling only).
@@ -1449,6 +1465,10 @@ impl WaveformView {
             quality: [f32::from(self.quality == Quality::Low), 0.0, 0.0, 0.0],
             memory: [[-1.0; 4]; MAX_MEMORY],
             memory_count: [0; 4],
+            eq: match (self.mode, self.eq) {
+                (Mode::Scrolling, Some([low, mid, high])) => [low, mid, high, 1.0],
+                _ => [1.0, 1.0, 1.0, 0.0],
+            },
         };
         if self.mode == Mode::Scrolling && self.live {
             match self.live_look {

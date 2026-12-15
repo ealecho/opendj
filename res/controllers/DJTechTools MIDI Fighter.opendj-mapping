@@ -1,0 +1,215 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ TechTools MIDI Fighter",
+  "author": "RJ Ryan",
+  "description": "Mapping for DJ TechTools MIDI Fighter Classic Controller",
+  "controller": {
+    "name": "DJ TechTools MIDI Fighter",
+    "ports": [
+      "DJTechTools MIDIFighter"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "DJTechTools-MIDIFighter-scripts.js",
+      "prefix": "MIDIFighter"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "92 24",
+      "bind": "[Channel4],hotcue_1_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 25",
+      "bind": "[Channel4],hotcue_2_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 26",
+      "bind": "[Channel4],hotcue_3_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 27",
+      "bind": "[Channel4],hotcue_4_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 28",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 29",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2A",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2B",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2C",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2D",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2E",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 2F",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 30",
+      "bind": "[Channel3],hotcue_1_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 31",
+      "bind": "[Channel3],hotcue_2_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 32",
+      "bind": "[Channel3],hotcue_3_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 33",
+      "bind": "[Channel3],hotcue_4_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "82 24",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 25",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 26",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 27",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 28",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 29",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2A",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2B",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2C",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2D",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2E",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 2F",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 30",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 31",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 32",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    },
+    {
+      "midi": "82 33",
+      "js": "MIDIFighter.button_up",
+      "group": "[Master]"
+    }
+  ],
+  "mixxx_manual": "dj_techtools_midi_figher_classic"
+}

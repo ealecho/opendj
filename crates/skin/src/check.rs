@@ -237,12 +237,12 @@ mod tests {
     #[test]
     fn sample_skins_load_clean() {
         let skins = crate::bundled();
-        assert_eq!(skins.len(), 4);
+        assert_eq!(skins.len(), 5);
         for s in &skins {
             assert!(s.warnings.is_empty(), "{}: {:?}", s.id, s.warnings);
             assert!(crate::bundled_files(&s.id).is_some());
         }
-        assert_eq!(skins.iter().map(|s| s.schemes.len()).sum::<usize>(), 9);
+        assert_eq!(skins.iter().map(|s| s.schemes.len()).sum::<usize>(), 12);
         let circuit = skins.iter().find(|s| s.id == "opendj.circuit").unwrap();
         assert!(circuit.icons.len() >= 10, "{:?}", circuit.icons.len());
         assert_eq!(circuit.faces.len(), 1);

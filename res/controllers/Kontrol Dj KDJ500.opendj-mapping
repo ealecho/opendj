@@ -1,0 +1,135 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Kontrol DJ KDJ500",
+  "author": "bonkhead and dnine",
+  "controller": {
+    "name": "Kontrol DJ KDJ500",
+    "ports": [
+      "KDJ500"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Kontrol-Dj-KDJ500-scripts.js",
+      "prefix": "KDJ500"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],beatloop_8_toggle"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel2],beatloop_8_toggle"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "KDJ500.track",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 2E",
+      "js": "KDJ500.track",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 28",
+      "js": "KDJ500.jog",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 2C",
+      "js": "KDJ500.jog",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Master],crossfader"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=1609",
+  "mixxx_manual": "kontrol_dj_kdj500"
+}

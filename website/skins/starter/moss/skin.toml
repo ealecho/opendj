@@ -1,0 +1,10 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.moss"
+name = "Moss"
+version = "1.0.0"
+author = "openDJ"
+description = "Forest greens and bark browns, soft corners and a wooden knob."
+license = "CC0-1.0"
+skin_api = 1
+base = "dark"
+schemes = ["schemes/moss.toml", "schemes/moss-light.toml"]

@@ -4,7 +4,7 @@ use super::*;
 
 impl Prefs {
     /// Settings › Library › Tags: the DJ's tag groups, to add, rename,
-    /// set to one tag per track or remove, and the grouping's name.
+    /// set to one tag per track or remove.
     pub(super) fn tag_items(&self) -> Vec<PrefItem> {
         let mut items = vec![item(
             "",
@@ -59,34 +59,6 @@ impl Prefs {
                 BUTTON,
                 "Add a group",
                 "Another set of tags, such as Vibe or Energy.",
-            )
-        });
-        items.push(item("", HEADING, "GROUPING", ""));
-        items.push(PrefItem {
-            value: settings::field_names().grouping.into(),
-            ..item(
-                "grouping_name",
-                TEXT,
-                "Grouping",
-                "What you use the Grouping tag for, such as Trip Stage.",
-            )
-        });
-        let grouping = settings::field_names().grouping;
-        items.push(PrefItem {
-            action: "Copy".into(),
-            value: self.grouping_note.clone().into(),
-            ..item(
-                "copy_grouping",
-                BUTTON,
-                "Copy into a tag group",
-                &if self.grouping_note.is_empty() {
-                    format!(
-                        "Makes a {grouping} group with each track's {grouping} as a tag, so a \
-                         track can have more than one. Grouping stays as it is."
-                    )
-                } else {
-                    self.grouping_note.clone()
-                },
             )
         });
         items

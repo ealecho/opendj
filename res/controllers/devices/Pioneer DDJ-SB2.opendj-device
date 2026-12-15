@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-SB2",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-SB2.midi.xml",
+  "mapping": "Pioneer-DDJ-SB2.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "jog", "label": "JOG WHEEL", "midi": "B0 21", "mode": "Side"},
     "deck1.jog.deck_3_side": {"kind": "jog", "midi": "B2 21", "of": "deck1.jog", "mode": "Deck 3 Side"},

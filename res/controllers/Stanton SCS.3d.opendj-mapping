@@ -1,0 +1,370 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Stanton SCS.3d",
+  "author": "Sean M. Pappalardo",
+  "description": "This is a preset for a single Stanton SCS.3d touch controller controlling four virtual decks.",
+  "controller": {
+    "name": "Stanton SCS.3d",
+    "ports": [
+      "Stanton SCS.3d"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Stanton-SCS3d-scripts.js",
+      "prefix": "StantonSCS3d"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 07",
+      "js": "StantonSCS3d.gain",
+      "group": "[Master]",
+      "description": "Gain slider"
+    },
+    {
+      "midi": "B0 08",
+      "js": "StantonSCS3d.gainRelative",
+      "group": "[Master]",
+      "description": "Gain slider relative mode"
+    },
+    {
+      "midi": "B0 04",
+      "js": "StantonSCS3d.pitch",
+      "group": "[Master]",
+      "description": "Pitch slider"
+    },
+    {
+      "midi": "B0 03",
+      "js": "StantonSCS3d.pitchAbsolute",
+      "group": "[Master]",
+      "description": "Pitch absolute"
+    },
+    {
+      "midi": "90 03",
+      "js": "StantonSCS3d.pitchTouch",
+      "group": "[Master]",
+      "description": "Pitch touch"
+    },
+    {
+      "midi": "80 03",
+      "js": "StantonSCS3d.pitchTouch",
+      "group": "[Master]",
+      "description": "Pitch touch"
+    },
+    {
+      "midi": "90 20",
+      "js": "StantonSCS3d.FX",
+      "group": "[Master]",
+      "description": "FX"
+    },
+    {
+      "midi": "80 20",
+      "js": "StantonSCS3d.FX",
+      "group": "[Master]",
+      "description": "FX"
+    },
+    {
+      "midi": "90 26",
+      "js": "StantonSCS3d.EQ",
+      "group": "[Master]",
+      "description": "EQ"
+    },
+    {
+      "midi": "80 26",
+      "js": "StantonSCS3d.EQ",
+      "group": "[Master]",
+      "description": "EQ"
+    },
+    {
+      "midi": "90 22",
+      "js": "StantonSCS3d.Loop",
+      "group": "[Master]",
+      "description": "Loop"
+    },
+    {
+      "midi": "80 22",
+      "js": "StantonSCS3d.Loop",
+      "group": "[Master]",
+      "description": "Loop"
+    },
+    {
+      "midi": "90 28",
+      "js": "StantonSCS3d.Trig",
+      "group": "[Master]",
+      "description": "Trig"
+    },
+    {
+      "midi": "80 28",
+      "js": "StantonSCS3d.Trig",
+      "group": "[Master]",
+      "description": "Trig"
+    },
+    {
+      "midi": "90 24",
+      "js": "StantonSCS3d.Vinyl",
+      "group": "[Master]",
+      "description": "Vinyl"
+    },
+    {
+      "midi": "80 24",
+      "js": "StantonSCS3d.Vinyl",
+      "group": "[Master]",
+      "description": "Vinyl"
+    },
+    {
+      "midi": "90 2A",
+      "js": "StantonSCS3d.DeckButton",
+      "group": "[Master]",
+      "description": "Deck"
+    },
+    {
+      "midi": "80 2A",
+      "js": "StantonSCS3d.DeckButton",
+      "group": "[Master]",
+      "description": "Deck"
+    },
+    {
+      "midi": "90 2C",
+      "js": "StantonSCS3d.B11",
+      "group": "[Master]",
+      "description": "B11 headphone cue"
+    },
+    {
+      "midi": "80 2C",
+      "js": "StantonSCS3d.B11",
+      "group": "[Master]",
+      "description": "B11 headphone cue"
+    },
+    {
+      "midi": "90 2E",
+      "js": "StantonSCS3d.B12",
+      "group": "[Master]",
+      "description": "B12"
+    },
+    {
+      "midi": "80 2E",
+      "js": "StantonSCS3d.B12",
+      "group": "[Master]",
+      "description": "B12"
+    },
+    {
+      "midi": "90 30",
+      "js": "StantonSCS3d.B13",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 30",
+      "js": "StantonSCS3d.B13",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 32",
+      "js": "StantonSCS3d.B14",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 32",
+      "js": "StantonSCS3d.B14",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 63",
+      "js": "StantonSCS3d.C1relative",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 62",
+      "js": "StantonSCS3d.C1absolute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 62",
+      "js": "StantonSCS3d.C1touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 62",
+      "js": "StantonSCS3d.C1touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "StantonSCS3d.S3absolute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "StantonSCS3d.S3touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "StantonSCS3d.S3touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "StantonSCS3d.S4relative",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 01",
+      "js": "StantonSCS3d.S4absolute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 01",
+      "js": "StantonSCS3d.S4touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 01",
+      "js": "StantonSCS3d.S4touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "StantonSCS3d.S5absolute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "StantonSCS3d.S5relative",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "StantonSCS3d.S5touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 0E",
+      "js": "StantonSCS3d.S5touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 6D",
+      "js": "StantonSCS3d.playButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 6D",
+      "js": "StantonSCS3d.playButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 6E",
+      "js": "StantonSCS3d.cueButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 6E",
+      "js": "StantonSCS3d.cueButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 6F",
+      "js": "StantonSCS3d.syncButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 6F",
+      "js": "StantonSCS3d.syncButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 70",
+      "js": "StantonSCS3d.tapButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 70",
+      "js": "StantonSCS3d.tapButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 48",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 48",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 4A",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 4C",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 4E",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4F",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 4F",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 51",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 51",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 53",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 53",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 55",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 55",
+      "js": "StantonSCS3d.SurfaceButton",
+      "group": "[Master]"
+    }
+  ],
+  "mixxx_wiki": "http://mixxx.org/wiki/doku.php/stanton_scs.3d"
+}

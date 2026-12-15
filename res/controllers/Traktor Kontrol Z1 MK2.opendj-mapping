@@ -1,0 +1,25 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Traktor Kontrol Z1 MK2",
+  "author": "openDJ",
+  "description": "openDJ's HID mapping for the Traktor Kontrol Z1 MK2: a two-channel mixer with Traktor's STEMS mode, Mixer FX and the deck A/B or C/D switch. Written from the controller's published HID report layout. Its displays stay dark.",
+  "controller": {
+    "name": "Traktor Kontrol Z1 MK2",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "mixers",
+    "hid": [
+      {
+        "usb": "17cc:2400"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Traktor-Kontrol-Z1-MK2.js",
+      "prefix": "TraktorZ1MK2"
+    }
+  ]
+}

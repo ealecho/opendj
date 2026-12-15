@@ -99,6 +99,39 @@ pub trait Host {
     fn steps(&self) -> bool {
         false
     }
+    /// `wait`: run `rest` (the chain after it) after `time` (see
+    /// [`Timing`]). Hosts that can't wait refuse it.
+    fn defer(&mut self, time: Timing, rest: Script) -> Result<(), Error> {
+        let _ = (time, rest);
+        Err(Error::new("'wait' only works in controller mappings"))
+    }
+}
+
+/// A time written with a unit: `200 ms`, `2 s`, `1 beat`, `2 bars`.
+/// Arguments keep it as one number: milliseconds above 0, beats below.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Timing {
+    Millis(f64),
+    Beats(f64),
+}
+
+impl Timing {
+    pub fn from_arg(n: f64) -> Self {
+        if n < 0.0 {
+            Timing::Beats(-n)
+        } else {
+            Timing::Millis(n)
+        }
+    }
+
+    /// How long, at `bpm` (120 if it isn't a tempo).
+    pub fn duration(self, bpm: f64) -> std::time::Duration {
+        let ms = match self {
+            Timing::Millis(ms) => ms,
+            Timing::Beats(b) => b * 60_000.0 / if bpm > 20.0 { bpm } else { 120.0 },
+        };
+        std::time::Duration::from_secs_f64(ms.max(0.0) / 1000.0)
+    }
 }
 
 /// Parses and runs a line.

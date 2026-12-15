@@ -1,0 +1,13 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.phosphor"
+name = "Phosphor"
+version = "1.0.0"
+author = "openDJ"
+description = "Green phosphor on black, monospaced readouts and a tall-waveform layout."
+license = "CC0-1.0"
+skin_api = 1
+base = "dark"
+schemes = ["schemes/phosphor.toml", "schemes/phosphor-light.toml"]
+
+[fonts]
+numbers = "Share Tech Mono"

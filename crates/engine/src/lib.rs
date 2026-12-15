@@ -19,6 +19,7 @@ pub mod arp;
 mod auto_trim;
 pub mod background;
 pub mod bandwidth;
+pub mod barphase;
 pub mod beatphase;
 pub mod beats;
 pub mod beatthis;
@@ -41,6 +42,7 @@ pub mod guitar_loop;
 pub mod hardware_synth;
 pub mod import;
 pub mod inputs;
+pub mod instant_double;
 pub mod key;
 pub mod key_changes;
 pub mod keynet;
@@ -80,6 +82,7 @@ pub mod set_timeline;
 pub mod smart_cues;
 pub mod stem_file;
 pub mod stems;
+pub mod streams;
 pub mod synth;
 pub mod tags;
 mod tap_tempo;
@@ -127,8 +130,8 @@ pub use recorder::{RecordFormat, RecordSettings, Recorder};
 pub use synth::sample_library;
 pub use track::{
     hashtags, same_tag, split_tags, tag_name, Audio, Hotcue, KeyTimeline, LibraryInfo, Marker,
-    MarkerKind, OverviewSlice, Source, Track, TrackTag, Waveform, WaveformBin, MEMORY_CUE,
-    WAVEFORM_RATE,
+    MarkerKind, OverviewSlice, Protection, Source, Track, TrackTag, Waveform, WaveformBin,
+    MEMORY_CUE, WAVEFORM_RATE,
 };
 pub use vinyl::VinylSetup;
 pub use visual::VisualPositions;
@@ -141,6 +144,17 @@ pub type LoadedTracks = Arc<RwLock<[Option<Arc<Track>>; NUM_DECKS]>>;
 /// Messages for the person at the decks, such as why a track didn't load,
 /// oldest first. The UI shows and empties them.
 pub type Alerts = Arc<Mutex<Vec<String>>>;
+
+/// The protected track loaded on a deck, if any: while one is, recording,
+/// going on air, sampling and exporting are off (see [`Protection`]).
+pub fn protected_loaded(loaded: &LoadedTracks) -> Option<Protection> {
+    loaded
+        .read()
+        .ok()?
+        .iter()
+        .flatten()
+        .find_map(|t| t.protection().cloned())
+}
 
 pub(crate) fn alert(alerts: &Alerts, message: String) {
     if let Ok(mut a) = alerts.lock() {
@@ -181,6 +195,7 @@ pub struct AudioEngine {
     notes: Vec<Arc<Mutex<NoteInput>>>,
     /// What each instrument plays: notes held and a scope.
     instrument_views: Vec<Arc<InstrumentView>>,
+    session_views: Vec<Arc<InstrumentView>>,
     /// Each deck's live sound as waveform slices, until the app takes them.
     live_waves: Mutex<Option<[rtrb::Consumer<live_wave::LiveSlice>; NUM_DECKS]>>,
     /// Each Groove Box's hits as played, until the app takes them.
@@ -278,6 +293,7 @@ impl AudioEngine {
         let instrument_views = (0..inputs::NUM_INSTRUMENTS)
             .map(|n| engine.instrument_view(n))
             .collect();
+        let session_views = (0..NUM_DECKS).map(|d| engine.session_view(d)).collect();
         let live_waves = engine.take_live_waves().expect("live waves");
         let groove_hits = engine.take_groove_hits().expect("groove hits");
         let plugins = plugin_helper().map(|helper| {
@@ -337,6 +353,7 @@ impl AudioEngine {
             plugins,
             notes,
             instrument_views,
+            session_views,
             live_waves: Mutex::new(Some(live_waves)),
             groove_hits: Mutex::new(Some(groove_hits)),
             broadcast_feed: Mutex::new(broadcast_feed),
@@ -549,6 +566,22 @@ impl AudioEngine {
         }
     }
 
+    /// Follows the values of instrument `n`'s parameters `ids` (up to 32;
+    /// empty stops), read by [`AudioEngine::instrument_watched`].
+    pub fn watch_instrument(&self, n: usize, ids: Vec<u32>) {
+        if let Some(p) = &self.plugins {
+            p.watch_instrument(n, ids);
+        }
+    }
+
+    /// The followed parameters' ids and values from 0 to 1 (-1 not read
+    /// yet).
+    pub fn instrument_watched(&self, n: usize) -> (Vec<u32>, Vec<f32>) {
+        self.plugins
+            .as_ref()
+            .map_or_else(Default::default, |p| p.instrument_watched(n))
+    }
+
     /// Sets all of the knob picks of the plugin instrument `n` plays at
     /// once; empty gives every knob back to the plugin's own choice.
     pub fn repick_instrument(&self, n: usize, picks: Vec<(usize, u32)>) -> Result<(), String> {
@@ -605,6 +638,13 @@ impl AudioEngine {
     /// for the deck playing it to show.
     pub fn instrument_view(&self, n: usize) -> Arc<InstrumentView> {
         self.instrument_views[n.min(self.instrument_views.len() - 1)].clone()
+    }
+
+    /// What deck `d` shows in its instrument face's scope while it plays
+    /// one Session track: the track's sound, before or after the deck's
+    /// effects.
+    pub fn session_view(&self, d: usize) -> Arc<InstrumentView> {
+        self.session_views[d.min(self.session_views.len() - 1)].clone()
     }
 
     /// Each deck's sound while it plays a live source (an input, an
@@ -668,6 +708,11 @@ impl AudioEngine {
                 };
                 match &source {
                     Source::Synth { seed } => send(Arc::new(synth::render(&base, *seed))),
+                    Source::Stream { service, id } => {
+                        if let Ok(audio) = streams::decode(service, id) {
+                            send(audio);
+                        }
+                    }
                     Source::File(path) => match decode::Decoder::open(path) {
                         Ok(d) if d.length_known() => {
                             send(d.audio().clone());
@@ -841,9 +886,15 @@ impl AudioEngine {
             );
             return false;
         }
+        // The deck shows the track's name and tags from now on, before its
+        // file is even opened.
+        loader::ask(deck, &track);
+        let _ = self.requests.send(loader::LoadRequest {
+            deck,
+            track: track.clone(),
+        });
         self.recorder.track_loaded(deck, &track);
         self.prepare_hq_stems_auto(&track, true);
-        let _ = self.requests.send(loader::LoadRequest { deck, track });
         true
     }
 

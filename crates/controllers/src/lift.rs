@@ -46,6 +46,8 @@ fn probes(status: u8) -> &'static [u8] {
         0x90 => &[0x7F, 0x00, 0x7F, 0x00],
         0x80 => &[0x00],
         0xB0 => &[0x00, 0x20, 0x40, 0x41, 0x3F, 0x60, 0x7F, 0x00],
+        // Pitch bend's number byte is the low bits of its value.
+        0xA0 | 0xD0 | 0xE0 => &[0x00, 0x40, 0x7F, 0x00],
         _ => &[],
     }
 }
@@ -142,6 +144,11 @@ fn observe(
             let state = c.script_state();
             let deadline = c.next_deadline();
             c.take_reads();
+            // A note the script routes onto another acts as that one: its
+            // row is never what answers it, so it isn't lifted.
+            if c.routed_note(s, n) != n {
+                plain = false;
+            }
             c.receive(&[s, n, v]);
             c.take_output();
             let reads = c.take_reads();
@@ -207,8 +214,12 @@ fn compare(
     messages: &[(u8, u8)],
     chosen: &BTreeMap<(u8, u8), (ConfigKey, usize)>,
     state: &[(u8, u8)],
+    lights: bool,
     registry: &dyn Fn() -> Arc<ControlRegistry>,
 ) -> Option<BTreeSet<(u8, u8)>> {
+    // Polls all happen at this moment, before any timer is due: timers
+    // would fire at wall-clock times that differ between the two runs.
+    let start = std::time::Instant::now();
     let (ra, rb) = (registry(), registry());
     let mut ca = Controller::new("lift", a.clone(), ra.clone()).ok()?;
     let mut cb = Controller::new("lift", b.clone(), rb.clone()).ok()?;
@@ -219,14 +230,34 @@ fn compare(
         return None;
     }
     let mut failed = BTreeSet::new();
+    if lights {
+        ca.poll(start);
+        cb.poll(start);
+        if ca.take_output() != cb.take_output() {
+            failed.insert((0, 0));
+        }
+    }
     let mut send = |msg: [u8; 3], blame: bool| {
         ca.receive(&msg);
         cb.receive(&msg);
+        if lights {
+            // Script connections and bound LEDs answer on the next poll.
+            ca.poll(start);
+            cb.poll(start);
+        }
         let (oa, ob) = (ca.take_output(), cb.take_output());
         let (va, vb) = (xa.values(), xb.values());
         if oa != ob || va != vb {
             if blame && chosen.contains_key(&(msg[0], msg[1])) {
                 failed.insert((msg[0], msg[1]));
+            }
+            if lights && std::env::var_os("OPENDJ_LIFT_DEBUG").is_some() {
+                eprintln!("{msg:02X?}: out {oa:02X?} vs {ob:02X?}");
+                for ((x, y), (k, _)) in va.iter().zip(&vb).zip(&xb.0) {
+                    if x != y {
+                        eprintln!("  {k:?}: {} vs {}", f64::from_bits(*x), f64::from_bits(*y));
+                    }
+                }
             }
             for ((x, y), (_, h)) in va.iter().zip(&vb).zip(&xb.0) {
                 if x != y {
@@ -283,7 +314,8 @@ pub fn lift(m: &Mapping, registry: &dyn Fn() -> Arc<ControlRegistry>) -> Report 
             break;
         }
         let lifted = apply(m, &chosen);
-        let Some(failed) = compare(m, &lifted, &messages, &chosen, &seen.state, registry) else {
+        let Some(failed) = compare(m, &lifted, &messages, &chosen, &seen.state, false, registry)
+        else {
             chosen.clear();
             break;
         };
@@ -306,7 +338,7 @@ pub fn lift(m: &Mapping, registry: &dyn Fn() -> Arc<ControlRegistry>) -> Report 
     // The last round's choices must pass as a whole.
     if !chosen.is_empty() {
         let lifted = apply(m, &chosen);
-        match compare(m, &lifted, &messages, &chosen, &seen.state, registry) {
+        match compare(m, &lifted, &messages, &chosen, &seen.state, false, registry) {
             Some(f) if f.is_empty() => {}
             _ => chosen.clear(),
         }
@@ -328,6 +360,35 @@ pub fn lift(m: &Mapping, registry: &dyn Fn() -> Arc<ControlRegistry>) -> Report 
 /// Puts `lifts` into a version 2 mapping read from the same Mixxx file:
 /// each lifted row binds its control instead of calling the function.
 pub fn apply_to_v2(m: &mut opendj_mapping::Mapping, lifts: &[Lift]) -> usize {
+    let scripted: Vec<(u8, u8, String)> = m
+        .rows
+        .iter()
+        .filter_map(|r| {
+            let midi = opendj_mapping::Midi::parse(r.midi.as_deref()?)?;
+            Some((midi.status, midi.number, r.js.clone()?))
+        })
+        .collect();
+    let lift_of = |status: u8, number: u8, js: &str| {
+        lifts
+            .iter()
+            .find(|l| l.status == status && l.number == number && l.function == js)
+    };
+    // A note's press and release share a control name in version 2, so a
+    // row named for one acts on both: lift them together or not at all.
+    let partner_agrees = |status: u8, number: u8, js: &str, l: &Lift| {
+        if !matches!(status & 0xF0, 0x80 | 0x90) {
+            return true;
+        }
+        let other = status ^ 0x10;
+        if !scripted
+            .iter()
+            .any(|(s, n, f)| *s == other && *n == number && f == js)
+        {
+            return true;
+        }
+        lift_of(other, number, js)
+            .is_some_and(|o| o.group == l.group && o.key == l.key && o.options == l.options)
+    };
     let mut n = 0;
     for row in &mut m.rows {
         let Some(js) = &row.js else { continue };
@@ -337,9 +398,8 @@ pub fn apply_to_v2(m: &mut opendj_mapping::Mapping, lifts: &[Lift]) -> usize {
         if midi.lsb.is_some() {
             continue;
         }
-        if let Some(l) = lifts
-            .iter()
-            .find(|l| l.status == midi.status && l.number == midi.number && &l.function == js)
+        if let Some(l) = lift_of(midi.status, midi.number, js)
+            .filter(|l| partner_agrees(midi.status, midi.number, js, l))
         {
             row.bind = Some(format!("{},{}", l.group, l.key));
             row.js = None;
@@ -352,25 +412,30 @@ pub fn apply_to_v2(m: &mut opendj_mapping::Mapping, lifts: &[Lift]) -> usize {
 }
 
 /// The messages of `a` (every mapped note and CC, scripted or not) after
-/// which `b` leaves a control or the MIDI output different, run side by
-/// side as in [`lift`]: an end-to-end check of a converted file.
+/// which `b` leaves a control or the MIDI output (LEDs included, polled
+/// after each message) different, run side by side as in [`lift`]: an
+/// end-to-end check of a converted file. `(0, 0)` stands for the LEDs sent
+/// at start.
 pub fn differences(
     a: &Mapping,
     b: &Mapping,
     registry: &dyn Fn() -> Arc<ControlRegistry>,
 ) -> Option<Vec<(u8, u8)>> {
+    // Both files' messages: a row of `b` can answer one `a` never mapped.
     let mut messages: Vec<_> = a
         .inputs
         .keys()
+        .chain(b.inputs.keys())
         .copied()
         .filter(|(s, _)| !probes(*s).is_empty())
         .collect();
     messages.sort();
+    messages.dedup();
     let all: BTreeMap<_, _> = messages
         .iter()
         .map(|&m| (m, (ConfigKey::new("", ""), 0)))
         .collect();
-    compare(a, b, &messages, &all, &[], registry).map(|f| f.into_iter().collect())
+    compare(a, b, &messages, &all, &[], true, registry).map(|f| f.into_iter().collect())
 }
 
 /// A fresh registry with the same controls (ranges, behaviours, values)
@@ -391,4 +456,57 @@ pub fn copy_registry(template: &ControlRegistry) -> Arc<ControlRegistry> {
         }
     }
     reg
+}
+
+/// The bundled device file made from the Mixxx mapping at `path`: one in a
+/// `devices` folder beside it whose `mapping` is the file's name.
+pub fn device_beside(path: &std::path::Path) -> Option<opendj_mapping::Device> {
+    let name = path.file_name()?.to_str()?;
+    fn stem(s: &str) -> &str {
+        s.strip_suffix(".midi.xml")
+            .or_else(|| s.strip_suffix(".opendj-mapping"))
+            .unwrap_or(s)
+    }
+    let dir = path.parent()?.join("devices");
+    for e in std::fs::read_dir(dir).ok()?.flatten() {
+        let p = e.path();
+        if p.extension().and_then(|x| x.to_str()) != Some("opendj-device") {
+            continue;
+        }
+        let Ok(text) = std::fs::read_to_string(&p) else {
+            continue;
+        };
+        if !text.contains(stem(name)) {
+            continue;
+        }
+        if let Ok(d) = opendj_mapping::Device::from_json(&text) {
+            // Named as a Mixxx file, or as the version 2 file it became.
+            if d.extra.get("mapping").and_then(|v| v.as_str()).map(stem) == Some(stem(name)) {
+                return Some(d);
+            }
+        }
+    }
+    None
+}
+
+/// A Mixxx `.midi.xml` mapping as version 2: plain script handlers lifted
+/// (unless `keep_scripts`), rows named from the device file beside it.
+pub fn convert_mixxx(
+    path: &std::path::Path,
+    keep_scripts: bool,
+    registry: &dyn Fn() -> Arc<ControlRegistry>,
+) -> Result<(opendj_mapping::Mapping, Report, usize), String> {
+    let xml = std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let mut v2 = opendj_mapping::mixxx::read(&xml)?;
+    let report = if keep_scripts {
+        Report::default()
+    } else {
+        lift(&Mapping::load(path)?, registry)
+    };
+    apply_to_v2(&mut v2, &report.lifted);
+    let named = match device_beside(path) {
+        Some(d) => opendj_mapping::upgrade::name_controls(&mut v2, &d),
+        None => 0,
+    };
+    Ok((v2, report, named))
 }

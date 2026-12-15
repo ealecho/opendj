@@ -327,7 +327,7 @@ mod tests {
         assert!(needs_fixing(&path).unwrap());
         let copy = FixedCopy::of(&path).unwrap();
         assert!(!needs_fixing(&copy.db).unwrap());
-        let mut db = rbox_masterdb::MasterDb::new(&copy.db).unwrap();
+        let db = rbox_masterdb::MasterDb::new(&copy.db).unwrap();
         let colors = db.get_colors().unwrap();
         assert_eq!(colors.len(), 3);
         assert_eq!(std::fs::read(&path).unwrap(), before);
@@ -375,7 +375,7 @@ mod tests {
         assert!(needs_fixing(&path).unwrap());
         let copy = FixedCopy::of(&path).unwrap();
         assert!(!needs_fixing(&copy.db).unwrap());
-        let mut db = rbox_masterdb::MasterDb::new(&copy.db).unwrap();
+        let db = rbox_masterdb::MasterDb::new(&copy.db).unwrap();
         assert_eq!(db.get_colors().unwrap().len(), 2);
         assert_eq!(std::fs::read(&path).unwrap(), before);
         drop(db);

@@ -149,6 +149,8 @@ SITE_PAGES = [
      "Customize openDJ (skins, scripts, mappings) or build your own DJ app from its crates."),
     ("Making a skin with AI", "/skins/llms.md", None,
      "Instructions for AI assistants that write openDJ skins: files, colours, icons, faces, fonts, rules."),
+    ("Writing a controller mapping with AI", "/make/mapping-standard/llms.md", None,
+     "A one-file brief of the controller mapping format v2 for AI assistants: rules, control names, app controls, a full example."),
     ("Questions", "/faq/", "faq/index.html", "Frequently asked questions about openDJ."),
     ("Open-source apps", "/apps/", None, "A directory of other open-source DJ, DAW and music apps."),
     ("Community", "/community/", None, "Discord, GitHub Discussions and ways to help out."),

@@ -249,6 +249,9 @@ struct Inner {
     enabled: ControlHandle,
     status: ControlHandle,
     seconds: ControlHandle,
+    /// `[Master],protected`: a deck holds a track a streaming service lent
+    /// to be heard only, so nothing goes on air.
+    protected: ControlHandle,
 }
 
 /// Goes on and off air. Cheap to clone.
@@ -275,6 +278,7 @@ impl Broadcaster {
             enabled: enabled.clone(),
             status: registry.indicator("[Shoutcast]", "status", 4.0),
             seconds: registry.indicator("[Broadcast]", "on_air_seconds", f64::MAX),
+            protected: registry.indicator("[Master]", "protected", 1.0),
         });
         let weak = Arc::downgrade(&inner);
         std::thread::Builder::new()
@@ -353,6 +357,9 @@ fn watch(weak: Weak<Inner>, enabled: ControlHandle) {
             }
         } else if !on && was && running {
             stop(&inner);
+        } else if running && inner.protected.get_bool() {
+            *inner.error.lock().unwrap() = PROTECTED.into();
+            stop(&inner);
         }
         was = enabled.get_bool();
         let (status, seconds) = {
@@ -393,10 +400,16 @@ fn summary(statuses: &[StationStatus]) -> f64 {
     }
 }
 
+/// Why ON AIR is off while a protected track is loaded.
+pub const PROTECTED: &str = "Off air while a streamed track is loaded";
+
 fn start(inner: &Arc<Inner>) -> Result<(), String> {
     let mut running = inner.running.lock().unwrap();
     if running.is_some() {
         return Ok(());
+    }
+    if inner.protected.get_bool() {
+        return Err(PROTECTED.into());
     }
     let settings = inner.settings.lock().unwrap().clone();
     let targets: Vec<Target> = settings

@@ -64,6 +64,13 @@ pub(crate) struct DeckHandles {
     pub(crate) beatloop_size: ControlHandle,
     /// The gain knob, which sizes the waveforms when Size follows gain is on.
     pub(crate) pregain: ControlHandle,
+    /// The EQ's low, mid and high knobs and kills, which shape the large
+    /// waveform when Follow EQ is on.
+    pub(crate) eq: [ControlHandle; 3],
+    pub(crate) eq_kill: [ControlHandle; 3],
+    /// `[Master],external_mixer`: an outside mixer mixes, so the EQ knobs
+    /// change nothing heard.
+    pub(crate) external_mixer: ControlHandle,
     /// Grid edit mode (the pencil) and the grid lock: an unlocked grid in
     /// edit mode is drawn louder.
     pub(crate) beats_edit: ControlHandle,
@@ -102,6 +109,11 @@ impl Decks {
                 reg.get(&g, k)
                     .unwrap_or_else(|| panic!("missing control {g},{k}"))
             };
+            let eqg = opendj_engine::eq_group(d);
+            let eq_control = |k: &str| {
+                reg.get(&eqg, k)
+                    .unwrap_or_else(|| panic!("missing control {eqg},{k}"))
+            };
             DeckHandles {
                 play: c("play"),
                 live_input: c("live_input"),
@@ -125,6 +137,11 @@ impl Decks {
                 slip_position: c("slip_position"),
                 beatloop_size: c("beatloop_size"),
                 pregain: c("pregain"),
+                eq: [1, 2, 3].map(|n| eq_control(&format!("parameter{n}"))),
+                eq_kill: [1, 2, 3].map(|n| eq_control(&format!("button_parameter{n}"))),
+                external_mixer: reg
+                    .get("[Master]", "external_mixer")
+                    .expect("external mixer control"),
                 beats_edit: c("beats_edit"),
                 bpmlock: c("bpmlock"),
                 pitch: c("pitch"),
@@ -150,6 +167,32 @@ impl Decks {
         }))
     }
 
+    /// What moves on the deck as it plays: its times, progress and track
+    /// end warning. Apart from [`Self::info`], which changes only when
+    /// something about the deck does, so the decks don't lay out again
+    /// every frame.
+    pub(crate) fn clock(&self, deck: usize, track: Option<&Track>) -> DeckClock {
+        let h = &self.0[deck];
+        let Some(t) = track else {
+            return DeckClock::default();
+        };
+        let pos = h.playposition.get() * t.duration;
+        let end_flash = track_end::flash(
+            t.duration - pos,
+            h.play.get_bool(),
+            h.loop_enabled.get_bool(),
+            track_end::seconds(),
+        );
+        DeckClock {
+            elapsed: fmt_clock(pos).into(),
+            remaining: fmt_clock(t.duration - pos).into(),
+            remaining_seconds: fmt_seconds(t.duration - pos, true).into(),
+            progress: (pos / t.duration) as f32,
+            end_flash_time: end_flash && track_end::style().time(),
+            end_flash_ring: end_flash && track_end::style().ring(),
+        }
+    }
+
     pub(crate) fn info(&self, deck: usize, track: Option<&Track>, camelot: bool) -> DeckInfo {
         let h = &self.0[deck];
         let effects = kept(
@@ -170,12 +213,6 @@ impl Decks {
             };
         };
         let pos = h.playposition.get() * t.duration;
-        let end_flash = track_end::flash(
-            t.duration - pos,
-            h.play.get_bool(),
-            h.loop_enabled.get_bool(),
-            track_end::seconds(),
-        );
         let size = h.beatloop_size.get();
         // A loop made with IN and OUT shows its own length while it plays;
         // the box goes back to the beat loop size when it ends.
@@ -194,13 +231,23 @@ impl Decks {
         DeckInfo {
             loaded: true,
             title: t.title.clone().into(),
+            streamed: t
+                .protection()
+                .map_or_else(Default::default, |p| p.service.as_str().into()),
             artist: t.artist.clone().into(),
             initials: initials.into(),
             // Filled in by the caller, which keeps the decoded images.
             cover: Default::default(),
             has_cover: false,
+            // The part's tempo, not the section's: a drummer's drift
+            // doesn't move the readout, a real change of tempo does.
             bpm: if t.bpm > 0.0 {
-                format!("{:.1}", h.bpm.get())
+                let shown = if t.grid.is_dynamic() {
+                    t.grid.shown_bpm_at(pos, t.duration) * h.speed.get()
+                } else {
+                    h.bpm.get()
+                };
+                format!("{shown:.1}")
             } else {
                 "--".into()
             }
@@ -282,18 +329,12 @@ impl Decks {
                 n => format!("{n:+}"),
             }
             .into(),
-            elapsed: fmt_clock(pos).into(),
-            remaining: fmt_clock(t.duration - pos).into(),
-            remaining_seconds: fmt_seconds(t.duration - pos, true).into(),
             total: fmt_seconds(t.duration, false).into(),
             duration: t.duration as f32,
             loop_size: loop_label(match manual_beats {
                 Some(beats) => beats,
                 None => size,
             }),
-            progress: (pos / t.duration) as f32,
-            end_flash_time: end_flash && track_end::style().time(),
-            end_flash_ring: end_flash && track_end::style().ring(),
             // Filled in by the caller, from Automix.
             automix_from: 0.0,
             automix_to: 0.0,
@@ -638,7 +679,11 @@ impl Gpu {
             self.frame_timer
                 .set_refresh_rate(hz.flatten().map(|mhz| mhz as f64 / 1000.0));
         }
-        let shown_at = self.frame_timer.next(now);
+        let shown_at = crate::frame_pace::motion_time(
+            self.frame_timer.next(now),
+            self.frame_timer.refresh_hz(),
+            crate::wave_quality::quality() == opendj_waveform::Quality::Low,
+        );
         let clocks: [(f64, f64); NUM_DECKS] = std::array::from_fn(|d| {
             let (position, speed) = visual.position(d, shown_at);
             (self.clocks[d].next(position, speed, shown_at), speed)
@@ -894,6 +939,12 @@ impl Gpu {
             if window.is_none() {
                 self.scrolling[d].set_lanes(None);
             }
+            // Follow EQ: the large waveform loses what the EQ turns down.
+            self.scrolling[d].set_eq(wave_look::eq_gains(
+                h.eq.each_ref().map(|c| c.get()),
+                h.eq_kill.each_ref().map(|c| c.get_bool()),
+                h.external_mixer.get_bool(),
+            ));
             if let Some(w) = window {
                 // An earlier track's audio is no use to a live deck.
                 self.samples[d] = None;
@@ -1247,4 +1298,55 @@ pub(crate) fn loop_label(beats: f64) -> SharedString {
         format!("1/{}", (1.0 / beats).round())
     }
     .into()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A playing deck's position moves every frame; the deck's info (title,
+    /// key, buttons) must not, or the whole window lays out again each frame.
+    /// Only its clock changes.
+    #[test]
+    fn a_moving_deck_changes_its_clock_not_its_info() {
+        let reg = ControlRegistry::new();
+        let (_engine, _input) = opendj_engine::engine::Engine::new(&reg, 48_000.0);
+        let decks = Decks::new(&reg);
+        let track = Track {
+            id: 0,
+            artist: "Artist".into(),
+            title: "Title".into(),
+            album: String::new(),
+            genre: String::new(),
+            rating: 0,
+            bpm: 120.0,
+            key: String::new(),
+            duration: 240.0,
+            first_beat: 0.0,
+            grid: Default::default(),
+            source: Source::Synth { seed: 0 },
+            waveform: Arc::default(),
+            audio: None,
+            cover: None,
+            info: Default::default(),
+        };
+        let position = reg.get("[Channel1]", "playposition").unwrap();
+        position.set(0.25);
+        let (info, clock) = (
+            decks.info(0, Some(&track), false),
+            decks.clock(0, Some(&track)),
+        );
+        position.set(0.2504);
+        let (later, later_clock) = (
+            decks.info(0, Some(&track), false),
+            decks.clock(0, Some(&track)),
+        );
+        assert!(
+            same_deck_info(&info, &later),
+            "deck info changed with the position"
+        );
+        assert_ne!(clock, later_clock);
+        assert_eq!(later_clock.elapsed, "01:00.1");
+        assert_eq!(later_clock.remaining_seconds, "3:00");
+    }
 }

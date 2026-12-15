@@ -1,0 +1,500 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DDJ-200",
+  "author": "Dan Giddins, Frank.Breitling at gmx.de",
+  "description": "2-deck USB and Bluetooth MIDI controller with support for 4-deck mode.",
+  "device": "Pioneer DDJ-200",
+  "controller": {
+    "name": "Pioneer DDJ-200",
+    "ports": [
+      "DDJ-200"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DDJ-200-scripts.js",
+      "prefix": "DDJ200"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Master crossfader"
+    },
+    {
+      "control": "mixer.master",
+      "js": "DDJ200.headmix",
+      "group": "[Master]",
+      "description": "Headphones master as headMix knob"
+    },
+    {
+      "control": "mixer.master.shift",
+      "js": "DDJ200.toggleFourDeckMode",
+      "group": "[Master]",
+      "description": "Headphones master + shift"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "DDJ200.shiftLeft",
+      "group": "[Channel1]",
+      "description": "Deck 1: Shift pressed"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "DDJ200.shiftRight",
+      "group": "[Channel2]",
+      "description": "Deck 2: Shift pressed"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "js": "DDJ200.pfl",
+      "group": "[Channel1]",
+      "description": "Deck 1: Headphone listen (pfl) button"
+    },
+    {
+      "control": "mixer.ch1.cue.shift",
+      "js": "DDJ200.toggleDeck",
+      "group": "[Channel1]",
+      "description": "Deck 1: Headphone (pfl) + shift"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "js": "DDJ200.pfl",
+      "group": "[Channel2]",
+      "description": "Deck 2: Headphone listen (pfl) button"
+    },
+    {
+      "control": "mixer.ch2.cue.shift",
+      "js": "DDJ200.toggleDeck",
+      "group": "[Channel2]",
+      "description": "Deck 2: Headphone (pfl) + shift"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "DDJ200.syncEnabled",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tap to sync tempo (and phase with quantize enabled), hold to enable permanent sync"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "DDJ200.syncEnabled",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tap to sync tempo (and phase with quantize enabled), hold to enable permanent sync"
+    },
+    {
+      "control": "deck2.jog.shift",
+      "js": "DDJ200.seek",
+      "group": "[Channel2]",
+      "description": "Deck 2: Seek"
+    },
+    {
+      "control": "deck1.jog.shift",
+      "js": "DDJ200.seek",
+      "group": "[Channel1]",
+      "description": "Deck 1: Seek"
+    },
+    {
+      "control": "transition",
+      "bind": "[AutoDJ],enabled",
+      "description": "Toggle Auto DJ On/Off"
+    },
+    {
+      "control": "transition.shift",
+      "bind": "[AutoDJ],fade_now",
+      "description": "Trigger the transition to the next track"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "DDJ200.touch",
+      "group": "[Channel2]",
+      "description": "Deck 2: Touch"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "DDJ200.touch",
+      "group": "[Channel1]",
+      "description": "Deck 1: Touch"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Deck 1: Adjust Low EQ"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Deck 1: Adjust Mid EQ"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Deck 1: Adjust High EQ"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "DDJ200.super1",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Super Knob (msb): control linked effect"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Deck 2: Adjust Low EQ"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Deck 2: Adjust Mid EQ"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "js": "DDJ200.eq",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Deck 2: Adjust High EQ"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "DDJ200.super1",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Quick Effect: Quick Effect Super Knob (control linked effect parameters)"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "bind": "[Channel1],bpm_tap",
+      "description": "Deck 1: BPM tap button"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "bind": "[Channel2],bpm_tap",
+      "description": "Deck 2: BPM tap button"
+    },
+    {
+      "midi": "B0 13",
+      "js": "DDJ200.volumeMSB",
+      "group": "[Channel1]",
+      "description": "Deck 1: Volume Fader"
+    },
+    {
+      "midi": "B0 33",
+      "js": "DDJ200.volumeLSB",
+      "group": "[Channel1]",
+      "description": "Deck 1: Volume Fader"
+    },
+    {
+      "midi": "B1 13",
+      "js": "DDJ200.volumeMSB",
+      "group": "[Channel2]",
+      "description": "Deck 2: Volume Fader"
+    },
+    {
+      "midi": "B1 33",
+      "js": "DDJ200.volumeLSB",
+      "group": "[Channel2]",
+      "description": "Deck 2: Volume Fader"
+    },
+    {
+      "control": "deck1.play",
+      "js": "DDJ200.play",
+      "group": "[Channel1]",
+      "description": "Deck 1: Play button"
+    },
+    {
+      "control": "deck2.play",
+      "js": "DDJ200.play",
+      "group": "[Channel2]",
+      "description": "Deck 2: Play button"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "DDJ200.cueDefault",
+      "group": "[Channel1]",
+      "description": "Deck 1: Cue button"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "DDJ200.cueDefault",
+      "group": "[Channel2]",
+      "description": "Deck 2:  Cue button"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "DDJ200.cueGotoandstop",
+      "group": "[Channel1]",
+      "description": "Deck 1: Go to cue point and stop"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "DDJ200.cueGotoandstop",
+      "group": "[Channel2]",
+      "description": "Deck 2: Go to cue point and stop"
+    },
+    {
+      "midi": "B0 00",
+      "options": [
+        "soft-takeover"
+      ],
+      "js": "DDJ200.rateMSB",
+      "group": "[Channel1]",
+      "description": "Deck 1: Playback speed control"
+    },
+    {
+      "midi": "B0 20",
+      "options": [
+        "soft-takeover"
+      ],
+      "js": "DDJ200.rateLSB",
+      "group": "[Channel1]",
+      "description": "Deck 1: Playback speed control"
+    },
+    {
+      "midi": "B1 00",
+      "js": "DDJ200.rateMSB",
+      "group": "[Channel2]",
+      "description": "Deck 2: Playback speed control"
+    },
+    {
+      "midi": "B1 20",
+      "js": "DDJ200.rateLSB",
+      "group": "[Channel2]",
+      "description": "Deck 2: Playback speed control"
+    },
+    {
+      "control": "deck2.jog.side",
+      "js": "DDJ200.jog",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog"
+    },
+    {
+      "control": "deck1.jog.side",
+      "js": "DDJ200.jog",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog"
+    },
+    {
+      "control": "deck2.jog.top",
+      "js": "DDJ200.scratch",
+      "group": "[Channel2]",
+      "description": "Deck 2: Scratch"
+    },
+    {
+      "control": "deck1.jog.top",
+      "js": "DDJ200.scratch",
+      "group": "[Channel1]",
+      "description": "Deck 1: Scratch"
+    },
+    {
+      "control": "deck2.play.shift",
+      "bind": "[Channel2],cue_set",
+      "description": "Deck 2: Set cue point"
+    },
+    {
+      "control": "deck1.play.shift",
+      "bind": "[Channel1],cue_set",
+      "description": "Deck 1: Set cue point"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 1, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 2, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 3, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 4, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 5, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 6, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 7, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel1]",
+      "description": "Hotcue 8, Deck 1: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 1, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 2, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 3, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 4, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 5, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 6, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 7, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "DDJ200.hotcueNActivate",
+      "group": "[Channel2]",
+      "description": "Hotcue 8, Deck 2: Set, preview, jump to"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 1, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 2, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 3, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 4, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 5, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 6, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 7, Deck 1: Clear"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel1]",
+      "description": "Hotcue 8, Deck 1: Clear"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 1, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 2, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 3, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 4, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 5, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 6, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 7, Deck 2: Clear"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "DDJ200.hotcueNClear",
+      "group": "[Channel2]",
+      "description": "Hotcue 8, Deck 2: Clear"
+    }
+  ],
+  "mixxx_manual": "pioneer_ddj_200"
+}

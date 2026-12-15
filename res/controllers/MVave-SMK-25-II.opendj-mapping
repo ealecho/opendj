@@ -1,0 +1,182 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "M-Vave SMK-25 II",
+  "author": "Sam Whited",
+  "description": "MIDI mapping for the M-Vave SMK-25 II piano keyboard.",
+  "controller": {
+    "name": "M-Vave SMK-25 II",
+    "ports": [
+      "mvave-smk-25-ii"
+    ],
+    "category": "keys"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "MVave-SMK-25-II-scripts.js",
+      "prefix": "SMK25II"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "E0",
+      "js": "SMK25II.controller.activeDeck.pitchStrip.input",
+      "group": "[Channel1]",
+      "description": "Pitch strip."
+    },
+    {
+      "midi": "B0 01",
+      "js": "SMK25II.controller.activeDeck.modStrip.input",
+      "group": "[Channel1]",
+      "description": "Modulation strip."
+    },
+    {
+      "midi": "B0 1E",
+      "js": "SMK25II.controller.activeDeck.gainKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 1."
+    },
+    {
+      "midi": "B0 1F",
+      "js": "SMK25II.controller.activeDeck.highKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 2."
+    },
+    {
+      "midi": "B0 20",
+      "js": "SMK25II.controller.activeDeck.midKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 3."
+    },
+    {
+      "midi": "B0 21",
+      "js": "SMK25II.controller.activeDeck.lowKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 4."
+    },
+    {
+      "midi": "B0 22",
+      "js": "SMK25II.controller.activeDeck.effectKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 5."
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Master],crossfader",
+      "description": "Encoder 6."
+    },
+    {
+      "midi": "B0 24",
+      "js": "SMK25II.controller.headGainKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 7."
+    },
+    {
+      "midi": "B0 25",
+      "js": "SMK25II.controller.gainKnob.input",
+      "group": "[Channel1]",
+      "description": "Encoder 8."
+    },
+    {
+      "midi": "99 28",
+      "js": "SMK25II.controller.samplers[0].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 29",
+      "js": "SMK25II.controller.samplers[1].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2A",
+      "js": "SMK25II.controller.samplers[2].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2B",
+      "js": "SMK25II.controller.samplers[3].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 30",
+      "js": "SMK25II.controller.samplers[4].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 31",
+      "js": "SMK25II.controller.samplers[5].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 32",
+      "js": "SMK25II.controller.samplers[6].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 33",
+      "js": "SMK25II.controller.samplers[7].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 24",
+      "js": "SMK25II.controller.samplers[8].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 25",
+      "js": "SMK25II.controller.samplers[9].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 26",
+      "js": "SMK25II.controller.samplers[10].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 27",
+      "js": "SMK25II.controller.samplers[11].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2C",
+      "js": "SMK25II.controller.samplers[12].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2D",
+      "js": "SMK25II.controller.samplers[13].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2E",
+      "js": "SMK25II.controller.samplers[14].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    },
+    {
+      "midi": "99 2B",
+      "js": "SMK25II.controller.samplers[15].input",
+      "group": "[Sampler]",
+      "description": "Drum pad."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/sinco-m-wave-smk-25-ii/31350",
+  "mixxx_manual": "mvave_smk-25-ii"
+}

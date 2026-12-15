@@ -4,7 +4,7 @@
   "name": "Denon MC7000",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon-MC7000.midi.xml",
+  "mapping": "Denon-MC7000.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "knob", "label": "FX 1", "midi": "B8 00"},
     "deck1.fx2": {"kind": "knob", "label": "FX 2", "midi": "B8 01"},

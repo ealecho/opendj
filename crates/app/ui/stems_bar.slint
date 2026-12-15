@@ -1,8 +1,8 @@
 // The Stems bar: in 2-Deck, under the FX bar, each deck's four stems as a
-// button (lit in the stem's colour while it plays, dark when muted) and a
-// level slider, Acapella over Instrumental at the deck's inner end and the
-// HQ ring at its outer end. The middle switches the slot between this bar
-// and the grid editor.
+// button (lit in the stem's colour while it plays, dark when muted) over
+// its level slider, and the HQ ring at the deck's outer end (Acapella and
+// Instrumental are on the deck's bar). The middle switches the slot between
+// this bar and the grid editor.
 import { Theme } from "theme.slint";
 import { Controls, TipWatch } from "controls.slint";
 import { DeckActions, DeckInfo } from "deck.slint";
@@ -55,7 +55,15 @@ component StemSlider inherits Rectangle {
     in property <bool> available;
     in property <bool> on;
     in property <int> volume-index;
+    // Moves with it: the hi-hats split from the drums, on the Drums slider.
+    in property <int> with-index: -1;
     property <float> pos: min(Controls.value(volume-index, Controls.tick), 1);
+    function set(v: float) {
+        Controls.set-value(volume-index, v);
+        if with-index >= 0 {
+            Controls.set-value(with-index, v);
+        }
+    }
     property <length> thumb: 6px;
     property <float> drag-start;
     property <length> travel: self.width - thumb;
@@ -89,7 +97,7 @@ component StemSlider inherits Rectangle {
             if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
                 let at = (self.mouse-x - thumb / 2) / parent.travel;
                 if abs(at - pos) * parent.travel > thumb / 2 {
-                    Controls.set-value(volume-index, clamp(at, 0, 1));
+                    set(clamp(at, 0, 1));
                     drag-start = clamp(at, 0, 1);
                 } else {
                     drag-start = pos;
@@ -98,13 +106,13 @@ component StemSlider inherits Rectangle {
         }
         moved => {
             if self.pressed {
-                Controls.set-value(volume-index, clamp(drag-start + (self.mouse-x - self.pressed-x) / parent.travel, 0, 1));
+                set(clamp(drag-start + (self.mouse-x - self.pressed-x) / parent.travel, 0, 1));
             }
         }
-        double-clicked => { Controls.set-value(volume-index, 1); }
+        double-clicked => { set(1); }
         scroll-event(e) => {
             let d = abs(e.delta-x / 1px) > abs(e.delta-y / 1px) ? -e.delta-x : e.delta-y;
-            Controls.set-value(volume-index, clamp(pos + max(-0.05, min(0.05, d / 400px)), 0, 1));
+            set(clamp(pos + max(-0.05, min(0.05, d / 400px)), 0, 1));
             accept
         }
     }
@@ -112,61 +120,29 @@ component StemSlider inherits Rectangle {
 }
 
 // One stem's button and slider. `stem` is 1 to 4 ([ChannelN_StemK]: drums,
-// bass, melody, vocals). `compact` puts the slider under the button, for
-// windows too narrow to fit them side by side.
+// bass, melody, vocals). The slider is under the button at every width.
 component StemCell inherits Rectangle {
     in property <int> deck;
     in property <int> stem;
     in property <string> text;
     in property <color> tint;
     in property <bool> available;
-    in property <bool> compact;
     // Mutes every other stem (Shift-click solos this one).
     callback solo();
     property <string> group: "[Channel" + (deck + 1) + "_Stem" + stem + "]";
     property <int> mute-index: Controls.resolve(group, "mute");
     property <int> volume-index: Controls.resolve(group, "volume");
+    // Drums (stem 1) plays as kick and hi-hats (stem 5) once separated:
+    // its slider sets both (the engine mutes both with stem 1).
+    property <int> hihat-index: stem == 1 ? Controls.resolve("[Channel" + (deck + 1) + "_Stem5]", "volume") : -1;
     property <bool> on: available && Controls.value(mute-index, Controls.tick) == 0;
     horizontal-stretch: 1;
-    // The same either way: the bar picks `compact` from its own width.
     min-width: 64px;
-    if compact: VerticalLayout {
+    VerticalLayout {
         alignment: center;
         spacing: 5px;
         StemButton { height: 24px; text: root.text; tint: root.tint; available: root.available; on: root.on; mute-index: root.mute-index; solo => { root.solo(); } }
-        StemSlider { height: 14px; text: root.text; tint: root.tint; available: root.available; on: root.on; volume-index: root.volume-index; }
-    }
-    if !compact: HorizontalLayout {
-        spacing: 8px;
-        StemButton { width: 74px; height: 26px; y: (parent.height - self.height) / 2; text: root.text; tint: root.tint; available: root.available; on: root.on; mute-index: root.mute-index; solo => { root.solo(); } }
-        StemSlider { horizontal-stretch: 1; min-width: 56px; text: root.text; tint: root.tint; available: root.available; on: root.on; volume-index: root.volume-index; }
-    }
-}
-
-// Acapella or Instrumental: a small button, lit while it is what plays.
-component MixButton inherits Rectangle {
-    in property <string> text;
-    in property <bool> lit;
-    in property <bool> available;
-    callback clicked();
-    width: 96px;
-    height: 23px;
-    border-radius: Theme.corner(6px);
-    background: !available ? Theme.control : ta.pressed ? Theme.control-pressed : lit ? Theme.segment-pick : ta.has-hover ? Theme.pill-hover : Theme.control;
-    border-width: 1px;
-    border-color: lit && available ? Theme.n-6a6a70 : Theme.n-2c2c31;
-    Text {
-        text: root.text;
-        font-size: 12px;
-        font-weight: lit ? 600 : 400;
-        color: !available ? Theme.text-dim.with-alpha(0.4) : lit ? Theme.text : Theme.text-dim;
-        horizontal-alignment: center;
-        vertical-alignment: center;
-    }
-    ta := TouchArea {
-        enabled: root.available;
-        mouse-cursor: pointer;
-        clicked => { root.clicked(); }
+        StemSlider { height: 14px; text: root.text; tint: root.tint; available: root.available; on: root.on; volume-index: root.volume-index; with-index: root.hihat-index; }
     }
 }
 
@@ -226,14 +202,13 @@ component HqRing inherits Rectangle {
     }
 }
 
-// One deck's side. `inner-left` puts Acapella and Instrumental on the left
-// (deck 2) and the HQ ring on the right. Both sides ask for the same width,
-// so the switch between them stays in the middle.
+// One deck's side. `inner-left` (deck 2) puts the HQ ring on the right.
+// Both sides ask for the same width, so the switch between them stays in
+// the middle.
 component StemsSide inherits HorizontalLayout {
     in property <int> deck;
     in property <DeckInfo> info;
     in property <bool> inner-left;
-    in property <bool> compact;
     property <string> base: "[Channel" + (deck + 1) + "_Stem";
     property <int> count: Controls.value(Controls.resolve("[Channel" + (deck + 1) + "]", "stem_count"), Controls.tick);
     property <bool> available: count >= 4;
@@ -246,16 +221,6 @@ component StemsSide inherits HorizontalLayout {
     property <bool> on2: Controls.value(m2, Controls.tick) == 0;
     property <bool> on3: Controls.value(m3, Controls.tick) == 0;
     property <bool> on4: Controls.value(m4, Controls.tick) == 0;
-    property <bool> on5: Controls.value(m5, Controls.tick) == 0 || count < 5;
-    property <bool> acapella: on4 && !on1 && !on2 && !on3 && (!on5 || count < 5);
-    property <bool> instrumental: !on4 && on1 && on2 && on3 && on5;
-    function set-all(vocals: bool, rest: bool) {
-        Controls.set-value(m4, vocals ? 0 : 1);
-        Controls.set-value(m1, rest ? 0 : 1);
-        Controls.set-value(m2, rest ? 0 : 1);
-        Controls.set-value(m3, rest ? 0 : 1);
-        Controls.set-value(m5, rest ? 0 : 1);
-    }
     // Only `stem` plays; again with only it playing, every stem comes back.
     function solo(stem: int) {
         let alone = (stem == 1 || !on1) && (stem == 2 || !on2) && (stem == 3 || !on3) && (stem == 4 || !on4);
@@ -270,40 +235,25 @@ component StemsSide inherits HorizontalLayout {
     spacing: 12px;
     horizontal-stretch: 1;
     if !inner-left: HqRing { deck: deck; info: info; available: available; y: (parent.height - self.height) / 2; }
-    if inner-left: VerticalLayout {
-        alignment: center;
-        spacing: 4px;
-        MixButton { text: "Acapella"; lit: acapella; available: available; clicked => { set-all(true, acapella); } }
-        MixButton { text: "Instrumental"; lit: instrumental; available: available; clicked => { set-all(instrumental, true); } }
-    }
     // The track's own colour for a stem, else the default one.
-    StemCell { deck: deck; stem: 4; text: "Vocals"; available: available; compact: compact; tint: info.stem-colors.length >= 4 ? info.stem-colors[3] : Theme.stem-vocal; solo => { solo(4); } }
-    StemCell { deck: deck; stem: 3; text: "Melody"; available: available; compact: compact; tint: info.stem-colors.length >= 3 ? info.stem-colors[2] : Theme.stem-instru; solo => { solo(3); } }
-    StemCell { deck: deck; stem: 2; text: "Bass"; available: available; compact: compact; tint: info.stem-colors.length >= 2 ? info.stem-colors[1] : Theme.stem-bass; solo => { solo(2); } }
-    StemCell { deck: deck; stem: 1; text: "Drums"; available: available; compact: compact; tint: info.stem-colors.length >= 1 ? info.stem-colors[0] : Theme.stem-kick; solo => { solo(1); } }
-    if !inner-left: VerticalLayout {
-        alignment: center;
-        spacing: 4px;
-        MixButton { text: "Acapella"; lit: acapella; available: available; clicked => { set-all(true, acapella); } }
-        MixButton { text: "Instrumental"; lit: instrumental; available: available; clicked => { set-all(instrumental, true); } }
-    }
+    StemCell { deck: deck; stem: 4; text: "Vocals"; available: available; tint: info.stem-colors.length >= 4 ? info.stem-colors[3] : Theme.stem-vocal; solo => { solo(4); } }
+    StemCell { deck: deck; stem: 3; text: "Melody"; available: available; tint: info.stem-colors.length >= 3 ? info.stem-colors[2] : Theme.stem-instru; solo => { solo(3); } }
+    StemCell { deck: deck; stem: 2; text: "Bass"; available: available; tint: info.stem-colors.length >= 2 ? info.stem-colors[1] : Theme.stem-bass; solo => { solo(2); } }
+    StemCell { deck: deck; stem: 1; text: "Drums"; available: available; tint: info.stem-colors.length >= 1 ? info.stem-colors[0] : Theme.stem-kick; solo => { solo(1); } }
     if inner-left: HqRing { deck: deck; info: info; available: available; y: (parent.height - self.height) / 2; }
 }
 
 // The bar: deck 1 and deck 2 either side of the Stems | Grid switch.
-// Below about 1800 px each stem's slider goes under its button, so the bar
-// fits down to the 1280 px window.
+// Each stem's slider sits under its button at every width.
 export component StemsBar inherits Rectangle {
     in property <[DeckInfo]> decks;
-    // A side in a row: padding, HQ ring, Acapella, five gaps, four cells.
-    property <length> side-wide: 20px + 30px + 96px + 5 * 12px + 4 * 138px;
-    property <bool> compact: (root.width - 256px) / 2 < side-wide;
-    background: Theme.pill;
+    // The FX bar's cells' grey, so the two bars match.
+    background: Theme.panel;
     HorizontalLayout {
-        StemsSide { deck: 0; info: decks[0]; compact: root.compact; }
+        StemsSide { deck: 0; info: decks[0]; }
         VLine { }
         SlotSwitch { }
         VLine { }
-        StemsSide { deck: 1; info: decks[1]; inner-left: true; compact: root.compact; }
+        StemsSide { deck: 1; info: decks[1]; inner-left: true; }
     }
 }

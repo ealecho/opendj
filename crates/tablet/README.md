@@ -37,14 +37,30 @@ through and its channels, the master's and the headphones' channel pairs
 size. High-quality stems are made only when asked for (+ HQ), on the GPU
 through wgpu (Core ML is used on Macs only).
 
+Your Mac's library comes along in its backups. The desktop app backs the
+library up once a day (Settings › Library › Backups); put that backup
+folder on the SD card with your music, or in iCloud Drive inside your
+music folder. When the iPad reads the music folder, it looks for the
+newest `.opendjbackup` in it (three folders deep) or in openDJ's own
+folder, copies the library out of it (`tablet-library.sqlite` in the
+config folder) and lists it: the tree gets the Mac's crates, playlists,
+smart lists and imported lists above the folders, and the tracks bring
+their beat grids, keys, hot cues, loops and phrases. Tracks are matched to
+the iPad's files by the end of their path, so the card's `Collection`
+folder can be iCloud's `DB`. The library is read-only on the iPad; hot
+cues set there are kept in `tablet-cues.json` and win over the Mac's. The
+refresh button by Library reads the newest backup again (`src/shared.rs`).
+
 Controllers, for now: the **Pioneer DDJ-FLX4** (Mixxx's mapping), the
 **Allen & Heath Xone:K2** (openDJ's two-deck mapping), and the
 **Teenage Engineering EP-136 K.O. Sidekick** (House Echo mapping). Their browse
 knobs and LOAD buttons pick and load tracks. Add another by listing its files in
-`controllers.txt`.
+`controllers.txt` (the device files version 2 mappings name are all
+bundled). The CONTROLLER pill opens a menu of the MIDI devices the tablet
+sees, the mapping each runs (or why it doesn't), and Reload mappings.
 
-Left out on purpose: the library database, crates and playlists,
-recording, add-ons, the plugin host and HID controllers.
+Left out on purpose: changing the library (crates, playlists, grids)
+on the iPad, history, recording, add-ons, the plugin host and HID controllers.
 
 This build is for personal use, installed from Xcode. It is not for the
 App Store: openDJ is GPL and contains Mixxx code, and the App Store's terms

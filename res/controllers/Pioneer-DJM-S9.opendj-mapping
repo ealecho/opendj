@@ -1,0 +1,2631 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DJ DJM-S9",
+  "author": "openDJ",
+  "description": "openDJ mapping for the Pioneer DJ DJM-S9: the browser, loops, performance pads, effects and faders. The mixer mixes the sound itself; openDJ follows its faders. Beta: written from the mixer's MIDI messages, not yet tried on the hardware.",
+  "device": "Pioneer DJ DJM-S9",
+  "controller": {
+    "name": "Pioneer DJ DJM-S9",
+    "ports": [
+      "DJM-S9"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DJM-script.js",
+      "prefix": "PioneerDJM"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "BROWSE - turn - move through the list"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "PioneerDJM.zoom",
+      "group": "[Library]",
+      "description": "BROWSE +SHIFT - turn - zoom the waveforms"
+    },
+    {
+      "control": "browse.knob.press",
+      "bind": "[Library],GoToItem",
+      "description": "BROWSE - press - open the folder"
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (DECK1) - press - load the selected track"
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (DECK2) - press - load the selected track"
+    },
+    {
+      "control": "deck1.load.deck_3",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD (DECK3) - press - load the selected track"
+    },
+    {
+      "control": "deck2.load.deck_4",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD (DECK4) - press - load the selected track"
+    },
+    {
+      "control": "deck1.load.shift",
+      "bind": "[Library],AutoDjAddBottom",
+      "description": "LOAD +SHIFT - press - add the selected track to Automix"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "BACK - press - move between the list and the sidebar"
+    },
+    {
+      "control": "browse.back.shift",
+      "bind": "[Library],MoveFocusForward",
+      "description": "BACK +SHIFT - press - move the other way between the list and the sidebar"
+    },
+    {
+      "control": "deck1.loop4",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK1) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck2.loop4",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK2) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck1.loop4.deck_3",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK3) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck2.loop4.deck_4",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK4) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck1.loop4_2",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK1) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck2.loop4_2",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK2) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck1.loop4.deck_3_2",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK3) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck2.loop4.deck_4_2",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "4 BEAT LOOP (DECK4) - press - loop a 4-beat loop or leave it"
+    },
+    {
+      "control": "deck1.loop4.shift",
+      "bind": "[Channel1],reloop_toggle",
+      "description": "4 BEAT LOOP +SHIFT (DECK1) - press - go back into the last loop or leave it"
+    },
+    {
+      "control": "deck2.loop4.shift",
+      "bind": "[Channel2],reloop_toggle",
+      "description": "4 BEAT LOOP +SHIFT (DECK2) - press - go back into the last loop or leave it"
+    },
+    {
+      "control": "deck1.loop4.deck_3_shift",
+      "bind": "[Channel3],reloop_toggle",
+      "description": "4 BEAT LOOP +SHIFT (DECK3) - press - go back into the last loop or leave it"
+    },
+    {
+      "control": "deck2.loop4.deck_4_shift",
+      "bind": "[Channel4],reloop_toggle",
+      "description": "4 BEAT LOOP +SHIFT (DECK4) - press - go back into the last loop or leave it"
+    },
+    {
+      "control": "deck1.loop.half",
+      "bind": "[Channel1],loop_halve",
+      "description": "LOOP 1/2X (DECK1) - press - halve the loop"
+    },
+    {
+      "control": "deck2.loop.half",
+      "bind": "[Channel2],loop_halve",
+      "description": "LOOP 1/2X (DECK2) - press - halve the loop"
+    },
+    {
+      "control": "deck1.loop.half.deck_3",
+      "bind": "[Channel3],loop_halve",
+      "description": "LOOP 1/2X (DECK3) - press - halve the loop"
+    },
+    {
+      "control": "deck2.loop.half.deck_4",
+      "bind": "[Channel4],loop_halve",
+      "description": "LOOP 1/2X (DECK4) - press - halve the loop"
+    },
+    {
+      "control": "deck1.loop.double",
+      "bind": "[Channel1],loop_double",
+      "description": "LOOP 2X (DECK1) - press - double the loop"
+    },
+    {
+      "control": "deck2.loop.double",
+      "bind": "[Channel2],loop_double",
+      "description": "LOOP 2X (DECK2) - press - double the loop"
+    },
+    {
+      "control": "deck1.loop.double.deck_3",
+      "bind": "[Channel3],loop_double",
+      "description": "LOOP 2X (DECK3) - press - double the loop"
+    },
+    {
+      "control": "deck2.loop.double.deck_4",
+      "bind": "[Channel4],loop_double",
+      "description": "LOOP 2X (DECK4) - press - double the loop"
+    },
+    {
+      "control": "deck1.loop.half.shift",
+      "bind": "[Channel1],loop_in",
+      "description": "LOOP 1/2X +SHIFT (DECK1) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.half.shift",
+      "bind": "[Channel2],loop_in",
+      "description": "LOOP 1/2X +SHIFT (DECK2) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.half.deck_3_shift",
+      "bind": "[Channel3],loop_in",
+      "description": "LOOP 1/2X +SHIFT (DECK3) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.half.deck_4_shift",
+      "bind": "[Channel4],loop_in",
+      "description": "LOOP 1/2X +SHIFT (DECK4) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.double.shift",
+      "bind": "[Channel1],loop_out",
+      "description": "LOOP 2X +SHIFT (DECK1) - press - set the loop end"
+    },
+    {
+      "control": "deck2.loop.double.shift",
+      "bind": "[Channel2],loop_out",
+      "description": "LOOP 2X +SHIFT (DECK2) - press - set the loop end"
+    },
+    {
+      "control": "deck1.loop.double.deck_3_shift",
+      "bind": "[Channel3],loop_out",
+      "description": "LOOP 2X +SHIFT (DECK3) - press - set the loop end"
+    },
+    {
+      "control": "deck2.loop.double.deck_4_shift",
+      "bind": "[Channel4],loop_out",
+      "description": "LOOP 2X +SHIFT (DECK4) - press - set the loop end"
+    },
+    {
+      "midi": "B6 1F",
+      "js": "PioneerDJM.crossfaderMSB",
+      "group": "[Master]",
+      "description": "CROSSFADER - slide (MSB) - crossfade"
+    },
+    {
+      "midi": "B6 3F",
+      "js": "PioneerDJM.crossfaderLSB",
+      "group": "[Master]",
+      "description": "CROSSFADER - slide (LSB) - crossfade"
+    },
+    {
+      "midi": "B0 13",
+      "js": "PioneerDJM.faderMSB",
+      "group": "[Channel1]",
+      "description": "CH FADER CH1 - slide (MSB) - channel volume"
+    },
+    {
+      "midi": "B0 33",
+      "js": "PioneerDJM.faderLSB",
+      "group": "[Channel1]",
+      "description": "CH FADER CH1 - slide (LSB) - channel volume"
+    },
+    {
+      "midi": "B1 13",
+      "js": "PioneerDJM.faderMSB",
+      "group": "[Channel2]",
+      "description": "CH FADER CH2 - slide (MSB) - channel volume"
+    },
+    {
+      "midi": "B1 33",
+      "js": "PioneerDJM.faderLSB",
+      "group": "[Channel2]",
+      "description": "CH FADER CH2 - slide (LSB) - channel volume"
+    },
+    {
+      "control": "mixer.ch1.volume.deck_3",
+      "js": "PioneerDJM.faderMSB",
+      "group": "[Channel3]",
+      "description": "CH FADER CH3 - slide (MSB) - channel volume"
+    },
+    {
+      "control": "mixer.ch1.volume.deck_3_2",
+      "js": "PioneerDJM.faderLSB",
+      "group": "[Channel3]",
+      "description": "CH FADER CH3 - slide (LSB) - channel volume"
+    },
+    {
+      "control": "mixer.ch2.volume.deck_4",
+      "js": "PioneerDJM.faderMSB",
+      "group": "[Channel4]",
+      "description": "CH FADER CH4 - slide (MSB) - channel volume"
+    },
+    {
+      "control": "mixer.ch2.volume.deck_4_2",
+      "js": "PioneerDJM.faderLSB",
+      "group": "[Channel4]",
+      "description": "CH FADER CH4 - slide (LSB) - channel volume"
+    },
+    {
+      "control": "fx_depth",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 1-1 amount"
+    },
+    {
+      "control": "fx_depth.fx1_1",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 1-1 amount"
+    },
+    {
+      "control": "fx_depth.fx1_1_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 1-1 amount"
+    },
+    {
+      "control": "fx_depth.fx1_1_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 1-1 amount"
+    },
+    {
+      "control": "deck1.fx_lever",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH1 FX LEVER (FX1-1) - hold - effect 1-1 on channel 1"
+    },
+    {
+      "control": "browse.knob.fx1_1_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "BROWSE (FX1-1 held) - turn - pick effect 1-1"
+    },
+    {
+      "control": "fx_depth.fx1_2",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 1-2 amount"
+    },
+    {
+      "control": "fx_depth.fx1_2_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 1-2 amount"
+    },
+    {
+      "control": "fx_depth.fx1_2_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 1-2 amount"
+    },
+    {
+      "control": "fx_depth.fx1_2_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 1-2 amount"
+    },
+    {
+      "control": "deck1.fx_lever.fx1_2",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH1 FX LEVER (FX1-2) - hold - effect 1-2 on channel 1"
+    },
+    {
+      "control": "browse.knob.fx1_2_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "BROWSE (FX1-2 held) - turn - pick effect 1-2"
+    },
+    {
+      "control": "fx_depth.fx1_3",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 1-3 amount"
+    },
+    {
+      "control": "fx_depth.fx1_3_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 1-3 amount"
+    },
+    {
+      "control": "fx_depth.fx1_3_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 1-3 amount"
+    },
+    {
+      "control": "fx_depth.fx1_3_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 1-3 amount"
+    },
+    {
+      "control": "deck1.fx_lever.fx1_3",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH1 FX LEVER (FX1-3) - hold - effect 1-3 on channel 1"
+    },
+    {
+      "control": "browse.knob.fx1_3_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "BROWSE (FX1-3 held) - turn - pick effect 1-3"
+    },
+    {
+      "control": "fx_depth.fx2_1",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 2-1 amount"
+    },
+    {
+      "control": "fx_depth.fx2_1_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 2-1 amount"
+    },
+    {
+      "control": "fx_depth.fx2_1_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 2-1 amount"
+    },
+    {
+      "control": "fx_depth.fx2_1_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 2-1 amount"
+    },
+    {
+      "control": "deck2.fx_lever",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH2 FX LEVER (FX2-1) - hold - effect 2-1 on channel 2"
+    },
+    {
+      "control": "browse.knob.fx2_1_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "BROWSE (FX2-1 held) - turn - pick effect 2-1"
+    },
+    {
+      "control": "fx_depth.fx2_2",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 2-2 amount"
+    },
+    {
+      "control": "fx_depth.fx2_2_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 2-2 amount"
+    },
+    {
+      "control": "fx_depth.fx2_2_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 2-2 amount"
+    },
+    {
+      "control": "fx_depth.fx2_2_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 2-2 amount"
+    },
+    {
+      "control": "deck2.fx_lever.fx2_2",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH2 FX LEVER (FX2-2) - hold - effect 2-2 on channel 2"
+    },
+    {
+      "control": "browse.knob.fx2_2_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "BROWSE (FX2-2 held) - turn - pick effect 2-2"
+    },
+    {
+      "control": "fx_depth.fx2_3",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "LEVEL/DEPTH - turn (MSB) - effect 2-3 amount"
+    },
+    {
+      "control": "fx_depth.fx2_3_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "LEVEL/DEPTH - turn (LSB) - effect 2-3 amount"
+    },
+    {
+      "control": "fx_depth.fx2_3_shift",
+      "js": "PioneerDJM.fxDepthMSB",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (MSB) - effect 2-3 amount"
+    },
+    {
+      "control": "fx_depth.fx2_3_shift_2",
+      "js": "PioneerDJM.fxDepthLSB",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "LEVEL/DEPTH +SHIFT - turn (LSB) - effect 2-3 amount"
+    },
+    {
+      "control": "deck2.fx_lever.fx2_3",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "CH2 FX LEVER (FX2-3) - hold - effect 2-3 on channel 2"
+    },
+    {
+      "control": "browse.knob.fx2_3_held",
+      "js": "PioneerDJM.fxSelect",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "BROWSE (FX2-3 held) - turn - pick effect 2-3"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1 HOT CUE (DECK1) - press - hot cue 1"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1 HOT CUE (DECK2) - press - hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "PAD 1 HOT CUE (DECK3) - press - hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "PAD 1 HOT CUE (DECK4) - press - hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1 HOT CUE +SHIFT (DECK1) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1 HOT CUE +SHIFT (DECK2) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "PAD 1 HOT CUE +SHIFT (DECK3) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "PAD 1 HOT CUE +SHIFT (DECK4) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.roll",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL (DECK1) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck2.pad1.roll",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL (DECK2) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck1.pad1.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL (DECK3) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck2.pad1.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL (DECK4) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck1.pad1.roll_shift",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL +SHIFT (DECK1) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck2.pad1.roll_shift",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL +SHIFT (DECK2) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck1.pad1.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL +SHIFT (DECK3) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck2.pad1.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "description": "PAD 1 ROLL +SHIFT (DECK4) - press - roll 0.0625 beats"
+    },
+    {
+      "control": "deck1.pad1.sampler",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK1) - press - play sampler 1"
+    },
+    {
+      "control": "deck2.pad1.sampler",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK2) - press - play sampler 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK3) - press - play sampler 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK4) - press - play sampler 1"
+    },
+    {
+      "control": "deck1.pad1.sampler_shift",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK1) - press - stop sampler 1"
+    },
+    {
+      "control": "deck2.pad1.sampler_shift",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK2) - press - stop sampler 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_shift",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK3) - press - stop sampler 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_shift",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK4) - press - stop sampler 1"
+    },
+    {
+      "control": "deck1.pad1.beat_jump",
+      "bind": "[Channel1],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP (DECK1) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck2.pad1.beat_jump",
+      "bind": "[Channel2],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP (DECK2) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP (DECK3) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP (DECK4) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck1.pad1.beat_jump_shift",
+      "bind": "[Channel1],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP +SHIFT (DECK1) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck2.pad1.beat_jump_shift",
+      "bind": "[Channel2],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP +SHIFT (DECK2) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP +SHIFT (DECK3) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_1_backward",
+      "description": "PAD 1 BEAT JUMP +SHIFT (DECK4) - press - jump 1 beat back"
+    },
+    {
+      "control": "deck1.pad1.sampler_2",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK1) - press - play sampler 1"
+    },
+    {
+      "control": "deck2.pad1.sampler_2",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK2) - press - play sampler 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_2",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK3) - press - play sampler 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_2",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "PAD 1 SAMPLER (DECK4) - press - play sampler 1"
+    },
+    {
+      "control": "deck1.pad1.sampler_shift_2",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK1) - press - stop sampler 1"
+    },
+    {
+      "control": "deck2.pad1.sampler_shift_2",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK2) - press - stop sampler 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_shift_2",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK3) - press - stop sampler 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_shift_2",
+      "bind": "[Sampler1],cue_gotoandstop",
+      "description": "PAD 1 SAMPLER +SHIFT (DECK4) - press - stop sampler 1"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2 HOT CUE (DECK1) - press - hot cue 2"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2 HOT CUE (DECK2) - press - hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "PAD 2 HOT CUE (DECK3) - press - hot cue 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "PAD 2 HOT CUE (DECK4) - press - hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2 HOT CUE +SHIFT (DECK1) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2 HOT CUE +SHIFT (DECK2) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "PAD 2 HOT CUE +SHIFT (DECK3) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "PAD 2 HOT CUE +SHIFT (DECK4) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.roll",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL (DECK1) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck2.pad2.roll",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL (DECK2) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck1.pad2.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL (DECK3) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck2.pad2.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL (DECK4) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck1.pad2.roll_shift",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL +SHIFT (DECK1) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck2.pad2.roll_shift",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL +SHIFT (DECK2) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck1.pad2.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL +SHIFT (DECK3) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck2.pad2.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "description": "PAD 2 ROLL +SHIFT (DECK4) - press - roll 0.125 beats"
+    },
+    {
+      "control": "deck1.pad2.sampler",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK1) - press - play sampler 2"
+    },
+    {
+      "control": "deck2.pad2.sampler",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK2) - press - play sampler 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK3) - press - play sampler 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK4) - press - play sampler 2"
+    },
+    {
+      "control": "deck1.pad2.sampler_shift",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK1) - press - stop sampler 2"
+    },
+    {
+      "control": "deck2.pad2.sampler_shift",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK2) - press - stop sampler 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_shift",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK3) - press - stop sampler 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_shift",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK4) - press - stop sampler 2"
+    },
+    {
+      "control": "deck1.pad2.beat_jump",
+      "bind": "[Channel1],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP (DECK1) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck2.pad2.beat_jump",
+      "bind": "[Channel2],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP (DECK2) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP (DECK3) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP (DECK4) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck1.pad2.beat_jump_shift",
+      "bind": "[Channel1],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP +SHIFT (DECK1) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck2.pad2.beat_jump_shift",
+      "bind": "[Channel2],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP +SHIFT (DECK2) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP +SHIFT (DECK3) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_1_forward",
+      "description": "PAD 2 BEAT JUMP +SHIFT (DECK4) - press - jump 1 beat forward"
+    },
+    {
+      "control": "deck1.pad2.sampler_2",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK1) - press - play sampler 2"
+    },
+    {
+      "control": "deck2.pad2.sampler_2",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK2) - press - play sampler 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_2",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK3) - press - play sampler 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_2",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "PAD 2 SAMPLER (DECK4) - press - play sampler 2"
+    },
+    {
+      "control": "deck1.pad2.sampler_shift_2",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK1) - press - stop sampler 2"
+    },
+    {
+      "control": "deck2.pad2.sampler_shift_2",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK2) - press - stop sampler 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_shift_2",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK3) - press - stop sampler 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_shift_2",
+      "bind": "[Sampler2],cue_gotoandstop",
+      "description": "PAD 2 SAMPLER +SHIFT (DECK4) - press - stop sampler 2"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3 HOT CUE (DECK1) - press - hot cue 3"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3 HOT CUE (DECK2) - press - hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "PAD 3 HOT CUE (DECK3) - press - hot cue 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "PAD 3 HOT CUE (DECK4) - press - hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.hot_cue_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3 HOT CUE +SHIFT (DECK1) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3 HOT CUE +SHIFT (DECK2) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "PAD 3 HOT CUE +SHIFT (DECK3) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "PAD 3 HOT CUE +SHIFT (DECK4) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.roll",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL (DECK1) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck2.pad3.roll",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL (DECK2) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck1.pad3.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL (DECK3) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck2.pad3.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL (DECK4) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck1.pad3.roll_shift",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL +SHIFT (DECK1) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck2.pad3.roll_shift",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL +SHIFT (DECK2) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck1.pad3.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL +SHIFT (DECK3) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck2.pad3.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "description": "PAD 3 ROLL +SHIFT (DECK4) - press - roll 0.25 beats"
+    },
+    {
+      "control": "deck1.pad3.sampler",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK1) - press - play sampler 3"
+    },
+    {
+      "control": "deck2.pad3.sampler",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK2) - press - play sampler 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK3) - press - play sampler 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK4) - press - play sampler 3"
+    },
+    {
+      "control": "deck1.pad3.sampler_shift",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK1) - press - stop sampler 3"
+    },
+    {
+      "control": "deck2.pad3.sampler_shift",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK2) - press - stop sampler 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_shift",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK3) - press - stop sampler 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_shift",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK4) - press - stop sampler 3"
+    },
+    {
+      "control": "deck1.pad3.beat_jump",
+      "bind": "[Channel1],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP (DECK1) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck2.pad3.beat_jump",
+      "bind": "[Channel2],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP (DECK2) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP (DECK3) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP (DECK4) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck1.pad3.beat_jump_shift",
+      "bind": "[Channel1],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP +SHIFT (DECK1) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck2.pad3.beat_jump_shift",
+      "bind": "[Channel2],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP +SHIFT (DECK2) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP +SHIFT (DECK3) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_2_backward",
+      "description": "PAD 3 BEAT JUMP +SHIFT (DECK4) - press - jump 2 beats back"
+    },
+    {
+      "control": "deck1.pad3.sampler_2",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK1) - press - play sampler 3"
+    },
+    {
+      "control": "deck2.pad3.sampler_2",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK2) - press - play sampler 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_2",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK3) - press - play sampler 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_2",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "PAD 3 SAMPLER (DECK4) - press - play sampler 3"
+    },
+    {
+      "control": "deck1.pad3.sampler_shift_2",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK1) - press - stop sampler 3"
+    },
+    {
+      "control": "deck2.pad3.sampler_shift_2",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK2) - press - stop sampler 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_shift_2",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK3) - press - stop sampler 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_shift_2",
+      "bind": "[Sampler3],cue_gotoandstop",
+      "description": "PAD 3 SAMPLER +SHIFT (DECK4) - press - stop sampler 3"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4 HOT CUE (DECK1) - press - hot cue 4"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4 HOT CUE (DECK2) - press - hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "PAD 4 HOT CUE (DECK3) - press - hot cue 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "PAD 4 HOT CUE (DECK4) - press - hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4 HOT CUE +SHIFT (DECK1) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4 HOT CUE +SHIFT (DECK2) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "PAD 4 HOT CUE +SHIFT (DECK3) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "PAD 4 HOT CUE +SHIFT (DECK4) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.roll",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL (DECK1) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck2.pad4.roll",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL (DECK2) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck1.pad4.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL (DECK3) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck2.pad4.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL (DECK4) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck1.pad4.roll_shift",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL +SHIFT (DECK1) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck2.pad4.roll_shift",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL +SHIFT (DECK2) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck1.pad4.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL +SHIFT (DECK3) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck2.pad4.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "description": "PAD 4 ROLL +SHIFT (DECK4) - press - roll 0.5 beats"
+    },
+    {
+      "control": "deck1.pad4.sampler",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK1) - press - play sampler 4"
+    },
+    {
+      "control": "deck2.pad4.sampler",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK2) - press - play sampler 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK3) - press - play sampler 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK4) - press - play sampler 4"
+    },
+    {
+      "control": "deck1.pad4.sampler_shift",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK1) - press - stop sampler 4"
+    },
+    {
+      "control": "deck2.pad4.sampler_shift",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK2) - press - stop sampler 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_shift",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK3) - press - stop sampler 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_shift",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK4) - press - stop sampler 4"
+    },
+    {
+      "control": "deck1.pad4.beat_jump",
+      "bind": "[Channel1],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP (DECK1) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck2.pad4.beat_jump",
+      "bind": "[Channel2],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP (DECK2) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP (DECK3) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP (DECK4) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck1.pad4.beat_jump_shift",
+      "bind": "[Channel1],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP +SHIFT (DECK1) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck2.pad4.beat_jump_shift",
+      "bind": "[Channel2],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP +SHIFT (DECK2) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP +SHIFT (DECK3) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_2_forward",
+      "description": "PAD 4 BEAT JUMP +SHIFT (DECK4) - press - jump 2 beats forward"
+    },
+    {
+      "control": "deck1.pad4.sampler_2",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK1) - press - play sampler 4"
+    },
+    {
+      "control": "deck2.pad4.sampler_2",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK2) - press - play sampler 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_2",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK3) - press - play sampler 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_2",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "PAD 4 SAMPLER (DECK4) - press - play sampler 4"
+    },
+    {
+      "control": "deck1.pad4.sampler_shift_2",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK1) - press - stop sampler 4"
+    },
+    {
+      "control": "deck2.pad4.sampler_shift_2",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK2) - press - stop sampler 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_shift_2",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK3) - press - stop sampler 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_shift_2",
+      "bind": "[Sampler4],cue_gotoandstop",
+      "description": "PAD 4 SAMPLER +SHIFT (DECK4) - press - stop sampler 4"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "PAD 5 HOT CUE (DECK1) - press - hot cue 5"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "PAD 5 HOT CUE (DECK2) - press - hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_5_activate",
+      "description": "PAD 5 HOT CUE (DECK3) - press - hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_5_activate",
+      "description": "PAD 5 HOT CUE (DECK4) - press - hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.hot_cue_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "PAD 5 HOT CUE +SHIFT (DECK1) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.hot_cue_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "PAD 5 HOT CUE +SHIFT (DECK2) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_5_clear",
+      "description": "PAD 5 HOT CUE +SHIFT (DECK3) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_5_clear",
+      "description": "PAD 5 HOT CUE +SHIFT (DECK4) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.roll",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL (DECK1) - press - roll 1 beats"
+    },
+    {
+      "control": "deck2.pad5.roll",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL (DECK2) - press - roll 1 beats"
+    },
+    {
+      "control": "deck1.pad5.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL (DECK3) - press - roll 1 beats"
+    },
+    {
+      "control": "deck2.pad5.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL (DECK4) - press - roll 1 beats"
+    },
+    {
+      "control": "deck1.pad5.roll_shift",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL +SHIFT (DECK1) - press - roll 1 beats"
+    },
+    {
+      "control": "deck2.pad5.roll_shift",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL +SHIFT (DECK2) - press - roll 1 beats"
+    },
+    {
+      "control": "deck1.pad5.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL +SHIFT (DECK3) - press - roll 1 beats"
+    },
+    {
+      "control": "deck2.pad5.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "description": "PAD 5 ROLL +SHIFT (DECK4) - press - roll 1 beats"
+    },
+    {
+      "control": "deck1.pad5.sampler",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK1) - press - play sampler 5"
+    },
+    {
+      "control": "deck2.pad5.sampler",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK2) - press - play sampler 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK3) - press - play sampler 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK4) - press - play sampler 5"
+    },
+    {
+      "control": "deck1.pad5.sampler_shift",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK1) - press - stop sampler 5"
+    },
+    {
+      "control": "deck2.pad5.sampler_shift",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK2) - press - stop sampler 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_shift",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK3) - press - stop sampler 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_shift",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK4) - press - stop sampler 5"
+    },
+    {
+      "control": "deck1.pad5.beat_jump",
+      "bind": "[Channel1],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP (DECK1) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck2.pad5.beat_jump",
+      "bind": "[Channel2],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP (DECK2) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP (DECK3) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP (DECK4) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck1.pad5.beat_jump_shift",
+      "bind": "[Channel1],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP +SHIFT (DECK1) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck2.pad5.beat_jump_shift",
+      "bind": "[Channel2],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP +SHIFT (DECK2) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP +SHIFT (DECK3) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_4_backward",
+      "description": "PAD 5 BEAT JUMP +SHIFT (DECK4) - press - jump 4 beats back"
+    },
+    {
+      "control": "deck1.pad5.sampler_2",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK1) - press - play sampler 5"
+    },
+    {
+      "control": "deck2.pad5.sampler_2",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK2) - press - play sampler 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_2",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK3) - press - play sampler 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_2",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "PAD 5 SAMPLER (DECK4) - press - play sampler 5"
+    },
+    {
+      "control": "deck1.pad5.sampler_shift_2",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK1) - press - stop sampler 5"
+    },
+    {
+      "control": "deck2.pad5.sampler_shift_2",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK2) - press - stop sampler 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_shift_2",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK3) - press - stop sampler 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_shift_2",
+      "bind": "[Sampler5],cue_gotoandstop",
+      "description": "PAD 5 SAMPLER +SHIFT (DECK4) - press - stop sampler 5"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "PAD 6 HOT CUE (DECK1) - press - hot cue 6"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "PAD 6 HOT CUE (DECK2) - press - hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_6_activate",
+      "description": "PAD 6 HOT CUE (DECK3) - press - hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_6_activate",
+      "description": "PAD 6 HOT CUE (DECK4) - press - hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "PAD 6 HOT CUE +SHIFT (DECK1) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "PAD 6 HOT CUE +SHIFT (DECK2) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_6_clear",
+      "description": "PAD 6 HOT CUE +SHIFT (DECK3) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_6_clear",
+      "description": "PAD 6 HOT CUE +SHIFT (DECK4) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.roll",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL (DECK1) - press - roll 2 beats"
+    },
+    {
+      "control": "deck2.pad6.roll",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL (DECK2) - press - roll 2 beats"
+    },
+    {
+      "control": "deck1.pad6.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL (DECK3) - press - roll 2 beats"
+    },
+    {
+      "control": "deck2.pad6.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL (DECK4) - press - roll 2 beats"
+    },
+    {
+      "control": "deck1.pad6.roll_shift",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL +SHIFT (DECK1) - press - roll 2 beats"
+    },
+    {
+      "control": "deck2.pad6.roll_shift",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL +SHIFT (DECK2) - press - roll 2 beats"
+    },
+    {
+      "control": "deck1.pad6.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL +SHIFT (DECK3) - press - roll 2 beats"
+    },
+    {
+      "control": "deck2.pad6.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "description": "PAD 6 ROLL +SHIFT (DECK4) - press - roll 2 beats"
+    },
+    {
+      "control": "deck1.pad6.sampler",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK1) - press - play sampler 6"
+    },
+    {
+      "control": "deck2.pad6.sampler",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK2) - press - play sampler 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK3) - press - play sampler 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK4) - press - play sampler 6"
+    },
+    {
+      "control": "deck1.pad6.sampler_shift",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK1) - press - stop sampler 6"
+    },
+    {
+      "control": "deck2.pad6.sampler_shift",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK2) - press - stop sampler 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_shift",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK3) - press - stop sampler 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_shift",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK4) - press - stop sampler 6"
+    },
+    {
+      "control": "deck1.pad6.beat_jump",
+      "bind": "[Channel1],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP (DECK1) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck2.pad6.beat_jump",
+      "bind": "[Channel2],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP (DECK2) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP (DECK3) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP (DECK4) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck1.pad6.beat_jump_shift",
+      "bind": "[Channel1],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP +SHIFT (DECK1) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck2.pad6.beat_jump_shift",
+      "bind": "[Channel2],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP +SHIFT (DECK2) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP +SHIFT (DECK3) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_4_forward",
+      "description": "PAD 6 BEAT JUMP +SHIFT (DECK4) - press - jump 4 beats forward"
+    },
+    {
+      "control": "deck1.pad6.sampler_2",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK1) - press - play sampler 6"
+    },
+    {
+      "control": "deck2.pad6.sampler_2",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK2) - press - play sampler 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_2",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK3) - press - play sampler 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_2",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "PAD 6 SAMPLER (DECK4) - press - play sampler 6"
+    },
+    {
+      "control": "deck1.pad6.sampler_shift_2",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK1) - press - stop sampler 6"
+    },
+    {
+      "control": "deck2.pad6.sampler_shift_2",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK2) - press - stop sampler 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_shift_2",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK3) - press - stop sampler 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_shift_2",
+      "bind": "[Sampler6],cue_gotoandstop",
+      "description": "PAD 6 SAMPLER +SHIFT (DECK4) - press - stop sampler 6"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "PAD 7 HOT CUE (DECK1) - press - hot cue 7"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "PAD 7 HOT CUE (DECK2) - press - hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_7_activate",
+      "description": "PAD 7 HOT CUE (DECK3) - press - hot cue 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_7_activate",
+      "description": "PAD 7 HOT CUE (DECK4) - press - hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "PAD 7 HOT CUE +SHIFT (DECK1) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "PAD 7 HOT CUE +SHIFT (DECK2) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_7_clear",
+      "description": "PAD 7 HOT CUE +SHIFT (DECK3) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_7_clear",
+      "description": "PAD 7 HOT CUE +SHIFT (DECK4) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.roll",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL (DECK1) - press - roll 4 beats"
+    },
+    {
+      "control": "deck2.pad7.roll",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL (DECK2) - press - roll 4 beats"
+    },
+    {
+      "control": "deck1.pad7.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL (DECK3) - press - roll 4 beats"
+    },
+    {
+      "control": "deck2.pad7.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL (DECK4) - press - roll 4 beats"
+    },
+    {
+      "control": "deck1.pad7.roll_shift",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL +SHIFT (DECK1) - press - roll 4 beats"
+    },
+    {
+      "control": "deck2.pad7.roll_shift",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL +SHIFT (DECK2) - press - roll 4 beats"
+    },
+    {
+      "control": "deck1.pad7.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL +SHIFT (DECK3) - press - roll 4 beats"
+    },
+    {
+      "control": "deck2.pad7.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "description": "PAD 7 ROLL +SHIFT (DECK4) - press - roll 4 beats"
+    },
+    {
+      "control": "deck1.pad7.sampler",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK1) - press - play sampler 7"
+    },
+    {
+      "control": "deck2.pad7.sampler",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK2) - press - play sampler 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK3) - press - play sampler 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK4) - press - play sampler 7"
+    },
+    {
+      "control": "deck1.pad7.sampler_shift",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK1) - press - stop sampler 7"
+    },
+    {
+      "control": "deck2.pad7.sampler_shift",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK2) - press - stop sampler 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_shift",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK3) - press - stop sampler 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_shift",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK4) - press - stop sampler 7"
+    },
+    {
+      "control": "deck1.pad7.beat_jump",
+      "bind": "[Channel1],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP (DECK1) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck2.pad7.beat_jump",
+      "bind": "[Channel2],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP (DECK2) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck1.pad7.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP (DECK3) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck2.pad7.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP (DECK4) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck1.pad7.beat_jump_shift",
+      "bind": "[Channel1],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP +SHIFT (DECK1) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck2.pad7.beat_jump_shift",
+      "bind": "[Channel2],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP +SHIFT (DECK2) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck1.pad7.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP +SHIFT (DECK3) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck2.pad7.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_8_backward",
+      "description": "PAD 7 BEAT JUMP +SHIFT (DECK4) - press - jump 8 beats back"
+    },
+    {
+      "control": "deck1.pad7.sampler_2",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK1) - press - play sampler 7"
+    },
+    {
+      "control": "deck2.pad7.sampler_2",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK2) - press - play sampler 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_2",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK3) - press - play sampler 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_2",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "PAD 7 SAMPLER (DECK4) - press - play sampler 7"
+    },
+    {
+      "control": "deck1.pad7.sampler_shift_2",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK1) - press - stop sampler 7"
+    },
+    {
+      "control": "deck2.pad7.sampler_shift_2",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK2) - press - stop sampler 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_shift_2",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK3) - press - stop sampler 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_shift_2",
+      "bind": "[Sampler7],cue_gotoandstop",
+      "description": "PAD 7 SAMPLER +SHIFT (DECK4) - press - stop sampler 7"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "PAD 8 HOT CUE (DECK1) - press - hot cue 8"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "PAD 8 HOT CUE (DECK2) - press - hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_8_activate",
+      "description": "PAD 8 HOT CUE (DECK3) - press - hot cue 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_8_activate",
+      "description": "PAD 8 HOT CUE (DECK4) - press - hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.hot_cue_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "PAD 8 HOT CUE +SHIFT (DECK1) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck2.pad8.hot_cue_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "PAD 8 HOT CUE +SHIFT (DECK2) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_8_clear",
+      "description": "PAD 8 HOT CUE +SHIFT (DECK3) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_8_clear",
+      "description": "PAD 8 HOT CUE +SHIFT (DECK4) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.roll",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL (DECK1) - press - roll 8 beats"
+    },
+    {
+      "control": "deck2.pad8.roll",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL (DECK2) - press - roll 8 beats"
+    },
+    {
+      "control": "deck1.pad8.deck_3_roll",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL (DECK3) - press - roll 8 beats"
+    },
+    {
+      "control": "deck2.pad8.deck_4_roll",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL (DECK4) - press - roll 8 beats"
+    },
+    {
+      "control": "deck1.pad8.roll_shift",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL +SHIFT (DECK1) - press - roll 8 beats"
+    },
+    {
+      "control": "deck2.pad8.roll_shift",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL +SHIFT (DECK2) - press - roll 8 beats"
+    },
+    {
+      "control": "deck1.pad8.deck_3_roll_shift",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL +SHIFT (DECK3) - press - roll 8 beats"
+    },
+    {
+      "control": "deck2.pad8.deck_4_roll_shift",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "description": "PAD 8 ROLL +SHIFT (DECK4) - press - roll 8 beats"
+    },
+    {
+      "control": "deck1.pad8.sampler",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK1) - press - play sampler 8"
+    },
+    {
+      "control": "deck2.pad8.sampler",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK2) - press - play sampler 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK3) - press - play sampler 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK4) - press - play sampler 8"
+    },
+    {
+      "control": "deck1.pad8.sampler_shift",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK1) - press - stop sampler 8"
+    },
+    {
+      "control": "deck2.pad8.sampler_shift",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK2) - press - stop sampler 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_shift",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK3) - press - stop sampler 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_shift",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK4) - press - stop sampler 8"
+    },
+    {
+      "control": "deck1.pad8.beat_jump",
+      "bind": "[Channel1],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP (DECK1) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck2.pad8.beat_jump",
+      "bind": "[Channel2],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP (DECK2) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck1.pad8.deck_3_beat_jump",
+      "bind": "[Channel3],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP (DECK3) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck2.pad8.deck_4_beat_jump",
+      "bind": "[Channel4],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP (DECK4) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck1.pad8.beat_jump_shift",
+      "bind": "[Channel1],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP +SHIFT (DECK1) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck2.pad8.beat_jump_shift",
+      "bind": "[Channel2],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP +SHIFT (DECK2) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck1.pad8.deck_3_beat_jump_shift",
+      "bind": "[Channel3],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP +SHIFT (DECK3) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck2.pad8.deck_4_beat_jump_shift",
+      "bind": "[Channel4],beatjump_8_forward",
+      "description": "PAD 8 BEAT JUMP +SHIFT (DECK4) - press - jump 8 beats forward"
+    },
+    {
+      "control": "deck1.pad8.sampler_2",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK1) - press - play sampler 8"
+    },
+    {
+      "control": "deck2.pad8.sampler_2",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK2) - press - play sampler 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_2",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK3) - press - play sampler 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_2",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "PAD 8 SAMPLER (DECK4) - press - play sampler 8"
+    },
+    {
+      "control": "deck1.pad8.sampler_shift_2",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK1) - press - stop sampler 8"
+    },
+    {
+      "control": "deck2.pad8.sampler_shift_2",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK2) - press - stop sampler 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_shift_2",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK3) - press - stop sampler 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_shift_2",
+      "bind": "[Sampler8],cue_gotoandstop",
+      "description": "PAD 8 SAMPLER +SHIFT (DECK4) - press - stop sampler 8"
+    },
+    {
+      "control": "deck1.padmode.hotcue",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "HOT CUE (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.hotcue",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "HOT CUE (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.hotcue.deck_3",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "HOT CUE (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.hotcue.deck_4",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "HOT CUE (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.hotcue.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP (SHIFT + HOT CUE) (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.hotcue.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP (SHIFT + HOT CUE) (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.hotcue.deck_3_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP (SHIFT + HOT CUE) (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.hotcue.deck_4_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP (SHIFT + HOT CUE) (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.roll",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "ROLL (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.roll",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "ROLL (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "ROLL (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "ROLL (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.roll.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "PAD FX 2 (SHIFT + ROLL) (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.roll.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "PAD FX 2 (SHIFT + ROLL) (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "PAD FX 2 (SHIFT + ROLL) (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "PAD FX 2 (SHIFT + ROLL) (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.slicer",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "SLICER (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.slicer",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "SLICER (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.slicer.deck_3",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "SLICER (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.slicer.deck_4",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "SLICER (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.slicer.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "SLICER LOOP (SHIFT + SLICER) (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.slicer.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "SLICER LOOP (SHIFT + SLICER) (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.slicer.deck_3_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "SLICER LOOP (SHIFT + SLICER) (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.slicer.deck_4_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "SLICER LOOP (SHIFT + SLICER) (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.sampler",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "SAMPLER (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.sampler",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "SAMPLER (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "SAMPLER (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "SAMPLER (DECK4) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.sampler.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel1]",
+      "description": "VELOCITY SAMPLER (SHIFT + SAMPLER) (DECK1) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.sampler.shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel2]",
+      "description": "VELOCITY SAMPLER (SHIFT + SAMPLER) (DECK2) - press - pad mode"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel3]",
+      "description": "VELOCITY SAMPLER (SHIFT + SAMPLER) (DECK3) - press - pad mode"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4_shift",
+      "js": "PioneerDJM.padMode",
+      "group": "[Channel4]",
+      "description": "VELOCITY SAMPLER (SHIFT + SAMPLER) (DECK4) - press - pad mode"
+    },
+    {
+      "midi": "B6 03",
+      "js": "PioneerDJM.samplerVolumeMSB",
+      "group": "[Master]",
+      "description": "SAMPLER VOLUME - turn (MSB) - sampler volume"
+    },
+    {
+      "midi": "B6 23",
+      "js": "PioneerDJM.samplerVolumeLSB",
+      "group": "[Master]",
+      "description": "SAMPLER VOLUME - turn (LSB) - sampler volume"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.loop4",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK1) light"
+    },
+    {
+      "control": "deck2.loop4",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK2) light"
+    },
+    {
+      "control": "deck1.loop4.deck_3",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK3) light"
+    },
+    {
+      "control": "deck2.loop4.deck_4",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK4) light"
+    },
+    {
+      "control": "deck1.loop4_2",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK1) light"
+    },
+    {
+      "control": "deck2.loop4_2",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK2) light"
+    },
+    {
+      "control": "deck1.loop4.deck_3_2",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK3) light"
+    },
+    {
+      "control": "deck2.loop4.deck_4_2",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "4 BEAT LOOP (DECK4) light"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 1 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 1 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 1 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 1 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 2 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 2 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 2 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 2 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 3 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 3 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 3 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 3 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 4 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 4 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 4 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 4 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 5 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 5 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 5 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 5 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 6 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 6 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 6 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 6 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 7 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 7 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 7 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 7 HOT CUE (DECK4) light"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 8 HOT CUE (DECK1) light"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 8 HOT CUE (DECK2) light"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 8 HOT CUE (DECK3) light"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "PAD 8 HOT CUE (DECK4) light"
+    }
+  ]
+}

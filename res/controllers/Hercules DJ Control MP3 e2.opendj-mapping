@@ -1,0 +1,354 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Control MP3 e2 / MP3 LE / Glow",
+  "author": "Gianfe, Taucher and SBlaisot",
+  "description": "Hercules DJ Control MP3 e2 / MP3 LE / Glow mapping. These three controllers have identical controls and share the same mapping.",
+  "controller": {
+    "name": "Hercules DJ Control MP3 e2 / MP3 LE / Glow",
+    "ports": [
+      "Hercules DJ Control MP3 e2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules DJ Control MP3 e2-scripts.js",
+      "prefix": "HerculesMP3e2"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0C",
+      "js": "HerculesMP3e2.wind",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "HerculesMP3e2.wind",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "HerculesMP3e2.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 11",
+      "js": "HerculesMP3e2.loadTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 20",
+      "js": "HerculesMP3e2.wind",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 21",
+      "js": "HerculesMP3e2.wind",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 22",
+      "js": "HerculesMP3e2.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 25",
+      "js": "HerculesMP3e2.loadTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 29",
+      "js": "HerculesMP3e2.selectTrack",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Microphone],talkover",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 2B",
+      "js": "HerculesMP3e2.scroll",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "HerculesMP3e2.scroll",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "HerculesMP3e2.scratch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "HerculesMP3e2.automix",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 30",
+      "js": "HerculesMP3e2.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 31",
+      "js": "HerculesMP3e2.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 32",
+      "js": "HerculesMP3e2.pitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "HerculesMP3e2.pitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 34",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 35",
+      "js": "HerculesMP3e2.filterHigh",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "HerculesMP3e2.filterMid",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 37",
+      "js": "HerculesMP3e2.filterLow",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 38",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 39",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "HerculesMP3e2.filterHigh",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "HerculesMP3e2.filterMid",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "HerculesMP3e2.filterLow",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/hercules-dj-control-mp3-e2-4-deck-mapping-for-mixxx-1-12/15056",
+  "mixxx_manual": "hercules_djcontrol_mp3_e2"
+}

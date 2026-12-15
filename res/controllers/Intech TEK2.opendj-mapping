@@ -1,0 +1,60 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Intech TEK2",
+  "controller": {
+    "name": "Intech TEK2",
+    "ports": [
+      "TEK2"
+    ],
+    "category": "assignable"
+  },
+  "scripts": [
+    {
+      "file": "Intech TEK2.scripts.js"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 08",
+      "js": "TEK2.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 09",
+      "js": "TEK2.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 28",
+      "js": "TEK2.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 29",
+      "js": "TEK2.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],play",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel2],play",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 2 messages."
+    }
+  ],
+  "mixxx_manual": "intech_TEK2"
+}

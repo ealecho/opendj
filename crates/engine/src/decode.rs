@@ -236,6 +236,13 @@ impl Decoder {
         Decoder::open_source(path, Box::new(file))
     }
 
+    /// Opens audio held in memory: a streamed track's bytes, which are
+    /// never written to disk. `name` names it in errors and its extension
+    /// helps tell the format.
+    pub fn open_memory(name: &str, bytes: Vec<u8>) -> Result<Decoder, String> {
+        Decoder::open_source(Path::new(name), Box::new(std::io::Cursor::new(bytes)))
+    }
+
     /// Reads the headers of `source`, the bytes of `path`.
     fn open_source(path: &Path, source: Box<dyn MediaSource>) -> Result<Decoder, String> {
         let err = |e: Error| format!("{}: {e}", path.display());

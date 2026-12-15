@@ -42,7 +42,7 @@ mod tests {
     #[test]
     fn directory_url_matches_the_gear_page() {
         assert_eq!(
-            super::directory_url("/x/res/controllers/Pioneer-DDJ-FLX4.midi.xml"),
+            super::directory_url("/x/res/controllers/Pioneer-DDJ-FLX4.opendj-mapping"),
             "https://opendj.app/gear/pioneer-ddj-flx4/"
         );
         assert_eq!(

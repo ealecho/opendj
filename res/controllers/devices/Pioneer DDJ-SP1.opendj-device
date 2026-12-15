@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-SP1",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer DDJ-SP1.midi.xml",
+  "mapping": "Pioneer DDJ-SP1.opendj-mapping",
   "controls": {
     "deck1.sync": {"kind": "button", "label": "SYNC", "midi": "90 58"},
     "deck1.sync.shift": {"kind": "button", "midi": "90 5C", "of": "deck1.sync", "mode": "SHIFT"},

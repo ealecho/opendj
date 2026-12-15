@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-XZ",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-XZ.midi.xml",
+  "mapping": "Pioneer-XDJ-XZ.opendj-mapping",
   "controls": {
     "deck1.loop.in": {"kind": "button", "label": "LOOP IN", "midi": "90 06", "light": {"midi": "90 06"}},
     "deck1.loop.in.deck_3": {"kind": "button", "midi": "92 06", "light": {"midi": "92 06"}, "of": "deck1.loop.in", "mode": "Deck 3"},

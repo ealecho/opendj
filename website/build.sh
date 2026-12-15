@@ -16,6 +16,8 @@ python3 tools/partials.py dist
 python3 tools/apps.py dist
 python3 tools/credits.py dist
 python3 tools/features.py dist
+# openDJ's own gallery skins, published by the gallery's Functions (functions/api/skins/_official.js).
+python3 tools/official_skins.py . dist
 
 cd docs
 npm ci --no-audit --no-fund

@@ -4,7 +4,7 @@
   "name": "Reloop Digital Jockey 2 Controller",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Digital Jockey 2 Controller Edition.midi.xml",
+  "mapping": "Reloop Digital Jockey 2 Controller Edition.opendj-mapping",
   "controls": {
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 02"},
     "deck1.knob_2": {"kind": "knob", "label": "FILTER HIGH", "midi": "B0 03"},

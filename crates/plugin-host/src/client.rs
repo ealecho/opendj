@@ -844,6 +844,29 @@ impl Helper {
         (seq, (0..n).map(|i| shm::load_f32(&h.values[i])).collect())
     }
 
+    /// Follows the values of parameters `ids` (any of the plugin's, up to
+    /// [`shm::MAX_WATCH`]; empty stops), read back by [`Self::watched`].
+    pub fn watch(&self, ids: &[u32]) {
+        let h = self.shm.header();
+        let n = ids.len().min(shm::MAX_WATCH);
+        h.watch_len.store(0, Ordering::Release);
+        for (a, id) in h.watch_ids.iter().zip(&ids[..n]) {
+            a.store(*id, Ordering::Relaxed);
+        }
+        for a in &h.watch_values[..n] {
+            shm::store_f32(a, -1.0);
+        }
+        h.watch_len.store(n as u32, Ordering::Release);
+    }
+
+    /// The followed parameters' values (see [`Self::watch`]), from 0 to 1,
+    /// -1 for one not read (yet).
+    pub fn watched(&self) -> Vec<f32> {
+        let h = self.shm.header();
+        let n = (h.watch_len.load(Ordering::Acquire) as usize).min(shm::MAX_WATCH);
+        h.watch_values[..n].iter().map(shm::load_f32).collect()
+    }
+
     /// What the plug-in shows on the deck, as of its last block (see
     /// `Effect::readout`): empty for most plug-ins.
     pub fn readout(&self) -> Vec<f32> {

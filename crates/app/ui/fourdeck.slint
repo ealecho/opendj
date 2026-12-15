@@ -7,7 +7,7 @@
 // deck number is clicked: then that side plays deck 3 or 4.
 import { LibraryEdit, TrackDrag } from "library.slint";
 import { InstrumentsUi } from "instruments.slint";
-import { SessionTrackFace, SessionUi } from "session.slint";
+import { SessionUi } from "session.slint";
 import { Theme } from "theme.slint";
 import { ControlButton, ControlFader, Controls, Crossfader, CueHeadphones, StereoMeter, SyncButton } from "controls.slint";
 import { DeckInfo, Header, LiveStrip, LoopStepper, Pads, PadsUi, PlayButton, TempoRangeRow } from "deck.slint";
@@ -150,8 +150,7 @@ export component DeckStrip inherits Rectangle {
                 }
                 // A Session track on its own: its chain and the picked
                 // device's knobs; any other live source: its strip.
-                if session-face: SessionTrackFace { deck: deck; short: true; tiny: true; vertical-stretch: 1; min-height: 115px; }
-                if live > 0 && !session-face: LiveStrip { live: live; group: group; tint: tint; vertical-stretch: 1; min-height: 115px; }
+                if live > 0: LiveStrip { live: live; slot: session-face ? InstrumentsUi.session-slot(deck) : -1; group: group; tint: tint; vertical-stretch: 1; min-height: 115px; }
                 // PLAY, CUE and the loop.
                 if live == 0: HorizontalLayout {
                     spacing: 6px;

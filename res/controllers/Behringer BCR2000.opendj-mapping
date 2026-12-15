@@ -1,0 +1,29 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Behringer BCR2000",
+  "author": "Christian",
+  "description": "Mixxx controller preset for a Behringer B-Control BCR2000 controller.",
+  "controller": {
+    "name": "Behringer BCR2000",
+    "ports": [
+      "BCR2000"
+    ],
+    "category": "assignable"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Behringer-Extension-scripts.js"
+    },
+    {
+      "file": "Behringer-BCR2000-preset-scripts.js"
+    },
+    {
+      "file": "Behringer-BCR2000-scripts.js",
+      "prefix": "BCR2000"
+    }
+  ]
+}

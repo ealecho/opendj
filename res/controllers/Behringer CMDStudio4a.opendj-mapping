@@ -1,0 +1,2280 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Behringer CMD STUDIO 4a",
+  "author": "Craig Easton",
+  "description": "Controller mapping for the Behringer CMD STUDIO 4a. V 1.4 Created Jan 2016 for Mixxx 2.0.0",
+  "controller": {
+    "name": "Behringer CMD STUDIO 4a",
+    "ports": [
+      "Behringer CMD STUDIO 4a"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Behringer-CMDStudio4a-scripts.js",
+      "prefix": "BehringerCMDStudio4a"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 01",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "spread64"
+      ],
+      "description": "Browse knob."
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Playlist],ToggleSelectedSidebarItem",
+      "description": "ENTER button."
+    },
+    {
+      "midi": "90 02",
+      "js": "BehringerCMDStudio4a.browseLR",
+      "group": "[Playlist]",
+      "description": "Browse left button."
+    },
+    {
+      "midi": "90 03",
+      "js": "BehringerCMDStudio4a.browseLR",
+      "group": "[Playlist]",
+      "description": "Browse right button."
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],pregain",
+      "description": "Deck A Gain."
+    },
+    {
+      "midi": "B1 30",
+      "bind": "[Channel2],pregain",
+      "description": "Deck B Gain."
+    },
+    {
+      "midi": "B2 10",
+      "bind": "[Channel3],pregain",
+      "description": "Deck C Gain."
+    },
+    {
+      "midi": "B3 30",
+      "bind": "[Channel4],pregain",
+      "description": "Deck D Gain."
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],slip_enabled",
+      "description": "Deck A FX 1 button."
+    },
+    {
+      "midi": "91 30",
+      "bind": "[Channel2],slip_enabled",
+      "description": "Deck B FX 1 button."
+    },
+    {
+      "midi": "92 10",
+      "bind": "[Channel3],slip_enabled",
+      "description": "Deck C FX 1 button."
+    },
+    {
+      "midi": "93 30",
+      "bind": "[Channel4],slip_enabled",
+      "description": "Deck D FX 1 button."
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],repeat",
+      "description": "Deck A FX 2 button."
+    },
+    {
+      "midi": "91 31",
+      "bind": "[Channel2],repeat",
+      "description": "Deck B FX 2 button."
+    },
+    {
+      "midi": "92 11",
+      "bind": "[Channel3],repeat",
+      "description": "Deck C FX 2 button."
+    },
+    {
+      "midi": "93 31",
+      "bind": "[Channel4],repeat",
+      "description": "Deck D FX 2 button."
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],beats_translate_curpos",
+      "description": "Deck A FX 3 button push."
+    },
+    {
+      "midi": "80 12",
+      "bind": "[Channel1],beats_translate_curpos",
+      "description": "Deck A FX 3 button release."
+    },
+    {
+      "midi": "91 32",
+      "bind": "[Channel2],beats_translate_curpos",
+      "description": "Deck B FX 3 button push."
+    },
+    {
+      "midi": "81 32",
+      "bind": "[Channel2],beats_translate_curpos",
+      "description": "Deck B FX 3 button release."
+    },
+    {
+      "midi": "92 12",
+      "bind": "[Channel3],beats_translate_curpos",
+      "description": "Deck C FX 3 button push."
+    },
+    {
+      "midi": "82 12",
+      "bind": "[Channel3],beats_translate_curpos",
+      "description": "Deck C FX 3 button release."
+    },
+    {
+      "midi": "93 32",
+      "bind": "[Channel4],beats_translate_curpos",
+      "description": "Deck D FX 3 button push."
+    },
+    {
+      "midi": "83 32",
+      "bind": "[Channel4],beats_translate_curpos",
+      "description": "Deck D FX 3 button release."
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],quantize",
+      "description": "Deck A FX 4 button."
+    },
+    {
+      "midi": "91 33",
+      "bind": "[Channel2],quantize",
+      "description": "Deck B FX 4 button."
+    },
+    {
+      "midi": "92 13",
+      "bind": "[Channel3],quantize",
+      "description": "Deck C FX 4 button."
+    },
+    {
+      "midi": "93 33",
+      "bind": "[Channel4],quantize",
+      "description": "Deck D FX 4 button."
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A FX knob 2."
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A FX knob 3."
+    },
+    {
+      "midi": "B1 31",
+      "bind": "[EffectRack1_EffectUnit3],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B FX knob 2."
+    },
+    {
+      "midi": "B1 32",
+      "bind": "[EffectRack1_EffectUnit4],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B FX knob 3."
+    },
+    {
+      "midi": "B2 11",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "description": "Deck C FX knob 2."
+    },
+    {
+      "midi": "B2 12",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C FX knob 3."
+    },
+    {
+      "midi": "B3 31",
+      "bind": "[EffectRack1_EffectUnit3],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D FX knob 2."
+    },
+    {
+      "midi": "B3 32",
+      "bind": "[EffectRack1_EffectUnit4],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D FX knob 3."
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A FX knob 4."
+    },
+    {
+      "midi": "B1 33",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B FX knob 4."
+    },
+    {
+      "midi": "B2 13",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C FX knob 4."
+    },
+    {
+      "midi": "B3 33",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D FX knob 4."
+    },
+    {
+      "midi": "90 16",
+      "js": "BehringerCMDStudio4a.scratch",
+      "group": "[Channel1]",
+      "description": "Deck A Scratch button."
+    },
+    {
+      "midi": "91 36",
+      "js": "BehringerCMDStudio4a.scratch",
+      "group": "[Channel2]",
+      "description": "Deck B Scratch button."
+    },
+    {
+      "midi": "92 16",
+      "js": "BehringerCMDStudio4a.scratch",
+      "group": "[Channel3]",
+      "description": "Deck C Scratch button."
+    },
+    {
+      "midi": "93 36",
+      "js": "BehringerCMDStudio4a.scratch",
+      "group": "[Channel4]",
+      "description": "Deck D Scratch button."
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],loop_in",
+      "description": "Deck A loop start push."
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel1],loop_in",
+      "description": "Deck A loop start release."
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],loop_out",
+      "description": "Deck A loop end push."
+    },
+    {
+      "midi": "80 18",
+      "bind": "[Channel1],loop_out",
+      "description": "Deck A loop end release."
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],reloop_exit",
+      "description": "Deck A loop ON/OFF."
+    },
+    {
+      "midi": "91 38",
+      "bind": "[Channel2],loop_in",
+      "description": "Deck B loop start push."
+    },
+    {
+      "midi": "81 38",
+      "bind": "[Channel2],loop_in",
+      "description": "Deck B loop start release."
+    },
+    {
+      "midi": "91 37",
+      "bind": "[Channel2],loop_out",
+      "description": "Deck B loop end push."
+    },
+    {
+      "midi": "81 37",
+      "bind": "[Channel2],loop_out",
+      "description": "Deck B loop end release."
+    },
+    {
+      "midi": "91 39",
+      "bind": "[Channel2],reloop_exit",
+      "description": "Deck B loop ON/OFF."
+    },
+    {
+      "midi": "92 17",
+      "bind": "[Channel3],loop_in",
+      "description": "Deck C loop start push."
+    },
+    {
+      "midi": "82 17",
+      "bind": "[Channel3],loop_in",
+      "description": "Deck C loop start release."
+    },
+    {
+      "midi": "92 18",
+      "bind": "[Channel3],loop_out",
+      "description": "Deck C loop end push."
+    },
+    {
+      "midi": "82 18",
+      "bind": "[Channel3],loop_out",
+      "description": "Deck C loop end release."
+    },
+    {
+      "midi": "92 19",
+      "bind": "[Channel3],reloop_exit",
+      "description": "Deck C loop ON/OFF."
+    },
+    {
+      "midi": "93 38",
+      "bind": "[Channel4],loop_in",
+      "description": "Deck D loop start push."
+    },
+    {
+      "midi": "83 38",
+      "bind": "[Channel4],loop_in",
+      "description": "Deck D loop start release."
+    },
+    {
+      "midi": "93 37",
+      "bind": "[Channel4],loop_out",
+      "description": "Deck D loop end push."
+    },
+    {
+      "midi": "83 37",
+      "bind": "[Channel4],loop_out",
+      "description": "Deck D loop end release."
+    },
+    {
+      "midi": "93 39",
+      "bind": "[Channel4],reloop_exit",
+      "description": "Deck D loop ON/OFF."
+    },
+    {
+      "midi": "90 1A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Deck A wheel toutch."
+    },
+    {
+      "midi": "80 1A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Deck A wheel release."
+    },
+    {
+      "midi": "B0 1A",
+      "js": "BehringerCMDStudio4a.wheelTurn",
+      "group": "[Channel1]",
+      "description": "Deck A wheel turn."
+    },
+    {
+      "midi": "91 3A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Deck B wheel toutch."
+    },
+    {
+      "midi": "81 3A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Deck B wheel release."
+    },
+    {
+      "midi": "B1 3A",
+      "js": "BehringerCMDStudio4a.wheelTurn",
+      "group": "[Channel2]",
+      "description": "Deck B wheel turn."
+    },
+    {
+      "midi": "92 1A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel3]",
+      "description": "Deck C wheel toutch."
+    },
+    {
+      "midi": "82 1A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel3]",
+      "description": "Deck C wheel release."
+    },
+    {
+      "midi": "B2 1A",
+      "js": "BehringerCMDStudio4a.wheelTurn",
+      "group": "[Channel3]",
+      "description": "Deck C wheel turn."
+    },
+    {
+      "midi": "93 3A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel4]",
+      "description": "Deck D wheel toutch."
+    },
+    {
+      "midi": "83 3A",
+      "js": "BehringerCMDStudio4a.wheelTouch",
+      "group": "[Channel4]",
+      "description": "Deck D wheel release."
+    },
+    {
+      "midi": "B3 3A",
+      "js": "BehringerCMDStudio4a.wheelTurn",
+      "group": "[Channel4]",
+      "description": "Deck D wheel turn."
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],keylock",
+      "description": "Deck A LOCK button."
+    },
+    {
+      "midi": "91 3B",
+      "bind": "[Channel2],keylock",
+      "description": "Deck B LOCK button."
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel3],keylock",
+      "description": "Deck C LOCK button."
+    },
+    {
+      "midi": "93 3B",
+      "bind": "[Channel4],keylock",
+      "description": "Deck D LOCK button."
+    },
+    {
+      "midi": "90 20",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel1]",
+      "description": "Deck A pitch- push."
+    },
+    {
+      "midi": "80 20",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel1]",
+      "description": "Deck A pitch- release."
+    },
+    {
+      "midi": "90 21",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel1]",
+      "description": "Deck A pitch+ push."
+    },
+    {
+      "midi": "80 21",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel1]",
+      "description": "Deck A pitch+ release."
+    },
+    {
+      "midi": "91 40",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel2]",
+      "description": "Deck B pitch- push."
+    },
+    {
+      "midi": "81 40",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel2]",
+      "description": "Deck B pitch- release."
+    },
+    {
+      "midi": "91 41",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel2]",
+      "description": "Deck B pitch+ push."
+    },
+    {
+      "midi": "81 41",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel2]",
+      "description": "Deck B pitch+ release."
+    },
+    {
+      "midi": "92 20",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel3]",
+      "description": "Deck C pitch- push."
+    },
+    {
+      "midi": "82 20",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel3]",
+      "description": "Deck C pitch- release."
+    },
+    {
+      "midi": "92 21",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel3]",
+      "description": "Deck C pitch+ push."
+    },
+    {
+      "midi": "82 21",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel3]",
+      "description": "Deck C pitch+ release."
+    },
+    {
+      "midi": "93 40",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel4]",
+      "description": "Deck D pitch- push."
+    },
+    {
+      "midi": "83 40",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel4]",
+      "description": "Deck D pitch- release."
+    },
+    {
+      "midi": "93 41",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel4]",
+      "description": "Deck D pitch+ push."
+    },
+    {
+      "midi": "83 41",
+      "js": "BehringerCMDStudio4a.pitch",
+      "group": "[Channel4]",
+      "description": "Deck D pitch+ release."
+    },
+    {
+      "midi": "90 22",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 1 push."
+    },
+    {
+      "midi": "80 22",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 1 release."
+    },
+    {
+      "midi": "90 23",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 2 push."
+    },
+    {
+      "midi": "80 23",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 2 release."
+    },
+    {
+      "midi": "90 24",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 3 push."
+    },
+    {
+      "midi": "80 24",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 3 release."
+    },
+    {
+      "midi": "90 25",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 4 push."
+    },
+    {
+      "midi": "80 25",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 4 release."
+    },
+    {
+      "midi": "90 26",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 5 push."
+    },
+    {
+      "midi": "80 26",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 5 release."
+    },
+    {
+      "midi": "90 27",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 6 push."
+    },
+    {
+      "midi": "80 27",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 6 release."
+    },
+    {
+      "midi": "90 28",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 7 push."
+    },
+    {
+      "midi": "80 28",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 7 release."
+    },
+    {
+      "midi": "90 29",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 8 push."
+    },
+    {
+      "midi": "80 29",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel1]",
+      "description": "Deck A hotcue 8 release."
+    },
+    {
+      "midi": "91 42",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 1 push."
+    },
+    {
+      "midi": "81 42",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 1 release."
+    },
+    {
+      "midi": "91 43",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 2 push."
+    },
+    {
+      "midi": "81 43",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 2 release."
+    },
+    {
+      "midi": "91 44",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 3 push."
+    },
+    {
+      "midi": "81 44",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 3 release."
+    },
+    {
+      "midi": "91 45",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 4 push."
+    },
+    {
+      "midi": "81 45",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 4 release."
+    },
+    {
+      "midi": "91 46",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 5 push."
+    },
+    {
+      "midi": "81 46",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 5 release."
+    },
+    {
+      "midi": "91 47",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 6 push."
+    },
+    {
+      "midi": "81 47",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 6 release."
+    },
+    {
+      "midi": "91 48",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 7 push."
+    },
+    {
+      "midi": "81 48",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 7 release."
+    },
+    {
+      "midi": "91 49",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 8 push."
+    },
+    {
+      "midi": "81 49",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel2]",
+      "description": "Deck B hotcue 8 release."
+    },
+    {
+      "midi": "92 22",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 1 push."
+    },
+    {
+      "midi": "82 22",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 1 release."
+    },
+    {
+      "midi": "92 23",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 2 push."
+    },
+    {
+      "midi": "82 23",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 2 release."
+    },
+    {
+      "midi": "92 24",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 3 push."
+    },
+    {
+      "midi": "82 24",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 3 release."
+    },
+    {
+      "midi": "92 25",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 4 push."
+    },
+    {
+      "midi": "82 25",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 4 release."
+    },
+    {
+      "midi": "92 26",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 5 push."
+    },
+    {
+      "midi": "82 26",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 5 release."
+    },
+    {
+      "midi": "92 27",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 6 push."
+    },
+    {
+      "midi": "82 27",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 6 release."
+    },
+    {
+      "midi": "92 28",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 7 push."
+    },
+    {
+      "midi": "82 28",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 7 release."
+    },
+    {
+      "midi": "92 29",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 8 push."
+    },
+    {
+      "midi": "82 29",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel3]",
+      "description": "Deck C hotcue 8 release."
+    },
+    {
+      "midi": "93 42",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 1 push."
+    },
+    {
+      "midi": "83 42",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 1 release."
+    },
+    {
+      "midi": "93 43",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 2 push."
+    },
+    {
+      "midi": "83 43",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 2 release."
+    },
+    {
+      "midi": "93 44",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 3 push."
+    },
+    {
+      "midi": "83 44",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 3 release."
+    },
+    {
+      "midi": "93 45",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 4 push."
+    },
+    {
+      "midi": "83 45",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 4 release."
+    },
+    {
+      "midi": "93 46",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 5 push."
+    },
+    {
+      "midi": "83 46",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 5 release."
+    },
+    {
+      "midi": "93 47",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 6 push."
+    },
+    {
+      "midi": "83 47",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 6 release."
+    },
+    {
+      "midi": "93 48",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 7 push."
+    },
+    {
+      "midi": "83 48",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 7 release."
+    },
+    {
+      "midi": "93 49",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 8 push."
+    },
+    {
+      "midi": "83 49",
+      "js": "BehringerCMDStudio4a.hotcue",
+      "group": "[Channel4]",
+      "description": "Deck D hotcue 8 release."
+    },
+    {
+      "midi": "90 2A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel1]",
+      "description": "Deck A DEL button push."
+    },
+    {
+      "midi": "80 2A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel1]",
+      "description": "Deck A DEL button release."
+    },
+    {
+      "midi": "91 4A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel2]",
+      "description": "Deck B DEL button push."
+    },
+    {
+      "midi": "81 4A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel2]",
+      "description": "Deck B DEL button release."
+    },
+    {
+      "midi": "92 2A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel3]",
+      "description": "Deck C DEL button push."
+    },
+    {
+      "midi": "82 2A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel3]",
+      "description": "Deck C DEL button release."
+    },
+    {
+      "midi": "93 4A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel4]",
+      "description": "Deck D DEL button push."
+    },
+    {
+      "midi": "83 4A",
+      "js": "BehringerCMDStudio4a.del",
+      "group": "[Channel4]",
+      "description": "Deck D DEL button release."
+    },
+    {
+      "midi": "90 2B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel1]",
+      "description": "Deck A CUE push."
+    },
+    {
+      "midi": "80 2B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel1]",
+      "description": "Deck A CUE release."
+    },
+    {
+      "midi": "91 4B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel2]",
+      "description": "Deck B CUE push."
+    },
+    {
+      "midi": "81 4B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel2]",
+      "description": "Deck B CUE release."
+    },
+    {
+      "midi": "92 2B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel3]",
+      "description": "Deck C CUE push."
+    },
+    {
+      "midi": "82 2B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel3]",
+      "description": "Deck C CUE release."
+    },
+    {
+      "midi": "93 4B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel4]",
+      "description": "Deck D CUE push."
+    },
+    {
+      "midi": "83 4B",
+      "js": "BehringerCMDStudio4a.cue",
+      "group": "[Channel4]",
+      "description": "Deck D CUE release."
+    },
+    {
+      "midi": "90 2C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel1]",
+      "description": "Deck A PLAY push."
+    },
+    {
+      "midi": "80 2C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel1]",
+      "description": "Deck A PLAY release."
+    },
+    {
+      "midi": "91 4C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel2]",
+      "description": "Deck B PLAY push."
+    },
+    {
+      "midi": "81 4C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel2]",
+      "description": "Deck B PLAY release."
+    },
+    {
+      "midi": "92 2C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel3]",
+      "description": "Deck C PLAY push."
+    },
+    {
+      "midi": "82 2C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel3]",
+      "description": "Deck C PLAY release."
+    },
+    {
+      "midi": "93 4C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel4]",
+      "description": "Deck D PLAY push."
+    },
+    {
+      "midi": "83 4C",
+      "js": "BehringerCMDStudio4a.play",
+      "group": "[Channel4]",
+      "description": "Deck D PLAY release."
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],sync_enabled",
+      "description": "Deck A Sync button."
+    },
+    {
+      "midi": "91 4D",
+      "bind": "[Channel2],sync_enabled",
+      "description": "Deck B Sync button."
+    },
+    {
+      "midi": "92 2D",
+      "bind": "[Channel3],sync_enabled",
+      "description": "Deck C Sync button."
+    },
+    {
+      "midi": "93 4D",
+      "bind": "[Channel4],sync_enabled",
+      "description": "Deck D Sync button."
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "Deck A LOAD button."
+    },
+    {
+      "midi": "91 51",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "Deck B LOAD button."
+    },
+    {
+      "midi": "92 50",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "Deck C LOAD button."
+    },
+    {
+      "midi": "93 51",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "Deck D LOAD button."
+    },
+    {
+      "midi": "90 52",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Deck A FX Assign 1 push."
+    },
+    {
+      "midi": "80 52",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Deck A FX Assign 1 release."
+    },
+    {
+      "midi": "90 53",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Deck A FX Assign 2 push."
+    },
+    {
+      "midi": "80 53",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Deck A FX Assign 2 release."
+    },
+    {
+      "midi": "91 54",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "Deck B FX Assign 1 push."
+    },
+    {
+      "midi": "81 54",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "Deck B FX Assign 1 release."
+    },
+    {
+      "midi": "91 55",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "Deck B FX Assign 2 push."
+    },
+    {
+      "midi": "81 55",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "Deck B FX Assign 2 release."
+    },
+    {
+      "midi": "92 52",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Deck C FX Assign 1 push."
+    },
+    {
+      "midi": "82 52",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Deck C FX Assign 1 release."
+    },
+    {
+      "midi": "92 53",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Deck C FX Assign 2 push."
+    },
+    {
+      "midi": "82 53",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Deck C FX Assign 2 release."
+    },
+    {
+      "midi": "93 54",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "Deck D FX Assign 1 push."
+    },
+    {
+      "midi": "83 54",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "Deck D FX Assign 1 release."
+    },
+    {
+      "midi": "93 55",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "Deck D FX Assign 2 push."
+    },
+    {
+      "midi": "83 55",
+      "js": "BehringerCMDStudio4a.fxAssign",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "Deck D FX Assign 2 release."
+    },
+    {
+      "midi": "B0 60",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A Hi knob."
+    },
+    {
+      "midi": "B0 61",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A Mid knob."
+    },
+    {
+      "midi": "B0 62",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A Low knob."
+    },
+    {
+      "midi": "90 60",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3",
+      "description": "Deck A Hi KILL."
+    },
+    {
+      "midi": "90 61",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "description": "Deck A Mid KILL."
+    },
+    {
+      "midi": "90 62",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "description": "Deck A Low KILL."
+    },
+    {
+      "midi": "B1 63",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B Hi knob."
+    },
+    {
+      "midi": "B1 64",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B Mid knob."
+    },
+    {
+      "midi": "B1 65",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B Low knob."
+    },
+    {
+      "midi": "91 63",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3",
+      "description": "Deck B Hi KILL."
+    },
+    {
+      "midi": "91 64",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "description": "Deck B Mid KILL."
+    },
+    {
+      "midi": "91 65",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "description": "Deck B Low KILL."
+    },
+    {
+      "midi": "92 60",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter3",
+      "description": "Deck C Hi knob."
+    },
+    {
+      "midi": "92 61",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter2",
+      "description": "Deck C Mid knob."
+    },
+    {
+      "midi": "92 62",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter1",
+      "description": "Deck C Low knob."
+    },
+    {
+      "midi": "B2 60",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C Hi KILL."
+    },
+    {
+      "midi": "B2 61",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C Mid KILL."
+    },
+    {
+      "midi": "B2 62",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C Low KILL."
+    },
+    {
+      "midi": "93 63",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter3",
+      "description": "Deck D Hi knob."
+    },
+    {
+      "midi": "93 64",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter2",
+      "description": "Deck D Mid knob."
+    },
+    {
+      "midi": "93 65",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter1",
+      "description": "Deck D Low knob."
+    },
+    {
+      "midi": "B3 63",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D Hi KILL."
+    },
+    {
+      "midi": "B3 64",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D Mid KILL."
+    },
+    {
+      "midi": "B3 65",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D Low KILL."
+    },
+    {
+      "midi": "90 6A",
+      "bind": "[Channel1],pfl",
+      "description": "Deck A PHONES button."
+    },
+    {
+      "midi": "91 6B",
+      "bind": "[Channel2],pfl",
+      "description": "Deck B PHONES button."
+    },
+    {
+      "midi": "92 6A",
+      "bind": "[Channel3],pfl",
+      "description": "Deck C PHONES button."
+    },
+    {
+      "midi": "93 6B",
+      "bind": "[Channel4],pfl",
+      "description": "Deck D PHONES button."
+    },
+    {
+      "midi": "B0 70",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck A Fader."
+    },
+    {
+      "midi": "B1 71",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck B Fader."
+    },
+    {
+      "midi": "B2 70",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck C Fader."
+    },
+    {
+      "midi": "B3 71",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Deck D Fader."
+    },
+    {
+      "midi": "E0",
+      "bind": "[Channel1],rate",
+      "description": "Deck A Pitch Slider."
+    },
+    {
+      "midi": "E1",
+      "bind": "[Channel2],rate",
+      "description": "Deck B Pitch Slider."
+    },
+    {
+      "midi": "E2",
+      "bind": "[Channel3],rate",
+      "description": "Deck C Pitch Slider."
+    },
+    {
+      "midi": "E3",
+      "bind": "[Channel4],rate",
+      "description": "Deck D Pitch Slider."
+    },
+    {
+      "midi": "B0 2F",
+      "bind": "[Master],gain",
+      "description": "Main knob."
+    },
+    {
+      "midi": "B0 72",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader."
+    },
+    {
+      "midi": "B0 7A",
+      "bind": "[Master],headMix",
+      "description": "PHONES MIX knob."
+    },
+    {
+      "midi": "B0 7B",
+      "bind": "[Master],headGain",
+      "description": "PHONES VOLUME knob."
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A FX 1 button."
+    },
+    {
+      "midi": "91 30",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B FX 1 button."
+    },
+    {
+      "midi": "92 10",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C FX 1 button."
+    },
+    {
+      "midi": "93 30",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D FX 1 button."
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],repeat",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A FX 4 button."
+    },
+    {
+      "midi": "91 31",
+      "bind": "[Channel2],repeat",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B FX 4 button."
+    },
+    {
+      "midi": "92 11",
+      "bind": "[Channel3],repeat",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C FX 4 button."
+    },
+    {
+      "midi": "93 31",
+      "bind": "[Channel4],repeat",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D FX 4 button."
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],quantize",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A FX 4 button."
+    },
+    {
+      "midi": "91 33",
+      "bind": "[Channel2],quantize",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B FX 4 button."
+    },
+    {
+      "midi": "92 13",
+      "bind": "[Channel3],quantize",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C FX 4 button."
+    },
+    {
+      "midi": "93 33",
+      "bind": "[Channel4],quantize",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D FX 4 button."
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],loop_start_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck A loop start."
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],loop_end_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck A loop stop."
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A loop ON/OFF."
+    },
+    {
+      "midi": "91 38",
+      "bind": "[Channel2],loop_start_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck B loop start."
+    },
+    {
+      "midi": "91 37",
+      "bind": "[Channel2],loop_end_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck B loop stop."
+    },
+    {
+      "midi": "91 39",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B loop ON/OFF."
+    },
+    {
+      "midi": "92 17",
+      "bind": "[Channel3],loop_start_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck C loop start."
+    },
+    {
+      "midi": "92 18",
+      "bind": "[Channel3],loop_end_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck C loop stop."
+    },
+    {
+      "midi": "92 19",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C loop ON/OFF."
+    },
+    {
+      "midi": "93 38",
+      "bind": "[Channel4],loop_start_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck D loop start."
+    },
+    {
+      "midi": "93 37",
+      "bind": "[Channel4],loop_end_position",
+      "min": 0.0,
+      "max": 1000000000.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck D loop stop."
+    },
+    {
+      "midi": "93 39",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D loop ON/OFF."
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],keylock",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A LOCK button."
+    },
+    {
+      "midi": "91 3B",
+      "bind": "[Channel2],keylock",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B LOCK button."
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel3],keylock",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C LOCK button."
+    },
+    {
+      "midi": "93 3B",
+      "bind": "[Channel4],keylock",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D LOCK button."
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],pitch",
+      "min": -10.0,
+      "max": -0.01,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck A pitch-."
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],pitch",
+      "min": 0.01,
+      "max": 10.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck A pitch+."
+    },
+    {
+      "midi": "91 41",
+      "bind": "[Channel2],pitch",
+      "min": -10.0,
+      "max": -0.01,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck B pitch-."
+    },
+    {
+      "midi": "91 40",
+      "bind": "[Channel2],pitch",
+      "min": 0.01,
+      "max": 10.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck B pitch+."
+    },
+    {
+      "midi": "92 20",
+      "bind": "[Channel3],pitch",
+      "min": -10.0,
+      "max": -0.01,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck C pitch-."
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],pitch",
+      "min": 0.01,
+      "max": 10.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck C pitch+."
+    },
+    {
+      "midi": "93 41",
+      "bind": "[Channel4],pitch",
+      "min": -10.0,
+      "max": -0.01,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck D pitch-."
+    },
+    {
+      "midi": "93 40",
+      "bind": "[Channel4],pitch",
+      "min": 0.01,
+      "max": 10.0,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Deck D pitch+."
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 1."
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 2."
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 3."
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 4."
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel1],hotcue_5_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 5."
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel1],hotcue_6_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 6."
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],hotcue_7_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 7."
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],hotcue_8_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A hotcue 8."
+    },
+    {
+      "midi": "91 42",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 1."
+    },
+    {
+      "midi": "91 43",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 2."
+    },
+    {
+      "midi": "91 44",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 3."
+    },
+    {
+      "midi": "91 45",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 4."
+    },
+    {
+      "midi": "91 46",
+      "bind": "[Channel2],hotcue_5_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 5."
+    },
+    {
+      "midi": "91 47",
+      "bind": "[Channel2],hotcue_6_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 6."
+    },
+    {
+      "midi": "91 48",
+      "bind": "[Channel2],hotcue_7_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 7."
+    },
+    {
+      "midi": "91 49",
+      "bind": "[Channel2],hotcue_8_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B hotcue 8."
+    },
+    {
+      "midi": "92 22",
+      "bind": "[Channel3],hotcue_1_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 1."
+    },
+    {
+      "midi": "92 23",
+      "bind": "[Channel3],hotcue_2_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 2."
+    },
+    {
+      "midi": "92 24",
+      "bind": "[Channel3],hotcue_3_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 3."
+    },
+    {
+      "midi": "92 25",
+      "bind": "[Channel3],hotcue_4_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 4."
+    },
+    {
+      "midi": "92 26",
+      "bind": "[Channel3],hotcue_5_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 5."
+    },
+    {
+      "midi": "92 27",
+      "bind": "[Channel3],hotcue_6_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 6."
+    },
+    {
+      "midi": "92 28",
+      "bind": "[Channel3],hotcue_7_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 7."
+    },
+    {
+      "midi": "92 29",
+      "bind": "[Channel3],hotcue_8_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C hotcue 8."
+    },
+    {
+      "midi": "93 42",
+      "bind": "[Channel4],hotcue_1_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 1."
+    },
+    {
+      "midi": "93 43",
+      "bind": "[Channel4],hotcue_2_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 2."
+    },
+    {
+      "midi": "93 44",
+      "bind": "[Channel4],hotcue_3_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 3."
+    },
+    {
+      "midi": "93 45",
+      "bind": "[Channel4],hotcue_4_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 4."
+    },
+    {
+      "midi": "93 46",
+      "bind": "[Channel4],hotcue_5_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 5."
+    },
+    {
+      "midi": "93 47",
+      "bind": "[Channel4],hotcue_6_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 6."
+    },
+    {
+      "midi": "93 48",
+      "bind": "[Channel4],hotcue_7_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 7."
+    },
+    {
+      "midi": "93 49",
+      "bind": "[Channel4],hotcue_8_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D hotcue 8."
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A CUE button."
+    },
+    {
+      "midi": "91 4B",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B CUE button."
+    },
+    {
+      "midi": "92 2B",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C CUE button."
+    },
+    {
+      "midi": "93 4B",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D CUE button."
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A PLAY button."
+    },
+    {
+      "midi": "91 4C",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B PLAY button."
+    },
+    {
+      "midi": "92 2C",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C PLAY button."
+    },
+    {
+      "midi": "93 4C",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D PLAY button."
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A Sync button."
+    },
+    {
+      "midi": "91 4D",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B Sync button."
+    },
+    {
+      "midi": "92 2D",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C Sync button."
+    },
+    {
+      "midi": "93 4D",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D Sync button."
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel1],duration",
+      "min": 1.0,
+      "max": 999999.0,
+      "on_value": 1,
+      "note": "Deck A LOAD button."
+    },
+    {
+      "midi": "91 51",
+      "bind": "[Channel2],duration",
+      "min": 1.0,
+      "max": 999999.0,
+      "on_value": 1,
+      "note": "Deck B LOAD button."
+    },
+    {
+      "midi": "92 50",
+      "bind": "[Channel3],duration",
+      "min": 1.0,
+      "max": 999999.0,
+      "on_value": 1,
+      "note": "Deck C LOAD button."
+    },
+    {
+      "midi": "93 51",
+      "bind": "[Channel4],duration",
+      "min": 1.0,
+      "max": 999999.0,
+      "on_value": 1,
+      "note": "Deck D LOAD button."
+    },
+    {
+      "midi": "90 52",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A FX Assign 1."
+    },
+    {
+      "midi": "90 53",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A FX Assign 2."
+    },
+    {
+      "midi": "91 54",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B FX Assign 1."
+    },
+    {
+      "midi": "91 55",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B FX Assign 2."
+    },
+    {
+      "midi": "92 52",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C FX Assign 1."
+    },
+    {
+      "midi": "92 53",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C FX Assign 2."
+    },
+    {
+      "midi": "93 54",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D FX Assign 1."
+    },
+    {
+      "midi": "93 55",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D FX Assign 2."
+    },
+    {
+      "midi": "90 60",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A Hi KILL."
+    },
+    {
+      "midi": "90 61",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A Mid KILL."
+    },
+    {
+      "midi": "90 62",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A Low KILL."
+    },
+    {
+      "midi": "91 63",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B Hi KILL."
+    },
+    {
+      "midi": "91 64",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B Mid KILL."
+    },
+    {
+      "midi": "91 65",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B Low KILL."
+    },
+    {
+      "midi": "92 60",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter3",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C Hi KILL."
+    },
+    {
+      "midi": "92 61",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter2",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C Mid KILL."
+    },
+    {
+      "midi": "92 62",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter1",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C Low KILL."
+    },
+    {
+      "midi": "93 63",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter3",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D Hi KILL."
+    },
+    {
+      "midi": "93 64",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter2",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D Mid KILL."
+    },
+    {
+      "midi": "93 65",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter1",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D Low KILL."
+    },
+    {
+      "midi": "90 6A",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck A PHONES button."
+    },
+    {
+      "midi": "91 6B",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck B PHONES button."
+    },
+    {
+      "midi": "92 6A",
+      "bind": "[Channel3],pfl",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck C PHONES button."
+    },
+    {
+      "midi": "93 6B",
+      "bind": "[Channel4],pfl",
+      "min": 0.1,
+      "on_value": 1,
+      "note": "Deck D PHONES button."
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=7868",
+  "mixxx_manual": "behringer_cmd_studio_4a"
+}

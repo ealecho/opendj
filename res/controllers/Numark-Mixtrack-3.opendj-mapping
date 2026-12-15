@@ -1,0 +1,632 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Mixtrack (Pro) 3",
+  "author": "Stéphane Morin",
+  "description": "The Numark Mixtrack 3 and Numark Mixtrack Pro 3 are the same controller except that the Pro version has an integrated sound card.",
+  "controller": {
+    "name": "Numark Mixtrack (Pro) 3",
+    "ports": [
+      "Mixtrack3"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-Mixtrack-3-scripts.js",
+      "prefix": "NumarkMixtrack3"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n        <option\n            variable=\"libraryMode\"\n            label=\"Navigation mode\"\n            type=\"enum\">\n            <value label=\"Focus\" default=\"true\">focus</value>\n            <value label=\"Classic\">classic</value>\n            <description>\n                In Focus mode the Browse encoder affects the library widget which currently has keyboard focus.\n                This requires the Mixxx window to have focus and allows to control the searchbar, too.\n\n                In Classic mode the Browse encoder can select items in the sidebar and tracks table only, but independent\n                of keyboard focus.\n            </description>\n        </option>\n        <option\n            variable=\"TrackEndWarning\"\n            label=\"Track End Warning\"\n            type=\"boolean\"\n            default=\"true\">\n            <description>\n                The jog wheel button flashes near the end of a track.\n            </description>\n        </option>\n        <option\n            variable=\"iCutEnabled\"\n            label=\"Enable iCut Mode\"\n            type=\"boolean\"\n            default=\"true\">\n            <description>\n                When enabled, scratching with SHIFT automatically cuts the track using the crossfader.\n            </description>\n        </option>\n        <option\n            variable=\"smartPFL\"\n            label=\"Smart PFL on Track Load\"\n            type=\"boolean\"\n            default=\"true\">\n            <description>\n                Automatically activates the deck’s PFL (headphone cue) when a track is loaded.\n            </description>\n        </option>\n        <option\n            variable=\"noPlayOnSyncDoublePress\"\n            label=\"Disable Play on Sync Double-Press\"\n            type=\"boolean\"\n            default=\"false\">\n            <description>\n                Prevents the Sync button from triggering Play when double-pressed.\n            </description>\n        </option>\n        <option\n            variable=\"ShiftFilterFX4\"\n            label=\"Shift + Filter Controls FX4 (not Gain)\"\n            type=\"boolean\"\n            default=\"true\">\n            <description>\n                When true, Shift + Filter adjusts FX parameter 4. When false, it controls channel gain.\n            </description>\n        </option>\n        <option\n            variable=\"PitchBendOnWheelOff\"\n            label=\"Pitch-bend with Wheel when Scratch is Off\"\n            type=\"boolean\"\n            default=\"true\">\n            <description>\n                Allows pitch-bend using the jog wheel even when scratch mode is disabled.\n            </description>\n        </option>\n    </settings>"
+  },
+  "rows": [
+    {
+      "midi": "B0 07",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Crossfader"
+    },
+    {
+      "midi": "B1 05",
+      "bind": "[Channel1],volume",
+      "description": "Channel 1 line fader"
+    },
+    {
+      "midi": "B2 05",
+      "bind": "[Channel2],volume",
+      "description": "Channel 2 line fader"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],gain",
+      "description": "Master gain knob"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Master],headMix",
+      "description": "Cue mix knob"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Master],headGain",
+      "description": "Cue gain knob"
+    },
+    {
+      "midi": "90 12",
+      "js": "NumarkMixtrack3.BrowseButton",
+      "group": "[Playlist]",
+      "description": "Browse button"
+    },
+    {
+      "midi": "B0 17",
+      "js": "NumarkMixtrack3.BrowseKnob",
+      "group": "[Playlist]",
+      "description": "Browse knob"
+    },
+    {
+      "midi": "90 10",
+      "js": "NumarkMixtrack3.LoadButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 load button"
+    },
+    {
+      "midi": "90 11",
+      "js": "NumarkMixtrack3.LoadButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 load button"
+    },
+    {
+      "midi": "91 0D",
+      "js": "NumarkMixtrack3.PadModeButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 Pad Mode button"
+    },
+    {
+      "midi": "92 0D",
+      "js": "NumarkMixtrack3.PadModeButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 Pad Mode button"
+    },
+    {
+      "midi": "91 0A",
+      "js": "NumarkMixtrack3.bpmTap",
+      "group": "[Channel1]",
+      "description": "bpm_tap"
+    },
+    {
+      "midi": "92 0A",
+      "js": "NumarkMixtrack3.bpmTap",
+      "group": "[Channel2]",
+      "description": "bpm_tap"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 FX 1 button"
+    },
+    {
+      "midi": "92 07",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 FX 1 button"
+    },
+    {
+      "midi": "91 08",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 FX 2 button"
+    },
+    {
+      "midi": "92 08",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 FX 2 button"
+    },
+    {
+      "midi": "91 09",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 FX 3 button"
+    },
+    {
+      "midi": "92 09",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 FX 3 button"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 PFL button"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 PFL button"
+    },
+    {
+      "midi": "91 01",
+      "js": "NumarkMixtrack3.PlayButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 play/pause button"
+    },
+    {
+      "midi": "92 01",
+      "js": "NumarkMixtrack3.PlayButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 play/pause button"
+    },
+    {
+      "midi": "91 03",
+      "js": "NumarkMixtrack3.CueButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 cue button"
+    },
+    {
+      "midi": "92 03",
+      "js": "NumarkMixtrack3.CueButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 cue button"
+    },
+    {
+      "midi": "91 02",
+      "js": "NumarkMixtrack3.SyncButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 sync button"
+    },
+    {
+      "midi": "92 02",
+      "js": "NumarkMixtrack3.SyncButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 sync button"
+    },
+    {
+      "midi": "91 0B",
+      "js": "NumarkMixtrack3.ShiftButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 shift button"
+    },
+    {
+      "midi": "92 0B",
+      "js": "NumarkMixtrack3.ShiftButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 shift button"
+    },
+    {
+      "midi": "B1 03",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel1]",
+      "description": "Channel 1 low EQ knob"
+    },
+    {
+      "midi": "B2 03",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel2]",
+      "description": "Channel 2 low EQ knob"
+    },
+    {
+      "midi": "B1 02",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel1]",
+      "description": "Channel 1 mid EQ knob"
+    },
+    {
+      "midi": "B2 02",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel2]",
+      "description": "Channel 2 mid EQ knob"
+    },
+    {
+      "midi": "B1 01",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel1]",
+      "description": "Channel 1 high EQ knob"
+    },
+    {
+      "midi": "B2 01",
+      "js": "NumarkMixtrack3.EQKnob",
+      "group": "[Channel2]",
+      "description": "Channel 2 high EQ knob"
+    },
+    {
+      "midi": "B1 04",
+      "js": "NumarkMixtrack3.FilterKnob",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Channel 1 filter knob"
+    },
+    {
+      "midi": "B2 04",
+      "js": "NumarkMixtrack3.FilterKnob",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Channel 2 filter knob"
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 loop in button"
+    },
+    {
+      "midi": "92 13",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 loop in button"
+    },
+    {
+      "midi": "91 14",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 loop out button"
+    },
+    {
+      "midi": "92 14",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 loop out button"
+    },
+    {
+      "midi": "91 15",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 loop on/off button"
+    },
+    {
+      "midi": "92 15",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 loop on/off button"
+    },
+    {
+      "midi": "91 16",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "switch"
+      ],
+      "description": "Channel 1 halve loop button"
+    },
+    {
+      "midi": "92 16",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "switch"
+      ],
+      "description": "Channel 2 halve loop button"
+    },
+    {
+      "midi": "91 17",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 PAD loop button 1"
+    },
+    {
+      "midi": "92 17",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 PAD loop button 1"
+    },
+    {
+      "midi": "91 18",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 PAD loop button 2"
+    },
+    {
+      "midi": "92 18",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 PAD loop button 2"
+    },
+    {
+      "midi": "91 19",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 PAD loop button 3"
+    },
+    {
+      "midi": "92 19",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 PAD loop button 3"
+    },
+    {
+      "midi": "91 1A",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel1]",
+      "description": "Channel 1 PAD loop button 4"
+    },
+    {
+      "midi": "92 1A",
+      "js": "NumarkMixtrack3.PADLoopButton",
+      "group": "[Channel2]",
+      "description": "Channel 2 PAD loop button 4"
+    },
+    {
+      "midi": "91 1B",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 hotcue 1 button"
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 hotcue 1 button"
+    },
+    {
+      "midi": "91 1C",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 hotcue 2 button"
+    },
+    {
+      "midi": "92 1C",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 hotcue 2 button"
+    },
+    {
+      "midi": "91 1D",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 hotcue 3 button"
+    },
+    {
+      "midi": "92 1D",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 hotcue 3 button"
+    },
+    {
+      "midi": "91 1E",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 hotcue 4 button"
+    },
+    {
+      "midi": "92 1E",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 hotcue 4 button"
+    },
+    {
+      "midi": "B1 11",
+      "js": "NumarkMixtrack3.WheelMove",
+      "group": "[Channel1]",
+      "description": "Channel 1 jogwheel"
+    },
+    {
+      "midi": "B2 11",
+      "js": "NumarkMixtrack3.WheelMove",
+      "group": "[Channel2]",
+      "description": "Channel 2 jogwheel"
+    },
+    {
+      "midi": "91 0C",
+      "js": "NumarkMixtrack3.WheelTouch",
+      "group": "[Channel1]",
+      "description": "Channel 1 jogwheel capacitive sensor"
+    },
+    {
+      "midi": "92 0C",
+      "js": "NumarkMixtrack3.WheelTouch",
+      "group": "[Channel2]",
+      "description": "Channel 2 jogwheel capacitive sensor"
+    },
+    {
+      "midi": "91 06",
+      "js": "NumarkMixtrack3.toggleJogMode",
+      "group": "[Channel1]",
+      "description": "Channel 1 wheel button"
+    },
+    {
+      "midi": "92 06",
+      "js": "NumarkMixtrack3.toggleJogMode",
+      "group": "[Channel2]",
+      "description": "Channel 2 wheel button"
+    },
+    {
+      "midi": "B1 18",
+      "js": "NumarkMixtrack3.PitchFaderHighValue",
+      "group": "[Channel1]",
+      "description": "Channel 1 pitch fader main bits"
+    },
+    {
+      "midi": "B2 18",
+      "js": "NumarkMixtrack3.PitchFaderHighValue",
+      "group": "[Channel2]",
+      "description": "Channel 2 pitch fader main bits"
+    },
+    {
+      "midi": "B1 38",
+      "js": "NumarkMixtrack3.PitchFaderLowValue",
+      "group": "[Channel1]",
+      "description": "Channel 1 pitch fader precision bits"
+    },
+    {
+      "midi": "B2 38",
+      "js": "NumarkMixtrack3.PitchFaderLowValue",
+      "group": "[Channel2]",
+      "description": "Channel 2 pitch fader precision bits"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 pitch bend up button"
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 pitch bend up button"
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 1 pitch bend down button"
+    },
+    {
+      "midi": "92 04",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Channel 2 pitch bend down button"
+    },
+    {
+      "midi": "91 20",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler1]",
+      "description": "Channel 1 sampler 1 button"
+    },
+    {
+      "midi": "92 20",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler5]",
+      "description": "Channel 2 sampler 1 button"
+    },
+    {
+      "midi": "91 21",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler2]",
+      "description": "Channel 1 sampler 2 button"
+    },
+    {
+      "midi": "92 21",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler6]",
+      "description": "Channel 2 sampler 2 button"
+    },
+    {
+      "midi": "91 22",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler3]",
+      "description": "Channel 1 sampler 3 button"
+    },
+    {
+      "midi": "92 22",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler7]",
+      "description": "Channel 2 sampler 3 button"
+    },
+    {
+      "midi": "91 23",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler4]",
+      "description": "Channel 1 sampler 4 button"
+    },
+    {
+      "midi": "92 23",
+      "js": "NumarkMixtrack3.SamplerButton",
+      "group": "[Sampler8]",
+      "description": "Channel 2 sampler 4 button"
+    },
+    {
+      "midi": "B1 1A",
+      "js": "NumarkMixtrack3.StripTouchEffect",
+      "group": "[Channel1]",
+      "description": "Channel 1 strip"
+    },
+    {
+      "midi": "B2 1A",
+      "js": "NumarkMixtrack3.StripTouchEffect",
+      "group": "[Channel2]",
+      "description": "Channel 2 strip"
+    },
+    {
+      "midi": "B1 1B",
+      "js": "NumarkMixtrack3.StripTouchEffect",
+      "group": "[Channel1]",
+      "description": "Channel 1 SHIFT+strip"
+    },
+    {
+      "midi": "B2 1B",
+      "js": "NumarkMixtrack3.StripTouchEffect",
+      "group": "[Channel2]",
+      "description": "Channel 2 SHIFT+strip"
+    },
+    {
+      "midi": "91 1F",
+      "js": "NumarkMixtrack3.InstantFXOff",
+      "group": "[Channel1]",
+      "description": "Channel 1 strip Instant FX Off"
+    },
+    {
+      "midi": "92 1F",
+      "js": "NumarkMixtrack3.InstantFXOff",
+      "group": "[Channel2]",
+      "description": "Channel 2 strip Instant FX Off"
+    },
+    {
+      "midi": "B1 13",
+      "js": "NumarkMixtrack3.BeatKnob",
+      "group": "[Channel1]",
+      "description": "Channel 1 FX 3 Knob"
+    },
+    {
+      "midi": "B2 13",
+      "js": "NumarkMixtrack3.BeatKnob",
+      "group": "[Channel2]",
+      "description": "Channel 2 Beat Knob"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/mixtrack-pro-3/15165",
+  "mixxx_wiki": "http://www.mixxx.org/wiki/doku.php/numark_mixtrack_pro_3"
+}

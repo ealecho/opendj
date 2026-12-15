@@ -155,10 +155,11 @@ macro_rules! sample {
     };
 }
 
-const BUNDLED: [&[(&str, &[u8])]; 5] = [
+const BUNDLED: [&[(&str, &[u8])]; 6] = [
     sample!("ember": "skin.toml", "schemes/ember-light.toml", "schemes/ember.toml"),
     sample!("paper": "skin.toml", "schemes/paper-night.toml", "schemes/paper.toml"),
     sample!("nocturne": "skin.toml", "schemes/daybreak.toml", "schemes/high-contrast.toml", "schemes/nocturne.toml"),
+    sample!("mono": "skin.toml", "schemes/mono-contrast.toml", "schemes/mono-light.toml", "schemes/mono.toml"),
     sample!("ink": "skin.toml", "schemes/ink.toml"),
     sample!("circuit": "skin.toml", "fonts/OFL.txt", "fonts/ShareTechMono-Regular.ttf", "icons/close.svg", "icons/deck-play.svg", "icons/eject.svg", "icons/folder.svg", "icons/headphones.svg", "icons/next.svg", "icons/pause.svg", "icons/play.svg", "icons/plus.svg", "icons/power.svg", "icons/previous.svg", "icons/search.svg", "icons/settings.svg", "icons/star-filled.svg", "icons/star.svg", "knobs/face.svg", "layouts/stage.toml", "schemes/circuit-light.toml", "schemes/circuit.toml"),
 ];

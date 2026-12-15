@@ -421,6 +421,9 @@ pub struct OutputStatus {
 #[derive(Default)]
 struct Shared {
     outputs: Mutex<Vec<OutputConfig>>,
+    /// Outputs of controllers whose mappings ask for clock (mapping spec
+    /// 2.1 `clock`), besides the ones picked in Settings.
+    controller_outputs: Mutex<Vec<String>>,
     generation: AtomicU64,
     status: Mutex<Vec<OutputStatus>>,
     /// The input clock is read from, by name.
@@ -444,6 +447,16 @@ impl MidiClock {
     pub fn set_outputs(&self, outputs: Vec<OutputConfig>) {
         *self.shared.outputs.lock().unwrap() = outputs;
         self.shared.generation.fetch_add(1, Ordering::Relaxed);
+    }
+
+    /// Also sends the clock to these controllers' outputs (their mappings
+    /// ask for it), with no offset, while CLOCK OUT is on.
+    pub fn set_controller_outputs(&self, ports: Vec<String>) {
+        let mut now = self.shared.controller_outputs.lock().unwrap();
+        if *now != ports {
+            *now = ports;
+            self.shared.generation.fetch_add(1, Ordering::Relaxed);
+        }
     }
 
     /// Reads clock in from `port` from now on; None for no input.
@@ -605,6 +618,20 @@ fn open(port: &str) -> Option<Box<dyn Sink>> {
     }
 }
 
+/// The outputs picked in Settings, then each controller output not among
+/// them, with no offset.
+fn with_controllers(mut outputs: Vec<OutputConfig>, controllers: &[String]) -> Vec<OutputConfig> {
+    for port in controllers {
+        if !outputs.iter().any(|o| o.port == *port) {
+            outputs.push(OutputConfig {
+                port: port.clone(),
+                offset_ms: 0.0,
+            });
+        }
+    }
+    outputs
+}
+
 /// Sleeps until this long before a message is due, then spins.
 const SPIN: f64 = 1500.0;
 /// Commits pulses this long ahead of when they are due, beyond any
@@ -742,7 +769,10 @@ fn run(
         let g = shared.generation.load(Ordering::Relaxed);
         let missing = sender.outputs.iter().any(|o| o.sink.is_none());
         if g != generation || (on && missing && now - last_try > RETRY) {
-            let wanted = shared.outputs.lock().unwrap().clone();
+            let wanted = with_controllers(
+                shared.outputs.lock().unwrap().clone(),
+                &shared.controller_outputs.lock().unwrap(),
+            );
             let mut old = std::mem::take(&mut sender.outputs);
             sender.outputs = wanted
                 .into_iter()
@@ -843,6 +873,24 @@ fn run(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn controllers_that_ask_get_clock_too() {
+        let picked = vec![OutputConfig {
+            port: "Drum Machine".into(),
+            offset_ms: 12.0,
+        }];
+        let all = with_controllers(picked.clone(), &["Pad Box".into(), "Drum Machine".into()]);
+        assert_eq!(all.len(), 2);
+        assert_eq!(all[0], picked[0], "a picked output keeps its offset");
+        assert_eq!(all[1].port, "Pad Box");
+        assert_eq!(all[1].offset_ms, 0.0);
+        let clock = MidiClock::default();
+        let g = clock.shared.generation.load(Ordering::Relaxed);
+        clock.set_controller_outputs(vec!["Pad Box".into()]);
+        clock.set_controller_outputs(vec!["Pad Box".into()]);
+        assert_eq!(clock.shared.generation.load(Ordering::Relaxed), g + 1);
+    }
 
     const US_PER_PULSE_120: f64 = 60e6 / (PPQN * 120.0);
 

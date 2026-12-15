@@ -4,9 +4,7 @@
 //! - **Inbox**: anything that arrives in one of the watched folders
 //!   (Downloads, a Soulseek folder, the purchase inbox).
 //! - **Triage**: tracks the DJ picked from the inbox, being prepared:
-//!   tags, cover, rating, tempo and key. Subfolders of the triage folder
-//!   are *triage crates* (e.g. "Yoga STG"), tracks sorted by where they
-//!   will go.
+//!   tags, cover, rating, tempo and key.
 //! - **Collection**: prepared tracks. Subfolders are kept as they are.
 //!   The albums folder, wherever it is, counts as part of the collection.
 //!
@@ -127,38 +125,6 @@ impl Folders {
         }
         best.map(|(_, s)| s)
     }
-
-    /// The subfolder of `stage`'s folder that `path` is in (a triage crate
-    /// such as "Yoga STG", or "Albums" in the collection), if it isn't
-    /// right in the stage's folder.
-    pub fn crate_of(&self, stage: Stage, path: &Path) -> Option<String> {
-        let rest = path.strip_prefix(self.folder(stage)?).ok()?;
-        let mut parts = rest.components();
-        let first = parts.next()?;
-        // A file right in the folder has nothing after its name.
-        parts.next()?;
-        Some(first.as_os_str().to_string_lossy().into_owned())
-    }
-
-    /// The subfolders of `stage`'s folder, sorted by name: the triage
-    /// crates, or the collection's own folders.
-    pub fn crates(&self, stage: Stage) -> Vec<String> {
-        let Some(dir) = self.folder(stage) else {
-            return Vec::new();
-        };
-        let mut names: Vec<String> = std::fs::read_dir(dir)
-            .map(|entries| {
-                entries
-                    .flatten()
-                    .filter(|e| e.file_type().is_ok_and(|t| t.is_dir()))
-                    .map(|e| e.file_name().to_string_lossy().into_owned())
-                    .filter(|n| !n.starts_with('.') && !n.starts_with('_'))
-                    .collect()
-            })
-            .unwrap_or_default();
-        names.sort_by_key(|n| n.to_lowercase());
-        names
-    }
 }
 
 /// A clean file name for `track`: "Artist - Title (Remix).ext", from its
@@ -207,21 +173,17 @@ fn safe(s: &str) -> String {
     trimmed[..end].trim_end().to_string()
 }
 
-/// Where `path` goes when it moves into `stage` (into the subfolder
-/// `crate_name` when given), named `name`, or its own name. A file already
+/// Where `path` goes when it moves into `stage`, named `name`, or its own
+/// name. A file already
 /// there gets " (2)", " (3)"… added, as `taken` says.
 pub fn destination(
     folders: &Folders,
     stage: Stage,
-    crate_name: Option<&str>,
     path: &Path,
     name: Option<&str>,
     taken: impl Fn(&Path) -> bool,
 ) -> Option<PathBuf> {
-    let mut dir = folders.folder(stage)?.to_path_buf();
-    if let Some(c) = crate_name.map(safe).filter(|c| !c.is_empty()) {
-        dir.push(c);
-    }
+    let dir = folders.folder(stage)?.to_path_buf();
     let name = match name {
         Some(n) => n.to_string(),
         None => path.file_name()?.to_string_lossy().into_owned(),
@@ -393,22 +355,6 @@ mod tests {
     }
 
     #[test]
-    fn crates_are_the_first_subfolder() {
-        let f = folders();
-        let p = |s: &str| PathBuf::from(s);
-        assert_eq!(
-            f.crate_of(Stage::Triage, &p("/u/DB/_Staging/Yoga STG/x/a.flac"))
-                .as_deref(),
-            Some("Yoga STG")
-        );
-        assert_eq!(f.crate_of(Stage::Triage, &p("/u/DB/_Staging/a.flac")), None);
-        assert_eq!(
-            f.crate_of(Stage::Collection, &p("/u/DB/_Staging/Yoga STG/a.flac")),
-            None
-        );
-    }
-
-    #[test]
     fn clean_names_come_from_the_tags() {
         let path = Path::new("/u/Downloads/01_x.MP3");
         assert_eq!(
@@ -440,22 +386,15 @@ mod tests {
         let f = folders();
         let from = Path::new("/u/Downloads/01_x.mp3");
         let taken = |p: &Path| {
-            p == Path::new("/u/DB/_Staging/Yoga STG/A - B.mp3")
-                || p == Path::new("/u/DB/_Staging/Yoga STG/A - B (2).mp3")
+            p == Path::new("/u/DB/_Staging/A - B.mp3")
+                || p == Path::new("/u/DB/_Staging/A - B (2).mp3")
         };
         assert_eq!(
-            destination(
-                &f,
-                Stage::Triage,
-                Some("Yoga STG"),
-                from,
-                Some("A - B.mp3"),
-                taken
-            ),
-            Some(PathBuf::from("/u/DB/_Staging/Yoga STG/A - B (3).mp3"))
+            destination(&f, Stage::Triage, from, Some("A - B.mp3"), taken),
+            Some(PathBuf::from("/u/DB/_Staging/A - B (3).mp3"))
         );
         assert_eq!(
-            destination(&f, Stage::Collection, None, from, None, taken),
+            destination(&f, Stage::Collection, from, None, taken),
             Some(PathBuf::from("/u/DB/Library/01_x.mp3"))
         );
     }

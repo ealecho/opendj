@@ -1,0 +1,688 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Akai LPD8",
+  "author": "Rob K",
+  "description": "This is a mapping for an Akai LPD8.  Provides access to transport controls, 30 hotcues, loop controls, basic beat jumping, for two decks and two samplers.  Prog 1 = Deck 1; Prog 2 = Deck 2; Prog 3 = Sampler 1; Prog 4 = Sampler 4.  PAD controls hotcues, CC controls Loops, PROG CHNG provides transport controls.  Intended for use as a supplementary controller on top of a standard DJ controller to give access to more hotcues, etc. but could be used as a standalone controller in a pinch.  Created Jan 1, 2013",
+  "controller": {
+    "name": "Akai LPD8",
+    "ports": [
+      "LPD8"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Akai-LPD8-RK-scripts.js",
+      "prefix": "LPD8RK"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 65",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 66",
+      "js": "LPD8RK.softXfade",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 67",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 68",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 69",
+      "js": "LPD8RK.softRate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 6A",
+      "js": "LPD8RK.beatjumpDial",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 6B",
+      "js": "LPD8RK.hotcueBankDial",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 6C",
+      "js": "LPD8RK.looplenDial",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 29",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 27",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 26",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 25",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 28",
+      "js": "LPD8RK.beatjump",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 24",
+      "js": "LPD8RK.clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 24",
+      "js": "LPD8RK.noclear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],beatloop_1_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],beatloop_4_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],beatloop_2_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel1],beatloop_8_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 06",
+      "js": "LPD8RK.loopminus",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "LPD8RK.loopplus",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 05",
+      "js": "LPD8RK.beatjump",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 01",
+      "js": "LPD8RK.reloopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 07",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 03",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 06",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 02",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 05",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 01",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 04",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "C0 00",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 65",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B1 66",
+      "js": "LPD8RK.softXfade",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B1 67",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B1 68",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B1 69",
+      "js": "LPD8RK.softRate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 6A",
+      "js": "LPD8RK.beatjumpDial",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 6B",
+      "js": "LPD8RK.hotcueBankDial",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 6C",
+      "js": "LPD8RK.looplenDial",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2C",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 27",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2E",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2A",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 26",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 24",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 25",
+      "js": "LPD8RK.beatjump",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 23",
+      "js": "LPD8RK.clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 23",
+      "js": "LPD8RK.noclear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 09",
+      "bind": "[Channel2],beatloop_1_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B1 08",
+      "bind": "[Channel2],beatloop_4_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B1 04",
+      "bind": "[Channel2],beatloop_2_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B1 03",
+      "bind": "[Channel2],beatloop_8_activate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B1 06",
+      "js": "LPD8RK.loopminus",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 02",
+      "js": "LPD8RK.loopplus",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 05",
+      "js": "LPD8RK.beatjump",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 01",
+      "js": "LPD8RK.reloopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 07",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 03",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 06",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 02",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 05",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 01",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 04",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "C1 00",
+      "js": "LPD8RK.progChng",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B2 65",
+      "bind": "[Sampler1],volume"
+    },
+    {
+      "midi": "B2 66",
+      "js": "LPD8RK.softXfade",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B2 67",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B2 68",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B2 69",
+      "js": "LPD8RK.softRate",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 6A",
+      "js": "LPD8RK.beatjumpDial",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 6B",
+      "js": "LPD8RK.hotcueBankDial",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 6C",
+      "js": "LPD8RK.looplenDial",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 48",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 41",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 47",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 40",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 45",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 3E",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 43",
+      "js": "LPD8RK.beatjump",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 3C",
+      "js": "LPD8RK.clear",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "82 3C",
+      "js": "LPD8RK.noclear",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 09",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 08",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 04",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 03",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 06",
+      "js": "LPD8RK.loopminus",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 02",
+      "js": "LPD8RK.loopplus",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 05",
+      "js": "LPD8RK.beatjump",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B2 01",
+      "js": "LPD8RK.reloopButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 07",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 03",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 06",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 02",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 05",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 01",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 04",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "C2 00",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "B3 65",
+      "bind": "[Sampler2],volume"
+    },
+    {
+      "midi": "B3 66",
+      "js": "LPD8RK.softXfade",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B3 67",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B3 68",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B3 69",
+      "js": "LPD8RK.softRate",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 6A",
+      "js": "LPD8RK.beatjumpDial",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 6B",
+      "js": "LPD8RK.hotcueBankDial",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 6C",
+      "js": "LPD8RK.looplenDial",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 30",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 29",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 2F",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 28",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 2D",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 26",
+      "js": "LPD8RK.hotcueButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 2B",
+      "js": "LPD8RK.beatjump",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 24",
+      "js": "LPD8RK.clear",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "83 24",
+      "js": "LPD8RK.noclear",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 09",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 08",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 04",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 03",
+      "js": "LPD8RK.loopButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 06",
+      "js": "LPD8RK.loopminus",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 02",
+      "js": "LPD8RK.loopplus",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 05",
+      "js": "LPD8RK.beatjump",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 01",
+      "js": "LPD8RK.reloopButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 07",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 03",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 06",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 02",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 05",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 01",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 04",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "C3 00",
+      "js": "LPD8RK.progChng",
+      "group": "[Sampler2]"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/akai-lpd8-mapping-4-decks-30-hotcues-loops-etc-v2/13064",
+  "mixxx_manual": "akai_lpd8"
+}

@@ -24,7 +24,9 @@ export const onRequestGet = handle(async ({ request, env, params }) => {
   const [base, obj] = await Promise.all([siteFile(env, request, entry.official), env.MAPPING_FILES?.get(v.file_key)]);
   if (!base || !obj) throw new HttpError(404, "The file is missing.");
   const text = await new Response(obj.body).text();
-  const device = JSON.parse(text).device || null;
+  // The submitted file's device, else the official one's: bundled
+  // mappings are version 2 files that name their controls.
+  const device = JSON.parse(text).device || deviceOf(base);
   const out = await changes(env, request, base, text, device);
   if (!out.ok) throw new HttpError(500, out.error);
   return json(
@@ -33,3 +35,12 @@ export const onRequestGet = handle(async ({ request, env, params }) => {
     m.status === "published" ? { "cache-control": "public, max-age=3600" } : {},
   );
 });
+
+// The device a version 2 mapping names; none for a Mixxx file.
+function deviceOf(text) {
+  try {
+    return JSON.parse(text).device || null;
+  } catch {
+    return null;
+  }
+}

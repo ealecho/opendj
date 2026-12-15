@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-1000",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-1000.midi.xml",
+  "mapping": "Pioneer-DDJ-1000.opendj-mapping",
   "controls": {
     "deck1.in": {"kind": "button", "label": "LOOP IN/1/2X", "midi": "90 10"},
     "deck1.in.shift": {"kind": "button", "midi": "90 4C", "of": "deck1.in", "mode": "SHIFT"},

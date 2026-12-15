@@ -1,6 +1,6 @@
 # Proposal
 
-Planned for: **v1.x · after 1.0**. A user request after mockups, issue #1578, 2026-12-10. Reworks the Settings side of add-skin-format and add-skin-gallery.
+Planned for: **v0.9.8** (moved from later releases 2026-12-12, as it shipped on main). A user request after mockups, issue #1578, 2026-12-10. Reworks the Settings side of add-skin-format and add-skin-gallery.
 
 ## Why
 

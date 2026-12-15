@@ -4,7 +4,7 @@
   "name": "Denon MC6000MK2",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon-MC6000MK2.midi.xml",
+  "mapping": "Denon-MC6000MK2.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "knob", "label": "FX1 KNOB 1", "midi": "B0 55", "light": {"midi": "B0 55"}},
     "deck1.fx2": {"kind": "knob", "label": "FX1 KNOB 2", "midi": "B0 56", "light": {"midi": "B0 56"}},

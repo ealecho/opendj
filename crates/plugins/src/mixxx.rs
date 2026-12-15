@@ -207,13 +207,20 @@ pub fn read(
             cues.entry(track).or_default().push(cue);
         }
     }
+    // Mixxx's grid lock (`bpm_lock`), in every library since Mixxx 1.x;
+    // read as unlocked where a library lacks it.
+    let has_lock = db
+        .prepare("SELECT 1 FROM pragma_table_info('library') WHERE name = 'bpm_lock'")
+        .and_then(|mut q| q.exists([]))
+        .unwrap_or(false);
+    let lock = if has_lock { "bpm_lock" } else { "0" };
     let mut q = db
-        .prepare(
+        .prepare(&format!(
             "SELECT id, artist, title, album, genre, year, tracknumber, comment, duration,
                     samplerate, bpm, rating, key, timesplayed, color, composer, grouping,
-                    datetime_added, last_played_at, beats, beats_version
-             FROM library WHERE mixxx_deleted = 0",
-        )
+                    datetime_added, last_played_at, beats, beats_version, {lock}
+             FROM library WHERE mixxx_deleted = 0"
+        ))
         .map_err(err)?;
     let text = |r: &rusqlite::Row, i: usize| -> rusqlite::Result<String> {
         Ok(r.get::<_, Option<String>>(i)?
@@ -245,6 +252,7 @@ pub fn read(
                 last_played: text(r, 18)?,
                 beats: r.get::<_, Option<Vec<u8>>>(19)?,
                 beats_version: text(r, 20)?,
+                locked: r.get::<_, Option<i64>>(21)?.unwrap_or(0) != 0,
             })
         })
         .map_err(err)?;
@@ -286,6 +294,8 @@ struct Row {
     last_played: String,
     beats: Option<Vec<u8>>,
     beats_version: String,
+    /// The DJ locked the grid in Mixxx.
+    locked: bool,
 }
 
 /// A row of Mixxx's `cues`: positions count stereo samples (two a frame).
@@ -396,6 +406,8 @@ fn track(row: Row, file: PathBuf, cues: &[Cue]) -> Track {
             play_count: row.played.max(0) as u32,
             hotcues,
             fixed_grid: grid.is_some(),
+            // Only a grid locked in Mixxx comes in locked.
+            grid_open: !row.locked,
             year: row.year,
             track_number: row
                 .track_number
@@ -675,8 +687,9 @@ mod tests {
         out
     }
 
-    fn library() -> PathBuf {
-        let path = std::env::temp_dir().join(format!("opendj-mixxx-{}.sqlite", std::process::id()));
+    fn library(name: &str) -> PathBuf {
+        let path =
+            std::env::temp_dir().join(format!("opendj-mixxx-{name}-{}.sqlite", std::process::id()));
         let _ = std::fs::remove_file(&path);
         let db = Connection::open(&path).unwrap();
         db.execute_batch(SCHEMA).unwrap();
@@ -714,8 +727,28 @@ mod tests {
     }
 
     #[test]
+    fn grids_come_locked_only_when_locked_in_mixxx() {
+        let path = library("lock");
+        let read_open = || {
+            read(&path, &[], |p| p.ends_with("glue.mp3"))
+                .unwrap()
+                .tracks[0]
+                .info
+                .grid_open
+        };
+        // A library without Mixxx's lock column reads as unlocked.
+        assert!(read_open());
+        let db = rusqlite::Connection::open(&path).unwrap();
+        db.execute_batch("ALTER TABLE library ADD COLUMN bpm_lock INTEGER DEFAULT 0")
+            .unwrap();
+        assert!(read_open());
+        db.execute("UPDATE library SET bpm_lock = 1", []).unwrap();
+        assert!(!read_open());
+    }
+
+    #[test]
     fn reads_a_mixxx_library() {
-        let path = library();
+        let path = library("read");
         let lib = read(&path, &[PLAYLISTS, CRATES, HISTORY], |p| {
             p.ends_with("glue.mp3")
         })

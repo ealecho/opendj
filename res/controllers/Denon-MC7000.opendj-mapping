@@ -1,0 +1,2472 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon MC7000",
+  "author": "OsZ, JL",
+  "description": "A professional 4-channel DJ controller featuring 2 separate audio interfaces. Please refer to the Mixxx user manual to get the audio interfaces working on Linux.",
+  "device": "Denon MC7000",
+  "controller": {
+    "name": "Denon MC7000",
+    "ports": [
+      "DENON MC7000"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Denon-MC7000-scripts.js",
+      "prefix": "MC7000"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n        <group label=\"Jogwheels\">\n            <group label=\"General\">\n                <option\n                    variable=\"jogSensitivity\"\n                    type=\"real\"\n                    min=\"0.05\"\n                    max=\"10.0\"\n                    default=\"1.0\"\n                    label=\"Jogwheel sensitivity\">\n                    <description>\n                        Sensitivity factor of the jog wheel (also depends on audio latency)\n                        0.5 for half, 2 for double sensitivity - Recommendation:\n                        set to 0.5 with audio buffer set to 50ms\n                        set to 1 with audio buffer set to 25ms\n                        set to 3 with audio buffer set to 5ms\n                    </description>\n                </option>\n            </group>\n            <group label=\"Acceleration\">\n                <option\n                    variable=\"jogAccelerationEnabled\"\n                    type=\"boolean\"\n                    default=\"false\"\n                    label=\"Enable jogwheel acceleration\">\n                    <description>\n                        If enabled, the track speed will accelerate faster than the physical jogwheel movement. Be aware that the absolute track position will drift relative to the jogwheel position in this mode!\n                        (exponent: 0 and coefficient: 1 = no acceleration)\n                    </description>\n                </option>\n                <option\n                    variable=\"jogAccelerationExponent\"\n                    type=\"real\"\n                    min=\"0\"\n                    max=\"20.0\"\n                    default=\"0.8\"\n                    step=\"0.1\"\n                    label=\"Acceleration exponent\">\n                    <description>\n                        The exponent of the acceleration curve\n                    </description>\n                </option>\n                <option\n                    variable=\"jogAccelerationCoefficient\"\n                    type=\"real\"\n                    min=\"0.05\"\n                    max=\"20.0\"\n                    step=\"0.1\"\n                    default=\"1.0\"\n                    label=\"Acceleration coefficient\">\n                    <description>\n                        The scaling factor of the acceleration curve\n                    </description>\n                </option>\n            </group>\n        </group>\n        <group label=\"Alternative Mapping\">\n            <group label=\"Parameter Buttons\">\n                <option\n                    variable=\"parameterButtonMode\"\n                    type=\"enum\"\n                    label=\"Parameter Button Mode\">\n                    <value label=\"Change Star Rating (Shift: Track Color)\" default=\"true\">starsAndColor</value>\n                    <value label=\"Perform Beat Jump (Shift: Adjust Jump Size)\">beatjump</value>\n                    <value label=\"Set Intro/Outro (Shift: Clear Intro/Outro)\">introOutro</value>\n                    <description>\n                        Change the functionality of the orange parameter buttons\n                        in the bottom left/right corner of the controller.\n                    </description>\n                </option>\n                <option\n                    variable=\"parameterButtonPitchPlayOverrideEnabled\"\n                    label=\"Override parameter button mode during pitch play to set pitch range\"\n                    type=\"boolean\"\n                    default=\"true\">\n                    <description>\n                        Whether to use the parameter buttons to change the pitch\n                        range during pitch play mode. If this option is enabled,\n                        the pitch change functionality overrides the normal\n                        parameter button mode during pitch play.\n                    </description>\n                </option>\n            </group>\n        </group>\n        <group label=\"Samplers\">\n            <option\n                variable=\"prevSamplerStop\"\n                label=\"Auto-stop previous samplers when starting new sampler\"\n                type=\"boolean\"\n                default=\"true\">\n                <description>\n                    Whether the previous sampler shall stop before a new sampler starts.\n                    When true, a running sampler will stop before the new sampler starts.\n                    When false, all triggered samplers will play simultaneously.\n                </description>\n            </option>\n            <option\n                variable=\"samplerQty\"\n                type=\"enum\"\n                label=\"Quantity\">\n                <value label=\"16\" default=\"true\">16</value>\n                <value label=\"32\">32</value>\n                <description>\n                    The number of samplers to use. When 32 samplers are used,\n                    deck 1 will trigger sampler 1 to 8, deck 2 will trigger\n                    sampler 9 to 16, deck 3 will trigger sampler 17 to 24 and\n                    deck 4 will trigger sampler 25 to 32. Please note that your\n                    Mixxx skin needs to support more than 16 samplers.\n                </description>\n            </option>\n        </group>\n    </settings>"
+  },
+  "rows": [
+    {
+      "control": "deck1.cue_2",
+      "js": "MC7000.padModeCue",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2",
+      "js": "MC7000.padModeCue",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.cue_2.deck_3_cue",
+      "js": "MC7000.padModeCue",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2.deck_4_cue",
+      "js": "MC7000.padModeCue",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.cue_2.cue_loop",
+      "js": "MC7000.padModeCueLoop",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2.cue_loop",
+      "js": "MC7000.padModeCueLoop",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.cue_2.deck_3_cue_loop",
+      "js": "MC7000.padModeCueLoop",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2.deck_4_cue_loop",
+      "js": "MC7000.padModeCueLoop",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.cue_2.flip",
+      "js": "MC7000.padModeFlip",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2.flip",
+      "js": "MC7000.padModeFlip",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.cue_2.deck_3_flip",
+      "js": "MC7000.padModeFlip",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.cue_2.deck_4_flip",
+      "js": "MC7000.padModeFlip",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.roll",
+      "js": "MC7000.padModeRoll",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.roll",
+      "js": "MC7000.padModeRoll",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3_roll",
+      "js": "MC7000.padModeRoll",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4_roll",
+      "js": "MC7000.padModeRoll",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.roll.saved_loop",
+      "js": "MC7000.padModeSavedLoop",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.roll.saved_loop",
+      "js": "MC7000.padModeSavedLoop",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3_saved_loop",
+      "js": "MC7000.padModeSavedLoop",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4_saved_loop",
+      "js": "MC7000.padModeSavedLoop",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.slicer",
+      "js": "MC7000.padModeSlicer",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.slicer",
+      "js": "MC7000.padModeSlicer",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.slicer.deck_3_slicer",
+      "js": "MC7000.padModeSlicer",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.slicer.deck_4_slicer",
+      "js": "MC7000.padModeSlicer",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.slicer.slicer_loop",
+      "js": "MC7000.padModeSlicerLoop",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.slicer.slicer_loop",
+      "js": "MC7000.padModeSlicerLoop",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.slicer.deck_3_slicer_loop",
+      "js": "MC7000.padModeSlicerLoop",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.slicer.deck_4_slicer_loop",
+      "js": "MC7000.padModeSlicerLoop",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler",
+      "js": "MC7000.padModeSampler",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler",
+      "js": "MC7000.padModeSampler",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3_sampler",
+      "js": "MC7000.padModeSampler",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4_sampler",
+      "js": "MC7000.padModeSampler",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler.velocity_sampler",
+      "js": "MC7000.padModeVelSamp",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler.velocity_sampler",
+      "js": "MC7000.padModeVelSamp",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3_velocity_sampler",
+      "js": "MC7000.padModeVelSamp",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4_velocity_sampler",
+      "js": "MC7000.padModeVelSamp",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler.pitch_play",
+      "js": "MC7000.padModePitch",
+      "group": "[Channel1]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler.pitch_play",
+      "js": "MC7000.padModePitch",
+      "group": "[Channel2]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3_pitch_play",
+      "js": "MC7000.padModePitch",
+      "group": "[Channel3]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4_pitch_play",
+      "js": "MC7000.padModePitch",
+      "group": "[Channel4]",
+      "description": "Pad Mode HotCues"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "MC7000.shiftButton",
+      "group": "[Channel1]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "MC7000.shiftButton",
+      "group": "[Channel2]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "deck1.shift.deck_3",
+      "js": "MC7000.shiftButton",
+      "group": "[Channel3]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "deck2.shift.deck_4",
+      "js": "MC7000.shiftButton",
+      "group": "[Channel4]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "deck1.tempo.fine",
+      "js": "MC7000.pitchFaderPosition",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 180 messages."
+    },
+    {
+      "control": "deck2.tempo.fine",
+      "js": "MC7000.pitchFaderPosition",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 144 messages."
+    },
+    {
+      "control": "deck1.tempo.deck_3_fine",
+      "js": "MC7000.pitchFaderPosition",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 150 messages."
+    },
+    {
+      "control": "deck2.tempo.deck_4_fine",
+      "js": "MC7000.pitchFaderPosition",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 128 messages."
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "MC7000.pitchFaderMSB",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 180 messages."
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "MC7000.pitchFaderMSB",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 144 messages."
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "MC7000.pitchFaderMSB",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 150 messages."
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "MC7000.pitchFaderMSB",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 128 messages."
+    },
+    {
+      "control": "deck1.key",
+      "js": "MC7000.keySelect",
+      "group": "[Channel1]",
+      "description": "Pitch +/- needs tuning"
+    },
+    {
+      "control": "deck2.key",
+      "js": "MC7000.keySelect",
+      "group": "[Channel2]",
+      "description": "Pitch +/- needs tuning"
+    },
+    {
+      "control": "deck1.key.deck_3_turn",
+      "js": "MC7000.keySelect",
+      "group": "[Channel3]",
+      "description": "Pitch +/- needs tuning"
+    },
+    {
+      "control": "deck2.key.deck_4_turn",
+      "js": "MC7000.keySelect",
+      "group": "[Channel4]",
+      "description": "Pitch +/- needs tuning"
+    },
+    {
+      "control": "mixer.ch1.xf",
+      "js": "MC7000.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "Ch1 THRU"
+    },
+    {
+      "control": "mixer.ch2.xf",
+      "js": "MC7000.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "Ch2 THRU"
+    },
+    {
+      "control": "mixer.ch3.xf",
+      "js": "MC7000.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "Ch3 THRU"
+    },
+    {
+      "control": "mixer.ch4.xf",
+      "js": "MC7000.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "Ch4 THRU"
+    },
+    {
+      "control": "deck1.bend.down.shift_range",
+      "js": "MC7000.prevRateRange",
+      "group": "[Channel1]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck2.bend.down.shift_range",
+      "js": "MC7000.prevRateRange",
+      "group": "[Channel2]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck1.bend.down.deck_3_shift_range",
+      "js": "MC7000.prevRateRange",
+      "group": "[Channel3]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck2.bend.down.deck_4_shift_range",
+      "js": "MC7000.prevRateRange",
+      "group": "[Channel4]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck1.bend.up.shift_range",
+      "js": "MC7000.nextRateRange",
+      "group": "[Channel1]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck2.bend.up.shift_range",
+      "js": "MC7000.nextRateRange",
+      "group": "[Channel2]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck1.bend.up.deck_3_shift_range",
+      "js": "MC7000.nextRateRange",
+      "group": "[Channel3]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck2.bend.up.deck_4_shift_range",
+      "js": "MC7000.nextRateRange",
+      "group": "[Channel4]",
+      "description": "Toggle next Rate Range"
+    },
+    {
+      "control": "deck1.needle.touch",
+      "js": "MC7000.needleSearchTouch",
+      "group": "[Channel1]",
+      "description": "Touch detection for Needle Search"
+    },
+    {
+      "control": "deck1.needle.shift_touch",
+      "js": "MC7000.needleSearchTouchShift",
+      "group": "[Channel1]",
+      "description": "\"Shift\" + Touch detection for Needle Search"
+    },
+    {
+      "control": "deck1.needle",
+      "js": "MC7000.needleSearchMSB",
+      "group": "[Channel1]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck1.needle.position_fine",
+      "js": "MC7000.needleSearchStripPosition",
+      "group": "[Channel1]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck2.needle.touch",
+      "js": "MC7000.needleSearchTouch",
+      "group": "[Channel2]",
+      "description": "Touch detection for Needle Search"
+    },
+    {
+      "control": "deck2.needle.shift_touch",
+      "js": "MC7000.needleSearchTouchShift",
+      "group": "[Channel2]",
+      "description": "\"Shift\" + Touch detection for Needle Search"
+    },
+    {
+      "control": "deck2.needle",
+      "js": "MC7000.needleSearchMSB",
+      "group": "[Channel2]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck2.needle.position_fine",
+      "js": "MC7000.needleSearchStripPosition",
+      "group": "[Channel2]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck1.needle.deck_3_touch",
+      "js": "MC7000.needleSearchTouch",
+      "group": "[Channel3]",
+      "description": "Touch detection for Needle Search"
+    },
+    {
+      "control": "deck1.needle.deck_3_shift_touch",
+      "js": "MC7000.needleSearchTouchShift",
+      "group": "[Channel3]",
+      "description": "\"Shift\" + Touch detection for Needle Search"
+    },
+    {
+      "control": "deck1.needle.deck_3_position",
+      "js": "MC7000.needleSearchMSB",
+      "group": "[Channel3]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck1.needle.deck_3_position_fine",
+      "js": "MC7000.needleSearchStripPosition",
+      "group": "[Channel3]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck2.needle.deck_4_touch",
+      "js": "MC7000.needleSearchTouch",
+      "group": "[Channel4]",
+      "description": "Touch detection for Needle Search"
+    },
+    {
+      "control": "deck2.needle.deck_4_shift_touch",
+      "js": "MC7000.needleSearchTouchShift",
+      "group": "[Channel4]",
+      "description": "\"Shift\" + Touch detection for Needle Search"
+    },
+    {
+      "control": "deck2.needle.deck_4_position",
+      "js": "MC7000.needleSearchMSB",
+      "group": "[Channel4]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck2.needle.deck_4_position_fine",
+      "js": "MC7000.needleSearchStripPosition",
+      "group": "[Channel4]",
+      "description": "Jump to track position (Needle Search)"
+    },
+    {
+      "control": "deck1.deck",
+      "js": "MC7000.switchDeck",
+      "group": "[Channel1]",
+      "description": "Switch to deck 1"
+    },
+    {
+      "control": "deck2.deck",
+      "js": "MC7000.switchDeck",
+      "group": "[Channel2]",
+      "description": "Switch to deck 2"
+    },
+    {
+      "control": "deck1.deck.deck_3",
+      "js": "MC7000.switchDeck",
+      "group": "[Channel3]",
+      "description": "Switch to deck 3"
+    },
+    {
+      "control": "deck2.deck.deck_4",
+      "js": "MC7000.switchDeck",
+      "group": "[Channel4]",
+      "description": "Switch to deck 4"
+    },
+    {
+      "control": "deck1.beats",
+      "js": "MC7000.fxWetDry",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.beats",
+      "js": "MC7000.fxWetDry",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "sampler_level",
+      "js": "MC7000.samplerLevel",
+      "group": "[Master]"
+    },
+    {
+      "control": "xf_contour",
+      "js": "MC7000.crossFaderCurve",
+      "group": "[Mixer Profile]",
+      "description": "sets the Crossfader Curve"
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "MC7000.vinylModeToggle",
+      "group": "[Channel1]",
+      "description": "Vinyl toggle"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "MC7000.vinylModeToggle",
+      "group": "[Channel2]",
+      "description": "Vinyl toggle"
+    },
+    {
+      "control": "deck1.vinyl.deck_3",
+      "js": "MC7000.vinylModeToggle",
+      "group": "[Channel3]",
+      "description": "Vinyl toggle"
+    },
+    {
+      "control": "deck2.vinyl.deck_4",
+      "js": "MC7000.vinylModeToggle",
+      "group": "[Channel4]",
+      "description": "Vinyl toggle"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "MC7000.wheelTouch",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck2.jog",
+      "js": "MC7000.wheelTouch",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "MC7000.wheelTouch",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "MC7000.wheelTouch",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "MC7000.wheelTurn",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "MC7000.wheelTurn",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck1.jog.deck_3_turn",
+      "js": "MC7000.wheelTurn",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "deck2.jog.deck_4_turn",
+      "js": "MC7000.wheelTurn",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "Hi Ch1"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "Hi Ch2"
+    },
+    {
+      "control": "mixer.ch3.eq.high",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "description": "Hi Ch3"
+    },
+    {
+      "control": "mixer.ch4.eq.high",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "description": "Hi Ch4"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "MID Ch1"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "MID Ch2"
+    },
+    {
+      "control": "mixer.ch3.eq.mid",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "description": "MID Ch3"
+    },
+    {
+      "control": "mixer.ch4.eq.mid",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "description": "MID Ch4"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "LOW Ch1"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "LOW Ch2"
+    },
+    {
+      "control": "mixer.ch3.eq.low",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "description": "LOW Ch3"
+    },
+    {
+      "control": "mixer.ch4.eq.low",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "description": "LOW Ch4"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "Filter Ch1"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "Filter Ch2"
+    },
+    {
+      "control": "mixer.ch3.filter",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "description": "Filter Ch3"
+    },
+    {
+      "control": "mixer.ch4.filter",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "description": "Filter Ch4"
+    },
+    {
+      "control": "mixer.ch1.level",
+      "bind": "[Channel1],pregain",
+      "description": "Level / Gain Ch1"
+    },
+    {
+      "control": "mixer.ch2.level",
+      "bind": "[Channel2],pregain",
+      "description": "Level / Gain Ch2"
+    },
+    {
+      "control": "mixer.ch3.level",
+      "bind": "[Channel3],pregain",
+      "description": "Level / Gain Ch3"
+    },
+    {
+      "control": "mixer.ch4.level",
+      "bind": "[Channel4],pregain",
+      "description": "Level / Gain Ch4"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "bind": "[Channel1],volume",
+      "description": "Line Fader Ch1"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "bind": "[Channel2],volume",
+      "description": "Line Fader Ch2"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "bind": "[Channel3],volume",
+      "description": "Line Fader Ch3"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "bind": "[Channel4],volume",
+      "description": "Line Fader Ch4"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "PFL Ch1"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "PFL Ch2"
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "description": "PFL Ch3"
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "description": "PFL Ch4"
+    },
+    {
+      "control": "deck1.play",
+      "js": "MC7000.play",
+      "group": "[Channel1]",
+      "description": "Play Ch1"
+    },
+    {
+      "control": "deck2.play",
+      "js": "MC7000.play",
+      "group": "[Channel2]",
+      "description": "Play Ch2"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "js": "MC7000.play",
+      "group": "[Channel3]",
+      "description": "Play Ch3"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "js": "MC7000.play",
+      "group": "[Channel4]",
+      "description": "Play Ch4"
+    },
+    {
+      "control": "deck1.play.shift_stutter",
+      "bind": "[Channel1],play_stutter",
+      "description": "Stutter play Ch1"
+    },
+    {
+      "control": "deck2.play.shift_stutter",
+      "bind": "[Channel2],play_stutter",
+      "description": "Stutter play Ch2"
+    },
+    {
+      "control": "deck1.play.deck_3_shift_stutter",
+      "bind": "[Channel3],play_stutter",
+      "description": "Stutter play Ch3"
+    },
+    {
+      "control": "deck2.play.deck_4_shift_stutter",
+      "bind": "[Channel4],play_stutter",
+      "description": "Stutter play Ch4"
+    },
+    {
+      "control": "deck1.lprep.shift_preview_play",
+      "bind": "[PreviewDeck1],play",
+      "description": "Play Preview Deck"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE Ch1"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE Ch2"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE Ch3"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE Ch4"
+    },
+    {
+      "control": "deck1.cue.shift_to_start",
+      "bind": "[Channel1],start_stop",
+      "description": "start stop Ch1"
+    },
+    {
+      "control": "deck2.cue.shift_to_start",
+      "bind": "[Channel2],start_stop",
+      "description": "start stop Ch2"
+    },
+    {
+      "control": "deck1.cue.deck_3_shift_to_start",
+      "bind": "[Channel3],start_stop",
+      "description": "start stop Ch3"
+    },
+    {
+      "control": "deck2.cue.deck_4_shift_to_start",
+      "bind": "[Channel4],start_stop",
+      "description": "start stop Ch4"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "description": "SYNC Ch1"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "description": "SYNC Ch2"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "description": "SYNC Ch3"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "description": "SYNC Ch4"
+    },
+    {
+      "control": "deck1.adjust",
+      "bind": "[Channel1],beats_translate_curpos",
+      "description": "BeatGrid Adjust Ch1"
+    },
+    {
+      "control": "deck2.adjust",
+      "bind": "[Channel2],beats_translate_curpos",
+      "description": "BeatGrid Adjust Ch2"
+    },
+    {
+      "control": "deck1.adjust.deck_3",
+      "bind": "[Channel3],beats_translate_curpos",
+      "description": "BeatGrid Adjust Ch3"
+    },
+    {
+      "control": "deck2.adjust.deck_4",
+      "bind": "[Channel4],beats_translate_curpos",
+      "description": "BeatGrid Adjust Ch4"
+    },
+    {
+      "control": "deck1.slide",
+      "bind": "[Channel1],beats_translate_match_alignment",
+      "description": "BeatGrid Slide Ch1"
+    },
+    {
+      "control": "deck2.slide",
+      "bind": "[Channel2],beats_translate_match_alignment",
+      "description": "BeatGrid Slide Ch2"
+    },
+    {
+      "control": "deck1.slide.deck_3",
+      "bind": "[Channel3],beats_translate_match_alignment",
+      "description": "BeatGrid Slide Ch3"
+    },
+    {
+      "control": "deck2.slide.deck_4",
+      "bind": "[Channel4],beats_translate_match_alignment",
+      "description": "BeatGrid Slide Ch4"
+    },
+    {
+      "control": "deck1.adjust.shift_quantize",
+      "bind": "[Channel1],quantize",
+      "description": "Quantize"
+    },
+    {
+      "control": "deck2.adjust.shift_quantize",
+      "bind": "[Channel2],quantize",
+      "description": "Quantize"
+    },
+    {
+      "control": "deck1.adjust.deck_3_shift_quantize",
+      "bind": "[Channel3],quantize",
+      "description": "Quantize"
+    },
+    {
+      "control": "deck2.adjust.deck_4_shift_quantize",
+      "bind": "[Channel4],quantize",
+      "description": "Quantize"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "bind": "[Channel1],beatloop_activate",
+      "description": "AutoLoop Ch1"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "bind": "[Channel2],beatloop_activate",
+      "description": "AutoLoop Ch2"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3",
+      "bind": "[Channel3],beatloop_activate",
+      "description": "AutoLoop Ch3"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4",
+      "bind": "[Channel4],beatloop_activate",
+      "description": "AutoLoop Ch4"
+    },
+    {
+      "control": "deck1.halve",
+      "bind": "[Channel1],loop_halve",
+      "description": "X1/2 Ch1"
+    },
+    {
+      "control": "deck2.halve",
+      "bind": "[Channel2],loop_halve",
+      "description": "X1/2 Ch2"
+    },
+    {
+      "control": "deck1.halve.deck_3",
+      "bind": "[Channel3],loop_halve",
+      "description": "X1/2 Ch3"
+    },
+    {
+      "control": "deck2.halve.deck_4",
+      "bind": "[Channel4],loop_halve",
+      "description": "X1/2 Ch4"
+    },
+    {
+      "control": "deck1.double",
+      "bind": "[Channel1],loop_double",
+      "description": "X2 Ch1"
+    },
+    {
+      "control": "deck2.double",
+      "bind": "[Channel2],loop_double",
+      "description": "X2 Ch2"
+    },
+    {
+      "control": "deck1.double.deck_3",
+      "bind": "[Channel3],loop_double",
+      "description": "X2 Ch3"
+    },
+    {
+      "control": "deck2.double.deck_4",
+      "bind": "[Channel4],loop_double",
+      "description": "X2 Ch4"
+    },
+    {
+      "control": "deck1.halve.shift_loop_in",
+      "bind": "[Channel1],loop_in",
+      "description": "Loop in Ch1"
+    },
+    {
+      "control": "deck2.halve.shift_loop_in",
+      "bind": "[Channel2],loop_in",
+      "description": "Loop in Ch2"
+    },
+    {
+      "control": "deck1.halve.deck_3_shift_loop_in",
+      "bind": "[Channel3],loop_in",
+      "description": "Loop in Ch3"
+    },
+    {
+      "control": "deck2.halve.deck_4_shift_loop_in",
+      "bind": "[Channel4],loop_in",
+      "description": "Loop in Ch4"
+    },
+    {
+      "control": "deck1.double.shift_loop_out",
+      "bind": "[Channel1],loop_out",
+      "description": "Loop out Ch1"
+    },
+    {
+      "control": "deck2.double.shift_loop_out",
+      "bind": "[Channel2],loop_out",
+      "description": "Loop out Ch2"
+    },
+    {
+      "control": "deck1.double.deck_3_shift_loop_out",
+      "bind": "[Channel3],loop_out",
+      "description": "Loop out Ch3"
+    },
+    {
+      "control": "deck2.double.deck_4_shift_loop_out",
+      "bind": "[Channel4],loop_out",
+      "description": "Loop out Ch4"
+    },
+    {
+      "control": "deck1.loop.auto.shift_reloop",
+      "bind": "[Channel1],reloop_toggle",
+      "description": "Reloop Ch1"
+    },
+    {
+      "control": "deck2.loop.auto.shift_reloop",
+      "bind": "[Channel2],reloop_toggle",
+      "description": "Reloop Ch2"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3_shift_reloop",
+      "bind": "[Channel3],reloop_toggle",
+      "description": "Reloop Ch3"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4_shift_reloop",
+      "bind": "[Channel4],reloop_toggle",
+      "description": "Reloop Ch4"
+    },
+    {
+      "control": "deck1.param_l",
+      "js": "MC7000.parameterButtonLeft",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.param_r",
+      "js": "MC7000.parameterButtonRight",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.param_l.shift",
+      "js": "MC7000.parameterButtonLeftShifted",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.param_r.shift",
+      "js": "MC7000.parameterButtonRightShifted",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.param_l",
+      "js": "MC7000.parameterButtonLeft",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.param_r",
+      "js": "MC7000.parameterButtonRight",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.param_l.shift",
+      "js": "MC7000.parameterButtonLeftShifted",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.param_r.shift",
+      "js": "MC7000.parameterButtonRightShifted",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.param_l.deck_3",
+      "js": "MC7000.parameterButtonLeft",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.param_r.deck_3",
+      "js": "MC7000.parameterButtonRight",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.param_l.deck_3_shift",
+      "js": "MC7000.parameterButtonLeftShifted",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.param_r.deck_3_shift",
+      "js": "MC7000.parameterButtonRightShifted",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.param_l.deck_4",
+      "js": "MC7000.parameterButtonLeft",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.param_r.deck_4",
+      "js": "MC7000.parameterButtonRight",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.param_l.deck_4_shift",
+      "js": "MC7000.parameterButtonLeftShifted",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.param_r.deck_4_shift",
+      "js": "MC7000.parameterButtonRightShifted",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.select",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Select line"
+    },
+    {
+      "control": "deck1.select.shift_turn",
+      "bind": "[Library],ScrollVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Select page"
+    },
+    {
+      "control": "deck1.select.press_deck_1",
+      "js": "MC7000.loadButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck2.select",
+      "js": "MC7000.loadButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck1.select.press_deck_3",
+      "js": "MC7000.loadButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck2.select.press_deck_4",
+      "js": "MC7000.loadButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck1.select.shift_press",
+      "bind": "[Library],GoToItem",
+      "description": "Select Item"
+    },
+    {
+      "control": "browse.back.shift",
+      "bind": "[Library],MoveFocusForward",
+      "description": "change active panel"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "change active panel"
+    },
+    {
+      "control": "deck1.lprep",
+      "bind": "[PreviewDeck1],LoadSelectedTrack",
+      "description": "Load in Preview deck"
+    },
+    {
+      "control": "deck1.panel",
+      "bind": "[EffectRack1],show",
+      "description": "Show Effect Rack"
+    },
+    {
+      "control": "deck1.files",
+      "bind": "[Skin],show_maximized_library",
+      "description": "Full screen Library"
+    },
+    {
+      "control": "deck1.lprep.sort_key",
+      "js": "MC7000.sortLibrary",
+      "group": "[Library]",
+      "description": "BPM"
+    },
+    {
+      "control": "deck1.panel.sort_title",
+      "js": "MC7000.sortLibrary",
+      "group": "[Library]",
+      "description": "KEY"
+    },
+    {
+      "control": "deck1.files.sort_artist",
+      "js": "MC7000.sortLibrary",
+      "group": "[Library]",
+      "description": "Artist"
+    },
+    {
+      "control": "browse.back.sort_bpm",
+      "js": "MC7000.sortLibrary",
+      "group": "[Library]",
+      "description": "Title"
+    },
+    {
+      "control": "deck1.assign1",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "description": "FX 1 to Ch1"
+    },
+    {
+      "control": "deck1.assign2",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "description": "FX 1 to Ch2"
+    },
+    {
+      "control": "deck1.assign3",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "description": "FX 1 to Ch3"
+    },
+    {
+      "control": "deck1.assign4",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "description": "FX 1 to Ch4"
+    },
+    {
+      "control": "deck2.assign1",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "description": "FX 2 to Ch1"
+    },
+    {
+      "control": "deck2.assign2",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "description": "FX 2 to Ch2"
+    },
+    {
+      "control": "deck2.assign3",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "description": "FX 2 to Ch3"
+    },
+    {
+      "control": "deck2.assign4",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "description": "FX 2 to Ch4"
+    },
+    {
+      "control": "deck1.fx1_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "description": "FX1 1 on"
+    },
+    {
+      "control": "deck1.fx2_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "description": "FX1 2 on"
+    },
+    {
+      "control": "deck1.fx3_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "description": "FX1 3 on"
+    },
+    {
+      "control": "deck1.fx1",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],meta",
+      "description": "FX1 Level 1"
+    },
+    {
+      "control": "deck1.fx2",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],meta",
+      "description": "FX1 Level 2"
+    },
+    {
+      "control": "deck1.fx3",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],meta",
+      "description": "FX1 Level 3"
+    },
+    {
+      "control": "deck2.fx1_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "description": "FX2 1 on"
+    },
+    {
+      "control": "deck2.fx2_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "description": "FX2 2 on"
+    },
+    {
+      "control": "deck2.fx3_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "description": "FX2 3 on"
+    },
+    {
+      "control": "deck2.fx1",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],meta",
+      "description": "FX2 Level 1"
+    },
+    {
+      "control": "deck2.fx2",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],meta",
+      "description": "FX2 Level 2"
+    },
+    {
+      "control": "deck2.fx3",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],meta",
+      "description": "FX2 Level 3"
+    },
+    {
+      "control": "deck1.fx1_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],next_effect",
+      "description": "FX1 1"
+    },
+    {
+      "control": "deck2.fx1_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],next_effect",
+      "description": "FX2 1"
+    },
+    {
+      "control": "deck1.fx3_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],next_effect",
+      "description": "FX1 3"
+    },
+    {
+      "control": "deck1.fx2_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],next_effect",
+      "description": "FX1 2"
+    },
+    {
+      "control": "deck2.fx3_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],next_effect",
+      "description": "FX2 3"
+    },
+    {
+      "control": "deck2.fx2_on.shift_next_effect",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],next_effect",
+      "description": "FX2 2"
+    },
+    {
+      "control": "deck1.tap",
+      "bind": "[EffectRack1_EffectUnit1],group_[Master]_enable",
+      "description": "FX1 on master"
+    },
+    {
+      "control": "deck2.tap",
+      "bind": "[EffectRack1_EffectUnit2],group_[Master]_enable",
+      "description": "FX2 on master"
+    },
+    {
+      "control": "deck1.tap.shift_headphones",
+      "bind": "[EffectRack1_EffectUnit1],group_[Headphone]_enable",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck2.tap.shift_headphones",
+      "bind": "[EffectRack1_EffectUnit2],group_[Headphone]_enable",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "description": "MIDI Learned from 124 messages."
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "description": "MIDI Learned from 70 messages."
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "description": "MIDI Learned from 160 messages."
+    },
+    {
+      "control": "deck1.censor",
+      "js": "MC7000.censor",
+      "group": "[Channel1]",
+      "description": "Backspin Ch1"
+    },
+    {
+      "control": "deck2.censor",
+      "js": "MC7000.censor",
+      "group": "[Channel2]",
+      "description": "Backspin Ch2"
+    },
+    {
+      "control": "deck1.censor.deck_3",
+      "js": "MC7000.censor",
+      "group": "[Channel3]",
+      "description": "Backspin Ch3"
+    },
+    {
+      "control": "deck2.censor.deck_4",
+      "js": "MC7000.censor",
+      "group": "[Channel4]",
+      "description": "Backspin Ch4"
+    },
+    {
+      "control": "deck1.stoptime",
+      "js": "MC7000.stopTime",
+      "group": "[Channel1]",
+      "description": "Stop Time Ch1"
+    },
+    {
+      "control": "deck2.stoptime",
+      "js": "MC7000.stopTime",
+      "group": "[Channel2]",
+      "description": "Stop Time Ch2"
+    },
+    {
+      "control": "deck1.stoptime.deck_3",
+      "js": "MC7000.stopTime",
+      "group": "[Channel3]",
+      "description": "Stop Time Ch3"
+    },
+    {
+      "control": "deck2.stoptime.deck_4",
+      "js": "MC7000.stopTime",
+      "group": "[Channel4]",
+      "description": "Stop Time Ch4"
+    },
+    {
+      "control": "deck1.censor.shift_reverse",
+      "js": "MC7000.reverse",
+      "group": "[Channel1]",
+      "description": "Reverse Ch1"
+    },
+    {
+      "control": "deck2.censor.shift_reverse",
+      "js": "MC7000.reverse",
+      "group": "[Channel2]",
+      "description": "Reverse Ch2"
+    },
+    {
+      "control": "deck1.censor.deck_3_shift_reverse",
+      "js": "MC7000.reverse",
+      "group": "[Channel3]",
+      "description": "Reverse Ch3"
+    },
+    {
+      "control": "deck2.censor.deck_4_shift_reverse",
+      "js": "MC7000.reverse",
+      "group": "[Channel4]",
+      "description": "Reverse Ch4"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "description": "Keylock Ch1"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "description": "Keylock Ch2"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "description": "Keylock Ch3"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "description": "Keylock Ch4"
+    },
+    {
+      "control": "deck1.keylock.shift_key_sync",
+      "bind": "[Channel1],sync_key",
+      "description": "sync_key Ch1"
+    },
+    {
+      "control": "deck2.keylock.shift_key_sync",
+      "bind": "[Channel2],sync_key",
+      "description": "sync_key Ch2"
+    },
+    {
+      "control": "deck1.keylock.deck_3_shift_key_sync",
+      "bind": "[Channel3],sync_key",
+      "description": "sync_key Ch3"
+    },
+    {
+      "control": "deck2.keylock.deck_4_shift_key_sync",
+      "bind": "[Channel4],sync_key",
+      "description": "sync_key Ch4"
+    },
+    {
+      "control": "deck1.key.press",
+      "bind": "[Channel1],reset_key",
+      "options": [
+        "switch"
+      ],
+      "description": "Default Key"
+    },
+    {
+      "control": "deck2.key.press",
+      "bind": "[Channel2],reset_key",
+      "options": [
+        "switch"
+      ],
+      "description": "Default Key"
+    },
+    {
+      "control": "deck1.key.deck_3_press",
+      "bind": "[Channel3],reset_key",
+      "options": [
+        "switch"
+      ],
+      "description": "Default Key"
+    },
+    {
+      "control": "deck2.key.deck_4_press",
+      "bind": "[Channel4],reset_key",
+      "options": [
+        "switch"
+      ],
+      "description": "Default Key"
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down_small",
+      "description": "Pitch Bend -"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down_small",
+      "description": "Pitch Bend -"
+    },
+    {
+      "control": "deck1.bend.down.deck_3",
+      "bind": "[Channel3],rate_temp_down_small",
+      "description": "Pitch Bend -"
+    },
+    {
+      "control": "deck2.bend.down.deck_4",
+      "bind": "[Channel4],rate_temp_down_small",
+      "description": "Pitch Bend -"
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up_small",
+      "description": "Pitch Bend +"
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up_small",
+      "description": "Pitch Bend +"
+    },
+    {
+      "control": "deck1.bend.up.deck_3",
+      "bind": "[Channel3],rate_temp_up_small",
+      "description": "Pitch Bend +"
+    },
+    {
+      "control": "deck2.bend.up.deck_4",
+      "bind": "[Channel4],rate_temp_up_small",
+      "description": "Pitch Bend +"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD-1"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD-1"
+    },
+    {
+      "control": "deck1.pad1.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD-1"
+    },
+    {
+      "control": "deck2.pad1.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD-1"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD-2"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD-2"
+    },
+    {
+      "control": "deck1.pad2.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD-2"
+    },
+    {
+      "control": "deck2.pad2.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD-2"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_3"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_3"
+    },
+    {
+      "control": "deck1.pad3.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_3"
+    },
+    {
+      "control": "deck2.pad3.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_3"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_4"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_4"
+    },
+    {
+      "control": "deck1.pad4.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_4"
+    },
+    {
+      "control": "deck2.pad4.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_4"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_5"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_5"
+    },
+    {
+      "control": "deck1.pad5.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_5"
+    },
+    {
+      "control": "deck2.pad5.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_5"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_6"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_6"
+    },
+    {
+      "control": "deck1.pad6.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_6"
+    },
+    {
+      "control": "deck2.pad6.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_6"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_7"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_7"
+    },
+    {
+      "control": "deck1.pad7.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_7"
+    },
+    {
+      "control": "deck2.pad7.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_7"
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "PAD_8"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "PAD_8"
+    },
+    {
+      "control": "deck1.pad8.deck_3",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "PAD_8"
+    },
+    {
+      "control": "deck2.pad8.deck_4",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "PAD_8"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD-1"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD-1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD-1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD-1"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD-2"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD-2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD-2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD-2"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_3"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_3"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_4"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_4"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_5"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_5"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_6"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_6"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_7"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_7"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel1]",
+      "description": "CLEAR_PAD_8"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel2]",
+      "description": "CLEAR_PAD_8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel3]",
+      "description": "CLEAR_PAD_8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_shift",
+      "js": "MC7000.PadButtons",
+      "group": "[Channel4]",
+      "description": "CLEAR_PAD_8"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.loop.auto",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Autoloop LED"
+    },
+    {
+      "control": "deck1.loop.auto.shift_reloop",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Reloop LED"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Autoloop LED"
+    },
+    {
+      "control": "deck2.loop.auto.shift_reloop",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Reloop LED"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Autoloop LED"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3_shift_reloop",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Reloop LED"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Autoloop LED"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4_shift_reloop",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Reloop LED"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Play LED"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Play LED"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Play LED"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Play LED"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Cue LED"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Cue LED"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Cue LED"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Cue LED"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Sync LED"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Sync LED"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Sync LED"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Sync LED"
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Slip LED"
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Slip LED"
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Slip LED"
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Slip LED"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "PFL LED"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "PFL LED"
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "PFL LED"
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "PFL LED"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "keylock LED"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "keylock LED"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "keylock LED"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "keylock LED"
+    },
+    {
+      "control": "deck1.censor",
+      "bind": "[Channel1],reverseroll",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Censor LED"
+    },
+    {
+      "control": "deck2.censor",
+      "bind": "[Channel2],reverseroll",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Censor LED"
+    },
+    {
+      "control": "deck1.censor.deck_3",
+      "bind": "[Channel3],reverseroll",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Censor LED"
+    },
+    {
+      "control": "deck2.censor.deck_4",
+      "bind": "[Channel4],reverseroll",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Censor LED"
+    },
+    {
+      "control": "deck1.assign1",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 1 to Ch1"
+    },
+    {
+      "control": "deck1.assign2",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 1 to Ch2"
+    },
+    {
+      "control": "deck1.assign3",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 1 to Ch3"
+    },
+    {
+      "control": "deck1.assign4",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 1 to Ch4"
+    },
+    {
+      "control": "deck2.assign1",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 2 to Ch1"
+    },
+    {
+      "control": "deck2.assign2",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 2 to Ch2"
+    },
+    {
+      "control": "deck2.assign3",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 2 to Ch3"
+    },
+    {
+      "control": "deck2.assign4",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX 2 to Ch4"
+    },
+    {
+      "control": "deck1.fx1_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX1 1 on"
+    },
+    {
+      "control": "deck1.fx2_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX1 2 on"
+    },
+    {
+      "control": "deck1.fx3_on",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX1 3 on"
+    },
+    {
+      "control": "deck2.fx1_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX2 1 on"
+    },
+    {
+      "control": "deck2.fx2_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX2 2 on"
+    },
+    {
+      "control": "deck2.fx3_on",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX2 3 on"
+    },
+    {
+      "control": "deck1.tap",
+      "bind": "[EffectRack1_EffectUnit1],group_[Master]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX1 on master"
+    },
+    {
+      "control": "deck2.tap",
+      "bind": "[EffectRack1_EffectUnit2],group_[Master]_enable",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "FX2 on master"
+    },
+    {
+      "control": "deck1.tap.shift_headphones",
+      "bind": "[EffectRack1_EffectUnit1],group_[Headphone]_enable",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "control": "deck2.tap.shift_headphones",
+      "bind": "[EffectRack1_EffectUnit2],group_[Headphone]_enable",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "control": "deck1.keylock.shift_key_sync",
+      "bind": "[Channel1],sync_key",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 255,
+      "note": "sync_key Ch1"
+    },
+    {
+      "control": "deck2.keylock.shift_key_sync",
+      "bind": "[Channel2],sync_key",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 255,
+      "note": "sync_key Ch2"
+    },
+    {
+      "control": "deck1.keylock.deck_3_shift_key_sync",
+      "bind": "[Channel3],sync_key",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 255,
+      "note": "sync_key Ch3"
+    },
+    {
+      "control": "deck2.keylock.deck_4_shift_key_sync",
+      "bind": "[Channel4],sync_key",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 255,
+      "note": "sync_key Ch4"
+    },
+    {
+      "control": "deck1.keylock.shift_key_sync",
+      "bind": "[Channel1],reset_key",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Default Key"
+    },
+    {
+      "control": "deck2.keylock.shift_key_sync",
+      "bind": "[Channel2],reset_key",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Default Key"
+    },
+    {
+      "control": "deck1.keylock.deck_3_shift_key_sync",
+      "bind": "[Channel3],reset_key",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Default Key"
+    },
+    {
+      "control": "deck2.keylock.deck_4_shift_key_sync",
+      "bind": "[Channel4],reset_key",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Default Key"
+    },
+    {
+      "control": "deck1.adjust.shift_quantize",
+      "bind": "[Channel1],quantize",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Quantize"
+    },
+    {
+      "control": "deck2.adjust.shift_quantize",
+      "bind": "[Channel2],quantize",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Quantize"
+    },
+    {
+      "control": "deck1.adjust.deck_3_shift_quantize",
+      "bind": "[Channel3],quantize",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Quantize"
+    },
+    {
+      "control": "deck2.adjust.deck_4_shift_quantize",
+      "bind": "[Channel4],quantize",
+      "min": 0.5,
+      "on_value": 2,
+      "off_value": 1,
+      "note": "Quantize"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/denon-mc7000-mapping/18235",
+  "mixxx_manual": "denon_mc7000",
+  "mixxx_wiki": "https://github.com/mixxxdj/mixxx/wiki/Denon-MC7000"
+}

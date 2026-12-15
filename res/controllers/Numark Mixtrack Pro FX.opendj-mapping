@@ -1,0 +1,1185 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Mixtrack Pro FX",
+  "author": "h67ma, bad1dea5, photoenix",
+  "description": "Mapping for the Numark Mixtrack Pro FX",
+  "device": "Numark Mixtrack Pro FX",
+  "controller": {
+    "name": "Numark Mixtrack Pro FX",
+    "ports": [
+      "MixTrack"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-Mixtrack-Pro-FX-scripts.js",
+      "prefix": "MixtrackProFX"
+    }
+  ],
+  "rows": [
+    {
+      "control": "master",
+      "js": "MixtrackProFX.gains.mainGain.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "mixer.xfader_2",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "control": "deck1.gain",
+      "js": "MixtrackProFX.deck[0].gain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.gain",
+      "js": "MixtrackProFX.deck[1].gain.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.hi",
+      "js": "MixtrackProFX.deck[0].treble.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "deck2.hi",
+      "js": "MixtrackProFX.deck[1].treble.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "MixtrackProFX.deck[0].mid.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "MixtrackProFX.deck[1].mid.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "deck1.low",
+      "js": "MixtrackProFX.deck[0].bass.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "deck2.low",
+      "js": "MixtrackProFX.deck[1].bass.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "MixtrackProFX.deck[0].filter.input",
+      "group": "[QuickEffectRack1_[Channel1]]"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "MixtrackProFX.deck[1].filter.input",
+      "group": "[QuickEffectRack1_[Channel2]]"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "js": "MixtrackProFX.deck[0].volume.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "js": "MixtrackProFX.deck[1].volume.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 09",
+      "js": "MixtrackProFX.deck[0].pitch.inputMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 09",
+      "js": "MixtrackProFX.deck[1].pitch.inputMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 29",
+      "js": "MixtrackProFX.deck[0].pitch.inputLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 29",
+      "js": "MixtrackProFX.deck[1].pitch.inputLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "MixtrackProFX.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "MixtrackProFX.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 02",
+      "js": "MixtrackProFX.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 02",
+      "js": "MixtrackProFX.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "js": "MixtrackProFX.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "js": "MixtrackProFX.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 03",
+      "js": "MixtrackProFX.deck[0].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 03",
+      "js": "MixtrackProFX.deck[1].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "MixtrackProFX.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "MixtrackProFX.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 01",
+      "js": "MixtrackProFX.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 01",
+      "js": "MixtrackProFX.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "MixtrackProFX.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "MixtrackProFX.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 05",
+      "js": "MixtrackProFX.deck[0].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 05",
+      "js": "MixtrackProFX.deck[1].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play",
+      "js": "MixtrackProFX.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.play",
+      "js": "MixtrackProFX.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 00",
+      "js": "MixtrackProFX.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 00",
+      "js": "MixtrackProFX.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play.shift",
+      "js": "MixtrackProFX.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.play.shift",
+      "js": "MixtrackProFX.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 04",
+      "js": "MixtrackProFX.deck[0].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 04",
+      "js": "MixtrackProFX.deck[1].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "MixtrackProFX.deck[0].shiftButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "MixtrackProFX.deck[1].shiftButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 20",
+      "js": "MixtrackProFX.deck[0].shiftButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 20",
+      "js": "MixtrackProFX.deck[1].shiftButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.scratch",
+      "js": "MixtrackProFX.deck[0].scratchToggle.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.scratch",
+      "js": "MixtrackProFX.deck[1].scratchToggle.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 07",
+      "js": "MixtrackProFX.deck[0].scratchToggle.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 07",
+      "js": "MixtrackProFX.deck[1].scratchToggle.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.scratch.shift",
+      "js": "MixtrackProFX.deck[0].scratchToggle.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.scratch.shift",
+      "js": "MixtrackProFX.deck[1].scratchToggle.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 08",
+      "js": "MixtrackProFX.deck[0].scratchToggle.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 08",
+      "js": "MixtrackProFX.deck[1].scratchToggle.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue_2",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue_2",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m_cuts",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m_cuts",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m_samp",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m_samp",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 00",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 00",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 0D",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 0D",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 07",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 07",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 0B",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 0B",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue_2.shift",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue_2.shift",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m_samp.shift",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m_samp.shift",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 02",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 02",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 0F",
+      "js": "MixtrackProFX.deck[0].padSection.modeButtonPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 0F",
+      "js": "MixtrackProFX.deck[1].padSection.modeButtonPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 14",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 14",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 15",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 15",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 16",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 16",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 17",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 17",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 18",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 18",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 19",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 19",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1A",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1A",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1B",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1B",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1C",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1C",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1D",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1D",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1E",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1E",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 1F",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 1F",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 20",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 20",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 21",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 21",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 22",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 22",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 23",
+      "js": "MixtrackProFX.deck[0].padSection.padPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 23",
+      "js": "MixtrackProFX.deck[1].padSection.padPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto_2",
+      "js": "MixtrackProFX.deck[0].loop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto_2",
+      "js": "MixtrackProFX.deck[1].loop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 40",
+      "js": "MixtrackProFX.deck[0].loop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 40",
+      "js": "MixtrackProFX.deck[1].loop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto_2.shift",
+      "js": "MixtrackProFX.deck[0].loop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto_2.shift",
+      "js": "MixtrackProFX.deck[1].loop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 41",
+      "js": "MixtrackProFX.deck[0].loop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 41",
+      "js": "MixtrackProFX.deck[1].loop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.half",
+      "js": "MixtrackProFX.deck[0].loopHalf.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.half",
+      "js": "MixtrackProFX.deck[1].loopHalf.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 34",
+      "js": "MixtrackProFX.deck[0].loopHalf.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 34",
+      "js": "MixtrackProFX.deck[1].loopHalf.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.half.shift",
+      "js": "MixtrackProFX.deck[0].loopHalf.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.half.shift",
+      "js": "MixtrackProFX.deck[1].loopHalf.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 36",
+      "js": "MixtrackProFX.deck[0].loopHalf.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 36",
+      "js": "MixtrackProFX.deck[1].loopHalf.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.double",
+      "js": "MixtrackProFX.deck[0].loopDouble.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.double",
+      "js": "MixtrackProFX.deck[1].loopDouble.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 35",
+      "js": "MixtrackProFX.deck[0].loopDouble.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 35",
+      "js": "MixtrackProFX.deck[1].loopDouble.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.double.shift",
+      "js": "MixtrackProFX.deck[0].loopDouble.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.double.shift",
+      "js": "MixtrackProFX.deck[1].loopDouble.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "84 37",
+      "js": "MixtrackProFX.deck[0].loopDouble.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 37",
+      "js": "MixtrackProFX.deck[1].loopDouble.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "MixtrackProFX.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "MixtrackProFX.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "MixtrackProFX.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "MixtrackProFX.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "browse.knob",
+      "js": "MixtrackProFX.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "MixtrackProFX.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "browse.knob.shift_press",
+      "js": "MixtrackProFX.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "8F 07",
+      "js": "MixtrackProFX.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "MixtrackProFX.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "8F 06",
+      "js": "MixtrackProFX.browse.knobButton.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "deck1.load",
+      "js": "MixtrackProFX.deck[0].loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.load",
+      "js": "MixtrackProFX.deck[1].loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "8F 02",
+      "js": "MixtrackProFX.deck[0].loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "8F 03",
+      "js": "MixtrackProFX.deck[1].loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "fx_wet",
+      "js": "MixtrackProFX.effect[0].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_wet",
+      "js": "MixtrackProFX.effect[1].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx_beats",
+      "js": "MixtrackProFX.effect[0].effectParam.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_beats",
+      "js": "MixtrackProFX.effect[1].effectParam.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "tap",
+      "js": "MixtrackProFX.deck[0].tap.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "tap.deck_2",
+      "js": "MixtrackProFX.deck[1].tap.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "88 09",
+      "js": "MixtrackProFX.deck[0].tap.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "89 09",
+      "js": "MixtrackProFX.deck[1].tap.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.fx1",
+      "js": "MixtrackProFX.effect[0].prevEffect.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "midi": "88 00",
+      "js": "MixtrackProFX.effect[0].prevEffect.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "control": "deck1.fx2",
+      "js": "MixtrackProFX.deck[0].setBeatgrid.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "88 01",
+      "js": "MixtrackProFX.deck[0].setBeatgrid.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "deck1.fx3",
+      "js": "MixtrackProFX.effect[1].prevEffect.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "midi": "88 02",
+      "js": "MixtrackProFX.effect[1].prevEffect.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "control": "deck2.fx1",
+      "js": "MixtrackProFX.effect[0].nextEffect.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "midi": "89 03",
+      "js": "MixtrackProFX.effect[0].nextEffect.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "control": "deck2.fx2",
+      "js": "MixtrackProFX.deck[1].setBeatgrid.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "89 04",
+      "js": "MixtrackProFX.deck[1].setBeatgrid.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.fx3",
+      "js": "MixtrackProFX.effect[1].nextEffect.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "midi": "89 05",
+      "js": "MixtrackProFX.effect[1].nextEffect.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "control": "deck1.fx_paddle",
+      "js": "MixtrackProFX.effect[0].enableSwitch.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "control": "deck2.fx_paddle",
+      "js": "MixtrackProFX.effect[1].enableSwitch.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "control": "deck1.cue_3",
+      "js": "MixtrackProFX.deck[0].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue_3",
+      "js": "MixtrackProFX.deck[1].pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "MixtrackProFX.deck[0].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "MixtrackProFX.deck[1].pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue_gain",
+      "js": "MixtrackProFX.gains.cueGain.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "cue_mix",
+      "js": "MixtrackProFX.gains.cueMix.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "MixtrackProFX.deck[0].pitchBendDown.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "MixtrackProFX.deck[1].pitchBendDown.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "MixtrackProFX.deck[0].pitchBendDown.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 0C",
+      "js": "MixtrackProFX.deck[1].pitchBendDown.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.down.shift",
+      "js": "MixtrackProFX.deck[0].pitchBendDown.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.down.shift",
+      "js": "MixtrackProFX.deck[1].pitchBendDown.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2C",
+      "js": "MixtrackProFX.deck[0].pitchBendDown.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 2C",
+      "js": "MixtrackProFX.deck[1].pitchBendDown.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "MixtrackProFX.deck[0].pitchBendUp.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "MixtrackProFX.deck[1].pitchBendUp.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0B",
+      "js": "MixtrackProFX.deck[0].pitchBendUp.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 0B",
+      "js": "MixtrackProFX.deck[1].pitchBendUp.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.up.shift",
+      "js": "MixtrackProFX.deck[0].pitchBendUp.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.up.shift",
+      "js": "MixtrackProFX.deck[1].pitchBendUp.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2B",
+      "js": "MixtrackProFX.deck[0].pitchBendUp.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 2B",
+      "js": "MixtrackProFX.deck[1].pitchBendUp.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "fx_wet_2",
+      "js": "MixtrackProFX.effect[0].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_wet_2",
+      "js": "MixtrackProFX.effect[1].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx_beats_2",
+      "js": "MixtrackProFX.effect[0].effectParam.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_beats_2",
+      "js": "MixtrackProFX.effect[1].effectParam.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "cue_gain_2",
+      "bind": "[Master],headGain"
+    },
+    {
+      "control": "cue_mix_2",
+      "bind": "[Master],headMix"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/numark-mixtrack-pro-fx/19561",
+  "mixxx_manual": "numark_mixtrack_pro_fx"
+}

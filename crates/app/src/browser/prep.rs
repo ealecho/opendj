@@ -1,5 +1,5 @@
-//! The Prep layout's part of the browser: the track list goes to In Prep
-//! when Prep opens, the deck shows the loaded track's stage, and Play
+//! The Prep layout's part of the browser: the track list shows the In
+//! Prep tracks when Prep opens, the deck shows the loaded track's stage, and Play
 //! Ready, next track moves the track on and loads the next one.
 
 use std::time::{Duration, Instant};
@@ -25,24 +25,35 @@ impl Browser {
             .on_ready_next(move || w(&|b| b.prep_ready_next()));
     }
 
-    /// Shows the In Prep list, as the Prep layout opens.
+    /// Shows the In Prep tracks, as the Prep layout opens: All Tracks,
+    /// with the Stage chip on In Prep. What the chip was set to comes back
+    /// when Prep closes ([`Self::leave_prep`]).
     pub fn show_in_prep(&mut self) {
-        let Some(node) = self
-            .nodes
-            .iter()
-            .position(|n| matches!(n.contents, Contents::Stage(Stage::Triage, None)))
-        else {
-            return;
-        };
-        if self.current_node != node {
-            self.current_node = node;
-            if let Some(app) = self.app.upgrade() {
-                app.set_current_track(-1);
-            }
-            self.refresh_tree();
-            self.refresh_rows();
+        if self.prep_stash.is_none() {
+            self.prep_stash = Some(self.filter.filters.stage());
+            self.leave_for_collection();
+            self.current_node = self
+                .nodes
+                .iter()
+                .position(|n| matches!(n.contents, Contents::All))
+                .unwrap_or(0);
+            self.filter
+                .filters
+                .set_stage(&["stage:prep".to_string()], false);
+            self.follow_list_sort();
+            self.after_jump();
         }
         self.refresh_prep();
+    }
+
+    /// Gives the Stage chip back what it was set to before Prep opened.
+    pub fn leave_prep(&mut self) {
+        if let Some((terms, not)) = self.prep_stash.take() {
+            self.filter.filters.set_stage(&terms, not);
+            self.follow_list_sort();
+            self.refresh_rows();
+            self.refresh_filter_ui();
+        }
     }
 
     /// The library index of the track on the Prep deck.
@@ -59,7 +70,7 @@ impl Browser {
                 && self
                     .library
                     .get(i)
-                    .is_some_and(|t| !t.info.missing && self.at_stage(t, Stage::Triage, None))
+                    .is_some_and(|t| !t.info.missing && self.at_stage(t, Stage::Triage))
         };
         let rows: Vec<usize> = self.rows.iter().flatten().copied().collect();
         let start = current
@@ -88,7 +99,7 @@ impl Browser {
         }
         if let Some(i) = current {
             if self.library[i].info.stage != Stage::Collection.name() {
-                self.change_stage(&[i], Stage::Collection, None);
+                self.change_stage(&[i], Stage::Collection);
             }
         }
         match current {
@@ -136,7 +147,7 @@ impl Browser {
         let left = self
             .library
             .iter()
-            .filter(|t| !t.info.missing && self.at_stage(t, Stage::Triage, None))
+            .filter(|t| !t.info.missing && self.at_stage(t, Stage::Triage))
             .count();
         let ui = app.global::<PrepUi>();
         ui.set_stage(if stage > 3 { 0 } else { stage });

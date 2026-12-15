@@ -1,0 +1,216 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark DJ2Go",
+  "author": "Alimantado, mod by Coval",
+  "description": "11-Sep-2012. Made to be close as possible to how DJ2Go works with VDJ.",
+  "controller": {
+    "name": "Numark DJ2Go",
+    "ports": [
+      "Numark DJ2Go MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-DJ2Go-scripts.js",
+      "prefix": "NumarkDJ2Go"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 17",
+      "bind": "[Master],volume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Master],headVolume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "80 59",
+      "js": "NumarkDJ2Go.backBut",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "80 5A",
+      "js": "NumarkDJ2Go.enterBut",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 59",
+      "js": "NumarkDJ2Go.shiftBck",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 5A",
+      "js": "NumarkDJ2Go.shiftEnt",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "NumarkDJ2Go.selectKnob",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "NumarkDJ2Go.shiftA",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4B",
+      "js": "NumarkDJ2Go.load",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 43",
+      "js": "NumarkDJ2Go.loopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 40",
+      "js": "NumarkDJ2Go.sync",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 65",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 33",
+      "js": "NumarkDJ2Go.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 33",
+      "js": "NumarkDJ2Go.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "NumarkDJ2Go.play",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3B",
+      "js": "NumarkDJ2Go.play",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "NumarkDJ2Go.wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "js": "NumarkDJ2Go.shiftB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 34",
+      "js": "NumarkDJ2Go.load",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 45",
+      "js": "NumarkDJ2Go.loopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 47",
+      "js": "NumarkDJ2Go.sync",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 66",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 3C",
+      "js": "NumarkDJ2Go.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3C",
+      "js": "NumarkDJ2Go.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 42",
+      "js": "NumarkDJ2Go.play",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 42",
+      "js": "NumarkDJ2Go.play",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "NumarkDJ2Go.wheel",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=2732&start=140&sid=da4226f3f9a11932881d0e609ee7f2cc",
+  "mixxx_manual": "numark_dj2go"
+}

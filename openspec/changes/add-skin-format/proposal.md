@@ -1,6 +1,6 @@
 # Proposal
 
-Planned for: **v1.0 · Ready for any DJ switching over** (a user request, issue #921, 2026-11-20; widened from colour schemes to the skin format, 2026-12-06)
+Planned for: **v0.9.8** (moved from later releases 2026-12-12, as it shipped on main) (a user request, issue #921, 2026-11-20; widened from colour schemes to the skin format, 2026-12-06)
 
 ## Why
 

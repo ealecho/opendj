@@ -1,0 +1,30 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Traktor Kontrol Z1",
+  "author": "djantti",
+  "description": "HID mapping for Native Instruments Traktor Kontrol Z1",
+  "controller": {
+    "name": "Native Instruments Traktor Kontrol Z1",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "mixers",
+    "hid": [
+      {
+        "usb": "17cc:1210"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "common-hid-packet-parser.js"
+    },
+    {
+      "file": "Traktor-Kontrol-Z1-scripts.js",
+      "prefix": "TraktorZ1"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/new-mapping-for-native-instruments-traktor-kontrol-z1/28436",
+  "mixxx_manual": "native_instruments_traktor_kontrol_z1"
+}

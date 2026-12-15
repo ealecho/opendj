@@ -1,13 +1,14 @@
 # The controller files the tablet app ships and uses, from res/controllers.
 # For now only the Pioneer DDJ-FLX4 and the Allen & Heath Xone:K2 (openDJ's
-# two-deck mapping); add a controller by adding its files here.
+# two-deck mapping); add a controller by adding its files here. The device
+# files that version 2 mappings name (res/controllers/devices) are all
+# bundled, so they needn't be listed.
 common-controller-scripts.js
 lodash.mixxx.js
 midi-components-0.0.js
-Pioneer-DDJ-FLX4.midi.xml
+Pioneer-DDJ-FLX4.opendj-mapping
 Pioneer-DDJ-FLX4-script.js
 Allen and Heath Xone K2 - 2 Decks.opendj-mapping
-# Its device file: the K2's control names to MIDI (mapping format 2).
 devices/Allen & Heath Xone K2.opendj-device
 Teenage-Engineering-EP-136.midi.xml
 Teenage-Engineering-EP-136-script.js

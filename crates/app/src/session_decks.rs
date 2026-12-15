@@ -102,11 +102,6 @@ impl DeckLinks {
         std::array::from_fn(|d| self.shown(d, tracks))
     }
 
-    /// The Session track deck `d` (0 to 3) plays on its own, if any.
-    pub(crate) fn shown_on(&self, d: usize, tracks: usize) -> Option<usize> {
-        (d < DECKS).then(|| self.shown(d, tracks)).flatten()
-    }
-
     /// The deck (0 to 3) that plays track `t` on its own, if one does.
     pub(crate) fn deck_of(&self, t: usize, tracks: usize) -> Option<usize> {
         (0..DECKS).find(|&d| self.shown(d, tracks) == Some(t))

@@ -1,0 +1,240 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Mixman DM2 (Linux)",
+  "author": "Jan Jockusch",
+  "description": "This is the DM2 mapping for the Linux driver (dm2linux.sourceforge.net)",
+  "controller": {
+    "name": "Mixman DM2 (Linux)",
+    "ports": [
+      "Mixman DM2 (Linux)"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Mixman DM2 (Linux).js",
+      "prefix": "DM2"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 01",
+      "js": "DM2.scratch1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 03",
+      "js": "DM2.scratch2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 79",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "90 34",
+      "js": "DM2.shift",
+      "group": "[Flanger]"
+    },
+    {
+      "midi": "B0 05",
+      "js": "DM2.delay_period",
+      "group": "[Flanger]"
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],playposition"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],rate_perm_up_small"
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],rate_perm_down_small"
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 3D",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 3C",
+      "js": "DM2.beatsync",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel2],playposition"
+    },
+    {
+      "midi": "B0 27",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 26",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],rate_perm_up_small"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel2],rate_perm_down_small"
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 25",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 20",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 22",
+      "bind": "[Channel2],filterLow"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "B0 58",
+      "bind": "[Channel1],play",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 59",
+      "bind": "[Channel2],play",
+      "min": 0.5
+    }
+  ],
+  "mixxx_manual": "mixman_dm2"
+}

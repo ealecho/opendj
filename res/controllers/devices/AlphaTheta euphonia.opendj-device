@@ -4,7 +4,7 @@
   "name": "AlphaTheta euphonia",
   "generated": true,
   "category": "mixers",
-  "mapping": "AlphaTheta-euphonia.midi.xml",
+  "mapping": "AlphaTheta-euphonia.opendj-mapping",
   "controls": {
     "mixer.ch1.input": {"kind": "switch", "label": "INPUT SELECT 1", "midi": "90 35", "mode": "USB A"},
     "mixer.ch1.input.digital": {"kind": "switch", "midi": "90 32", "of": "mixer.ch1.input", "mode": "DIGITAL"},

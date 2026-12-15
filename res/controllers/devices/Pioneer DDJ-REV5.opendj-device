@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-REV5",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-REV5.midi.xml",
+  "mapping": "Pioneer-DDJ-REV5.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "TEMPO", "midi": "B0 00+B0 20"},
     "deck1.tempo.deck_3": {"kind": "fader", "midi": "B2 00", "of": "deck1.tempo", "mode": "Deck 3"},

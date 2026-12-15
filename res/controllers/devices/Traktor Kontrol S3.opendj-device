@@ -4,7 +4,7 @@
   "name": "Traktor Kontrol S3",
   "generated": true,
   "category": "decks",
-  "mapping": "Traktor Kontrol S3.hid.xml",
+  "mapping": "Traktor Kontrol S3.opendj-mapping",
   "controls": {
     "browse.knob": {"kind": "encoder", "label": "BROWSE", "hid": {"report": 1, "byte": 11}},
     "deck1.preview": {"kind": "button", "label": "PREVIEW", "hid": {"report": 1, "byte": 1, "bit": 3}},

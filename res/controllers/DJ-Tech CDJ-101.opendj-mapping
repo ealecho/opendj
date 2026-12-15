@@ -1,0 +1,104 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ-Tech CDJ-101",
+  "author": "zestoi",
+  "description": "Select midi channel 1 or 2 on the CDJ-101 to select which deck to control in Mixxx. Hold down the push encoder for additional controls.",
+  "controller": {
+    "name": "DJ-Tech CDJ-101",
+    "ports": [
+      "DJ-Tech CDJ-101"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "DJ-Tech-CDJ-101-scripts.js",
+      "prefix": "DJTechCDJ101"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 2A",
+      "js": "DJTechCDJ101.play",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "DJTechCDJ101.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 20",
+      "js": "DJTechCDJ101.jogtouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "DJTechCDJ101.jogouter",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "DJTechCDJ101.jogtop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "E0",
+      "js": "DJTechCDJ101.pitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1F",
+      "js": "DJTechCDJ101.push",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 38",
+      "js": "DJTechCDJ101.browse",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2A",
+      "js": "DJTechCDJ101.play",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2B",
+      "js": "DJTechCDJ101.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 20",
+      "js": "DJTechCDJ101.jogtouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 35",
+      "js": "DJTechCDJ101.jogouter",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 36",
+      "js": "DJTechCDJ101.jogtop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "E1",
+      "js": "DJTechCDJ101.pitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1F",
+      "js": "DJTechCDJ101.push",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 38",
+      "js": "DJTechCDJ101.browse",
+      "group": "[Channel1]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3693",
+  "mixxx_manual": "dj_tech_cdj_101"
+}

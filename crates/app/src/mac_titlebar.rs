@@ -4,9 +4,15 @@
 //! applied again after every window event. The title bar is kept only as
 //! wide as the traffic lights, so it doesn't take drags from the app's own
 //! controls under it.
+//!
+//! The hidden title bar itself is also set here, not only in the window
+//! attributes at creation: Slint drops those attributes when it suspends a
+//! hidden window (each time an event loop run ends, as the splash screen's
+//! steps do once the main window exists) and makes the window again
+//! without them, with a plain title bar.
 
 use objc2::rc::Retained;
-use objc2_app_kit::{NSView, NSWindowButton};
+use objc2_app_kit::{NSView, NSWindow, NSWindowButton, NSWindowStyleMask, NSWindowTitleVisibility};
 use objc2_foundation::NSPoint;
 use slint::winit_030::winit::raw_window_handle::{HasWindowHandle, RawWindowHandle};
 use slint::winit_030::winit::window::Window;
@@ -34,6 +40,7 @@ pub fn center_traffic_lights(window: &Window, height: f64) {
     let Some(ns_window) = view.window() else {
         return;
     };
+    hide_title_bar(&ns_window);
     let buttons = [
         NSWindowButton::CloseButton,
         NSWindowButton::MiniaturizeButton,
@@ -66,5 +73,26 @@ pub fn center_traffic_lights(window: &Window, height: f64) {
                 ((height - button_height) / 2.0).round(),
             ));
         }
+    }
+}
+
+/// The app draws under a transparent title bar with no title, as
+/// `with_titlebar_transparent`, `with_title_hidden` and
+/// `with_fullsize_content_view` ask at creation. Changes nothing when the
+/// window has them already.
+fn hide_title_bar(ns_window: &NSWindow) {
+    let mask = ns_window.styleMask();
+    // Borderless windows (the splash) have no title bar to hide.
+    if !mask.contains(NSWindowStyleMask::Titled) {
+        return;
+    }
+    if !mask.contains(NSWindowStyleMask::FullSizeContentView) {
+        ns_window.setStyleMask(mask | NSWindowStyleMask::FullSizeContentView);
+    }
+    if !ns_window.titlebarAppearsTransparent() {
+        ns_window.setTitlebarAppearsTransparent(true);
+    }
+    if ns_window.titleVisibility() != NSWindowTitleVisibility::Hidden {
+        ns_window.setTitleVisibility(NSWindowTitleVisibility::Hidden);
     }
 }

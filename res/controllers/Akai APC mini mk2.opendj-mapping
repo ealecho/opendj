@@ -1,0 +1,881 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Akai APC mini mk2",
+  "author": "openDJ",
+  "description": "Plays openDJ's instrument deck and Groove Box: the 8 faders set the instrument's knobs, the grid holds the Groove Box's pads, its rows and mutes, the instrument's step sequencer and its pads.",
+  "device": "Akai APC mini mk2",
+  "controller": {
+    "name": "Akai APC mini mk2",
+    "ports": [
+      "APCminimk2"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Keyboard-Instrument.js"
+    },
+    {
+      "file": "Akai-APC-mk2-scripts.js",
+      "prefix": "APCminimk2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "pad_8_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 00",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 01",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 02",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 03",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 04",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 05",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 06",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_8_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 07",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 08",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 09",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0A",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0B",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0C",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0D",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0E",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_7_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0F",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 10",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 11",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 12",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 13",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 14",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 15",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 16",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_6_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 17",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 18",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 19",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1A",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1B",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1C",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1D",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1E",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1F",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 20",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 21",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 22",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 23",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 24",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 25",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 26",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 27",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 28",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 29",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2A",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2B",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2C",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2D",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2E",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 2F",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 30",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 31",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 32",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 33",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 34",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 35",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 36",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 37",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_1",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 38",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_2",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 39",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_3",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3A",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_4",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3B",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_5",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3C",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_6",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3D",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_7",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3E",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_8",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 3F",
+      "js": "APCminimk2.pad",
+      "group": ""
+    },
+    {
+      "control": "track1",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 64",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track2",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 65",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track3",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 66",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track4",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 67",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track5",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 68",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track6",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 69",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track7",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 6A",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "track8",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 6B",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene1",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 70",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene2",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 71",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene3",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 72",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene4",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 73",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene5",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 74",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene6",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 75",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene7",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 76",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene8",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 77",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "shift",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 7A",
+      "js": "APCminimk2.button",
+      "group": ""
+    },
+    {
+      "control": "fader1",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader2",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader3",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader4",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader5",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader6",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader7",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "fader8",
+      "js": "APCminimk2.fader",
+      "group": ""
+    },
+    {
+      "control": "mixer.master",
+      "js": "APCminimk2.fader",
+      "group": ""
+    }
+  ]
+}

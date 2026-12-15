@@ -137,6 +137,12 @@ const MIXED_SETS: i32 = 10;
 const INSTRUMENTS: i32 = 12;
 
 /// Whether `source` shows store results.
+/// A key's number on the Camelot wheel (1 to 12), which picks its colour
+/// in the track lists; 0 for no key or one that doesn't parse.
+fn key_wheel(key: &str) -> i32 {
+    Key::parse(key).map_or(0, |k| i32::from(k.camelot_number()))
+}
+
 fn is_stores(source: i32) -> bool {
     source == STORES
 }
@@ -152,8 +158,6 @@ enum Contents {
     List(Vec<usize>),
     /// A smart list: the tracks a search finds (see `opendj_library::query`).
     Query(String),
-    /// Tracks with this grouping.
-    Grouping(String),
     /// Tracks tagged with this word (a hashtag).
     Label(String),
     /// A folder shows everything in the lists below it.
@@ -182,9 +186,8 @@ enum Contents {
     /// An album downloaded into the Inbox, by its folder (see
     /// `inbox_albums`).
     InboxAlbum(PathBuf),
-    /// The tracks at a stage (see [`opendj_library::stages`]), or only those
-    /// in one subfolder of its folder (a triage crate).
-    Stage(Stage, Option<PathBuf>),
+    /// The tracks at a stage (see [`opendj_library::stages`]).
+    Stage(Stage),
     /// Library Health's page, or the tracks one of its checks finds (see
     /// [`opendj_library::health`]).
     Health(Option<Check>),
@@ -563,8 +566,6 @@ const KIND_AREA: i32 = 21;
 /// One of the DJ's crates, and the Crates and Playlists headings.
 const KIND_CRATE: i32 = 17;
 const KIND_SECTION: i32 = 18;
-/// The Play Ready stage, green in the sidebar.
-const KIND_READY: i32 = 19;
 /// An album's folder, and a folder of mixed sets.
 const KIND_ALBUM: i32 = 15;
 const KIND_MIX: i32 = 16;
@@ -638,6 +639,9 @@ pub struct Browser {
     /// finished track's grid: that track's id, the library index of the
     /// track to load next, and when it was asked for.
     prep_pending: Option<(usize, Option<usize>, std::time::Instant)>,
+    /// While the Prep layout shows: what the Stage chip was set to before
+    /// it showed In Prep, to give back when Prep closes.
+    prep_stash: Option<(Vec<String>, bool)>,
     /// The decks the layout shows: 4 in 4-Deck, else 2. "Load on a free
     /// deck" picks among these.
     decks_shown: usize,
@@ -728,6 +732,10 @@ pub struct Browser {
     /// still here unchanged holds nothing new, even if the library's copy
     /// has moved on since (an import, a sync), so it isn't saved back.
     learned: Vec<Arc<Track>>,
+    /// Tracks given "Use openDJ's grid" and waiting for their analysis:
+    /// the analysed grid comes in locked, so an import's next sync keeps
+    /// off it.
+    lock_when_analysed: HashSet<usize>,
     /// Where each file is in `library`, for Files.
     path_index: HashMap<PathBuf, usize>,
     files: FilesState,
@@ -1367,56 +1375,29 @@ fn pick(library_len: usize, seed: usize, count: usize) -> Vec<usize> {
         })
 }
 
-/// Lists of the library's groupings and tags: one per grouping and one per
-/// hashtag, each a smart list of the tracks that carry it.
+/// Lists of the library's imported tags: one per hashtag, each a smart
+/// list of the tracks that carry it.
 fn imported_tree(library: &[Arc<Track>]) -> Vec<Node> {
-    let mut groupings: Vec<&str> = Vec::new();
     let mut labels: HashMap<&str, usize> = HashMap::new();
     for t in library {
-        let g = t.info.grouping.as_str();
-        if !g.is_empty() && !groupings.contains(&g) {
-            groupings.push(g);
-        }
         for l in &t.info.tags {
             *labels.entry(l.name.as_str()).or_default() += 1;
         }
     }
-    if groupings.is_empty() && labels.is_empty() {
+    if labels.is_empty() {
         return Vec::new();
     }
-    // "11 YOGA" sorts after "3 JNY": by the leading number, then by name.
-    groupings.sort_by_key(|g| {
-        let n: u32 = g
-            .split_whitespace()
-            .next()
-            .and_then(|n| n.parse().ok())
-            .unwrap_or(u32::MAX);
-        (n, g.to_string())
-    });
     let mut labels: Vec<(&str, usize)> = labels.into_iter().collect();
     labels.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
     let node = |name: String, depth, kind, contents| Node::new(name, depth, kind, contents);
-    let mut v = vec![node("Groupings and Tags".into(), 0, 1, Contents::Folder)];
-    if !groupings.is_empty() {
-        v.push(node("Groupings".into(), 1, 1, Contents::Folder));
-        v.extend(
-            groupings
-                .iter()
-                .map(|g| node(g.to_string(), 2, 3, Contents::Grouping(g.to_string()))),
-        );
-    }
-    if !labels.is_empty() {
-        v.push(node("Tags".into(), 1, 1, Contents::Folder));
-        v.extend(
-            labels
-                .iter()
-                .map(|(l, _)| node(l.to_string(), 2, 3, Contents::Label(l.to_string()))),
-        );
-    }
-    // Tags start folded: there can be many.
-    if let Some(tags) = v.iter_mut().find(|n| n.name == "Tags" && n.depth == 1) {
-        tags.expanded = false;
-    }
+    let mut v = vec![node("Tags".into(), 0, 1, Contents::Folder)];
+    v.extend(
+        labels
+            .iter()
+            .map(|(l, _)| node(l.to_string(), 1, 3, Contents::Label(l.to_string()))),
+    );
+    // Starts folded: there can be many.
+    v[0].expanded = false;
     v
 }
 
@@ -1488,6 +1469,21 @@ mod total_time_tests {
         assert_eq!(total_time(2_520.0), "42m");
         assert_eq!(total_time(3_600.0), "1h 0m");
         assert_eq!(total_time(0.0), "0m");
+    }
+}
+
+#[cfg(test)]
+mod key_wheel_tests {
+    use super::key_wheel;
+
+    #[test]
+    fn keys_find_their_place_on_the_wheel() {
+        assert_eq!(key_wheel("8A"), 8);
+        assert_eq!(key_wheel("8B"), 8);
+        assert_eq!(key_wheel("Am"), 8);
+        assert_eq!(key_wheel("C"), 8);
+        assert_eq!(key_wheel("12B"), 12);
+        assert_eq!(key_wheel(""), 0);
     }
 }
 

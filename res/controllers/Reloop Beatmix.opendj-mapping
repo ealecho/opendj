@@ -1,0 +1,548 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Beatmix",
+  "author": "openDJ",
+  "description": "openDJ's own mapping, from the control list djay Pro's mapping uses.",
+  "device": "Reloop Beatmix",
+  "controller": {
+    "name": "Reloop Beatmix",
+    "ports": [
+      "Reloop BeatMix"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-djay-scripts.js"
+    },
+    {
+      "file": "Reloop-Beatmix-scripts.js",
+      "prefix": "ReloopBeatmix"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.xfader",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Deck 1 volume"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Deck 2 volume"
+    },
+    {
+      "control": "hplevel",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Headphones level"
+    },
+    {
+      "control": "hpmix",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Headphones mix"
+    },
+    {
+      "control": "deck1.cue_2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Deck 1 headphones cue"
+    },
+    {
+      "control": "deck2.cue_2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Master]",
+      "description": "Deck 2 headphones cue"
+    },
+    {
+      "control": "browse",
+      "js": "ReloopBeatmix.input",
+      "group": "[Library]",
+      "description": "Browse the list"
+    },
+    {
+      "control": "browse.press",
+      "js": "ReloopBeatmix.input",
+      "group": "[Library]",
+      "description": "Open the selected list"
+    },
+    {
+      "control": "deck1.load",
+      "js": "ReloopBeatmix.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 1"
+    },
+    {
+      "control": "deck2.load",
+      "js": "ReloopBeatmix.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 2"
+    },
+    {
+      "control": "deck1.t4",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Play/pause"
+    },
+    {
+      "control": "deck1.t4.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Key lock"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Cue"
+    },
+    {
+      "control": "deck1.t2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start and play"
+    },
+    {
+      "control": "deck1.t2.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tap tempo"
+    },
+    {
+      "control": "deck1.t1",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sync"
+    },
+    {
+      "control": "deck1.t1.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start"
+    },
+    {
+      "control": "deck1.hc1",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1"
+    },
+    {
+      "control": "deck1.hc1.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 1"
+    },
+    {
+      "control": "deck1.hc2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2"
+    },
+    {
+      "control": "deck1.hc2.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 2"
+    },
+    {
+      "control": "deck1.hc3",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3"
+    },
+    {
+      "control": "deck1.hc3.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 3"
+    },
+    {
+      "control": "deck1.bendm",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo bend −"
+    },
+    {
+      "control": "deck1.bendp",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo bend +"
+    },
+    {
+      "control": "deck1.bendm.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump back"
+    },
+    {
+      "control": "deck1.bendp.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump forward"
+    },
+    {
+      "control": "deck1.jog.ring",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo bend"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog touch"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog"
+    },
+    {
+      "control": "deck1.jog.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog: search"
+    },
+    {
+      "control": "deck1.jog.search",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog: search"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo"
+    },
+    {
+      "control": "deck1.fxon",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 on/off"
+    },
+    {
+      "control": "deck1.fxselect",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1: pick"
+    },
+    {
+      "control": "deck1.fxselect.press",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1: next"
+    },
+    {
+      "control": "deck1.fxamount",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Filter"
+    },
+    {
+      "control": "deck1.loopin",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop in"
+    },
+    {
+      "control": "deck1.autoloop",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop on/off"
+    },
+    {
+      "control": "deck1.autoloop.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop out"
+    },
+    {
+      "control": "deck1.loop",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop size"
+    },
+    {
+      "control": "deck1.loop.press",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop on/off"
+    },
+    {
+      "control": "deck1.loop.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Gain"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ high"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ mid"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ low"
+    },
+    {
+      "control": "deck2.t4",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Play/pause"
+    },
+    {
+      "control": "deck2.t4.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Key lock"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Cue"
+    },
+    {
+      "control": "deck2.t2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start and play"
+    },
+    {
+      "control": "deck2.t2.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tap tempo"
+    },
+    {
+      "control": "deck2.t1",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sync"
+    },
+    {
+      "control": "deck2.t1.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start"
+    },
+    {
+      "control": "deck2.hc1",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1"
+    },
+    {
+      "control": "deck2.hc1.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 1"
+    },
+    {
+      "control": "deck2.hc2",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2"
+    },
+    {
+      "control": "deck2.hc2.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 2"
+    },
+    {
+      "control": "deck2.hc3",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3"
+    },
+    {
+      "control": "deck2.hc3.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 3"
+    },
+    {
+      "control": "deck2.bendm",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo bend −"
+    },
+    {
+      "control": "deck2.bendp",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo bend +"
+    },
+    {
+      "control": "deck2.bendm.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump back"
+    },
+    {
+      "control": "deck2.bendp.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump forward"
+    },
+    {
+      "control": "deck2.jog.ring",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo bend"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog touch"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog"
+    },
+    {
+      "control": "deck2.jog.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog: search"
+    },
+    {
+      "control": "deck2.jog.search",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog: search"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo"
+    },
+    {
+      "control": "deck2.fxon",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 on/off"
+    },
+    {
+      "control": "deck2.fxselect",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1: pick"
+    },
+    {
+      "control": "deck2.fxselect.press",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1: next"
+    },
+    {
+      "control": "deck2.fxamount",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Filter"
+    },
+    {
+      "control": "deck2.loopin",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop in"
+    },
+    {
+      "control": "deck2.autoloop",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop on/off"
+    },
+    {
+      "control": "deck2.autoloop.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop out"
+    },
+    {
+      "control": "deck2.loop",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop size"
+    },
+    {
+      "control": "deck2.loop.press",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop on/off"
+    },
+    {
+      "control": "deck2.loop.shift",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Gain"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ high"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ mid"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "js": "ReloopBeatmix.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ low"
+    }
+  ]
+}

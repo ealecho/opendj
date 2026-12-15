@@ -1,6 +1,6 @@
 {
- "file": "Pioneer-XDJ-AZ.midi.xml",
- "also": ["Klark-Teknik-Anima.midi.xml"],
+ "file": "Pioneer-XDJ-AZ.opendj-mapping",
+ "also": ["Klark-Teknik-Anima.opendj-mapping"],
  "width": 1900,
  "height": 904,
  "panels": [[2, 18, 1896, 884, 24], [640, 18, 620, 884, 0]],

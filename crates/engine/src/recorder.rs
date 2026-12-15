@@ -173,6 +173,37 @@ impl RecordTap {
     }
 }
 
+impl RecordTap {
+    /// Like [`Self::push`] with `frames` frames of silence: what is recorded
+    /// and sent on air while a protected track is loaded, so the clock keeps
+    /// running until the recording or the broadcast stops.
+    pub(crate) fn push_silence(&mut self, frames: usize) {
+        if !self.shared.active.load(Ordering::Acquire) {
+            return;
+        }
+        if self.tx.slots() < frames * 2 {
+            self.shared
+                .dropped
+                .fetch_add(frames as u64, Ordering::Relaxed);
+        } else if let Ok(mut chunk) = self.tx.write_chunk_uninit(frames * 2) {
+            let (a, b) = chunk.as_mut_slices();
+            for slot in a.iter_mut().chain(b.iter_mut()) {
+                slot.write(0.0);
+            }
+            // SAFETY: every slot of both slices was written just above.
+            unsafe { chunk.commit_all() };
+        }
+        self.shared
+            .frames
+            .fetch_add(frames as u64, Ordering::Release);
+    }
+}
+
+/// Why recording is off: shown under the Rec button.
+pub fn protected_message(p: &crate::Protection) -> String {
+    format!("Recording is off while a {} track is loaded", p.service)
+}
+
 /// Creates the audio thread's tap and the buffer's other end.
 pub(crate) fn tap(sample_rate: f64) -> (RecordTap, Feed) {
     let shared = Arc::new(Shared::default());
@@ -322,7 +353,7 @@ impl Recorder {
                     let v = toggle.version();
                     // A press sets 1 then 0; between two looks either may show.
                     if v != seen && (toggle.get_bool() || v.wrapping_sub(seen) >= 2) {
-                        let rec = Recorder(inner);
+                        let rec = Recorder(inner.clone());
                         if rec.is_recording() {
                             rec.stop();
                         } else if let Err(e) = rec.start() {
@@ -330,6 +361,14 @@ impl Recorder {
                         }
                         toggle.set(0.0);
                     }
+                    let rec = Recorder(inner);
+                    if rec.is_recording() {
+                        if let Some(p) = crate::protected_loaded(&rec.0.loaded) {
+                            rec.0.state.lock().unwrap().last_error = Some(protected_message(&p));
+                            rec.stop();
+                        }
+                    }
+                    drop(rec);
                     seen = toggle.version();
                     std::thread::sleep(Duration::from_millis(30));
                 }
@@ -376,6 +415,11 @@ impl Recorder {
         let mut state = self.0.state.lock().unwrap();
         if let Some(s) = &state.session {
             return Ok(s.first_file.clone());
+        }
+        if let Some(p) = crate::protected_loaded(&self.0.loaded) {
+            let e = protected_message(&p);
+            state.last_error = Some(e.clone());
+            return Err(e);
         }
         let settings = state.settings.clone();
         std::fs::create_dir_all(&settings.dir)
@@ -1158,6 +1202,53 @@ mod tests {
         assert_eq!(cue_time(0.0), "00:00:00");
         assert_eq!(cue_time(61.5), "01:01:38");
         assert_eq!(cue_time(3725.0), "62:05:00");
+    }
+
+    /// No recording starts while a protected track is loaded, and one
+    /// running stops when such a track loads, saying why.
+    #[test]
+    fn protected_tracks_stop_recording() {
+        use crate::engine::Engine;
+        use crate::loader::prepare;
+
+        let dir = std::env::temp_dir().join(format!("opendj-rec-protected-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        let reg = ControlRegistry::new();
+        let (mut engine, _input) = Engine::new(&reg, 48_000.0);
+        let feed = engine.take_record_feed().unwrap();
+        let loaded: LoadedTracks = Default::default();
+        let rec = Recorder::new(&reg, 48_000.0, feed, loaded.clone());
+        rec.configure(RecordSettings {
+            dir: dir.clone(),
+            format: RecordFormat::Wav,
+            bits: 16,
+        });
+        let track = prepare(&crate::synth::sample_library()[0]).unwrap();
+        track.audio.as_ref().unwrap().protect(crate::Protection {
+            service: "Beatport".into(),
+        });
+        let track = Arc::new(track);
+
+        loaded.write().unwrap()[1] = Some(track.clone());
+        let e = rec.start().unwrap_err();
+        assert_eq!(e, "Recording is off while a Beatport track is loaded");
+        assert!(!rec.is_recording());
+        assert_eq!(reg.get("[Recording]", "status").unwrap().get(), 0.0);
+
+        loaded.write().unwrap()[1] = None;
+        rec.start().unwrap();
+        assert!(rec.is_recording());
+        loaded.write().unwrap()[3] = Some(track);
+        let t = Instant::now();
+        while rec.is_recording() && t.elapsed() < Duration::from_secs(5) {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        assert!(!rec.is_recording());
+        assert_eq!(
+            rec.last_error().as_deref(),
+            Some("Recording is off while a Beatport track is loaded")
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// Records a deck playing, in both formats, and reads the files back.

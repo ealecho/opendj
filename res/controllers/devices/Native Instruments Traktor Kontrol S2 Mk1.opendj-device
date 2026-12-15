@@ -4,7 +4,7 @@
   "name": "Native Instruments Traktor Kontrol S2 Mk1",
   "generated": true,
   "category": "decks",
-  "mapping": "Traktor Kontrol S2 Mk1.hid.xml",
+  "mapping": "Traktor Kontrol S2 Mk1.opendj-mapping",
   "controls": {
     "deck1.fx_mix": {"kind": "knob", "label": "DRY/WET", "hid": {"report": 2, "byte": 11, "bits": 16}},
     "deck1.fx_focus": {"kind": "button", "label": "FX", "hid": {"report": 1, "byte": 9, "bit": 3}},

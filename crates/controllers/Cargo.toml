@@ -10,6 +10,10 @@ zip = { version = "9", default-features = false, features = ["deflate"] }
 opendj-control = { path = "../control" }
 opendj-script = { path = "../script" }
 opendj-mapping = { path = "../mapping" }
+# Pixel screens (mapping spec 2.1 `draw`): the views and how frames are sent.
+opendj-screens = { path = "../screens" }
+# Cover art for those screens arrives as JPEG.
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
 base64 = "0.22"
 # USB HID controllers (Native Instruments Traktor Kontrol and others). On
 # Linux it uses hidraw through libudev; on macOS devices are opened shared,
@@ -26,6 +30,9 @@ rquickjs = { version = "0.14", features = ["classes", "properties", "bindgen"] }
 # iPadOS and Android have no raw HID access for apps: MIDI only.
 [target.'cfg(not(any(target_os = "ios", target_os = "android")))'.dependencies]
 hidapi = { version = "2.6", default-features = false, features = ["linux-static-hidraw", "macos-shared-device"] }
+# Screens on a USB bulk endpoint of their own (Kontrol S4 MK3, Push 2); libusb
+# built from source, as the Push crate has it.
+rusb = { version = "0.9", features = ["vendored"] }
 
 # Registering with NI's host agent, which some NI keyboards need before
 # their knobs work over HID (see src/ni_agent.rs).

@@ -6,8 +6,10 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use opendj_control::ControlRegistry;
-use opendj_script::{level_control, query_control, run_control, Call, Error, Host, Kind, Script};
+use opendj_control::{ControlHandle, ControlRegistry};
+use opendj_script::{
+    level_control, query_control, run_control, Call, Error, Host, Kind, Script, Timing,
+};
 
 use crate::mapping::{Input, Mapping, Options, Output, When, DOUBLE_PRESS, LONG_PRESS};
 use crate::modifiers::{holds, Modifiers};
@@ -23,6 +25,9 @@ enum Shown {
     Blink(u32),
     /// Blinks in a colour: the byte `color` would send.
     BlinkByte(u32, u8),
+    /// 2.1: blinks in time with a deck: every this many beats, on the
+    /// first half; in a colour if given.
+    BeatBlink(f64, u8, Option<u8>),
     Byte(u8),
 }
 
@@ -33,6 +38,8 @@ struct ScriptLight {
     level: bool,
     /// The note and value sent last.
     last: Option<(u8, u8)>,
+    /// A value light's message sent last.
+    last_value: Option<Vec<u8>>,
 }
 
 impl ScriptLight {
@@ -59,6 +66,8 @@ pub(crate) struct ScriptRows {
     mods: Modifiers,
     /// See [`Mapping::most_terms`].
     most_terms: bool,
+    /// 2.1 `wait`: the rest of a line, and when it runs.
+    later: Vec<(Instant, Script)>,
 }
 
 /// Runs a line for a controller: control verbs on the registry, variables
@@ -73,6 +82,8 @@ struct RowHost<'a> {
     colors: &'a [(String, u8)],
     /// See [`ScriptRows::shift`].
     shift: usize,
+    /// Lines left by `wait`, with when they run.
+    later: &'a mut Vec<(Instant, Script)>,
 }
 
 /// `call` with its deck moved `shift` decks along, wrapping after deck 4.
@@ -135,6 +146,11 @@ impl Host for RowHost<'_> {
                 self.shown = Some(match call.verb.name {
                     "on" => Shown::On,
                     "off" => Shown::Off,
+                    "blink" if arg < 0.0 => {
+                        let colour = call.args.get(1).map(|a| a.text()).unwrap_or("");
+                        let deck = call.deck.unwrap_or_else(|| self.master_deck());
+                        Shown::BeatBlink(-arg, deck, self.color(colour))
+                    }
                     "blink" => {
                         let ms = arg.max(50.0) as u32;
                         let colour = call.args.get(1).map(|a| a.text()).unwrap_or("");
@@ -182,6 +198,28 @@ impl Host for RowHost<'_> {
     fn steps(&self) -> bool {
         self.steps
     }
+
+    fn defer(&mut self, time: Timing, rest: Script) -> Result<(), Error> {
+        let bpm = crate::modifiers::leading_bpm(self.registry);
+        self.later.push((Instant::now() + time.duration(bpm), rest));
+        Ok(())
+    }
+}
+
+/// Whether a light blinking every `beats` of `deck` is on now: from the
+/// deck's play position while it plays, else at its tempo by the clock.
+fn beat_lit(registry: &ControlRegistry, deck: u8, beats: f64, millis: u64) -> bool {
+    let g = format!("[Channel{deck}]");
+    let get = |k: &str| registry.get(&g, k).map(|c| c.get());
+    let playing = get("play").is_some_and(|v| v > 0.0);
+    let beat = match get("beat_position") {
+        Some(b) if playing => b,
+        _ => {
+            let bpm = get("bpm").filter(|b| *b > 20.0).unwrap_or(120.0);
+            millis as f64 / 60_000.0 * bpm
+        }
+    };
+    (beat / beats.max(0.01)).rem_euclid(1.0) < 0.5
 }
 
 impl ScriptRows {
@@ -191,12 +229,13 @@ impl ScriptRows {
         let mut lights = Vec::new();
         outputs.retain(|o| match &o.script {
             // A bound light on a condition: lit here, as the condition says.
-            None if o.condition.is_some() => {
+            None if o.condition.is_some() || o.value.is_some() => {
                 lights.push(ScriptLight {
                     output: o.clone(),
                     level: false,
                     script: None,
                     last: None,
+                    last_value: None,
                 });
                 false
             }
@@ -210,6 +249,7 @@ impl ScriptRows {
                     level: script.as_ref().is_some_and(|s| s.is_level()),
                     script,
                     last: None,
+                    last_value: None,
                 });
                 false
             }
@@ -222,6 +262,7 @@ impl ScriptRows {
             held: HashMap::new(),
             last_press: HashMap::new(),
             pending: Vec::new(),
+            later: Vec::new(),
             lights,
             lights_due: now,
             start: now,
@@ -253,6 +294,11 @@ impl ScriptRows {
             Some(c) => holds(c, &self.vars, &self.mods.defs, registry),
             None => input.layer.is_empty() || self.layer_holds(&input.layer),
         }
+    }
+
+    /// Whether a version 2 condition holds now.
+    pub(crate) fn holds(&self, registry: &ControlRegistry, c: &opendj_mapping::Condition) -> bool {
+        holds(c, &self.vars, &self.mods.defs, registry)
     }
 
     /// Whether a row's layer holds now.
@@ -334,6 +380,7 @@ impl ScriptRows {
             shown: None,
             colors: &[],
             shift: self.shift,
+            later: &mut self.later,
         };
         if let Err(e) = script.run(&mut host) {
             self.error(format!("'{line}': {e}"));
@@ -357,9 +404,13 @@ impl ScriptRows {
         value: f64,
         now: Instant,
     ) {
-        let Some(line) = input.action.clone() else {
+        let Some(mut line) = input.action.clone() else {
             return;
         };
+        // 2.1 `velocity`: `{velocity}` is how hard the pad was hit, 0 to 1.
+        if input.velocity && line.contains("{velocity}") {
+            line = line.replace("{velocity}", &format!("{:.3}", value.clamp(0.0, 1.0)));
+        }
         let key = (status & 0x0F | 0x90, number);
         let opcode = status & 0xF0;
         let note = opcode == 0x80 || opcode == 0x90;
@@ -419,6 +470,7 @@ impl ScriptRows {
     pub(crate) fn poll(
         &mut self,
         registry: &ControlRegistry,
+        resolve: &dyn Fn(&str, &str) -> ControlHandle,
         now: Instant,
         sent: &mut Vec<Vec<u8>>,
     ) {
@@ -431,6 +483,26 @@ impl ScriptRows {
             if self.held.contains_key(&key) {
                 if let Some(line) = &input.action {
                     self.run(registry, line, Some(1.0), false);
+                }
+            }
+        }
+        // 2.1 `wait`: the rest of lines whose wait is over.
+        if self.later.iter().any(|(t, _)| *t <= now) {
+            let (due, wait): (Vec<_>, Vec<_>) = self.later.drain(..).partition(|(t, _)| *t <= now);
+            self.later = wait;
+            for (_, script) in due {
+                let mut host = RowHost {
+                    registry,
+                    vars: &mut self.vars,
+                    input: None,
+                    steps: false,
+                    shown: None,
+                    colors: &[],
+                    shift: self.shift,
+                    later: &mut self.later,
+                };
+                if let Err(e) = script.run(&mut host) {
+                    self.error(format!("after wait: {e}"));
                 }
             }
         }
@@ -469,10 +541,29 @@ impl ScriptRows {
                 {
                     continue;
                 }
+                if let Some(v) = &o.value {
+                    let msg = v.message(o, 0.0, [0; 3]);
+                    if light.last_value.as_ref() != Some(&msg) {
+                        light.last_value = Some(msg.clone());
+                        sent.push(msg);
+                    }
+                    continue;
+                }
                 let off = (o.control, o.off);
                 if light.last != Some(off) {
                     light.last = Some(off);
                     sent.push(vec![o.status, off.0, off.1]);
+                }
+                continue;
+            }
+            if let Some(v) = &o.value {
+                // A value light: the control's value as brightness.
+                let c = resolve(&o.group, &o.key);
+                let page = crate::macros::color_of(registry, &c.key().group, &c.key().item);
+                let msg = v.message(o, c.get_parameter(), page);
+                if light.last_value.as_ref() != Some(&msg) {
+                    light.last_value = Some(msg.clone());
+                    sent.push(msg);
                 }
                 continue;
             }
@@ -491,7 +582,10 @@ impl ScriptRows {
                 }
                 (None, None) if o.condition.is_some() => {
                     // A bound light: on while the control is in range.
-                    let v = registry.get(&o.group, &o.key).map(|c| c.get());
+                    let v = match crate::macros::split(&o.key) {
+                        Some(_) => Some(resolve(&o.group, &o.key).get()),
+                        None => registry.get(&o.group, &o.key).map(|c| c.get()),
+                    };
                     let lit = v.is_some_and(|v| v >= o.min && v <= o.max);
                     let out = (o.control, if lit { o.on } else { o.off });
                     if light.last != Some(out) {
@@ -510,6 +604,7 @@ impl ScriptRows {
                 shown: None,
                 colors: &light.output.colors,
                 shift: self.shift,
+                later: &mut Vec::new(),
             };
             let o = &light.output;
             let (number, byte) = if light.level {
@@ -533,6 +628,15 @@ impl ScriptRows {
                             (o.control, o.off)
                         }
                     }
+                    Shown::BeatBlink(beats, deck, colour) => {
+                        let lit = beat_lit(registry, deck, beats, millis);
+                        match (lit, colour, o.color_notes) {
+                            (false, _, _) => (o.control, o.off),
+                            (true, None, _) => (o.control, o.on),
+                            (true, Some(b), true) => (o.control.saturating_add(b).min(127), 0x7F),
+                            (true, Some(b), false) => (o.control, b),
+                        }
+                    }
                     Shown::BlinkByte(ms, b) => {
                         let lit = (millis / ms as u64).is_multiple_of(2);
                         match (lit, o.color_notes) {
@@ -554,6 +658,7 @@ impl ScriptRows {
     pub(crate) fn resend(&mut self) {
         for l in &mut self.lights {
             l.last = None;
+            l.last_value = None;
         }
     }
 
@@ -562,6 +667,7 @@ impl ScriptRows {
             .pending
             .iter()
             .map(|(t, _, _)| *t)
+            .chain(self.later.iter().map(|(t, _)| *t))
             .chain(self.mods.next_deadline())
             .min();
         let light = (!self.lights.is_empty()).then_some(self.lights_due);
@@ -613,6 +719,11 @@ mod tests {
             variables: vec![("shift".into(), 0.0)],
             modifiers: Vec::new(),
             most_terms: false,
+            on_connect: Vec::new(),
+            clock: false,
+            on_disconnect: Vec::new(),
+            screens: Vec::new(),
+            displays: Vec::new(),
         }
     }
 
@@ -671,7 +782,12 @@ mod tests {
             rows.handle(&reg, r, 0x80, 0x58, 0.0, soon);
         }
         rows.finish(0x80, 0x58, 0, soon);
-        rows.poll(&reg, t + Duration::from_secs(1), &mut Vec::new());
+        rows.poll(
+            &reg,
+            &|g, k| reg.free(g, k),
+            t + Duration::from_secs(1),
+            &mut Vec::new(),
+        );
         assert_eq!(reg.get("[Channel1]", "play").unwrap().get(), 1.0);
         assert_eq!(reg.get("[Channel1]", "sync_enabled").unwrap().get(), 0.0);
         // Held: the long row once it's due.
@@ -680,7 +796,12 @@ mod tests {
             rows.handle(&reg, r, 0x90, 0x58, 1.0, t2);
         }
         rows.finish(0x90, 0x58, 127, t2);
-        rows.poll(&reg, t2 + Duration::from_millis(600), &mut Vec::new());
+        rows.poll(
+            &reg,
+            &|g, k| reg.free(g, k),
+            t2 + Duration::from_millis(600),
+            &mut Vec::new(),
+        );
         assert_eq!(reg.get("[Channel1]", "sync_enabled").unwrap().get(), 1.0);
     }
 
@@ -786,12 +907,17 @@ mod tests {
         assert!(outputs.is_empty());
         let mut sent = Vec::new();
         let t = Instant::now();
-        rows.poll(&reg, t, &mut sent);
+        rows.poll(&reg, &|g, k| reg.free(g, k), t, &mut sent);
         // Unshifted: the bound light shows sync, which is off.
         assert_eq!(sent, [vec![0x90, 0x0B, 0x00]]);
         rows.modifier_message(&reg, 0x90, 0x3F, 127, t);
         sent.clear();
-        rows.poll(&reg, t + Duration::from_secs(1), &mut sent);
+        rows.poll(
+            &reg,
+            &|g, k| reg.free(g, k),
+            t + Duration::from_secs(1),
+            &mut sent,
+        );
         assert_eq!(sent, [vec![0x90, 0x0B, 0x7F]]);
     }
 
@@ -843,10 +969,75 @@ mod tests {
         assert!(outputs.is_empty());
         let mut sent = Vec::new();
         let t = Instant::now();
-        rows.poll(&reg, t, &mut sent);
+        rows.poll(&reg, &|g, k| reg.free(g, k), t, &mut sent);
         assert_eq!(sent, vec![vec![0xB0, 0x30, 51]]);
         reg.get("[Channel1]", "vu_meter").unwrap().set(0.9);
-        rows.poll(&reg, t + Duration::from_millis(50), &mut sent);
+        rows.poll(
+            &reg,
+            &|g, k| reg.free(g, k),
+            t + Duration::from_millis(50),
+            &mut sent,
+        );
         assert_eq!(sent.last(), Some(&vec![0xB0, 0x30, 0]));
+    }
+
+    #[test]
+    fn wait_runs_the_rest_of_a_row_later() {
+        let reg = registry();
+        let mut rows = ScriptRows::new(&empty(), &mut Vec::new());
+        let input = row("deck 1 play & wait 50 ms & deck 1 pause", When::Press, &[]);
+        let t = Instant::now();
+        rows.handle(&reg, &input, 0x90, 1, 1.0, t);
+        let play = || reg.get("[Channel1]", "play").unwrap().get();
+        assert_eq!(play(), 1.0);
+        let due = rows.next_deadline().unwrap();
+        assert!(due > t && due <= Instant::now() + Duration::from_millis(50));
+        rows.poll(&reg, &|g, k| reg.free(g, k), t, &mut Vec::new());
+        assert_eq!(play(), 1.0, "not yet");
+        rows.poll(&reg, &|g, k| reg.free(g, k), due, &mut Vec::new());
+        assert_eq!(play(), 0.0);
+        assert!(rows.next_deadline().is_none());
+    }
+
+    #[test]
+    fn lights_blink_on_the_beat_of_their_deck() {
+        let reg = registry();
+        for k in ["beat_position", "bpm"] {
+            reg.create(
+                "[Channel2]",
+                k,
+                0.0,
+                f64::MIN,
+                f64::MAX,
+                Behavior::Indicator,
+            );
+        }
+        let mut outputs = vec![Output {
+            status: 0x90,
+            control: 0x0B,
+            on: 0x7F,
+            script: Some("deck 2 blink 1 beat".into()),
+            ..Default::default()
+        }];
+        let mut rows = ScriptRows::new(&empty(), &mut outputs);
+        let set = |k: &str, v: f64| reg.get("[Channel2]", k).unwrap().set(v);
+        set("play", 1.0);
+        let mut t = Instant::now();
+        let mut shown = |beat: f64| {
+            set("beat_position", beat);
+            let mut sent = Vec::new();
+            rows.resend();
+            t += Duration::from_millis(50);
+            rows.poll(&reg, &|g, k| reg.free(g, k), t, &mut sent);
+            sent.last().map(|m| m[2])
+        };
+        assert_eq!(shown(16.1), Some(0x7F));
+        assert_eq!(shown(16.6), Some(0));
+        assert_eq!(shown(17.2), Some(0x7F));
+        // Paused: in time with its tempo by the clock, still blinking.
+        set("play", 0.0);
+        set("bpm", 120.0);
+        let seen: std::collections::HashSet<_> = (0..12).map(|_| shown(0.0)).collect();
+        assert_eq!(seen.len(), 2, "{seen:?}");
     }
 }

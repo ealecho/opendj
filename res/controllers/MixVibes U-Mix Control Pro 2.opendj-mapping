@@ -1,0 +1,595 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "MixVibes U-Mix Control Pro 2",
+  "author": "tomtom (thomas-8)",
+  "description": "V1.0.0 -> Please visit Forum and Wiki for more details.",
+  "controller": {
+    "name": "MixVibes U-Mix Control Pro 2",
+    "ports": [
+      "MixVibes"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "MixVibes-U-Mix-Control-Pro-2-scripts.js",
+      "prefix": "ControlPro2"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "B1 17",
+      "bind": "[Channel2],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "90 16",
+      "js": "ControlPro2.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 16",
+      "js": "ControlPro2.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "ControlPro2.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 16",
+      "js": "ControlPro2.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B2 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B2 03",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B2 07",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B1 11",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "93 03",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "94 03",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B1 12",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B1 13",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "91 12",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "91 14",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "E0",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "E1",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel2],rate_temp_up_small"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel2],rate_temp_down_small"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "91 09",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "91 0A",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "91 0B",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],hotcue_4_activate"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel2],hotcue_4_activate"
+    },
+    {
+      "midi": "93 09",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "94 09",
+      "bind": "[Channel2],hotcue_1_clear"
+    },
+    {
+      "midi": "93 0A",
+      "bind": "[Channel1],hotcue_2_clear"
+    },
+    {
+      "midi": "94 0A",
+      "bind": "[Channel2],hotcue_2_clear"
+    },
+    {
+      "midi": "93 0B",
+      "bind": "[Channel1],hotcue_3_clear"
+    },
+    {
+      "midi": "94 0B",
+      "bind": "[Channel2],hotcue_3_clear"
+    },
+    {
+      "midi": "93 0C",
+      "bind": "[Channel1],hotcue_4_clear"
+    },
+    {
+      "midi": "94 0C",
+      "bind": "[Channel2],hotcue_4_clear"
+    },
+    {
+      "midi": "B2 04",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "92 04",
+      "bind": "[PreviewDeck1],LoadSelectedTrackAndPlay"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "92 03",
+      "bind": "[Master],peak_indicator",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel2],pfl",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel1],playposition",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel2],playposition",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],beat_active",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel2],beat_active",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],beatsync",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel2],beatsync",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_default",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_default",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],rate_temp_up_small",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel2],rate_temp_up_small",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],rate_temp_down_small",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel2],rate_temp_down_small",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],jog",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel2],jog",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],jog",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Channel2],jog",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],keylock",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel2],keylock",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "93 03",
+      "bind": "[Channel1],bpm_tap",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "94 03",
+      "bind": "[Channel2],bpm_tap",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],filterHighKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 12",
+      "bind": "[Channel2],filterHighKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],filterMidKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel2],filterMidKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],filterLowKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 14",
+      "bind": "[Channel2],filterLowKill",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 09",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 0A",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 0B",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/v1-0-mixvibes-u-mix-control-pro-2-mapping/13322",
+  "mixxx_manual": "mixvibes_u_mix_control_2"
+}

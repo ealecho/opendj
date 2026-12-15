@@ -60,7 +60,19 @@ fn settle(c: &mut Controller, ms: u64) {
 fn every_bundled_hid_mapping_loads_and_takes_reports() {
     let dir = default_mappings_dir().unwrap();
     let mappings = hid::list_mappings(&dir);
-    assert!(mappings.len() >= 9, "{}", mappings.len());
+    // All version 2 files now, each naming its USB devices.
+    assert_eq!(mappings.len(), 17);
+    assert!(mappings.iter().all(|(_, p, products)| p
+        .extension()
+        .is_some_and(|e| e == "opendj-mapping")
+        && !products.is_empty()));
+    // Settings saved before the move name the old file.
+    let old = dir.join("Traktor Kontrol S4 MK3.hid.xml");
+    assert!(opendj_controllers::mapping::is_hid_file(&old));
+    assert_eq!(
+        opendj_controllers::mapping::old_name("Traktor Kontrol S4 MK3.opendj-mapping").as_deref(),
+        Some("Traktor Kontrol S4 MK3.hid.xml")
+    );
     let mut failures = Vec::new();
     for (name, path, _) in mappings {
         let file = path.file_name().unwrap().to_string_lossy().into_owned();
@@ -103,7 +115,7 @@ fn get(reg: &ControlRegistry, group: &str, key: &str) -> f64 {
 /// reach the decks, and its lights go out as output reports.
 #[test]
 fn traktor_kontrol_s2_mk3() {
-    let (reg, mut c, _device) = load("Traktor Kontrol S2 MK3.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol S2 MK3.opendj-mapping");
     settle(&mut c, 50);
     let reports = c.take_reports();
     assert!(!reports.is_empty(), "init lights the controller");
@@ -157,7 +169,7 @@ fn tap(c: &mut Controller, idle: &[u8], byte: usize, mask: u8) {
 /// (pads 1-4 mute them), REV is flux reverse while held.
 #[test]
 fn traktor_kontrol_s2_mk3_plays_stems_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol S2 MK3.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol S2 MK3.opendj-mapping");
     settle(&mut c, 50);
     reg.get("[Channel1]", "stem_count").unwrap().set(4.0);
     let mut idle = vec![0u8; 22];
@@ -190,7 +202,7 @@ fn traktor_kontrol_s2_mk3_plays_stems_as_traktor() {
 /// SYNC makes the deck the tempo leader, a tap on GRID toggles quantize.
 #[test]
 fn traktor_kontrol_s3_plays_stems_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol S3.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol S3.opendj-mapping");
     settle(&mut c, 50);
     reg.get("[Channel1]", "stem_count").unwrap().set(4.0);
     let mut idle = vec![0u8; 24];
@@ -226,7 +238,7 @@ fn traktor_kontrol_s3_plays_stems_as_traktor() {
 /// go out as reports 0x80 and 0xe0.
 #[test]
 fn maschine_mikro_mk3_drives_the_groove_box() {
-    let (reg, mut c, _device) = load("Native Instruments Maschine Mikro MK3.hid.xml");
+    let (reg, mut c, _device) = load("Native Instruments Maschine Mikro MK3.opendj-mapping");
     reg.get("[Groove2]", "enabled").unwrap().set(1.0);
     settle(&mut c, 60);
     let reports = c.take_reports();
@@ -336,13 +348,13 @@ fn ddj_flx10_jog_screens_show_the_waveform() {
     let dir = default_mappings_dir().unwrap();
     let mut midi = Controller::new(
         "DDJ-FLX10",
-        Mapping::load(&dir.join("Pioneer-DDJ-FLX10.midi.xml")).unwrap(),
+        Mapping::load(&dir.join("Pioneer-DDJ-FLX10.opendj-mapping")).unwrap(),
         reg.clone(),
     )
     .unwrap();
     let mut screens = Controller::new_hid(
         "Pioneer DDJ-FLX10 jog screens",
-        Mapping::load(&dir.join("Pioneer-DDJ-FLX10-screens.hid.xml")).unwrap(),
+        Mapping::load(&dir.join("Pioneer-DDJ-FLX10-screens.opendj-mapping")).unwrap(),
         reg.clone(),
         Rc::new(FakeDevice::default()),
     )
@@ -458,7 +470,7 @@ fn ddj_flx10_jog_screens_show_the_waveform() {
 /// lights going out as report 0x80.
 #[test]
 fn traktor_kontrol_x1_mk3_plays_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol X1 MK3.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol X1 MK3.opendj-mapping");
     settle(&mut c, 50);
     let mut idle = vec![0u8; 25];
     idle[0] = 0x01;
@@ -516,7 +528,7 @@ fn traktor_kontrol_x1_mk3_plays_as_traktor() {
 /// mode turning the gain knob into stem 1's volume.
 #[test]
 fn traktor_kontrol_z1_mk2_plays_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol Z1 MK2.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol Z1 MK2.opendj-mapping");
     settle(&mut c, 50);
     let mut idle = vec![0u8; 35];
     idle[0] = 0x01;
@@ -559,7 +571,7 @@ fn traktor_kontrol_z1_mk2_plays_as_traktor() {
 /// volumes and the LOOP pads jump by the loop.
 #[test]
 fn traktor_kontrol_d2_plays_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol D2.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol D2.opendj-mapping");
     settle(&mut c, 50);
     let mut idle = vec![0u8; 17];
     idle[0] = 0x01;
@@ -634,7 +646,7 @@ fn traktor_kontrol_d2_plays_as_traktor() {
 /// lights through feature report 0xF4, as the S8 wants.
 #[test]
 fn traktor_kontrol_s8_plays_as_traktor() {
-    let (reg, mut c, device) = load("Traktor Kontrol S8.hid.xml");
+    let (reg, mut c, device) = load("Traktor Kontrol S8.opendj-mapping");
     settle(&mut c, 50);
     let mut idle = vec![0u8; 41];
     idle[0] = 0x01;
@@ -696,7 +708,7 @@ fn traktor_kontrol_s8_plays_as_traktor() {
 /// left, B and D on the right; CUE lights in the mixer's own LED report.
 #[test]
 fn traktor_kontrol_s5_plays_as_traktor() {
-    let (reg, mut c, _device) = load("Traktor Kontrol S5.hid.xml");
+    let (reg, mut c, _device) = load("Traktor Kontrol S5.opendj-mapping");
     settle(&mut c, 50);
     let mut idle = vec![0u8; 30];
     idle[0] = 0x01;
@@ -740,7 +752,7 @@ fn traktor_kontrol_s5_plays_as_traktor() {
 /// 1"), where knobs 1-8 send CCs on its MIDI port instead of over HID.
 #[test]
 fn komplete_kontrol_m32_knobs_in_midi_mode() {
-    let (reg, mut c, _device) = load("Native Instruments Komplete Kontrol M32.hid.xml");
+    let (reg, mut c, _device) = load("Native Instruments Komplete Kontrol M32.opendj-mapping");
     reg.get("[Channel2]", "live_input").unwrap().set(3.0);
     reg.get("[Instrument1]", "num_parameters")
         .unwrap()
@@ -782,7 +794,7 @@ fn komplete_kontrol_m32_knobs_in_midi_mode() {
 /// browses the instruments the app lists.
 #[test]
 fn komplete_kontrol_m32_plays_the_instrument_deck() {
-    let (reg, mut c, _device) = load("Native Instruments Komplete Kontrol M32.hid.xml");
+    let (reg, mut c, _device) = load("Native Instruments Komplete Kontrol M32.opendj-mapping");
     reg.get("[Channel2]", "live_input").unwrap().set(3.0);
     reg.get("[Instrument1]", "num_parameters")
         .unwrap()
@@ -942,7 +954,7 @@ fn traktor_kontrol_s2_mk1() {
     let _engine = opendj_engine::engine::Engine::new(&reg, 44_100.0);
     let path = default_mappings_dir()
         .unwrap()
-        .join("Traktor Kontrol S2 Mk1.hid.xml");
+        .join("Traktor Kontrol S2 Mk1.opendj-mapping");
     let mapping = Mapping::load(&path).unwrap();
     let mut c = Controller::new_hid("test", mapping, reg.clone(), Rc::new(S2Mk1)).unwrap();
     settle(&mut c, 50);

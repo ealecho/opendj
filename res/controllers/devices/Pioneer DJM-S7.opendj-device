@@ -4,7 +4,7 @@
   "name": "Pioneer DJM-S7",
   "generated": true,
   "category": "mixers",
-  "mapping": "Pioneer-DJM-S7.midi.xml",
+  "mapping": "Pioneer-DJM-S7.opendj-mapping",
   "controls": {
     "browse.knob": {"kind": "encoder", "label": "BROWSE", "midi": "B0 40"},
     "browse.knob_2": {"kind": "encoder", "midi": "B1 40", "of": "browse.knob"},

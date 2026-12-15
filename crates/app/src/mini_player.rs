@@ -142,7 +142,7 @@ fn update(app: &AppWindow, m: &MiniPlayer) {
     m.set_initials(info.initials.clone());
     m.set_tint(app.global::<Theme>().invoke_deck_color(d as i32));
     m.set_playing(transport::playing(app));
-    m.set_progress(info.progress);
+    m.set_progress(transport::clock(app, d).progress);
     m.set_mix_from(info.automix_from);
     m.set_mix_to(info.automix_to);
     let next_in = app.get_automix_next_in();

@@ -1,0 +1,2873 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DDJ-SP1",
+  "author": "Maximilian Beiersdorfer, DJMaxergy; openDJ",
+  "description": "openDJ's mapping for the Pioneer DDJ-SP1: Mixxx's DDJ-SX mapping moved to the DDJ-SP1's messages from Pioneer's MIDI message list and rekordbox's mapping file.",
+  "device": "Pioneer DDJ-SP1",
+  "controller": {
+    "name": "Pioneer DDJ-SP1",
+    "ports": [
+      "DDJ-SP1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Pioneer-DDJ-SX-scripts.js",
+      "prefix": "PioneerDDJSX"
+    },
+    {
+      "file": "Pioneer-DDJ-SP1-script.js",
+      "prefix": "PioneerDDJSP1"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse.back.shift",
+      "js": "PioneerDDJSP1.w0",
+      "group": "[Master]",
+      "description": "Toggle maximized view of Library, Button: SHIFT & BACK"
+    },
+    {
+      "midi": "B6 03",
+      "js": "PioneerDDJSP1.w1",
+      "group": "[Samplers]",
+      "description": "Sampler Volume fader (MSB), Slider: SAMPLER VOLUME"
+    },
+    {
+      "midi": "B6 23",
+      "js": "PioneerDDJSP1.w2",
+      "group": "[Samplers]",
+      "description": "Sampler Volume fader (LSB), Slider: SAMPLER VOLUME"
+    },
+    {
+      "control": "browse.knob",
+      "js": "PioneerDDJSP1.w3",
+      "group": "[Library]",
+      "description": "Move vertical in Library (old: Select track in Playlist), Knob: BROWSER"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "PioneerDDJSP1.w4",
+      "group": "[Library]",
+      "description": "Move horizontal in Library (old: Select Playlist), Knob: SHIFT & BROWSER"
+    },
+    {
+      "control": "browse.knob_2",
+      "js": "PioneerDDJSP1.w5",
+      "group": "[Library]",
+      "description": "Move focus forward in Library (old: Add selected track to AutoDJ Playlist), Button: BROWSER PRESS"
+    },
+    {
+      "control": "browse.knob.shift_2",
+      "js": "PioneerDDJSP1.w6",
+      "group": "[Library]",
+      "description": "Choose item (double click on selected item) (old: Expand/collapse selected sidebar item), Button: SHIFT & BROWSER PRESS"
+    },
+    {
+      "control": "browse.back",
+      "js": "PioneerDDJSP1.w7",
+      "group": "[Library]",
+      "description": "Move focus backward in Library (old: Skip next track in AutoDJ playlist), Button: BACK"
+    },
+    {
+      "control": "load_prepare.shift",
+      "bind": "[AutoDJ],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Toggle AutoDJ On/Off, Button: SHIFT & LOAD"
+    },
+    {
+      "control": "load_prepare",
+      "js": "PioneerDDJSP1.w9",
+      "group": "[PreviewDeck1]",
+      "description": "Preview of selected song, stop preview if no rotation between next press (Down: Load and start -- Up: Jump to position of User-Options), Button: LOAD PREPARE"
+    },
+    {
+      "control": "deck1.load",
+      "js": "PioneerDDJSP1.w10",
+      "group": "[Channel1]",
+      "description": "Load selected Deck 1, Button: LOAD Deck 1"
+    },
+    {
+      "control": "fx1_assign1",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "Effect Unit 1 assignment Deck 1, Button: FX1 assign Deck 1"
+    },
+    {
+      "control": "fx2_assign1",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "Effect Unit 2 assignment Deck 1, Button: FX2 assign Deck 1"
+    },
+    {
+      "control": "shift",
+      "js": "PioneerDDJSP1.w13",
+      "group": "[Channel1]",
+      "description": "Shift Deck 1, Button: left SHIFT (Deck 1 active)"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "PioneerDDJSP1.w14",
+      "group": "[Channel1]",
+      "description": "Set and enable/exit beatloop with length of beatloop_size Deck 1, Button: left AUTOLOOP (Deck 1 active)"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Quantize Deck 1, Button: left SHIFT SYNC (Deck 1 active)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync Deck 1, Button: left SYNC (Deck 1 active)"
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip Deck 1, Button: left SLIP (Deck 1 active)"
+    },
+    {
+      "control": "deck1.censor",
+      "bind": "[Channel1],reverseroll",
+      "options": [
+        "button"
+      ],
+      "description": "ReverseRoll Deck 1, Button: left CENSOR (Deck 1 active)"
+    },
+    {
+      "control": "deck1.censor.shift",
+      "bind": "[Channel1],reverse",
+      "options": [
+        "switch"
+      ],
+      "description": "Play track backwards (reverse play) Deck 1, Button: SHIFT & left CENSOR (Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r_5",
+      "js": "PioneerDDJSP1.w20",
+      "group": "[Channel1]",
+      "description": "Beatjump amount of beatjump_size forwards, Button: PARAMETER1 RIGHT (in HOTCUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l_5",
+      "js": "PioneerDDJSP1.w21",
+      "group": "[Channel1]",
+      "description": "Beatjump amount of beatjump_size backwards, Button: PARAMETER1 LEFT (in HOTCUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r.shift",
+      "js": "PioneerDDJSP1.w22",
+      "group": "[Channel1]",
+      "description": "Double beatjump_size, Button: PARAMETER2 RIGHT (in HOTCUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l.shift",
+      "js": "PioneerDDJSP1.w23",
+      "group": "[Channel1]",
+      "description": "Halve beatjump_size, Button: PARAMETER2 LEFT (in HOTCUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r",
+      "js": "PioneerDDJSP1.w24",
+      "group": "[Channel1]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l",
+      "js": "PioneerDDJSP1.w25",
+      "group": "[Channel1]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r_2",
+      "js": "PioneerDDJSP1.w26",
+      "group": "[Channel1]",
+      "description": "Change Slicer quantization (increment), Button: PARAMETER1 RIGHT (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l_2",
+      "js": "PioneerDDJSP1.w27",
+      "group": "[Channel1]",
+      "description": "Change Slicer quantization (decrement), Button: PARAMETER1 LEFT (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r_6",
+      "js": "PioneerDDJSP1.w28",
+      "group": "[Channel1]",
+      "description": "Change Slicer domain (increment), Button: PARAMETER2 RIGHT (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l_6",
+      "js": "PioneerDDJSP1.w29",
+      "group": "[Channel1]",
+      "description": "Change Slicer domain (decrement), Button: PARAMETER2 LEFT (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r_3",
+      "js": "PioneerDDJSP1.w30",
+      "group": "[Channel1]",
+      "description": "Change Sampler bank (increment), Button: PARAMETER1 RIGHT (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l_3",
+      "js": "PioneerDDJSP1.w31",
+      "group": "[Channel1]",
+      "description": "Change Sampler bank (decrement), Button: PARAMETER1 LEFT (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_r_4",
+      "js": "PioneerDDJSP1.w32",
+      "group": "[Channel1]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.param_l_4",
+      "js": "PioneerDDJSP1.w33",
+      "group": "[Channel1]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 1 Deck 1, Button: PAD1 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 2 Deck 1, Button: PAD2 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 3 Deck 1, Button: PAD3 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 4 Deck 1, Button: PAD4 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 5 Deck 1, Button: PAD5 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 6 Deck 1, Button: PAD6 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 7 Deck 1, Button: PAD7 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 8 Deck 1, Button: PAD8 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 1 Deck 1, Button: SHIFT & PAD1 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 2 Deck 1, Button: SHIFT & PAD2 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.hot_cue_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 3 Deck 1, Button: SHIFT & PAD3 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 4 Deck 1, Button: SHIFT & PAD4 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.hot_cue_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 5 Deck 1, Button: SHIFT & PAD5 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 6 Deck 1, Button: SHIFT & PAD6 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 7 Deck 1, Button: SHIFT & PAD7 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.hot_cue_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 8 Deck 1, Button: SHIFT & PAD8 (in HOT-CUE-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD1 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD2 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD3 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD4 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD5 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD6 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD7 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.pad_fx_1",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll Deck 1, Button: PAD8 (in ROLL-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.slicer",
+      "js": "PioneerDDJSP1.w58",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 1 Deck 1, Button: PAD1 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.slicer",
+      "js": "PioneerDDJSP1.w59",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 2 Deck 1, Button: PAD2 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.slicer",
+      "js": "PioneerDDJSP1.w60",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 3 Deck 1, Button: PAD3 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.slicer",
+      "js": "PioneerDDJSP1.w61",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 4 Deck 1, Button: PAD4 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.slicer",
+      "js": "PioneerDDJSP1.w62",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 5 Deck 1, Button: PAD5 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.slicer",
+      "js": "PioneerDDJSP1.w63",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 6 Deck 1, Button: PAD6 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.slicer",
+      "js": "PioneerDDJSP1.w64",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 7 Deck 1, Button: PAD7 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.slicer",
+      "js": "PioneerDDJSP1.w65",
+      "group": "[Channel1]",
+      "description": "Slicer beatjump/loop Beat 8 Deck 1, Button: PAD8 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.sampler",
+      "js": "PioneerDDJSP1.w66",
+      "group": "[Channel1]",
+      "description": "Sampler 1 play, Button: PAD1 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w67",
+      "group": "[Channel1]",
+      "description": "Sampler 1 play with velocity volume, Button: PAD1 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.sampler_shift",
+      "js": "PioneerDDJSP1.w68",
+      "group": "[Channel1]",
+      "description": "Sampler 1 stop, Button: SHIFT & PAD1 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.sampler",
+      "js": "PioneerDDJSP1.w69",
+      "group": "[Channel1]",
+      "description": "Sampler 2 play, Button: PAD2 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w70",
+      "group": "[Channel1]",
+      "description": "Sampler 2 play with velocity volume, Button: PAD2 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.sampler_shift",
+      "js": "PioneerDDJSP1.w71",
+      "group": "[Channel1]",
+      "description": "Sampler 2 stop, Button: SHIFT & PAD2 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.sampler",
+      "js": "PioneerDDJSP1.w72",
+      "group": "[Channel1]",
+      "description": "Sampler 3 play, Button: PAD3 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w73",
+      "group": "[Channel1]",
+      "description": "Sampler 3 play with velocity volume, Button: PAD3 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.sampler_shift",
+      "js": "PioneerDDJSP1.w74",
+      "group": "[Channel1]",
+      "description": "Sampler 3 stop, Button: SHIFT & PAD3 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.sampler",
+      "js": "PioneerDDJSP1.w75",
+      "group": "[Channel1]",
+      "description": "Sampler 4 play, Button: PAD4 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w76",
+      "group": "[Channel1]",
+      "description": "Sampler 4 play with velocity volume, Button: PAD4 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.sampler_shift",
+      "js": "PioneerDDJSP1.w77",
+      "group": "[Channel1]",
+      "description": "Sampler 4 stop, Button: SHIFT & PAD4 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.sampler",
+      "js": "PioneerDDJSP1.w78",
+      "group": "[Channel1]",
+      "description": "Sampler 5 play, Button: PAD5 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w79",
+      "group": "[Channel1]",
+      "description": "Sampler 5 play with velocity volume, Button: PAD5 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.sampler_shift",
+      "js": "PioneerDDJSP1.w80",
+      "group": "[Channel1]",
+      "description": "Sampler 5 stop, Button: SHIFT & PAD5 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.sampler",
+      "js": "PioneerDDJSP1.w81",
+      "group": "[Channel1]",
+      "description": "Sampler 6 play, Button: PAD6 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w82",
+      "group": "[Channel1]",
+      "description": "Sampler 6 play with velocity volume, Button: PAD6 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.sampler_shift",
+      "js": "PioneerDDJSP1.w83",
+      "group": "[Channel1]",
+      "description": "Sampler 6 stop, Button: SHIFT & PAD6 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.sampler",
+      "js": "PioneerDDJSP1.w84",
+      "group": "[Channel1]",
+      "description": "Sampler 7 play, Button: PAD7 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w85",
+      "group": "[Channel1]",
+      "description": "Sampler 7 play with velocity volume, Button: PAD7 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.sampler_shift",
+      "js": "PioneerDDJSP1.w86",
+      "group": "[Channel1]",
+      "description": "Sampler 7 stop, Button: SHIFT & PAD7 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.sampler",
+      "js": "PioneerDDJSP1.w87",
+      "group": "[Channel1]",
+      "description": "Sampler 8 play, Button: PAD8 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w88",
+      "group": "[Channel1]",
+      "description": "Sampler 8 play with velocity volume, Button: PAD8 (in SAMPLER-Mode, VELOCITY active, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.sampler_shift",
+      "js": "PioneerDDJSP1.w89",
+      "group": "[Channel1]",
+      "description": "Sampler 8 stop, Button: SHIFT & PAD8 (in SAMPLER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad1.pad_fx_2",
+      "bind": "[Channel1],beatloop_0.0625_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD1 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad2.pad_fx_2",
+      "bind": "[Channel1],beatloop_0.125_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD2 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad3.pad_fx_2",
+      "bind": "[Channel1],beatloop_0.25_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD3 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad4.pad_fx_2",
+      "bind": "[Channel1],beatloop_0.5_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD4 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad5.pad_fx_2",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD5 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad6.pad_fx_2",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD6 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad7.pad_fx_2",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD7 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.pad8.pad_fx_2",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 1, Button: PAD8 (in GROUP2-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck1.padmode.hotcue",
+      "js": "PioneerDDJSP1.w98",
+      "group": "[Channel1]",
+      "description": "Set PAD-Mode, Button: HOT CUE LEFT (Deck 1 active)"
+    },
+    {
+      "control": "deck1.padmode.roll",
+      "js": "PioneerDDJSP1.w99",
+      "group": "[Channel1]",
+      "description": "Set PAD-Mode, Button: ROLL LEFT (Deck 1 active)"
+    },
+    {
+      "control": "deck1.padmode.slicer",
+      "js": "PioneerDDJSP1.w100",
+      "group": "[Channel1]",
+      "description": "Set PAD-Mode, Button: SLICER LEFT (Deck 1 active)"
+    },
+    {
+      "control": "deck1.padmode.sampler",
+      "js": "PioneerDDJSP1.w101",
+      "group": "[Channel1]",
+      "description": "Set PAD-Mode, Button: SAMPLER LEFT (Deck 1 active)"
+    },
+    {
+      "control": "deck1.padmode.roll.shift",
+      "js": "PioneerDDJSP1.w102",
+      "group": "[Channel1]",
+      "description": "Set PAD-Mode, Button: SHIFT ROLL LEFT (Deck 1 active)"
+    },
+    {
+      "control": "deck2.load",
+      "js": "PioneerDDJSP1.w103",
+      "group": "[Channel2]",
+      "description": "Load selected Deck 2, Button: LOAD Deck 2"
+    },
+    {
+      "control": "fx1_assign2",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "Effect Unit 1 assignment Deck 2, Button: FX1 assign Deck 2"
+    },
+    {
+      "control": "fx2_assign2",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "Effect Unit 2 assignment Deck 2, Button: FX2 assign Deck 2"
+    },
+    {
+      "control": "shift",
+      "js": "PioneerDDJSP1.w106",
+      "group": "[Channel2]",
+      "description": "Shift Deck 2, Button: right SHIFT (Deck 2 active)"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "PioneerDDJSP1.w107",
+      "group": "[Channel2]",
+      "description": "Set and enable/exit beatloop with length of beatloop_size Deck 2, Button: right AUTOLOOP (Deck 2 active)"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Quantize Deck 2, Button: right SHIFT SYNC (Deck 2 active)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync Deck 2, Button: right SYNC (Deck 2 active)"
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip Deck 2, Button: right SLIP (Deck 2 active)"
+    },
+    {
+      "control": "deck2.censor",
+      "bind": "[Channel2],reverseroll",
+      "options": [
+        "button"
+      ],
+      "description": "ReverseRoll Deck 2, Button: right CENSOR (Deck 2 active)"
+    },
+    {
+      "control": "deck2.censor.shift",
+      "bind": "[Channel2],reverse",
+      "options": [
+        "switch"
+      ],
+      "description": "Play track backwards (reverse play) Deck 2, Button: SHIFT & right CENSOR (Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r_5",
+      "js": "PioneerDDJSP1.w113",
+      "group": "[Channel2]",
+      "description": "Beatjump amount of beatjump_size forwards, Button: PARAMETER1 RIGHT (in HOTCUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l_5",
+      "js": "PioneerDDJSP1.w114",
+      "group": "[Channel2]",
+      "description": "Beatjump amount of beatjump_size backwards, Button: PARAMETER1 LEFT (in HOTCUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r.shift",
+      "js": "PioneerDDJSP1.w115",
+      "group": "[Channel2]",
+      "description": "Double beatjump_size, Button: PARAMETER2 RIGHT (in HOTCUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l.shift",
+      "js": "PioneerDDJSP1.w116",
+      "group": "[Channel2]",
+      "description": "Halve beatjump_size, Button: PARAMETER2 LEFT (in HOTCUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r",
+      "js": "PioneerDDJSP1.w117",
+      "group": "[Channel2]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l",
+      "js": "PioneerDDJSP1.w118",
+      "group": "[Channel2]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r_2",
+      "js": "PioneerDDJSP1.w119",
+      "group": "[Channel2]",
+      "description": "Change Slicer quantization (increment), Button: PARAMETER1 RIGHT (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l_2",
+      "js": "PioneerDDJSP1.w120",
+      "group": "[Channel2]",
+      "description": "Change Slicer quantization (decrement), Button: PARAMETER1 LEFT (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r_6",
+      "js": "PioneerDDJSP1.w121",
+      "group": "[Channel2]",
+      "description": "Change Slicer domain (increment), Button: PARAMETER2 RIGHT (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l_6",
+      "js": "PioneerDDJSP1.w122",
+      "group": "[Channel2]",
+      "description": "Change Slicer domain (decrement), Button: PARAMETER2 LEFT (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r_3",
+      "js": "PioneerDDJSP1.w123",
+      "group": "[Channel2]",
+      "description": "Change Sampler bank (increment), Button: PARAMETER1 RIGHT (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l_3",
+      "js": "PioneerDDJSP1.w124",
+      "group": "[Channel2]",
+      "description": "Change Sampler bank (decrement), Button: PARAMETER1 LEFT (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_r_4",
+      "js": "PioneerDDJSP1.w125",
+      "group": "[Channel2]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.param_l_4",
+      "js": "PioneerDDJSP1.w126",
+      "group": "[Channel2]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 1 Deck 2, Button: PAD1 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 2 Deck 2, Button: PAD2 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 3 Deck 2, Button: PAD3 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 4 Deck 2, Button: PAD4 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 5 Deck 2, Button: PAD5 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 6 Deck 2, Button: PAD6 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 7 Deck 2, Button: PAD7 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 8 Deck 2, Button: PAD8 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 1 Deck 2, Button: SHIFT & PAD1 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 2 Deck 2, Button: SHIFT & PAD2 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 3 Deck 2, Button: SHIFT & PAD3 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 4 Deck 2, Button: SHIFT & PAD4 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.hot_cue_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 5 Deck 2, Button: SHIFT & PAD5 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 6 Deck 2, Button: SHIFT & PAD6 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 7 Deck 2, Button: SHIFT & PAD7 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.hot_cue_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 8 Deck 2, Button: SHIFT & PAD8 (in HOT-CUE-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/16 Deck 2, Button: PAD1 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/8 Deck 2, Button: PAD2 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/4 Deck 2, Button: PAD3 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/2 Deck 2, Button: PAD4 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1 Deck 2, Button: PAD5 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 2 Deck 2, Button: PAD6 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 4 Deck 2, Button: PAD7 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.pad_fx_1",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 8 Deck 2, Button: PAD8 (in ROLL-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.slicer",
+      "js": "PioneerDDJSP1.w151",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 1 Deck 2, Button: PAD1 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.slicer",
+      "js": "PioneerDDJSP1.w152",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 2 Deck 2, Button: PAD2 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.slicer",
+      "js": "PioneerDDJSP1.w153",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 3 Deck 2, Button: PAD3 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.slicer",
+      "js": "PioneerDDJSP1.w154",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 4 Deck 2, Button: PAD4 (in SLICER-Mode, Deck 1 active)"
+    },
+    {
+      "control": "deck2.pad5.slicer",
+      "js": "PioneerDDJSP1.w155",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 5 Deck 2, Button: PAD5 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.slicer",
+      "js": "PioneerDDJSP1.w156",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 6 Deck 2, Button: PAD6 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.slicer",
+      "js": "PioneerDDJSP1.w157",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 7 Deck 2, Button: PAD7 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.slicer",
+      "js": "PioneerDDJSP1.w158",
+      "group": "[Channel2]",
+      "description": "Slicer beatjump/loop Beat 8 Deck 2, Button: PAD8 (in SLICER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.sampler",
+      "js": "PioneerDDJSP1.w159",
+      "group": "[Channel2]",
+      "description": "Sampler 1 play, Button: PAD1 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w160",
+      "group": "[Channel2]",
+      "description": "Sampler 1 play with velocity volume, Button: PAD1 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.sampler_shift",
+      "js": "PioneerDDJSP1.w161",
+      "group": "[Channel2]",
+      "description": "Sampler 1 stop, Button: SHIFT & PAD1 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.sampler",
+      "js": "PioneerDDJSP1.w162",
+      "group": "[Channel2]",
+      "description": "Sampler 2 play, Button: PAD2 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w163",
+      "group": "[Channel2]",
+      "description": "Sampler 2 play with velocity volume, Button: PAD2 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.sampler_shift",
+      "js": "PioneerDDJSP1.w164",
+      "group": "[Channel2]",
+      "description": "Sampler 2 stop, Button: SHIFT & PAD2 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.sampler",
+      "js": "PioneerDDJSP1.w165",
+      "group": "[Channel2]",
+      "description": "Sampler 3 play, Button: PAD3 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w166",
+      "group": "[Channel2]",
+      "description": "Sampler 3 play with velocity volume, Button: PAD3 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.sampler_shift",
+      "js": "PioneerDDJSP1.w167",
+      "group": "[Channel2]",
+      "description": "Sampler 3 stop, Button: SHIFT & PAD3 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.sampler",
+      "js": "PioneerDDJSP1.w168",
+      "group": "[Channel2]",
+      "description": "Sampler 4 play, Button: PAD4 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w169",
+      "group": "[Channel2]",
+      "description": "Sampler 4 play with velocity volume, Button: PAD4 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.sampler_shift",
+      "js": "PioneerDDJSP1.w170",
+      "group": "[Channel2]",
+      "description": "Sampler 4 stop, Button: SHIFT & PAD4 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.sampler",
+      "js": "PioneerDDJSP1.w171",
+      "group": "[Channel2]",
+      "description": "Sampler 5 play, Button: PAD5 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w172",
+      "group": "[Channel2]",
+      "description": "Sampler 5 play with velocity volume, Button: PAD5 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.sampler_shift",
+      "js": "PioneerDDJSP1.w173",
+      "group": "[Channel2]",
+      "description": "Sampler 5 stop, Button: SHIFT & PAD5 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.sampler",
+      "js": "PioneerDDJSP1.w174",
+      "group": "[Channel2]",
+      "description": "Sampler 6 play, Button: PAD6 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w175",
+      "group": "[Channel2]",
+      "description": "Sampler 6 play with velocity volume, Button: PAD6 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.sampler_shift",
+      "js": "PioneerDDJSP1.w176",
+      "group": "[Channel2]",
+      "description": "Sampler 6 stop, Button: SHIFT & PAD6 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.sampler",
+      "js": "PioneerDDJSP1.w177",
+      "group": "[Channel2]",
+      "description": "Sampler 7 play, Button: PAD7 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w178",
+      "group": "[Channel2]",
+      "description": "Sampler 7 play with velocity volume, Button: PAD7 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.sampler_shift",
+      "js": "PioneerDDJSP1.w179",
+      "group": "[Channel2]",
+      "description": "Sampler 7 stop, Button: SHIFT & PAD7 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.sampler",
+      "js": "PioneerDDJSP1.w180",
+      "group": "[Channel2]",
+      "description": "Sampler 8 play, Button: PAD8 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w181",
+      "group": "[Channel2]",
+      "description": "Sampler 8 play with velocity volume, Button: PAD8 (in SAMPLER-Mode, VELOCITY active, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.sampler_shift",
+      "js": "PioneerDDJSP1.w182",
+      "group": "[Channel2]",
+      "description": "Sampler 8 stop, Button: SHIFT & PAD8 (in SAMPLER-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad1.pad_fx_2",
+      "bind": "[Channel2],beatloop_0.0625_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD1 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad2.pad_fx_2",
+      "bind": "[Channel2],beatloop_0.125_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD2 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad3.pad_fx_2",
+      "bind": "[Channel2],beatloop_0.25_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD3 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad4.pad_fx_2",
+      "bind": "[Channel2],beatloop_0.5_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD4 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad5.pad_fx_2",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD5 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad6.pad_fx_2",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD6 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad7.pad_fx_2",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD7 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.pad8.pad_fx_2",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 2, Button: PAD8 (in GROUP2-Mode, Deck 2 active)"
+    },
+    {
+      "control": "deck2.padmode.hotcue",
+      "js": "PioneerDDJSP1.w191",
+      "group": "[Channel2]",
+      "description": "Set PAD-Mode, Button: HOT CUE RIGHT (Deck 2 active)"
+    },
+    {
+      "control": "deck2.padmode.roll",
+      "js": "PioneerDDJSP1.w192",
+      "group": "[Channel2]",
+      "description": "Set PAD-Mode, Button: ROLL RIGHT (Deck 2 active)"
+    },
+    {
+      "control": "deck2.padmode.slicer",
+      "js": "PioneerDDJSP1.w193",
+      "group": "[Channel2]",
+      "description": "Set PAD-Mode, Button: SLICER RIGHT (Deck 2 active)"
+    },
+    {
+      "control": "deck2.padmode.sampler",
+      "js": "PioneerDDJSP1.w194",
+      "group": "[Channel2]",
+      "description": "Set PAD-Mode, Button: SAMPLER RIGHT (Deck 2 active)"
+    },
+    {
+      "control": "deck2.padmode.roll.shift",
+      "js": "PioneerDDJSP1.w195",
+      "group": "[Channel2]",
+      "description": "Set PAD-Mode, Button: SHIFT ROLL RIGHT (Deck 2 active)"
+    },
+    {
+      "control": "deck1.load.deck_3",
+      "js": "PioneerDDJSP1.w196",
+      "group": "[Channel3]",
+      "description": "Load selected Deck 3, Button: LOAD Deck 3"
+    },
+    {
+      "control": "fx1_assign1.shift",
+      "js": "PioneerDDJSP1.w197",
+      "group": "[Channel3]",
+      "description": "Effect Unit 3 assignment Deck 3, Button: FX1 assign Deck 3"
+    },
+    {
+      "control": "fx2_assign1.shift",
+      "js": "PioneerDDJSP1.w198",
+      "group": "[Channel3]",
+      "description": "Effect Unit 4 assignment Deck 3, Button: FX2 assign Deck 3"
+    },
+    {
+      "control": "shift",
+      "js": "PioneerDDJSP1.w199",
+      "group": "[Channel3]",
+      "description": "Shift Deck 3, Button: left SHIFT (Deck 3 active)"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3",
+      "js": "PioneerDDJSP1.w200",
+      "group": "[Channel3]",
+      "description": "Set and enable/exit beatloop with length of beatloop_size Deck 3, Button: left AUTOLOOP (Deck 3 active)"
+    },
+    {
+      "control": "deck1.sync.deck_3_shift",
+      "bind": "[Channel3],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Quantize Deck 3, Button: left SHIFT SYNC (Deck 3 active)"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync Deck 3, Button: left SYNC (Deck 3 active)"
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip Deck 3, Button: left SLIP (Deck 3 active)"
+    },
+    {
+      "control": "deck1.censor.deck_3",
+      "bind": "[Channel3],reverseroll",
+      "options": [
+        "button"
+      ],
+      "description": "ReverseRoll Deck 3, Button: left CENSOR (Deck 3 active)"
+    },
+    {
+      "control": "deck1.censor.deck_3_shift",
+      "bind": "[Channel3],reverse",
+      "options": [
+        "switch"
+      ],
+      "description": "Play track backwards (reverse play) Deck 3, Button: SHIFT & left CENSOR (Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_5",
+      "js": "PioneerDDJSP1.w206",
+      "group": "[Channel3]",
+      "description": "Beatjump amount of beatjump_size forwards, Button: PARAMETER1 RIGHT (in HOTCUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_5",
+      "js": "PioneerDDJSP1.w207",
+      "group": "[Channel3]",
+      "description": "Beatjump amount of beatjump_size backwards, Button: PARAMETER1 LEFT (in HOTCUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_shift",
+      "js": "PioneerDDJSP1.w208",
+      "group": "[Channel3]",
+      "description": "Double beatjump_size, Button: PARAMETER2 RIGHT (in HOTCUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_shift",
+      "js": "PioneerDDJSP1.w209",
+      "group": "[Channel3]",
+      "description": "Halve beatjump_size, Button: PARAMETER2 LEFT (in HOTCUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3",
+      "js": "PioneerDDJSP1.w210",
+      "group": "[Channel3]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3",
+      "js": "PioneerDDJSP1.w211",
+      "group": "[Channel3]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_2",
+      "js": "PioneerDDJSP1.w212",
+      "group": "[Channel3]",
+      "description": "Change Slicer quantization (increment), Button: PARAMETER1 RIGHT (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_2",
+      "js": "PioneerDDJSP1.w213",
+      "group": "[Channel3]",
+      "description": "Change Slicer quantization (decrement), Button: PARAMETER1 LEFT (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_6",
+      "js": "PioneerDDJSP1.w214",
+      "group": "[Channel3]",
+      "description": "Change Slicer domain (increment), Button: PARAMETER2 RIGHT (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_6",
+      "js": "PioneerDDJSP1.w215",
+      "group": "[Channel3]",
+      "description": "Change Slicer domain (decrement), Button: PARAMETER2 LEFT (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_3",
+      "js": "PioneerDDJSP1.w216",
+      "group": "[Channel3]",
+      "description": "Change Sampler bank (increment), Button: PARAMETER1 RIGHT (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_3",
+      "js": "PioneerDDJSP1.w217",
+      "group": "[Channel3]",
+      "description": "Change Sampler bank (decrement), Button: PARAMETER1 LEFT (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_r.deck_3_4",
+      "js": "PioneerDDJSP1.w218",
+      "group": "[Channel3]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.param_l.deck_3_4",
+      "js": "PioneerDDJSP1.w219",
+      "group": "[Channel3]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 1 Deck 3, Button: PAD1 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 2 Deck 3, Button: PAD2 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 3 Deck 3, Button: PAD3 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 4 Deck 3, Button: PAD4 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 5 Deck 3, Button: PAD5 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 6 Deck 3, Button: PAD6 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 7 Deck 3, Button: PAD7 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 8 Deck 3, Button: PAD8 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_1_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 1 Deck 3, Button: SHIFT & PAD1 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_2_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 2 Deck 3, Button: SHIFT & PAD2 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_3_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 3 Deck 3, Button: SHIFT & PAD3 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_4_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 4 Deck 3, Button: SHIFT & PAD4 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_5_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 5 Deck 3, Button: SHIFT & PAD5 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_6_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 6 Deck 3, Button: SHIFT & PAD6 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_7_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 7 Deck 3, Button: SHIFT & PAD7 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_8_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 8 Deck 3, Button: SHIFT & PAD8 (in HOT-CUE-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/16 Deck 3, Button: PAD1 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/8 Deck 3, Button: PAD2 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/4 Deck 3, Button: PAD3 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/2 Deck 3, Button: PAD4 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1 Deck 3, Button: PAD5 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 2 Deck 3, Button: PAD6 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 4 Deck 3, Button: PAD7 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pad_fx_1",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 8 Deck 3, Button: PAD8 (in ROLL-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_slicer",
+      "js": "PioneerDDJSP1.w244",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 1 Deck 3, Button: PAD1 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slicer",
+      "js": "PioneerDDJSP1.w245",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 2 Deck 3, Button: PAD2 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_slicer",
+      "js": "PioneerDDJSP1.w246",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 3 Deck 3, Button: PAD3 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slicer",
+      "js": "PioneerDDJSP1.w247",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 4 Deck 3, Button: PAD4 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slicer",
+      "js": "PioneerDDJSP1.w248",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 5 Deck 3, Button: PAD5 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_slicer",
+      "js": "PioneerDDJSP1.w249",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 6 Deck 3, Button: PAD6 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slicer",
+      "js": "PioneerDDJSP1.w250",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 7 Deck 3, Button: PAD7 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_slicer",
+      "js": "PioneerDDJSP1.w251",
+      "group": "[Channel3]",
+      "description": "Slicer beatjump/loop Beat 8 Deck 3, Button: PAD8 (in SLICER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler",
+      "js": "PioneerDDJSP1.w252",
+      "group": "[Channel3]",
+      "description": "Sampler 1 play, Button: PAD1 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w253",
+      "group": "[Channel3]",
+      "description": "Sampler 1 play with velocity volume, Button: PAD1 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w254",
+      "group": "[Channel3]",
+      "description": "Sampler 1 stop, Button: SHIFT & PAD1 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler",
+      "js": "PioneerDDJSP1.w255",
+      "group": "[Channel3]",
+      "description": "Sampler 2 play, Button: PAD2 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w256",
+      "group": "[Channel3]",
+      "description": "Sampler 2 play with velocity volume, Button: PAD2 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w257",
+      "group": "[Channel3]",
+      "description": "Sampler 2 stop, Button: SHIFT & PAD2 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler",
+      "js": "PioneerDDJSP1.w258",
+      "group": "[Channel3]",
+      "description": "Sampler 3 play, Button: PAD3 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w259",
+      "group": "[Channel3]",
+      "description": "Sampler 3 play with velocity volume, Button: PAD3 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w260",
+      "group": "[Channel3]",
+      "description": "Sampler 3 stop, Button: SHIFT & PAD3 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler",
+      "js": "PioneerDDJSP1.w261",
+      "group": "[Channel3]",
+      "description": "Sampler 4 play, Button: PAD4 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w262",
+      "group": "[Channel3]",
+      "description": "Sampler 4 play with velocity volume, Button: PAD4 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w263",
+      "group": "[Channel3]",
+      "description": "Sampler 4 stop, Button: SHIFT & PAD4 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler",
+      "js": "PioneerDDJSP1.w264",
+      "group": "[Channel3]",
+      "description": "Sampler 5 play, Button: PAD5 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w265",
+      "group": "[Channel3]",
+      "description": "Sampler 5 play with velocity volume, Button: PAD5 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w266",
+      "group": "[Channel3]",
+      "description": "Sampler 5 stop, Button: SHIFT & PAD5 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler",
+      "js": "PioneerDDJSP1.w267",
+      "group": "[Channel3]",
+      "description": "Sampler 6 play, Button: PAD6 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w268",
+      "group": "[Channel3]",
+      "description": "Sampler 6 play with velocity volume, Button: PAD6 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w269",
+      "group": "[Channel3]",
+      "description": "Sampler 6 stop, Button: SHIFT & PAD6 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler",
+      "js": "PioneerDDJSP1.w270",
+      "group": "[Channel3]",
+      "description": "Sampler 7 play, Button: PAD7 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w271",
+      "group": "[Channel3]",
+      "description": "Sampler 7 play with velocity volume, Button: PAD7 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w272",
+      "group": "[Channel3]",
+      "description": "Sampler 7 stop, Button: SHIFT & PAD7 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler",
+      "js": "PioneerDDJSP1.w273",
+      "group": "[Channel3]",
+      "description": "Sampler 8 play, Button: PAD8 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w274",
+      "group": "[Channel3]",
+      "description": "Sampler 8 play with velocity volume, Button: PAD8 (in SAMPLER-Mode, VELOCITY active, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_shift",
+      "js": "PioneerDDJSP1.w275",
+      "group": "[Channel3]",
+      "description": "Sampler 8 stop, Button: SHIFT & PAD8 (in SAMPLER-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_0.0625_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD1 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_0.125_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD2 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_0.25_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD3 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_0.5_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD4 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_1_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD5 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_2_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD6 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD7 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pad_fx_2",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 3, Button: PAD8 (in GROUP2-Mode, Deck 3 active)"
+    },
+    {
+      "control": "deck1.padmode.hotcue.deck_3",
+      "js": "PioneerDDJSP1.w284",
+      "group": "[Channel3]",
+      "description": "Set PAD-Mode, Button: HOT CUE LEFT (Deck 3 active)"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3",
+      "js": "PioneerDDJSP1.w285",
+      "group": "[Channel3]",
+      "description": "Set PAD-Mode, Button: ROLL LEFT (Deck 3 active)"
+    },
+    {
+      "control": "deck1.padmode.slicer.deck_3",
+      "js": "PioneerDDJSP1.w286",
+      "group": "[Channel3]",
+      "description": "Set PAD-Mode, Button: SLICER LEFT (Deck 3 active)"
+    },
+    {
+      "control": "deck1.padmode.sampler.deck_3",
+      "js": "PioneerDDJSP1.w287",
+      "group": "[Channel3]",
+      "description": "Set PAD-Mode, Button: SAMPLER LEFT (Deck 3 active)"
+    },
+    {
+      "control": "deck1.padmode.roll.deck_3_shift",
+      "js": "PioneerDDJSP1.w288",
+      "group": "[Channel3]",
+      "description": "Set PAD-Mode, Button: SHIFT ROLL LEFT (Deck 3 active)"
+    },
+    {
+      "control": "deck2.load.deck_4",
+      "js": "PioneerDDJSP1.w289",
+      "group": "[Channel4]",
+      "description": "Load selected Deck 4, Button: LOAD Deck 4"
+    },
+    {
+      "control": "fx1_assign2.shift",
+      "js": "PioneerDDJSP1.w290",
+      "group": "[Channel4]",
+      "description": "Effect Unit 3 assignment Deck 4, Button: FX1 assign Deck 4"
+    },
+    {
+      "control": "fx2_assign2.shift",
+      "js": "PioneerDDJSP1.w291",
+      "group": "[Channel4]",
+      "description": "Effect Unit 4 assignment Deck 4, Button: FX2 assign Deck 4"
+    },
+    {
+      "control": "shift",
+      "js": "PioneerDDJSP1.w292",
+      "group": "[Channel4]",
+      "description": "Shift Deck 4, Button: right SHIFT (Deck 4 active)"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4",
+      "js": "PioneerDDJSP1.w293",
+      "group": "[Channel4]",
+      "description": "Set and enable/exit beatloop with length of beatloop_size Deck 4, Button: right AUTOLOOP (Deck 4 active)"
+    },
+    {
+      "control": "deck2.sync.deck_4_shift",
+      "bind": "[Channel4],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Quantize Deck 4, Button: right SHIFT SYNC (Deck 4 active)"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync Deck 4, Button: right SYNC (Deck 4 active)"
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip Deck 4, Button: right SLIP (Deck 4 active)"
+    },
+    {
+      "control": "deck2.censor.deck_4",
+      "bind": "[Channel4],reverseroll",
+      "options": [
+        "button"
+      ],
+      "description": "ReverseRoll Deck 4, Button: right CENSOR (Deck 4 active)"
+    },
+    {
+      "control": "deck2.censor.deck_4_shift",
+      "bind": "[Channel4],reverse",
+      "options": [
+        "switch"
+      ],
+      "description": "Play track backwards (reverse play) Deck 4, Button: SHIFT & right CENSOR (Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_5",
+      "js": "PioneerDDJSP1.w299",
+      "group": "[Channel4]",
+      "description": "Beatjump amount of beatjump_size forwards, Button: PARAMETER1 RIGHT (in HOTCUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_5",
+      "js": "PioneerDDJSP1.w300",
+      "group": "[Channel4]",
+      "description": "Beatjump amount of beatjump_size backwards, Button: PARAMETER1 LEFT (in HOTCUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_shift",
+      "js": "PioneerDDJSP1.w301",
+      "group": "[Channel4]",
+      "description": "Double beatjump_size, Button: PARAMETER2 RIGHT (in HOTCUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_shift",
+      "js": "PioneerDDJSP1.w302",
+      "group": "[Channel4]",
+      "description": "Halve beatjump_size, Button: PARAMETER2 LEFT (in HOTCUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4",
+      "js": "PioneerDDJSP1.w303",
+      "group": "[Channel4]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4",
+      "js": "PioneerDDJSP1.w304",
+      "group": "[Channel4]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_2",
+      "js": "PioneerDDJSP1.w305",
+      "group": "[Channel4]",
+      "description": "Change Slicer quantization (increment), Button: PARAMETER1 RIGHT (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_2",
+      "js": "PioneerDDJSP1.w306",
+      "group": "[Channel4]",
+      "description": "Change Slicer quantization (decrement), Button: PARAMETER1 LEFT (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_6",
+      "js": "PioneerDDJSP1.w307",
+      "group": "[Channel4]",
+      "description": "Change Slicer domain (increment), Button: PARAMETER2 RIGHT (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_6",
+      "js": "PioneerDDJSP1.w308",
+      "group": "[Channel4]",
+      "description": "Change Slicer domain (decrement), Button: PARAMETER2 LEFT (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_3",
+      "js": "PioneerDDJSP1.w309",
+      "group": "[Channel4]",
+      "description": "Change Sampler bank (increment), Button: PARAMETER1 RIGHT (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_3",
+      "js": "PioneerDDJSP1.w310",
+      "group": "[Channel4]",
+      "description": "Change Sampler bank (decrement), Button: PARAMETER1 LEFT (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_r.deck_4_4",
+      "js": "PioneerDDJSP1.w311",
+      "group": "[Channel4]",
+      "description": "Change Pad-Parameter Set (increment), Button: PARAMETER1 RIGHT (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.param_l.deck_4_4",
+      "js": "PioneerDDJSP1.w312",
+      "group": "[Channel4]",
+      "description": "Change Pad-Parameter Set (decrement), Button: PARAMETER1 LEFT (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 1 Deck 4, Button: PAD1 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 2 Deck 4, Button: PAD2 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 3 Deck 4, Button: PAD3 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 4 Deck 4, Button: PAD4 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 5 Deck 4, Button: PAD5 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 6 Deck 4, Button: PAD6 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 7 Deck 4, Button: PAD7 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Hot-Cue 8 Deck 4, Button: PAD8 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_1_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 1 Deck 4, Button: SHIFT & PAD1 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_2_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 2 Deck 4, Button: SHIFT & PAD2 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_3_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 3 Deck 4, Button: SHIFT & PAD3 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_4_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 4 Deck 4, Button: SHIFT & PAD4 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_5_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 5 Deck 4, Button: SHIFT & PAD5 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_6_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 6 Deck 4, Button: SHIFT & PAD6 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_7_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 7 Deck 4, Button: SHIFT & PAD7 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_8_clear",
+      "options": [
+        "button"
+      ],
+      "description": "Clear Hot-Cue 8 Deck 4, Button: SHIFT & PAD8 (in HOT-CUE-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/16 Deck 4, Button: PAD1 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/8 Deck 4, Button: PAD2 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/4 Deck 4, Button: PAD3 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1/2 Deck 4, Button: PAD4 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 1 Deck 4, Button: PAD5 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 2 Deck 4, Button: PAD6 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 4 Deck 4, Button: PAD7 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pad_fx_1",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Auto-Roll 8 Deck 4, Button: PAD8 (in ROLL-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_slicer",
+      "js": "PioneerDDJSP1.w337",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 1 Deck 4, Button: PAD1 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slicer",
+      "js": "PioneerDDJSP1.w338",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 2 Deck 4, Button: PAD2 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_slicer",
+      "js": "PioneerDDJSP1.w339",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 3 Deck 4, Button: PAD3 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slicer",
+      "js": "PioneerDDJSP1.w340",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 4 Deck 4, Button: PAD4 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slicer",
+      "js": "PioneerDDJSP1.w341",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 5 Deck 4, Button: PAD5 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_slicer",
+      "js": "PioneerDDJSP1.w342",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 6 Deck 4, Button: PAD6 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slicer",
+      "js": "PioneerDDJSP1.w343",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 7 Deck 4, Button: PAD7 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_slicer",
+      "js": "PioneerDDJSP1.w344",
+      "group": "[Channel4]",
+      "description": "Slicer beatjump/loop Beat 8 Deck 4, Button: PAD8 (in SLICER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler",
+      "js": "PioneerDDJSP1.w345",
+      "group": "[Channel4]",
+      "description": "Sampler 1 play, Button: PAD1 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w346",
+      "group": "[Channel4]",
+      "description": "Sampler 1 play with velocity volume, Button: PAD1 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w347",
+      "group": "[Channel4]",
+      "description": "Sampler 1 stop, Button: SHIFT & PAD1 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler",
+      "js": "PioneerDDJSP1.w348",
+      "group": "[Channel4]",
+      "description": "Sampler 2 play, Button: PAD2 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w349",
+      "group": "[Channel4]",
+      "description": "Sampler 2 play with velocity volume, Button: PAD2 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w350",
+      "group": "[Channel4]",
+      "description": "Sampler 2 stop, Button: SHIFT & PAD2 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler",
+      "js": "PioneerDDJSP1.w351",
+      "group": "[Channel4]",
+      "description": "Sampler 3 play, Button: PAD3 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w352",
+      "group": "[Channel4]",
+      "description": "Sampler 3 play with velocity volume, Button: PAD3 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w353",
+      "group": "[Channel4]",
+      "description": "Sampler 3 stop, Button: SHIFT & PAD3 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler",
+      "js": "PioneerDDJSP1.w354",
+      "group": "[Channel4]",
+      "description": "Sampler 4 play, Button: PAD4 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w355",
+      "group": "[Channel4]",
+      "description": "Sampler 4 play with velocity volume, Button: PAD4 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w356",
+      "group": "[Channel4]",
+      "description": "Sampler 4 stop, Button: SHIFT & PAD4 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler",
+      "js": "PioneerDDJSP1.w357",
+      "group": "[Channel4]",
+      "description": "Sampler 5 play, Button: PAD5 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w358",
+      "group": "[Channel4]",
+      "description": "Sampler 5 play with velocity volume, Button: PAD5 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w359",
+      "group": "[Channel4]",
+      "description": "Sampler 5 stop, Button: SHIFT & PAD5 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler",
+      "js": "PioneerDDJSP1.w360",
+      "group": "[Channel4]",
+      "description": "Sampler 6 play, Button: PAD6 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w361",
+      "group": "[Channel4]",
+      "description": "Sampler 6 play with velocity volume, Button: PAD6 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w362",
+      "group": "[Channel4]",
+      "description": "Sampler 6 stop, Button: SHIFT & PAD6 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler",
+      "js": "PioneerDDJSP1.w363",
+      "group": "[Channel4]",
+      "description": "Sampler 7 play, Button: PAD7 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w364",
+      "group": "[Channel4]",
+      "description": "Sampler 7 play with velocity volume, Button: PAD7 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w365",
+      "group": "[Channel4]",
+      "description": "Sampler 7 stop, Button: SHIFT & PAD7 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler",
+      "js": "PioneerDDJSP1.w366",
+      "group": "[Channel4]",
+      "description": "Sampler 8 play, Button: PAD8 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_velocitysampler_velocity",
+      "js": "PioneerDDJSP1.w367",
+      "group": "[Channel4]",
+      "description": "Sampler 8 play with velocity volume, Button: PAD8 (in SAMPLER-Mode, VELOCITY active, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_shift",
+      "js": "PioneerDDJSP1.w368",
+      "group": "[Channel4]",
+      "description": "Sampler 8 stop, Button: SHIFT & PAD8 (in SAMPLER-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_0.0625_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD1 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_0.125_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD2 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_0.25_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD3 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_0.5_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD4 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_1_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD5 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_2_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD6 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD7 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pad_fx_2",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "Beatloop Deck 4, Button: PAD8 (in GROUP2-Mode, Deck 4 active)"
+    },
+    {
+      "control": "deck2.padmode.hotcue.deck_4",
+      "js": "PioneerDDJSP1.w377",
+      "group": "[Channel4]",
+      "description": "Set PAD-Mode, Button: HOT CUE RIGHT (Deck 4 active)"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4",
+      "js": "PioneerDDJSP1.w378",
+      "group": "[Channel4]",
+      "description": "Set PAD-Mode, Button: ROLL RIGHT (Deck 4 active)"
+    },
+    {
+      "control": "deck2.padmode.slicer.deck_4",
+      "js": "PioneerDDJSP1.w379",
+      "group": "[Channel4]",
+      "description": "Set PAD-Mode, Button: SLICER RIGHT (Deck 4 active)"
+    },
+    {
+      "control": "deck2.padmode.sampler.deck_4",
+      "js": "PioneerDDJSP1.w380",
+      "group": "[Channel4]",
+      "description": "Set PAD-Mode, Button: SAMPLER RIGHT (Deck 4 active)"
+    },
+    {
+      "control": "deck2.padmode.roll.deck_4_shift",
+      "js": "PioneerDDJSP1.w381",
+      "group": "[Channel4]",
+      "description": "Set PAD-Mode, Button: SHIFT ROLL RIGHT (Deck 4 active)"
+    },
+    {
+      "control": "fx1_on1",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 1 of Effect Unit 1, Button: FX1-1 ON"
+    },
+    {
+      "control": "fx1_on2",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 2 of Effect Unit 1, Button: FX1-2 ON"
+    },
+    {
+      "control": "fx1_on3",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 3 of Effect Unit 1, Button: FX1-3 ON"
+    },
+    {
+      "control": "fx1_tap",
+      "js": "PioneerDDJSP1.w385",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Press hold: Enables effect focus selection, Shortpress: Toggles effect focus mode of EffectUnit 1, Button: FX1 TAP"
+    },
+    {
+      "control": "fx1_tap.shift",
+      "js": "PioneerDDJSP1.w386",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Switch between EffectUnits, Button: SHIFT & FX1 TAP"
+    },
+    {
+      "control": "fx1_beats",
+      "js": "PioneerDDJSP1.w387",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Dry/Wet Mixing Ratio of Effect Unit 1, Knob: FX1 BEATS"
+    },
+    {
+      "control": "fx1_beats.shift",
+      "js": "PioneerDDJSP1.w388",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "Super1 Parameter of Effect Unit 1, Knob: SHIFT & FX1 BEATS"
+    },
+    {
+      "midi": "B4 02",
+      "js": "PioneerDDJSP1.w389",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 1 Meta (MSB), Knob: FX1-1"
+    },
+    {
+      "midi": "B4 22",
+      "js": "PioneerDDJSP1.w390",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 1 Meta (LSB), Knob: FX1-1"
+    },
+    {
+      "control": "fx1_1.shift",
+      "js": "PioneerDDJSP1.w391",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 1 Select (MSB), Knob: SHIFT + FX1-1"
+    },
+    {
+      "control": "fx1_1.shift_2",
+      "js": "PioneerDDJSP1.w392",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 1 Select (LSB), Knob: SHIFT + FX1-1"
+    },
+    {
+      "midi": "B4 04",
+      "js": "PioneerDDJSP1.w393",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 2 Meta (MSB), Knob: FX1-2"
+    },
+    {
+      "midi": "B4 24",
+      "js": "PioneerDDJSP1.w394",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 2 Meta (LSB), Knob: FX1-2"
+    },
+    {
+      "control": "fx1_2.shift",
+      "js": "PioneerDDJSP1.w395",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 2 Select (MSB), Knob: SHIFT + FX1-2"
+    },
+    {
+      "control": "fx1_2.shift_2",
+      "js": "PioneerDDJSP1.w396",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 2 Select (LSB), Knob: SHIFT + FX1-2"
+    },
+    {
+      "midi": "B4 06",
+      "js": "PioneerDDJSP1.w397",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 3 Meta (MSB), Knob: FX1-3"
+    },
+    {
+      "midi": "B4 26",
+      "js": "PioneerDDJSP1.w398",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 3 Meta (LSB), Knob: FX1-3"
+    },
+    {
+      "control": "fx1_3.shift",
+      "js": "PioneerDDJSP1.w399",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 3 Select (MSB), Knob: SHIFT + FX1-3"
+    },
+    {
+      "control": "fx1_3.shift_2",
+      "js": "PioneerDDJSP1.w400",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX1 Effect 3 Select (LSB), Knob: SHIFT + FX1-3"
+    },
+    {
+      "control": "fx2_on1",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 1 of Effect Unit 2, Button: FX2-1 ON"
+    },
+    {
+      "control": "fx2_on2",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 2 of Effect Unit 2, Button: FX2-2 ON"
+    },
+    {
+      "control": "fx2_on3",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Enable (if effectFocusButton pressed: Focus) Effect 3 of Effect Unit 2, Button: FX2-3 ON"
+    },
+    {
+      "control": "fx2_tap",
+      "js": "PioneerDDJSP1.w404",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Press hold: Enables effect focus selection, Shortpress: Toggles effect focus mode of EffectUnit 2, Button: FX2 TAP"
+    },
+    {
+      "control": "fx2_tap.shift",
+      "js": "PioneerDDJSP1.w405",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Switch between EffectUnits, Button: SHIFT & FX2 TAP"
+    },
+    {
+      "control": "fx2_beats",
+      "js": "PioneerDDJSP1.w406",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Dry/Wet Mixing Ratio of Effect Unit 2, Knob: FX2 BEATS"
+    },
+    {
+      "control": "fx2_beats.shift",
+      "js": "PioneerDDJSP1.w407",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Super1 Parameter of Effect Unit 2, Knob: SHIFT & FX2 BEATS"
+    },
+    {
+      "midi": "B5 02",
+      "js": "PioneerDDJSP1.w408",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 1 Meta (MSB), Knob: FX2-1"
+    },
+    {
+      "midi": "B5 22",
+      "js": "PioneerDDJSP1.w409",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 1 Meta (LSB), Knob: FX2-1"
+    },
+    {
+      "control": "fx2_1.shift",
+      "js": "PioneerDDJSP1.w410",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 1 Select (MSB), Knob: SHIFT + FX2-1"
+    },
+    {
+      "control": "fx2_1.shift_2",
+      "js": "PioneerDDJSP1.w411",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 1 Select (LSB), Knob: SHIFT + FX2-1"
+    },
+    {
+      "midi": "B5 04",
+      "js": "PioneerDDJSP1.w412",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 2 Meta (MSB), Knob: FX2-2"
+    },
+    {
+      "midi": "B5 24",
+      "js": "PioneerDDJSP1.w413",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 2 Meta (LSB), Knob: FX2-2"
+    },
+    {
+      "control": "fx2_2.shift",
+      "js": "PioneerDDJSP1.w414",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 2 Select (MSB), Knob: SHIFT + FX2-2"
+    },
+    {
+      "control": "fx2_2.shift_2",
+      "js": "PioneerDDJSP1.w415",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 2 Select (LSB), Knob: SHIFT + FX2-2"
+    },
+    {
+      "midi": "B5 06",
+      "js": "PioneerDDJSP1.w416",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 3 Meta (MSB), Knob: FX2-3"
+    },
+    {
+      "midi": "B5 26",
+      "js": "PioneerDDJSP1.w417",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 3 Meta (LSB), Knob: FX2-3"
+    },
+    {
+      "control": "fx2_3.shift",
+      "js": "PioneerDDJSP1.w418",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 3 Select (MSB), Knob: SHIFT + FX2-3"
+    },
+    {
+      "control": "fx2_3.shift_2",
+      "js": "PioneerDDJSP1.w419",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX2 Effect 3 Select (LSB), Knob: SHIFT + FX2-3"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/pioneer-ddj-sx-controller-mapping/15954",
+  "mixxx_manual": "pioneer_ddj_sx"
+}

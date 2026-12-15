@@ -1,0 +1,1442 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Beatpad2",
+  "author": "openDJ",
+  "description": "openDJ's own mapping, from the control list djay Pro's mapping uses.",
+  "device": "Reloop Beatpad2",
+  "controller": {
+    "name": "Reloop Beatpad2",
+    "ports": [
+      "Reloop Beatpad2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-djay-scripts.js"
+    },
+    {
+      "file": "Reloop-Beatpad-2-scripts.js",
+      "prefix": "ReloopBeatpad2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Browse the list"
+    },
+    {
+      "control": "browse.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Browse the sidebar"
+    },
+    {
+      "control": "browse.press",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Open the selected list"
+    },
+    {
+      "control": "browse.shift_press",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Back"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 1 headphones cue"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 2 headphones cue"
+    },
+    {
+      "control": "deck1.load",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 1"
+    },
+    {
+      "control": "deck2.load",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 2"
+    },
+    {
+      "control": "browse.pane_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Next pane"
+    },
+    {
+      "control": "browse.pane",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Library]",
+      "description": "Next pane"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 1 volume"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 2 volume"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Headphones mix"
+    },
+    {
+      "control": "mixer.ch1.volume.fine",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 1 volume"
+    },
+    {
+      "control": "deck1.b2.cue",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Cue"
+    },
+    {
+      "control": "mixer.ch2.volume.fine",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Deck 2 volume"
+    },
+    {
+      "control": "deck2.b2.cue",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Cue"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Gain"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ high"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ mid"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ low"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Filter"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Gain"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ high"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ mid"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ low"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Filter"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo bend −"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo bend +"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog touch"
+    },
+    {
+      "control": "deck1.jog.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog: search"
+    },
+    {
+      "control": "deck1.b1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sync"
+    },
+    {
+      "control": "deck1.b2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start"
+    },
+    {
+      "control": "deck1.b3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start"
+    },
+    {
+      "control": "deck1.b4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Play/pause"
+    },
+    {
+      "control": "deck1.b1.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Set the downbeat here"
+    },
+    {
+      "control": "deck1.b2.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slip"
+    },
+    {
+      "control": "deck1.b3.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start"
+    },
+    {
+      "control": "deck1.b4.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Brake"
+    },
+    {
+      "control": "deck1.keylock",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Key lock"
+    },
+    {
+      "control": "deck1.match",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Match key"
+    },
+    {
+      "control": "deck1.mode1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck1.mode1.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck1.mode2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: auto loop"
+    },
+    {
+      "control": "deck1.mode2.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck1.mode3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: instant f x"
+    },
+    {
+      "control": "deck1.mode3.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: empty"
+    },
+    {
+      "control": "deck1.mode4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck1.mode4.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7"
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.delete_hot_cue_1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.delete_hot_cue_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.delete_hot_cue_3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.delete_hot_cue_4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.delete_hot_cue_5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.delete_hot_cue_6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.delete_hot_cue_7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.delete_hot_cue_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.loop_1_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 1/16 beats"
+    },
+    {
+      "control": "deck1.pad2.loop_1_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 1/8 beats"
+    },
+    {
+      "control": "deck1.pad3.loop_1_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 1/4 beats"
+    },
+    {
+      "control": "deck1.pad4.loop_1_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 1/2 beats"
+    },
+    {
+      "control": "deck1.pad5.loop_1_beat",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 1 beat"
+    },
+    {
+      "control": "deck1.pad6.loop_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 2 beats"
+    },
+    {
+      "control": "deck1.pad7.loop_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 4 beats"
+    },
+    {
+      "control": "deck1.pad8.loop_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 8 beats"
+    },
+    {
+      "control": "deck1.pad1.loop_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 16 beats"
+    },
+    {
+      "control": "deck1.pad2.loop_32_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop 32 beats"
+    },
+    {
+      "control": "deck1.pad1.loop_roll_1_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck1.pad2.loop_roll_1_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck1.pad3.loop_roll_1_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck1.pad4.loop_roll_1_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck1.pad5.loop_roll_1_beat",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1 beat"
+    },
+    {
+      "control": "deck1.pad6.loop_roll_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 2 beats"
+    },
+    {
+      "control": "deck1.pad7.loop_roll_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 4 beats"
+    },
+    {
+      "control": "deck1.pad8.loop_roll_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 8 beats"
+    },
+    {
+      "control": "deck1.pad1.effect_1_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 on/off"
+    },
+    {
+      "control": "deck1.pad2.effect_2_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 2 on/off"
+    },
+    {
+      "control": "deck1.pad3.effect_3_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 3 on/off"
+    },
+    {
+      "control": "deck1.pad4.effects_on_the_deck",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effects on the deck"
+    },
+    {
+      "control": "deck1.pad5.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Next effect"
+    },
+    {
+      "control": "deck1.pad6.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Next effect"
+    },
+    {
+      "control": "deck1.pad7.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Next effect"
+    },
+    {
+      "control": "deck1.pad8.pad_fx_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pad FX 8"
+    },
+    {
+      "control": "deck1.pad1.sampler_1_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 play"
+    },
+    {
+      "control": "deck1.pad1.sampler_1_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 stop"
+    },
+    {
+      "control": "deck1.pad2.sampler_2_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 play"
+    },
+    {
+      "control": "deck1.pad2.sampler_2_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 stop"
+    },
+    {
+      "control": "deck1.pad3.sampler_3_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 play"
+    },
+    {
+      "control": "deck1.pad3.sampler_3_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 stop"
+    },
+    {
+      "control": "deck1.pad4.sampler_4_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 play"
+    },
+    {
+      "control": "deck1.pad4.sampler_4_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 stop"
+    },
+    {
+      "control": "deck1.pad5.sampler_5_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 play"
+    },
+    {
+      "control": "deck1.pad5.sampler_5_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 stop"
+    },
+    {
+      "control": "deck1.pad6.sampler_6_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 play"
+    },
+    {
+      "control": "deck1.pad6.sampler_6_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 stop"
+    },
+    {
+      "control": "deck1.pad7.sampler_7_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 play"
+    },
+    {
+      "control": "deck1.pad7.sampler_7_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 stop"
+    },
+    {
+      "control": "deck1.pad8.sampler_8_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 play"
+    },
+    {
+      "control": "deck1.pad8.sampler_8_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 stop"
+    },
+    {
+      "control": "deck1.pad1.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 level"
+    },
+    {
+      "control": "deck1.pad2.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 level"
+    },
+    {
+      "control": "deck1.pad3.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 level"
+    },
+    {
+      "control": "deck1.pad4.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 level"
+    },
+    {
+      "control": "deck1.pad5.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 level"
+    },
+    {
+      "control": "deck1.pad6.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 level"
+    },
+    {
+      "control": "deck1.pad7.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 level"
+    },
+    {
+      "control": "deck1.pad8.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 level"
+    },
+    {
+      "control": "deck1.fx",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 amount | Effect 2 amount"
+    },
+    {
+      "control": "deck1.fx.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effects dry/wet"
+    },
+    {
+      "control": "deck1.pad1.slice_1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.slice_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.slice_3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.slice_4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.slice_5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.slice_6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.slice_7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.slice_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 8"
+    },
+    {
+      "control": "deck1.pad1.slice_1_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.slice_2_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.slice_3_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.slice_4_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.slice_5_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.slice_6_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.slice_7_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.slice_8_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 8"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo bend −"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo bend +"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog touch"
+    },
+    {
+      "control": "deck2.jog.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog: search"
+    },
+    {
+      "control": "deck2.b1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sync"
+    },
+    {
+      "control": "deck2.b2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start"
+    },
+    {
+      "control": "deck2.b3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start"
+    },
+    {
+      "control": "deck2.b4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Play/pause"
+    },
+    {
+      "control": "deck2.b1.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Set the downbeat here"
+    },
+    {
+      "control": "deck2.b2.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slip"
+    },
+    {
+      "control": "deck2.b3.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start"
+    },
+    {
+      "control": "deck2.b4.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Brake"
+    },
+    {
+      "control": "deck2.keylock",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Key lock"
+    },
+    {
+      "control": "deck2.match",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Match key"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.delete_hot_cue_1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.delete_hot_cue_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.delete_hot_cue_3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.delete_hot_cue_4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.delete_hot_cue_5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.delete_hot_cue_6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.delete_hot_cue_7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.delete_hot_cue_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.loop_1_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 1/16 beats"
+    },
+    {
+      "control": "deck2.pad2.loop_1_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 1/8 beats"
+    },
+    {
+      "control": "deck2.pad3.loop_1_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 1/4 beats"
+    },
+    {
+      "control": "deck2.pad4.loop_1_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 1/2 beats"
+    },
+    {
+      "control": "deck2.pad5.loop_1_beat",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 1 beat"
+    },
+    {
+      "control": "deck2.pad6.loop_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 2 beats"
+    },
+    {
+      "control": "deck2.pad7.loop_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 4 beats"
+    },
+    {
+      "control": "deck2.pad8.loop_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 8 beats"
+    },
+    {
+      "control": "deck2.pad1.loop_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 16 beats"
+    },
+    {
+      "control": "deck2.pad2.loop_32_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop 32 beats"
+    },
+    {
+      "control": "deck2.pad1.loop_roll_1_16_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck2.pad2.loop_roll_1_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck2.pad3.loop_roll_1_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck2.pad4.loop_roll_1_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck2.pad5.loop_roll_1_beat",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1 beat"
+    },
+    {
+      "control": "deck2.pad6.loop_roll_2_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 2 beats"
+    },
+    {
+      "control": "deck2.pad7.loop_roll_4_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 4 beats"
+    },
+    {
+      "control": "deck2.pad8.loop_roll_8_beats",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 8 beats"
+    },
+    {
+      "control": "deck2.pad1.effect_1_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 on/off"
+    },
+    {
+      "control": "deck2.pad2.effect_2_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 2 on/off"
+    },
+    {
+      "control": "deck2.pad3.effect_3_on_off",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 3 on/off"
+    },
+    {
+      "control": "deck2.pad4.effects_on_the_deck",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effects on the deck"
+    },
+    {
+      "control": "deck2.pad5.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Next effect"
+    },
+    {
+      "control": "deck2.pad6.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Next effect"
+    },
+    {
+      "control": "deck2.pad7.next_effect",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Next effect"
+    },
+    {
+      "control": "deck2.pad8.pad_fx_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pad FX 8"
+    },
+    {
+      "control": "deck2.pad1.sampler_1_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 play"
+    },
+    {
+      "control": "deck2.pad1.sampler_1_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 stop"
+    },
+    {
+      "control": "deck2.pad2.sampler_2_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 play"
+    },
+    {
+      "control": "deck2.pad2.sampler_2_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 stop"
+    },
+    {
+      "control": "deck2.pad3.sampler_3_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 play"
+    },
+    {
+      "control": "deck2.pad3.sampler_3_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 stop"
+    },
+    {
+      "control": "deck2.pad4.sampler_4_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 play"
+    },
+    {
+      "control": "deck2.pad4.sampler_4_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 stop"
+    },
+    {
+      "control": "deck2.pad5.sampler_5_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 play"
+    },
+    {
+      "control": "deck2.pad5.sampler_5_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 stop"
+    },
+    {
+      "control": "deck2.pad6.sampler_6_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 play"
+    },
+    {
+      "control": "deck2.pad6.sampler_6_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 stop"
+    },
+    {
+      "control": "deck2.pad7.sampler_7_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 play"
+    },
+    {
+      "control": "deck2.pad7.sampler_7_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 stop"
+    },
+    {
+      "control": "deck2.pad8.sampler_8_play",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 play"
+    },
+    {
+      "control": "deck2.pad8.sampler_8_stop",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 stop"
+    },
+    {
+      "control": "deck2.pad1.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 level"
+    },
+    {
+      "control": "deck2.pad2.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 level"
+    },
+    {
+      "control": "deck2.pad3.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 level"
+    },
+    {
+      "control": "deck2.pad4.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 level"
+    },
+    {
+      "control": "deck2.pad5.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 level"
+    },
+    {
+      "control": "deck2.pad6.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 level"
+    },
+    {
+      "control": "deck2.pad7.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 level"
+    },
+    {
+      "control": "deck2.pad8.sampler_level",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 level"
+    },
+    {
+      "control": "deck2.fx",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 amount | Effect 2 amount"
+    },
+    {
+      "control": "deck2.fx.shift",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effects dry/wet"
+    },
+    {
+      "control": "deck2.pad1.slice_1",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.slice_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.slice_3",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.slice_4",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.slice_5",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.slice_6",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.slice_7",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.slice_8",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 8"
+    },
+    {
+      "control": "deck2.pad1.slice_1_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.slice_2_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.slice_3_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.slice_4_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.slice_5_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.slice_6_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.slice_7_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.slice_8_2",
+      "js": "ReloopBeatpad2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 8"
+    }
+  ]
+}

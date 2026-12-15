@@ -1,0 +1,214 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Akai MPD24",
+  "author": "klico",
+  "description": "MIDI mapping for Akai MPD24",
+  "controller": {
+    "name": "Akai MPD24",
+    "ports": [
+      "Akai MPD24 MIDI 1"
+    ],
+    "category": "pads"
+  },
+  "rows": [
+    {
+      "midi": "B0 11",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 20",
+      "bind": "[Master],balance"
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 30",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 2D",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "80 25",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 31",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 32",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 2E",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 2F",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "80 27",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 2A",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 33",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],pregain"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/akai-mpd24-midi-setup/9020",
+  "mixxx_manual": "akai_mpd24"
+}

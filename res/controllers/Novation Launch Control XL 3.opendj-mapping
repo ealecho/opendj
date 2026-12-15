@@ -1,0 +1,618 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Novation Launch Control XL 3",
+  "author": "openDJ",
+  "description": "A front panel for the instrument deck, in DAW mode: the 24 encoders turn the instrument's macros, three pages from the one on screen, lit in each page's colour at their value (SHIFT turns finely); PAGE UP and DOWN move the pages, TRACK < and > step presets. Faders 1-4 are the decks' volumes, 5-8 the instruments'; the top buttons are cue (headphones), the lower ones play decks 1-4 and mute instruments 1-4. The screen shows the knob or fader moved and, while a fader hasn't caught its value, where to move it.",
+  "device": "Novation Launch Control XL 3",
+  "controller": {
+    "name": "Novation Launch Control XL 3",
+    "category": "assignable"
+  },
+  "modifiers": {
+    "shift": {
+      "type": "hold",
+      "control": "shift"
+    }
+  },
+  "rows": [
+    {
+      "control": "enc1",
+      "bind": "[Instrument1],macro1",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc2",
+      "bind": "[Instrument1],macro2",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc3",
+      "bind": "[Instrument1],macro3",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc4",
+      "bind": "[Instrument1],macro4",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc5",
+      "bind": "[Instrument1],macro5",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc6",
+      "bind": "[Instrument1],macro6",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc7",
+      "bind": "[Instrument1],macro7",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc8",
+      "bind": "[Instrument1],macro8",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc9",
+      "bind": "[Instrument1],macro9",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc10",
+      "bind": "[Instrument1],macro10",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc11",
+      "bind": "[Instrument1],macro11",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc12",
+      "bind": "[Instrument1],macro12",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc13",
+      "bind": "[Instrument1],macro13",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc14",
+      "bind": "[Instrument1],macro14",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc15",
+      "bind": "[Instrument1],macro15",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc16",
+      "bind": "[Instrument1],macro16",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc17",
+      "bind": "[Instrument1],macro17",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc18",
+      "bind": "[Instrument1],macro18",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc19",
+      "bind": "[Instrument1],macro19",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc20",
+      "bind": "[Instrument1],macro20",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc21",
+      "bind": "[Instrument1],macro21",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc22",
+      "bind": "[Instrument1],macro22",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc23",
+      "bind": "[Instrument1],macro23",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "enc24",
+      "bind": "[Instrument1],macro24",
+      "speed": 2,
+      "fine": "shift"
+    },
+    {
+      "control": "fader1",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "fader2",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "fader3",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "control": "fader4",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "control": "fader5",
+      "bind": "[Instrument1],volume"
+    },
+    {
+      "control": "fader6",
+      "bind": "[Instrument2],volume"
+    },
+    {
+      "control": "fader7",
+      "bind": "[Instrument3],volume"
+    },
+    {
+      "control": "fader8",
+      "bind": "[Instrument4],volume"
+    },
+    {
+      "control": "button1",
+      "script": "toggle '[Channel1],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button2",
+      "script": "toggle '[Channel2],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button3",
+      "script": "toggle '[Channel3],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button4",
+      "script": "toggle '[Channel4],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button5",
+      "script": "toggle '[Instrument1],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button6",
+      "script": "toggle '[Instrument2],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button7",
+      "script": "toggle '[Instrument3],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button8",
+      "script": "toggle '[Instrument4],pfl'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button9",
+      "script": "deck 1 play_pause",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button10",
+      "script": "deck 2 play_pause",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button11",
+      "script": "deck 3 play_pause",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button12",
+      "script": "deck 4 play_pause",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button13",
+      "script": "toggle '[Instrument1],mute'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button14",
+      "script": "toggle '[Instrument2],mute'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button15",
+      "script": "toggle '[Instrument3],mute'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "button16",
+      "script": "toggle '[Instrument4],mute'",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_down",
+      "if": "[Instrument1],knob_page == 2",
+      "script": "set '[Instrument1],knob_page' 3",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_down",
+      "if": "[Instrument1],knob_page == 1",
+      "script": "set '[Instrument1],knob_page' 2",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_down",
+      "if": "[Instrument1],knob_page == 0",
+      "script": "set '[Instrument1],knob_page' 1",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_up",
+      "if": "[Instrument1],knob_page == 1",
+      "script": "set '[Instrument1],knob_page' 0",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_up",
+      "if": "[Instrument1],knob_page == 2",
+      "script": "set '[Instrument1],knob_page' 1",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "page_up",
+      "if": "[Instrument1],knob_page == 3",
+      "script": "set '[Instrument1],knob_page' 2",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "track_left",
+      "script": "set '[Instrument1],preset_prev' 1",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "track_right",
+      "script": "set '[Instrument1],preset_next' 1",
+      "options": [
+        "button"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "control": "enc1",
+      "bind": "[Instrument1],macro1",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc2",
+      "bind": "[Instrument1],macro2",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc3",
+      "bind": "[Instrument1],macro3",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc4",
+      "bind": "[Instrument1],macro4",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc5",
+      "bind": "[Instrument1],macro5",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc6",
+      "bind": "[Instrument1],macro6",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc7",
+      "bind": "[Instrument1],macro7",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc8",
+      "bind": "[Instrument1],macro8",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc9",
+      "bind": "[Instrument1],macro9",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc10",
+      "bind": "[Instrument1],macro10",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc11",
+      "bind": "[Instrument1],macro11",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc12",
+      "bind": "[Instrument1],macro12",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc13",
+      "bind": "[Instrument1],macro13",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc14",
+      "bind": "[Instrument1],macro14",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc15",
+      "bind": "[Instrument1],macro15",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc16",
+      "bind": "[Instrument1],macro16",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc17",
+      "bind": "[Instrument1],macro17",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc18",
+      "bind": "[Instrument1],macro18",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc19",
+      "bind": "[Instrument1],macro19",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc20",
+      "bind": "[Instrument1],macro20",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc21",
+      "bind": "[Instrument1],macro21",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc22",
+      "bind": "[Instrument1],macro22",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc23",
+      "bind": "[Instrument1],macro23",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "enc24",
+      "bind": "[Instrument1],macro24",
+      "show": "value",
+      "color": "page"
+    },
+    {
+      "control": "button1",
+      "bind": "[Channel1],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button2",
+      "bind": "[Channel2],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button3",
+      "bind": "[Channel3],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button4",
+      "bind": "[Channel4],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button5",
+      "bind": "[Instrument1],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button6",
+      "bind": "[Instrument2],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button7",
+      "bind": "[Instrument3],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button8",
+      "bind": "[Instrument4],pfl",
+      "on_value": 9,
+      "off_value": 0
+    },
+    {
+      "control": "button9",
+      "bind": "[Channel1],play",
+      "on_value": 21,
+      "off_value": 0
+    },
+    {
+      "control": "button10",
+      "bind": "[Channel2],play",
+      "on_value": 21,
+      "off_value": 0
+    },
+    {
+      "control": "button11",
+      "bind": "[Channel3],play",
+      "on_value": 21,
+      "off_value": 0
+    },
+    {
+      "control": "button12",
+      "bind": "[Channel4],play",
+      "on_value": 21,
+      "off_value": 0
+    },
+    {
+      "control": "button13",
+      "bind": "[Instrument1],mute",
+      "on_value": 5,
+      "off_value": 0
+    },
+    {
+      "control": "button14",
+      "bind": "[Instrument2],mute",
+      "on_value": 5,
+      "off_value": 0
+    },
+    {
+      "control": "button15",
+      "bind": "[Instrument3],mute",
+      "on_value": 5,
+      "off_value": 0
+    },
+    {
+      "control": "button16",
+      "bind": "[Instrument4],mute",
+      "on_value": 5,
+      "off_value": 0
+    },
+    {
+      "control": "display",
+      "text": "touched",
+      "pickup": true,
+      "resting": "openDJ"
+    }
+  ]
+}

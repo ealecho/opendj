@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Sakura"
+base = "light"
+
+[base-colors]
+background = "#f8eef1"
+panel = "#fdf6f8"
+raised = "#ffffff"
+line = "#ecd3dc"
+text = "#2e1622"
+muted-text = "#79586a"
+accent = "#c23d78"
+selection = "#c23d78"
+deck-1 = "#c23d78"
+deck-2 = "#7a4fc2"
+deck-3 = "#c26a1f"
+deck-4 = "#2f8a7a"
+waveform-bg = "#f3e5ea"
+
+[style]
+roundness = 1.6

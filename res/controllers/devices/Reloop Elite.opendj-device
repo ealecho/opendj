@@ -4,7 +4,7 @@
   "name": "Reloop Elite",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Elite.midi.xml",
+  "mapping": "Reloop Elite.opendj-mapping",
   "controls": {
     "deck1.wet": {"kind": "knob", "label": "FX DRY/WET", "midi": "B9 00"},
     "deck1.amount": {"kind": "knob", "label": "FX AMOUNT", "midi": "B9 03"},

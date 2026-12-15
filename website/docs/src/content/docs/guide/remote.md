@@ -104,32 +104,46 @@ used last.
 
 - **1 2 3 4** pick the deck. It starts on deck 3. A green line under a
   number means that deck is playing.
-- The header shows the deck as openDJ does: cover, title and artist, bar
-  and beat, time left, tempo and key. **‹ ›** beside the key shift it a
-  semitone, **MATCH** matches it to the other deck and **RESET** puts it
-  back. The key turns green when it mixes with the deck playing.
+- The header shows the deck as openDJ's 2-Deck does: cover, title and
+  artist, the phrase counter (the beat in the bar, and how many bars until
+  the next phrase and what it is, such as **↓ 8 DROP**), time left, tempo
+  and key. The key turns green when it mixes with the deck playing, and a
+  tag beside it shows a key shift (orange up, blue down). **‹ ›** shift
+  the key a semitone and **KEY** matches it to the other deck (lit while
+  it does).
 - **LOAD** lists your library. Tap a track to load it onto the deck. If
   the deck is playing with its fader up, tap it a second time to load it
   anyway. On an iPad the list shows tempo, key and time beside each title;
   keys that mix with the deck playing are green. The buttons over the list
   narrow it down: **Mixes with deck**, the playing track's **Key** or
   **BPM**, **★★★ and up** and **Not played**.
-- The waveforms use the colours picked in openDJ (RGB or 3-Band). The big
-  one scrolls with the music, with beats and bars, hot cues and the loop
-  shaded; the overview under the title shows the whole track. Its play
-  position drifts by 10 to 30 ms over Wi-Fi, fine for buttons and pads;
-  there's no scratching from the page.
+- The waveforms use the look picked in openDJ (RGB, 3-Band or Mono). The
+  big one scrolls with the music, with beats, bars, hot cues, the loop and
+  key changes (a flag in the new key's colour); the overview under the
+  title shows the whole track with its phrase bar under it, the phrase
+  playing lit. The position drifts by 10 to 30 ms over Wi-Fi, fine for
+  buttons and pads; there's no scratching from the page.
+- The page follows **Settings › Appearance › Waveform › Quality**: **Low**
+  draws at standard resolution without the white attacks, at most 60
+  frames a second; **Auto** turns Low by itself when the page can't keep
+  up. It also follows the accent colour, light mode and **Buttons** (Flat
+  or Raised).
 - The tempo fader is on the left, down for faster as on a player, with
-  **KEY** (key lock) and **RESET**. On a phone it's a slider: right is
-  faster.
-- **SYNC**, **Q** (quantize), **SLIP**, **REV** (held), **NUDGE** (hold ◀
-  or ▶ to slow down or speed up a moment), **▶❙❙** and **CUE**.
-- **Pads**: **Hot Cue** (tap an empty pad to set one, hold a set one for a
-  second to clear it), **Loop** (1/4 to 32 beats) and **Beat Jump** (back on
-  the top row, forward on the bottom).
-- Under the pads: loop **IN** and **OUT**, the loop size (‹ › halve and
-  double, the middle starts a loop), **RELOOP**, and beat jump (the middle
-  changes the jump size).
+  the key lock padlock beside it and a slim **SYNC** under it. Tap the
+  tempo (**+1.6% ▾**) for **Reset tempo**, **Key lock**, **Match key** and
+  **Reset key**. On a phone the fader is a slider: right is faster.
+- **Slip**, **Reverse** (held), **NUDGE** (hold ◀ or ▶ to slow down or
+  speed up a moment), **▶** and **CUE**.
+- **Pads**, as on the 2-Deck: **Q** in the corner turns quantize on and
+  off. **Hot cues** (tap an empty pad to set one, hold a set one for a
+  second to clear it), with **A** (1-8) and **B** (9-16) down the side;
+  **Beat loop** (1/4 to 32 beats); **Beat jump** (back and forward in
+  pairs, 4 to 32 beats; the side button halves or quarters them); **Key
+  shift** (set the key shift, ±0 to put it back).
+- Under the pads: loop **IN** and **OUT**, and the loop size (‹ › halve
+  and double; the middle starts a loop, or ends the one playing). On a
+  track split into stems, the note plays it **Instrumental** and the
+  microphone **Acapella**; tap again to bring every stem back.
 - The channel strip on the right is one side of the 2-Deck mixer: **HI**,
   **MID**, **LOW** and **FILTER** (double tap a knob for the middle),
   **GAIN**, the volume fader, the level meter and 🎧 for headphones. On a

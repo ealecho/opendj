@@ -1,0 +1,222 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Tascam US-428",
+  "author": "Auto-converted by madjesta's PHP script",
+  "description": "Automatic conversion of the file us428.midi.xml for Mixxx 1.6.2",
+  "controller": {
+    "name": "Tascam US-428",
+    "ports": [
+      "us428"
+    ],
+    "category": "surfaces"
+  },
+  "rows": [
+    {
+      "midi": "B0 4C",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 4D",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 40",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 42",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 43",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 44",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 48",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 4A",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 3E",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel1],cue_goto"
+    },
+    {
+      "midi": "80 3F",
+      "bind": "[Channel1],cue_goto"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],cue_set"
+    },
+    {
+      "midi": "80 40",
+      "bind": "[Channel1],cue_set"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 33",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 66",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 66",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 6E",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 6E",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "B0 60",
+      "bind": "[Channel1],playposition"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel1],slowback"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel1],slowback"
+    },
+    {
+      "midi": "90 3D",
+      "bind": "[Channel1],slowfwd"
+    },
+    {
+      "midi": "80 3D",
+      "bind": "[Channel1],slowfwd"
+    },
+    {
+      "midi": "B0 41",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 45",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 46",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 47",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 49",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B0 4B",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "91 3E",
+      "bind": "[Channel2],preplay"
+    },
+    {
+      "midi": "81 3E",
+      "bind": "[Channel2],preplay"
+    },
+    {
+      "midi": "91 3F",
+      "bind": "[Channel2],cue_goto"
+    },
+    {
+      "midi": "81 3F",
+      "bind": "[Channel2],cue_goto"
+    },
+    {
+      "midi": "91 40",
+      "bind": "[Channel2],cue_set"
+    },
+    {
+      "midi": "81 40",
+      "bind": "[Channel2],cue_set"
+    },
+    {
+      "midi": "91 33",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "81 33",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 67",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "80 67",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "90 6F",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 6F",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "B1 60",
+      "bind": "[Channel2],playposition"
+    },
+    {
+      "midi": "91 3C",
+      "bind": "[Channel2],slowback"
+    },
+    {
+      "midi": "81 3C",
+      "bind": "[Channel2],slowback"
+    },
+    {
+      "midi": "91 3D",
+      "bind": "[Channel2],slowfwd"
+    },
+    {
+      "midi": "81 3D",
+      "bind": "[Channel2],slowfwd"
+    },
+    {
+      "midi": "B0 50",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B0 51",
+      "bind": "[Flanger],lfoDelay"
+    },
+    {
+      "midi": "B0 52",
+      "bind": "[Flanger],lfoPeriod"
+    }
+  ],
+  "mixxx_manual": "tascam_us_428",
+  "lights": []
+}

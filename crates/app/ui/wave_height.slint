@@ -227,7 +227,7 @@ component WaveRow inherits HorizontalLayout {
 
 // The waveforms button's drop-down: the height and zoom as sliders, then
 // how the waveforms look, each a title with its choices side by side, and
-// phrases and lyrics as switches. No lists to open: every choice is one click. Dragging the height slider resizes the waveforms
+// phrases, lyrics and Follow EQ as switches. No lists to open: every choice is one click. Dragging the height slider resizes the waveforms
 // as it moves and settles on the nearest of the ten steps when let go;
 // arrow keys move a step. `fits` is the highest step the window has room for now; a
 // higher one can still be chosen and shows once there is room.
@@ -403,6 +403,21 @@ export component WaveHeightList inherits VerticalLayout {
                 }
             }
         }
+    }
+    // Follow EQ: the large waveforms lose what the EQ knobs turn down.
+    WaveRow {
+        title: "EQ";
+        VerticalLayout {
+            alignment: center;
+            Switch {
+                on: WaveLook.follows-eq;
+                toggled(on) => {
+                    WaveLook.pick-follows-eq(on);
+                    root.picked();
+                }
+            }
+        }
+        Rectangle { horizontal-stretch: 1; }
     }
 }
 

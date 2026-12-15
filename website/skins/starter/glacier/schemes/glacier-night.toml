@@ -1,0 +1,23 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Glacier Night"
+base = "dark"
+
+[base-colors]
+background = "#0a1118"
+panel = "#111b25"
+raised = "#182634"
+line = "#263849"
+text = "#e6f1fa"
+muted-text = "#94abbf"
+accent = "#5cb8ff"
+selection = "#1d4f7a"
+deck-1 = "#5cb8ff"
+deck-2 = "#4fd6c9"
+deck-3 = "#9a9eff"
+deck-4 = "#f08cc6"
+waveform-bg = "#070d13"
+
+[style]
+roundness = 1.0
+ring-width = 1.5
+arc-width = 2

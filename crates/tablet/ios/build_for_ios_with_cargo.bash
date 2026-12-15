@@ -45,11 +45,13 @@ rm -rf "$MAPPINGS"
 mkdir -p "$MAPPINGS"
 grep -v '^#' "$SRCROOT/../controllers.txt" | while IFS= read -r FILE; do
     if [[ -n "$FILE" ]]; then
-        # Keeping its folder (devices/...).
+        # Keeping its folder, if it has one.
         mkdir -p "$(dirname "$MAPPINGS/$FILE")"
         cp "$SRCROOT/../../../res/controllers/$FILE" "$MAPPINGS/$FILE"
     fi
 done
+# Every device file: a version 2 mapping finds the one it names here.
+cp -R "$SRCROOT/../../../res/controllers/devices" "$MAPPINGS/devices"
 
 if [[ -n "${DWARF_DSYM_FOLDER_PATH:-}" && -n "${DWARF_DSYM_FILE_NAME:-}" ]]; then
     dsymutil "$TARGET_BUILD_DIR/$EXECUTABLE_PATH" -o "$DWARF_DSYM_FOLDER_PATH/$DWARF_DSYM_FILE_NAME"

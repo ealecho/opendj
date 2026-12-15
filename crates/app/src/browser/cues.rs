@@ -48,6 +48,8 @@ pub(super) struct DeckCues {
     pub(super) play: ControlHandle,
     /// CALL: presses of `memory_prev` and `memory_next`.
     pub(super) memory_call: [crate::automix::Press; 2],
+    /// MEMORY and DELETE: presses of `memory_set` and `memory_delete`.
+    pub(super) memory_edit: [crate::automix::Press; 2],
     /// The saved loop to play, and the press that plays it.
     saved_loop: [ControlHandle; 2],
     saved_loop_activate: ControlHandle,
@@ -90,6 +92,8 @@ impl CueState {
                     cue_point: c("cue_point"),
                     play: c("play"),
                     memory_call: ["memory_prev", "memory_next"]
+                        .map(|k| crate::automix::Press::new(c(k))),
+                    memory_edit: ["memory_set", "memory_delete"]
                         .map(|k| crate::automix::Press::new(c(k))),
                     saved_loop: [c("saved_loop_start"), c("saved_loop_end")],
                     saved_loop_activate: c("saved_loop_activate"),
@@ -636,7 +640,12 @@ impl Browser {
 
     /// A memory cue at the playhead, or the playing loop as a memory loop.
     fn add_memory_cue(&mut self) {
-        let deck = self.cue_deck();
+        self.add_memory_cue_on(self.cue_deck());
+    }
+
+    /// A memory cue at deck `deck`'s playhead, or its playing loop as a
+    /// memory loop.
+    pub(super) fn add_memory_cue_on(&mut self, deck: usize) {
         let d = &self.cues.decks[deck];
         let duration = d.duration.get();
         if self.loaded[deck].is_none() || duration <= 0.0 {

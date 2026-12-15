@@ -1,0 +1,2373 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Jockey 3 ME",
+  "author": "Chris2000SP",
+  "description": "v1.0.3 Mapping for 2.0.x",
+  "device": "Reloop Jockey 3 ME",
+  "controller": {
+    "name": "Reloop Jockey 3 ME",
+    "ports": [
+      "Reloop"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Jockey-3-ME-scripts.js",
+      "prefix": "Jockey3ME"
+    }
+  ],
+  "rows": [
+    {
+      "control": "c_fader_2",
+      "js": "Jockey3ME.crossfaderCurve",
+      "group": "[Master]"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "Jockey3ME.crossfader",
+      "group": "[Master]"
+    },
+    {
+      "control": "c_encoder_1",
+      "js": "Jockey3ME.TraxEncoderTurn",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "c_encoder_2",
+      "js": "Jockey3ME.ShiftTraxEncoderTurn",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "c_button_3",
+      "bind": "[Playlist],ToggleSelectedSidebarItem"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "c_knob_1",
+      "bind": "[Master],balance"
+    },
+    {
+      "control": "deck1.button_18",
+      "bind": "[Skin],show_maximized_library",
+      "description": "TraxPush to Browse"
+    },
+    {
+      "control": "c_button_1",
+      "bind": "[Microphone],talkover",
+      "description": "Shift Sync"
+    },
+    {
+      "control": "c_button_1.mic",
+      "bind": "[Microphone],talkover",
+      "description": "Shift Sync"
+    },
+    {
+      "control": "c_button_1.mic_2",
+      "bind": "[Microphone],talkover",
+      "description": "Shift Sync"
+    },
+    {
+      "control": "c_button_1.mic_3",
+      "bind": "[Microphone],talkover",
+      "description": "Shift Sync"
+    },
+    {
+      "control": "c_knob_3",
+      "bind": "[Microphone],pregain",
+      "description": "Shift Filter Controls Microphone Gain"
+    },
+    {
+      "control": "c_button_2",
+      "bind": "[PreviewDeck1],LoadSelectedTrackAndPlay",
+      "description": "Load And Play on Preview"
+    },
+    {
+      "control": "c_button_2.stop",
+      "bind": "[PreviewDeck1],stop",
+      "description": "Stop Preview"
+    },
+    {
+      "control": "deck1.encoder_4",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Selection"
+    },
+    {
+      "control": "deck1.encoder_5",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.encoder_6",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.encoder_7",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.button_30",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.button_31",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.button_32",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.knob_5",
+      "js": "Jockey3ME.effectSuperKnob",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX SuperKnob on Jogwheel Mode Pitchbend"
+    },
+    {
+      "control": "deck1.knob_4",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Param 3"
+    },
+    {
+      "control": "deck1.knob_3",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Param 2"
+    },
+    {
+      "control": "deck1.knob_2",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Param 1"
+    },
+    {
+      "control": "deck1.knob_1",
+      "js": "Jockey3ME.effectDryWet",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "FX Param Mix"
+    },
+    {
+      "control": "deck1.button_1",
+      "bind": "[EffectRack1_EffectUnit1],enabled"
+    },
+    {
+      "control": "deck1.button_2",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled"
+    },
+    {
+      "control": "deck1.button_3",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled"
+    },
+    {
+      "control": "deck1.button_4",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled"
+    },
+    {
+      "control": "deck1.button_20",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "description": "Preset1 Button Enable FX to Deck A"
+    },
+    {
+      "control": "deck1.button_21",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "description": "Preset2 Button Enable FX to Deck B"
+    },
+    {
+      "control": "deck1.button_22",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "description": "Preset3 Button Enable FX to Deck C"
+    },
+    {
+      "control": "deck1.button_23",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "description": "Preset4 Button Enable FX to Deck D"
+    },
+    {
+      "control": "deck2.encoder_4",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Selection"
+    },
+    {
+      "control": "deck2.encoder_5",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.encoder_6",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.encoder_7",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.button_29",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.button_30",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.button_31",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.knob_5",
+      "js": "Jockey3ME.effectSuperKnob",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX SuperKnob on Jogwheel Mode Pitchbend"
+    },
+    {
+      "control": "deck2.knob_4",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Param 3"
+    },
+    {
+      "control": "deck2.knob_3",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Param 2"
+    },
+    {
+      "control": "deck2.knob_2",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Param 1"
+    },
+    {
+      "control": "deck2.knob_1",
+      "js": "Jockey3ME.effectDryWet",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "FX Param Mix"
+    },
+    {
+      "control": "deck2.button_1",
+      "bind": "[EffectRack1_EffectUnit2],enabled"
+    },
+    {
+      "control": "deck2.button_2",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled"
+    },
+    {
+      "control": "deck2.button_3",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled"
+    },
+    {
+      "control": "deck2.button_4",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled"
+    },
+    {
+      "control": "deck2.button_19",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "description": "Preset1 Button Enable FX to Deck A"
+    },
+    {
+      "control": "deck2.button_20",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "description": "Preset2 Button Enable FX to Deck B"
+    },
+    {
+      "control": "deck2.button_21",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "description": "Preset3 Button Enable FX to Deck C"
+    },
+    {
+      "control": "deck2.button_22",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "description": "Preset4 Button Enable FX to Deck D"
+    },
+    {
+      "control": "deck1.encoder_4.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Selection"
+    },
+    {
+      "control": "deck1.encoder_5.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.encoder_6.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.encoder_7.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck1.button_30.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.button_31.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.button_32.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck1.knob_5.effect_super_knob",
+      "js": "Jockey3ME.effectSuperKnob",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX SuperKnob on Jogwheel Mode Pitchbend"
+    },
+    {
+      "control": "deck1.knob_4.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Param 3"
+    },
+    {
+      "control": "deck1.knob_3.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Param 2"
+    },
+    {
+      "control": "deck1.knob_2.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Param 1"
+    },
+    {
+      "control": "deck1.knob_1.effect_dry_wet",
+      "js": "Jockey3ME.effectDryWet",
+      "group": "[EffectRack1_EffectUnit3]",
+      "description": "FX Param Mix"
+    },
+    {
+      "control": "deck1.button_1.enabled",
+      "bind": "[EffectRack1_EffectUnit3],enabled"
+    },
+    {
+      "control": "deck1.button_2.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect1],enabled"
+    },
+    {
+      "control": "deck1.button_3.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect2],enabled"
+    },
+    {
+      "control": "deck1.button_4.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect3],enabled"
+    },
+    {
+      "control": "deck1.button_20.group_channel_1_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "description": "Preset1 Button Enable FX to Deck A"
+    },
+    {
+      "control": "deck1.button_21.group_channel_2_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "description": "Preset2 Button Enable FX to Deck B"
+    },
+    {
+      "control": "deck1.button_22.group_channel_3_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel3]_enable",
+      "description": "Preset3 Button Enable FX to Deck C"
+    },
+    {
+      "control": "deck1.button_23.group_channel_4_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel4]_enable",
+      "description": "Preset4 Button Enable FX to Deck D"
+    },
+    {
+      "control": "deck2.encoder_4.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Selection"
+    },
+    {
+      "control": "deck2.encoder_5.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.encoder_6.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.encoder_7.effect_select",
+      "js": "Jockey3ME.effectSelect",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Selection in Chain and Linking"
+    },
+    {
+      "control": "deck2.button_29.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.button_30.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.button_31.effect_select_push",
+      "js": "Jockey3ME.effectSelectPush",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Sel.X Push Linking to SuperKnob on Jogmode Pitchbend"
+    },
+    {
+      "control": "deck2.knob_5.effect_super_knob",
+      "js": "Jockey3ME.effectSuperKnob",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX SuperKnob on Jogwheel Mode Pitchbend"
+    },
+    {
+      "control": "deck2.knob_4.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Param 3"
+    },
+    {
+      "control": "deck2.knob_3.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Param 2"
+    },
+    {
+      "control": "deck2.knob_2.effect_param",
+      "js": "Jockey3ME.effectParam",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Param 1"
+    },
+    {
+      "control": "deck2.knob_1.effect_dry_wet",
+      "js": "Jockey3ME.effectDryWet",
+      "group": "[EffectRack1_EffectUnit4]",
+      "description": "FX Param Mix"
+    },
+    {
+      "control": "deck2.button_1.enabled",
+      "bind": "[EffectRack1_EffectUnit4],enabled"
+    },
+    {
+      "control": "deck2.button_2.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect1],enabled"
+    },
+    {
+      "control": "deck2.button_3.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect2],enabled"
+    },
+    {
+      "control": "deck2.button_4.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect3],enabled"
+    },
+    {
+      "control": "deck2.button_19.group_channel_1_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "description": "Preset1 Button Enable FX to Deck A"
+    },
+    {
+      "control": "deck2.button_20.group_channel_2_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "description": "Preset2 Button Enable FX to Deck B"
+    },
+    {
+      "control": "deck2.button_21.group_channel_3_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel3]_enable",
+      "description": "Preset3 Button Enable FX to Deck C"
+    },
+    {
+      "control": "deck2.button_22.group_channel_4_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel4]_enable",
+      "description": "Preset4 Button Enable FX to Deck D"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play"
+    },
+    {
+      "control": "deck1.button_10",
+      "bind": "[Channel1],cue_gotoandplay"
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "control": "deck1.button_28",
+      "bind": "[Channel1],quantize",
+      "description": "Shift CUE Sets Quantize"
+    },
+    {
+      "control": "deck1.button_33",
+      "bind": "[Channel1],beats_translate_curpos",
+      "description": "Shift Minus Moves Beatgrid line to PlayPos"
+    },
+    {
+      "control": "deck1.pad_2",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 1"
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 2"
+    },
+    {
+      "control": "deck1.pad_4",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 3"
+    },
+    {
+      "control": "deck1.pad_5",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 4"
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 5"
+    },
+    {
+      "control": "deck1.pad_7",
+      "bind": "[Channel1],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 6"
+    },
+    {
+      "control": "deck1.pad_8",
+      "bind": "[Channel1],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 7"
+    },
+    {
+      "control": "deck1.pad_9",
+      "bind": "[Channel1],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 8"
+    },
+    {
+      "control": "deck1.pad_1",
+      "js": "Jockey3ME.hotcue_clear",
+      "group": "[Channel1]",
+      "description": "HotCue Delete"
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "control": "deck1.button_5",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "control": "deck1.button_6",
+      "bind": "[Channel1],repeat"
+    },
+    {
+      "control": "deck1.button_7",
+      "bind": "[Channel1],beatjump_1_forward"
+    },
+    {
+      "control": "deck1.button_8",
+      "bind": "[Channel1],beatjump_1_backward"
+    },
+    {
+      "control": "deck1.pad_10",
+      "bind": "[Channel1],beatloop_4_activate",
+      "description": "Push Length to enable 4 Beatloop"
+    },
+    {
+      "control": "deck1.encoder_2",
+      "js": "Jockey3ME.loop_double_halve",
+      "group": "[Channel1]",
+      "description": "If Length Pushed, Turn to size the Loop"
+    },
+    {
+      "control": "deck1.encoder_3",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel1]",
+      "description": "todo"
+    },
+    {
+      "control": "deck1.button_17",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel1]",
+      "description": "todo"
+    },
+    {
+      "control": "deck1.button_26",
+      "bind": "[Channel1],beats_adjust_faster"
+    },
+    {
+      "control": "deck1.button_27",
+      "bind": "[Channel1],beats_adjust_slower"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "control": "deck1.jog.wheel_turn",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_turn_2",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel1]",
+      "description": "Default Jog is Pitchbend"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_touch",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Track Search Stop"
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "Jockey3ME.trackSearch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_19",
+      "js": "Jockey3ME.DeckSwitch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_6",
+      "js": "Jockey3ME.MixerVol",
+      "group": "[Channel1]",
+      "description": "Pregain"
+    },
+    {
+      "control": "deck1.knob_7",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "High EQ"
+    },
+    {
+      "control": "deck1.knob_8",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Mid EQ"
+    },
+    {
+      "control": "deck1.knob_9",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Low EQ"
+    },
+    {
+      "control": "deck1.knob_10",
+      "bind": "[Channel1],volume",
+      "description": "Volume Fader"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play"
+    },
+    {
+      "control": "deck2.button_10",
+      "bind": "[Channel2],cue_gotoandplay"
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "control": "deck2.button_27",
+      "bind": "[Channel2],quantize",
+      "description": "Shift CUE Sets Quantize"
+    },
+    {
+      "control": "deck2.button_32",
+      "bind": "[Channel2],beats_translate_curpos",
+      "description": "Shift Minus Moves Beatgrid line to PlayPos"
+    },
+    {
+      "control": "deck2.pad_2",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 1"
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 2"
+    },
+    {
+      "control": "deck2.pad_4",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 3"
+    },
+    {
+      "control": "deck2.pad_5",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 4"
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 5"
+    },
+    {
+      "control": "deck2.pad_7",
+      "bind": "[Channel2],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 6"
+    },
+    {
+      "control": "deck2.pad_8",
+      "bind": "[Channel2],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 7"
+    },
+    {
+      "control": "deck2.pad_9",
+      "bind": "[Channel2],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 8"
+    },
+    {
+      "control": "deck2.pad_1",
+      "js": "Jockey3ME.hotcue_clear",
+      "group": "[Channel2]",
+      "description": "HotCue Delete"
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "control": "deck2.button_5",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "control": "deck2.button_6",
+      "bind": "[Channel2],repeat"
+    },
+    {
+      "control": "deck2.button_7",
+      "bind": "[Channel2],beatjump_1_forward"
+    },
+    {
+      "control": "deck2.button_8",
+      "bind": "[Channel2],beatjump_1_backward"
+    },
+    {
+      "control": "deck2.pad_10",
+      "bind": "[Channel2],beatloop_4_activate",
+      "description": "Push Length to enable 4 Beatloop"
+    },
+    {
+      "control": "deck2.encoder_2",
+      "js": "Jockey3ME.loop_double_halve",
+      "group": "[Channel2]",
+      "description": "If Length Pushed, Turn to size the Loop"
+    },
+    {
+      "control": "deck2.encoder_3",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel2]",
+      "description": "todo"
+    },
+    {
+      "control": "deck2.button_17",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel2]",
+      "description": "todo"
+    },
+    {
+      "control": "deck2.button_25",
+      "bind": "[Channel2],beats_adjust_faster"
+    },
+    {
+      "control": "deck2.button_26",
+      "bind": "[Channel2],beats_adjust_slower"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "control": "deck2.jog.wheel_turn",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.wheel_turn_2",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel2]",
+      "description": "Default Jog is Pitchbend"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_touch",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Track Search Stop"
+    },
+    {
+      "control": "deck1.encoder_1.deck_3_track_search",
+      "js": "Jockey3ME.trackSearch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_18",
+      "js": "Jockey3ME.DeckSwitch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_7",
+      "js": "Jockey3ME.MixerVol",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_8",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "EQ High"
+    },
+    {
+      "control": "deck2.knob_9",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "EQ Mid"
+    },
+    {
+      "control": "deck2.knob_10",
+      "js": "Jockey3ME.EQ",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "EQ Low"
+    },
+    {
+      "control": "deck2.knob_11",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "control": "deck1.cue.deck_3_cue",
+      "bind": "[Channel3],cue_default"
+    },
+    {
+      "control": "deck1.play.deck_3_play",
+      "bind": "[Channel3],play"
+    },
+    {
+      "control": "deck1.button_10.deck_3_cue_gotoandplay",
+      "bind": "[Channel3],cue_gotoandplay"
+    },
+    {
+      "control": "deck1.load.deck_3_load",
+      "bind": "[Channel3],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.sync.deck_3_sync",
+      "bind": "[Channel3],sync_enabled"
+    },
+    {
+      "control": "deck1.keylock.deck_3_key_lock",
+      "bind": "[Channel3],keylock"
+    },
+    {
+      "control": "deck1.button_28.deck_3_quantize",
+      "bind": "[Channel3],quantize",
+      "description": "Shift CUE Sets Quantize"
+    },
+    {
+      "control": "deck1.button_33.deck_3_beats_translate_curpos",
+      "bind": "[Channel3],beats_translate_curpos",
+      "description": "Shift Minus Moves Beatgrid line to PlayPos"
+    },
+    {
+      "control": "deck1.pad_2.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 1"
+    },
+    {
+      "control": "deck1.pad_3.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 2"
+    },
+    {
+      "control": "deck1.pad_4.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 3"
+    },
+    {
+      "control": "deck1.pad_5.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 4"
+    },
+    {
+      "control": "deck1.pad_6.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 5"
+    },
+    {
+      "control": "deck1.pad_7.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 6"
+    },
+    {
+      "control": "deck1.pad_8.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 7"
+    },
+    {
+      "control": "deck1.pad_9.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 8"
+    },
+    {
+      "control": "deck1.pad_1.deck_3_hotcue_clear",
+      "js": "Jockey3ME.hotcue_clear",
+      "group": "[Channel3]",
+      "description": "HotCue Delete"
+    },
+    {
+      "control": "deck1.loop.in.deck_3_loop_in",
+      "bind": "[Channel3],loop_in"
+    },
+    {
+      "control": "deck1.loop.out.deck_3_loop_out",
+      "bind": "[Channel3],loop_out"
+    },
+    {
+      "control": "deck1.button_5.deck_3_reloop",
+      "bind": "[Channel3],reloop_exit"
+    },
+    {
+      "control": "deck1.button_6.deck_3_repeat",
+      "bind": "[Channel3],repeat"
+    },
+    {
+      "control": "deck1.button_7.deck_3_beatjump_1_forward",
+      "bind": "[Channel3],beatjump_1_forward"
+    },
+    {
+      "control": "deck1.button_8.deck_3_beatjump_1_backward",
+      "bind": "[Channel3],beatjump_1_backward"
+    },
+    {
+      "control": "deck1.pad_10.deck_3_beatloop_4",
+      "bind": "[Channel3],beatloop_4_activate",
+      "description": "Push Length to enable 4 Beatloop"
+    },
+    {
+      "control": "deck1.encoder_2.deck_3_loop_double_halve",
+      "js": "Jockey3ME.loop_double_halve",
+      "group": "[Channel3]",
+      "description": "If Length Pushed, Turn to size the Loop"
+    },
+    {
+      "control": "deck1.encoder_3.deck_3_loop_move",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel3]",
+      "description": "todo"
+    },
+    {
+      "control": "deck1.button_17.deck_3_loop_move",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel3]",
+      "description": "todo"
+    },
+    {
+      "control": "deck1.button_26.deck_3_beats_adjust_faster",
+      "bind": "[Channel3],beats_adjust_faster"
+    },
+    {
+      "control": "deck1.button_27.deck_3_beats_adjust_slower",
+      "bind": "[Channel3],beats_adjust_slower"
+    },
+    {
+      "control": "mixer.ch1.filter.deck_3_filter",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck1.tempo.deck_3_pitch",
+      "bind": "[Channel3],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck1.bend.up.deck_3_pitch_bend",
+      "bind": "[Channel3],rate_temp_up"
+    },
+    {
+      "control": "deck1.bend.down.deck_3_pitch_bend_minus",
+      "bind": "[Channel3],rate_temp_down"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_turn",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_turn_2",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel3]",
+      "description": "Default Jog is Pitchbend"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_touch_2",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_touch",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel3]",
+      "description": "Track Search Stop"
+    },
+    {
+      "control": "deck1.encoder_1.deck_3_track_search",
+      "js": "Jockey3ME.trackSearch",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch1.cue.deck_3_headphone_cue",
+      "bind": "[Channel3],pfl"
+    },
+    {
+      "control": "deck2.cue.deck_4_cue",
+      "bind": "[Channel4],cue_default"
+    },
+    {
+      "control": "deck2.play.deck_4_play",
+      "bind": "[Channel4],play"
+    },
+    {
+      "control": "deck2.button_10.deck_4_cue_gotoandplay",
+      "bind": "[Channel4],cue_gotoandplay"
+    },
+    {
+      "control": "deck2.load.deck_4_load",
+      "bind": "[Channel4],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.sync.deck_4_sync",
+      "bind": "[Channel4],sync_enabled"
+    },
+    {
+      "control": "deck2.keylock.deck_4_key_lock",
+      "bind": "[Channel4],keylock"
+    },
+    {
+      "control": "deck2.button_27.deck_4_quantize",
+      "bind": "[Channel4],quantize",
+      "description": "Shift CUE Sets Quantize"
+    },
+    {
+      "control": "deck2.button_32.deck_4_beats_translate_curpos",
+      "bind": "[Channel4],beats_translate_curpos",
+      "description": "Shift Minus Moves Beatgrid line to PlayPos"
+    },
+    {
+      "control": "deck2.pad_2.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 1"
+    },
+    {
+      "control": "deck2.pad_3.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 2"
+    },
+    {
+      "control": "deck2.pad_4.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 3"
+    },
+    {
+      "control": "deck2.pad_5.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 4"
+    },
+    {
+      "control": "deck2.pad_6.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 5"
+    },
+    {
+      "control": "deck2.pad_7.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_6_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 6"
+    },
+    {
+      "control": "deck2.pad_8.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_7_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 7"
+    },
+    {
+      "control": "deck2.pad_9.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "HotCue 8"
+    },
+    {
+      "control": "deck2.pad_1.deck_4_hotcue_clear",
+      "js": "Jockey3ME.hotcue_clear",
+      "group": "[Channel4]",
+      "description": "HotCue Delete"
+    },
+    {
+      "control": "deck2.loop.in.deck_4_loop_in",
+      "bind": "[Channel4],loop_in"
+    },
+    {
+      "control": "deck2.loop.out.deck_4_loop_out",
+      "bind": "[Channel4],loop_out"
+    },
+    {
+      "control": "deck2.button_5.deck_4_reloop",
+      "bind": "[Channel4],reloop_exit"
+    },
+    {
+      "control": "deck2.button_6.deck_4_repeat",
+      "bind": "[Channel4],repeat"
+    },
+    {
+      "control": "deck2.button_7.deck_4_beatjump_1_forward",
+      "bind": "[Channel4],beatjump_1_forward"
+    },
+    {
+      "control": "deck2.button_8.deck_4_beatjump_1_backward",
+      "bind": "[Channel4],beatjump_1_backward"
+    },
+    {
+      "control": "deck2.pad_10.deck_4_beatloop_4",
+      "bind": "[Channel4],beatloop_4_activate",
+      "description": "Push Length to enable 4 Beatloop"
+    },
+    {
+      "control": "deck2.encoder_2.deck_4_loop_double_halve",
+      "js": "Jockey3ME.loop_double_halve",
+      "group": "[Channel4]",
+      "description": "If Length Pushed, Turn to size the Loop"
+    },
+    {
+      "control": "deck2.encoder_3.deck_4_loop_move",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel4]",
+      "description": "todo"
+    },
+    {
+      "control": "deck2.button_17.deck_4_loop_move",
+      "js": "Jockey3ME.loop_move",
+      "group": "[Channel4]",
+      "description": "todo"
+    },
+    {
+      "control": "deck2.button_25.deck_4_beats_adjust_faster",
+      "bind": "[Channel4],beats_adjust_faster"
+    },
+    {
+      "control": "deck2.button_26.deck_4_beats_adjust_slower",
+      "bind": "[Channel4],beats_adjust_slower"
+    },
+    {
+      "control": "mixer.ch2.filter.deck_4_filter",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck2.tempo.deck_4_pitch",
+      "bind": "[Channel4],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "control": "deck2.bend.up.deck_4_pitch_bend",
+      "bind": "[Channel4],rate_temp_up"
+    },
+    {
+      "control": "deck2.bend.down.deck_4_pitch_bend_minus",
+      "bind": "[Channel4],rate_temp_down"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_turn",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_turn_2",
+      "js": "Jockey3ME.wheelTurn",
+      "group": "[Channel4]",
+      "description": "Default Jog is Pitchbend"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_touch",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_touch_2",
+      "js": "Jockey3ME.wheelTouch",
+      "group": "[Channel4]",
+      "description": "Track Search Stop"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "Jockey3ME.trackSearch",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch2.cue.deck_4_headphone_cue",
+      "bind": "[Channel4],pfl"
+    }
+  ],
+  "lights": [
+    {
+      "control": "c_button_1",
+      "bind": "[Microphone],talkover",
+      "min": 0.1
+    },
+    {
+      "control": "c_button_1.mic",
+      "bind": "[Microphone],talkover",
+      "min": 0.1
+    },
+    {
+      "control": "c_button_1.mic_2",
+      "bind": "[Microphone],talkover",
+      "min": 0.1
+    },
+    {
+      "control": "c_button_1.mic_3",
+      "bind": "[Microphone],talkover",
+      "min": 0.1
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.0,
+      "max": 0.09,
+      "on_value": 0,
+      "off_value": 0
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.1,
+      "max": 0.19,
+      "on_value": 1,
+      "off_value": 0
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.2,
+      "max": 0.29,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.3,
+      "max": 0.39,
+      "on_value": 3,
+      "off_value": 2
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.4,
+      "max": 0.49,
+      "on_value": 4,
+      "off_value": 3
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.5,
+      "max": 0.59,
+      "on_value": 5,
+      "off_value": 4
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.6,
+      "max": 0.69,
+      "on_value": 6,
+      "off_value": 5
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.7,
+      "max": 0.79,
+      "on_value": 7,
+      "off_value": 6
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.8,
+      "max": 0.89,
+      "on_value": 8,
+      "off_value": 7
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.9,
+      "max": 0.99,
+      "on_value": 9,
+      "off_value": 8
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],peak_indicator",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 10,
+      "off_value": 9
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.0,
+      "max": 0.09,
+      "on_value": 0,
+      "off_value": 0
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.1,
+      "max": 0.19,
+      "on_value": 1,
+      "off_value": 0
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.2,
+      "max": 0.29,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.3,
+      "max": 0.39,
+      "on_value": 3,
+      "off_value": 2
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.4,
+      "max": 0.49,
+      "on_value": 4,
+      "off_value": 3
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.5,
+      "max": 0.59,
+      "on_value": 5,
+      "off_value": 4
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.6,
+      "max": 0.69,
+      "on_value": 6,
+      "off_value": 5
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.7,
+      "max": 0.79,
+      "on_value": 7,
+      "off_value": 6
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.8,
+      "max": 0.89,
+      "on_value": 8,
+      "off_value": 7
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.9,
+      "max": 0.99,
+      "on_value": 9,
+      "off_value": 8
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],peak_indicator",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 10,
+      "off_value": 9
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.0,
+      "max": 0.09,
+      "on_value": 0,
+      "off_value": 0
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.1,
+      "max": 0.19,
+      "on_value": 1,
+      "off_value": 0
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.2,
+      "max": 0.29,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.3,
+      "max": 0.39,
+      "on_value": 3,
+      "off_value": 2
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.4,
+      "max": 0.49,
+      "on_value": 4,
+      "off_value": 3
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.5,
+      "max": 0.59,
+      "on_value": 5,
+      "off_value": 4
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.6,
+      "max": 0.69,
+      "on_value": 6,
+      "off_value": 5
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.7,
+      "max": 0.79,
+      "on_value": 7,
+      "off_value": 6
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.8,
+      "max": 0.89,
+      "on_value": 8,
+      "off_value": 7
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.9,
+      "max": 0.99,
+      "on_value": 9,
+      "off_value": 8
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],peak_indicator",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 10,
+      "off_value": 9
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.0,
+      "max": 0.09,
+      "on_value": 0,
+      "off_value": 0
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.1,
+      "max": 0.19,
+      "on_value": 1,
+      "off_value": 0
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.2,
+      "max": 0.29,
+      "on_value": 2,
+      "off_value": 1
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.3,
+      "max": 0.39,
+      "on_value": 3,
+      "off_value": 2
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.4,
+      "max": 0.49,
+      "on_value": 4,
+      "off_value": 3
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.5,
+      "max": 0.59,
+      "on_value": 5,
+      "off_value": 4
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.6,
+      "max": 0.69,
+      "on_value": 6,
+      "off_value": 5
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.7,
+      "max": 0.79,
+      "on_value": 7,
+      "off_value": 6
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.8,
+      "max": 0.89,
+      "on_value": 8,
+      "off_value": 7
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.9,
+      "max": 0.99,
+      "on_value": 9,
+      "off_value": 8
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],peak_indicator",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 10,
+      "off_value": 9
+    },
+    {
+      "control": "deck1.button_1",
+      "bind": "[EffectRack1_EffectUnit1],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_2",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_3",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_4",
+      "bind": "[EffectRack1_EffectUnit1_Effect3],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_1",
+      "bind": "[EffectRack1_EffectUnit2],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_2",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_3",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_4",
+      "bind": "[EffectRack1_EffectUnit2_Effect3],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_1.enabled",
+      "bind": "[EffectRack1_EffectUnit3],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_2.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect1],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_3.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect2],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_4.enabled",
+      "bind": "[EffectRack1_EffectUnit3_Effect3],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_1.enabled",
+      "bind": "[EffectRack1_EffectUnit4],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_2.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect1],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_3.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect2],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_4.enabled",
+      "bind": "[EffectRack1_EffectUnit4_Effect3],enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_20",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.1,
+      "note": "Preset1 Led"
+    },
+    {
+      "control": "deck1.button_21",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.1,
+      "note": "Preset2 Led"
+    },
+    {
+      "control": "deck1.button_22",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.1,
+      "note": "Preset3 Led"
+    },
+    {
+      "control": "deck1.button_23",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "min": 0.1,
+      "note": "Preset4 Led"
+    },
+    {
+      "control": "deck2.button_19",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.1,
+      "note": "Preset1 Led"
+    },
+    {
+      "control": "deck2.button_20",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.1,
+      "note": "Preset2 Led"
+    },
+    {
+      "control": "deck2.button_21",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.1,
+      "note": "Preset3 Led"
+    },
+    {
+      "control": "deck2.button_22",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "min": 0.1,
+      "note": "Preset4 Led"
+    },
+    {
+      "control": "deck1.button_20.group_channel_1_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "min": 0.1,
+      "note": "Preset1 Led"
+    },
+    {
+      "control": "deck1.button_21.group_channel_2_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "min": 0.1,
+      "note": "Preset2 Led"
+    },
+    {
+      "control": "deck1.button_22.group_channel_3_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel3]_enable",
+      "min": 0.1,
+      "note": "Preset3 Led"
+    },
+    {
+      "control": "deck1.button_23.group_channel_4_enable",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel4]_enable",
+      "min": 0.1,
+      "note": "Preset4 Led"
+    },
+    {
+      "control": "deck2.button_19.group_channel_1_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "min": 0.1,
+      "note": "Preset1 Led"
+    },
+    {
+      "control": "deck2.button_20.group_channel_2_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "min": 0.1,
+      "note": "Preset2 Led"
+    },
+    {
+      "control": "deck2.button_21.group_channel_3_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel3]_enable",
+      "min": 0.1,
+      "note": "Preset3 Led"
+    },
+    {
+      "control": "deck2.button_22.group_channel_4_enable",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel4]_enable",
+      "min": 0.1,
+      "note": "Preset4 Led"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_2",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_4",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_5",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],hotcue_5_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_7",
+      "bind": "[Channel1],hotcue_6_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_8",
+      "bind": "[Channel1],hotcue_7_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_9",
+      "bind": "[Channel1],hotcue_8_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_in",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_out",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_5",
+      "bind": "[Channel1],reloop_exit",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_6",
+      "bind": "[Channel1],repeat",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_28",
+      "bind": "[Channel1],quantize",
+      "min": 0.1
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],beat_active",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_2",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_4",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_5",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],hotcue_5_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_7",
+      "bind": "[Channel2],hotcue_6_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_8",
+      "bind": "[Channel2],hotcue_7_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_9",
+      "bind": "[Channel2],hotcue_8_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_in",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_out",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_5",
+      "bind": "[Channel2],reloop_exit",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_6",
+      "bind": "[Channel2],repeat",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_27",
+      "bind": "[Channel2],quantize",
+      "min": 0.1
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],beat_active",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.play.deck_3_play",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.cue.deck_3_cue",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.sync.deck_3_sync",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.keylock.deck_3_key_lock",
+      "bind": "[Channel3],keylock",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_2.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_1_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_3.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_2_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_4.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_3_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_5.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_4_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_6.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_5_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_7.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_6_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_8.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_7_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.pad_9.deck_3_hotcue",
+      "bind": "[Channel3],hotcue_8_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.loop.in.deck_3_loop_in",
+      "bind": "[Channel3],loop_in",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.loop.out.deck_3_loop_out",
+      "bind": "[Channel3],loop_out",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_5.deck_3_reloop",
+      "bind": "[Channel3],reloop_exit",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_6.deck_3_repeat",
+      "bind": "[Channel3],repeat",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.button_28.deck_3_quantize",
+      "bind": "[Channel3],quantize",
+      "min": 0.1
+    },
+    {
+      "control": "mixer.ch1.cue.deck_3_headphone_cue",
+      "bind": "[Channel3],pfl",
+      "min": 0.1
+    },
+    {
+      "control": "deck1.load.deck_3_load",
+      "bind": "[Channel3],beat_active",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.play.deck_4_play",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.cue.deck_4_cue",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.sync.deck_4_sync",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.keylock.deck_4_key_lock",
+      "bind": "[Channel4],keylock",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_2.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_1_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_3.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_2_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_4.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_3_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_5.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_4_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_6.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_5_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_7.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_6_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_8.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_7_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.pad_9.deck_4_hotcue",
+      "bind": "[Channel4],hotcue_8_enabled",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.loop.in.deck_4_loop_in",
+      "bind": "[Channel4],loop_in",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.loop.out.deck_4_loop_out",
+      "bind": "[Channel4],loop_out",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_5.deck_4_reloop",
+      "bind": "[Channel4],reloop_exit",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_6.deck_4_repeat",
+      "bind": "[Channel4],repeat",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.button_27.deck_4_quantize",
+      "bind": "[Channel4],quantize",
+      "min": 0.1
+    },
+    {
+      "control": "mixer.ch2.cue.deck_4_headphone_cue",
+      "bind": "[Channel4],pfl",
+      "min": 0.1
+    },
+    {
+      "control": "deck2.load.deck_4_load",
+      "bind": "[Channel4],beat_active",
+      "min": 0.1
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/create-a-mapping-for-reloop-jockey-3-me/13703",
+  "mixxx_manual": "reloop_jockey_3_master_edition"
+}

@@ -496,6 +496,9 @@ struct ClapMain {
     resizable: bool,
     /// The shared parameters' ids, for reading their values back.
     param_ids: Vec<ClapId>,
+    /// Every parameter's id and range, by its number, for the values
+    /// openDJ follows (see `MainThread::values_of`).
+    ranges: std::collections::HashMap<u32, (ClapId, f64, f64)>,
 }
 
 impl ClapMain {
@@ -626,6 +629,24 @@ impl MainThread for ClapMain {
             if let Some(v) = ext.get_value(&handle, *id) {
                 *o = v;
             }
+        }
+        true
+    }
+
+    fn values_of(&mut self, ids: &[u32], out: &mut [f64]) -> bool {
+        let handle = self.instance.plugin_handle();
+        let Some(ext) = handle.get_extension::<PluginParams>() else {
+            return false;
+        };
+        for (o, id) in out.iter_mut().zip(ids) {
+            *o = self
+                .ranges
+                .get(id)
+                .and_then(|&(cid, min, max)| {
+                    ext.get_value(&handle, cid)
+                        .map(|v| crate::effects::normalized(v, min, max))
+                })
+                .unwrap_or(-1.0);
         }
         true
     }
@@ -848,6 +869,7 @@ pub fn load(
     let mut params = Vec::new();
     let mut listed = Vec::new();
     let mut page_list = Vec::new();
+    let mut ranges = std::collections::HashMap::new();
     if let Some(ext) = handle.get_extension::<PluginParams>() {
         let mut all = Vec::new();
         let mut buf = ParamInfoBuffer::new();
@@ -873,6 +895,10 @@ pub fn load(
                 },
             ));
         }
+        ranges = all
+            .iter()
+            .map(|(id, p)| (p.id, (*id, p.min, p.max)))
+            .collect();
         let pages = remote_controls(&handle);
         let mut on_pages: Vec<u32> = Vec::new();
         for id in pages.iter().flat_map(|(_, ids)| ids) {
@@ -925,6 +951,7 @@ pub fn load(
             gui: None,
             resizable: false,
             param_ids: params.iter().map(|(id, _)| *id).collect(),
+            ranges,
         })),
         info: Info {
             name,

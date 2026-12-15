@@ -248,8 +248,9 @@ same in both.
 ## Prep
 
 Prep shows deck 1 alone, with no mixer, crossfader or effects, and opens the
-browser on **In Prep** (see
-[Stages](music.md#stages-inbox-in-prep-and-play-ready)). The In Prep list has
+browser on All Tracks with the **Stage** chip on **In Prep** (see
+[Stages](music.md#stages-inbox-in-prep-and-play-ready)); the chip goes
+back to what you had when you leave Prep. The list in Prep has
 its own columns, to see what each track still needs: **Grid** (✓ locked,
 ✓ edited, ? check when the analysis wasn't sure, the number of tempo
 sections, or detected), **Cues** (how many hot cues), **Tags** (✓ with a

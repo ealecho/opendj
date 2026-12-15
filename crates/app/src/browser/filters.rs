@@ -10,6 +10,7 @@ use std::rc::Rc;
 use opendj_engine::key::Key;
 use opendj_engine::Track;
 use opendj_library::query::{self, and_text, keyword, quoted, FieldNames, Query, COLOR_NAMES};
+use opendj_library::stages::Stage;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::Browser;
@@ -17,6 +18,29 @@ use crate::{settings, AppWindow, FilterChip, FilterChoice, FilterSuggestion, Fil
 
 /// How close a tempo must be to the playing track's, when BPM follows it.
 pub const TOLERANCES: [f64; 5] = [0.02, 0.04, 0.06, 0.08, 0.10];
+
+/// The Stage chip's search for a track at `stage` (as the library keeps
+/// it): `stage:prep`, or `stage:none` for a track without one.
+fn stage_term(stage: &str) -> String {
+    match Stage::from_name(stage) {
+        Some(Stage::Inbox) => "stage:inbox",
+        Some(Stage::Triage) => "stage:prep",
+        Some(Stage::Collection) => "stage:playready",
+        None => "stage:none",
+    }
+    .into()
+}
+
+/// What the Stage chip calls the stage a search stands for.
+fn stage_label(term: &str) -> Option<&'static str> {
+    Some(match term {
+        "stage:inbox" => Stage::Inbox.title(),
+        "stage:prep" => Stage::Triage.title(),
+        "stage:playready" => Stage::Collection.title(),
+        "stage:none" => "No stage",
+        _ => return None,
+    })
+}
 
 /// What a field's chip edits.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -43,6 +67,8 @@ pub enum Kind {
     Added,
     /// What a smart list looks through: the folder it's in, a stage.
     Scope,
+    /// The prep stages: Inbox, In Prep, Play Ready, none.
+    Stage,
 }
 
 /// A field the bar can filter on.
@@ -64,7 +90,7 @@ pub fn fields(names: &FieldNames) -> Vec<Field> {
         kind,
     };
     let mut out = vec![
-        f("grouping", &names.grouping, Kind::Text),
+        f("grouping", "Grouping", Kind::Text),
         f("genre", "Genre", Kind::Text),
     ];
     for (i, group) in names.tags.iter().enumerate() {
@@ -87,6 +113,7 @@ pub fn fields(names: &FieldNames) -> Vec<Field> {
         f("added", "Date Added", Kind::Added),
         f("lastplayed", "Last Played", Kind::Added),
         f("list", "Playlists", Kind::Lists),
+        f("stage", "Stage", Kind::Stage),
     ]);
     out
 }
@@ -134,7 +161,7 @@ pub fn with_crates(mut pinned: Vec<String>) -> Vec<String> {
 pub fn section(field: &Field) -> i32 {
     match (field.kind, field.id.as_str()) {
         (Kind::Tags(_), _) => 1,
-        (_, "genre" | "crate" | "bpm" | "key" | "rating" | "color") => 0,
+        (_, "genre" | "crate" | "bpm" | "key" | "rating" | "color" | "stage") => 0,
         _ => 2,
     }
 }
@@ -159,9 +186,13 @@ pub fn chip_kind(kind: Kind) -> i32 {
 pub fn ops(kind: Kind) -> &'static [&'static str] {
     match kind {
         Kind::Tags(_) => &["Any of", "All of", "None of"],
-        Kind::Text | Kind::Crates | Kind::Lists | Kind::Key | Kind::Color | Kind::Year => {
-            &["Any of", "None of"]
-        }
+        Kind::Text
+        | Kind::Crates
+        | Kind::Lists
+        | Kind::Key
+        | Kind::Color
+        | Kind::Year
+        | Kind::Stage => &["Any of", "None of"],
         Kind::Added => &["In the last", "Not in the last"],
         _ => &[],
     }
@@ -251,6 +282,38 @@ fn range_summary(low: &str, high: &str) -> String {
 }
 
 impl Filters {
+    /// Sets the Stage chip to the stages' searches `terms`, left out when
+    /// `not`.
+    pub fn set_stage(&mut self, terms: &[String], not: bool) {
+        let picks: Vec<(String, String)> = terms
+            .iter()
+            .filter_map(|t| Some((t.clone(), stage_label(t)?.to_string())))
+            .collect();
+        if picks.is_empty() {
+            self.picked.remove("stage");
+            self.negated.remove("stage");
+            return;
+        }
+        self.picked.insert("stage".into(), picks);
+        if not {
+            self.negated.insert("stage".into());
+        } else {
+            self.negated.remove("stage");
+        }
+    }
+
+    /// What the Stage chip is set to: its searches, and whether they're
+    /// left out.
+    pub fn stage(&self) -> (Vec<String>, bool) {
+        let terms: Vec<String> = self
+            .picked
+            .get("stage")
+            .map(|p| p.iter().map(|(t, _)| t.clone()).collect())
+            .unwrap_or_default();
+        let not = !terms.is_empty() && self.negated.contains("stage");
+        (terms, not)
+    }
+
     pub fn new(pinned: Vec<String>, tolerance: usize) -> Self {
         Filters {
             pinned,
@@ -594,9 +657,14 @@ impl FilterState {
         FilterState {
             fields: fields(&names),
             names,
-            filters: Filters {
-                key_match: settings::filter_key_match(),
-                ..Filters::new(settings::filter_pinned(), settings::filter_tolerance())
+            filters: {
+                let mut f = Filters {
+                    key_match: settings::filter_key_match(),
+                    ..Filters::new(settings::filter_pinned(), settings::filter_tolerance())
+                };
+                let (terms, not) = settings::filter_stage();
+                f.set_stage(&terms, not);
+                f
             },
             editing: None,
             choices: Vec::new(),
@@ -1181,6 +1249,12 @@ impl Browser {
         if self.rules.is_some() {
             // A smart list's count in the tree follows its rules.
             self.refresh_tree();
+        } else if self.prep_stash.is_none() {
+            // The Prep layout's In Prep is its own, not the DJ's pick.
+            let (terms, not) = self.filter.filters.stage();
+            if (terms.clone(), not) != settings::filter_stage() {
+                settings::set_filter_stage(&terms, not);
+            }
         }
         self.refresh_rows();
         self.refresh_filter_ui();
@@ -1591,11 +1665,28 @@ pub fn choices<'a>(
             );
             list
         }
+        // Each stage, and none, by the names searches know them by.
+        Kind::Stage => {
+            let mut list: Vec<Choice> = [
+                (Stage::Inbox, "inbox"),
+                (Stage::Triage, "prep"),
+                (Stage::Collection, "playready"),
+            ]
+            .into_iter()
+            .map(|(st, word)| choice(st.title().into(), format!("stage:{word}")))
+            .chain([choice("No stage".into(), "stage:none".into())])
+            .collect();
+            count(&mut list, &|t, c| stage_term(&t.info.stage) == c.term);
+            list
+        }
         Kind::Bpm | Kind::Rating | Kind::Played => Vec::new(),
     };
     // Rarely used values stay out of short lists' way, but a picked one is
     // always there to unpick.
-    let fixed = matches!(field.kind, Kind::Color | Kind::Added | Kind::Scope);
+    let fixed = matches!(
+        field.kind,
+        Kind::Color | Kind::Added | Kind::Scope | Kind::Stage
+    );
     out.retain(|c| fixed || c.count > 0 || filters.is_picked(&field.id, &c.term));
     if let Some(picked) = filters.picked.get(&field.id) {
         for (term, label) in picked {
@@ -1753,6 +1844,44 @@ mod tests {
         assert_eq!(labels, [("bright", 1), ("lullaby", 1), ("uplifting", 1)]);
         // The genre chip itself still counts every genre.
         assert_eq!(f.text_except(&fields, None, "genre"), "");
+    }
+
+    #[test]
+    fn the_stage_chip_narrows_to_stages_and_comes_back() {
+        let fields = fields(&FieldNames::default());
+        let mut lib = vec![
+            track(1, "", "", "", 120.0, "8A"),
+            track(2, "", "", "", 120.0, "8A"),
+            track(3, "", "", "", 120.0, "8A"),
+        ];
+        lib[0].info.stage = "collection".into();
+        lib[1].info.stage = "triage".into();
+        lib[2].info.stage = String::new();
+        let stage = fields.iter().find(|f| f.id == "stage").unwrap();
+        let c = choices(stage, lib.iter(), &Filters::default(), &no_crates(), true);
+        let counts: Vec<(&str, usize)> = c.iter().map(|c| (c.label.as_str(), c.count)).collect();
+        // Every stage stays offered, even with no tracks.
+        assert_eq!(
+            counts,
+            [
+                ("Inbox", 0),
+                ("In Prep", 1),
+                ("Play Ready", 1),
+                ("No stage", 1)
+            ]
+        );
+        let mut f = Filters::default();
+        f.set_stage(&["stage:playready".into()], false);
+        assert_eq!(find(&lib, &f.text(&fields, None)), [1]);
+        f.set_stage(&["stage:playready".into(), "stage:none".into()], true);
+        assert_eq!(find(&lib, &f.text(&fields, None)), [2]);
+        // What's kept between runs reads back the same.
+        assert_eq!(
+            f.stage(),
+            (vec!["stage:playready".into(), "stage:none".into()], true)
+        );
+        f.set_stage(&[], false);
+        assert_eq!(f.stage(), (Vec::new(), false));
     }
 
     #[test]

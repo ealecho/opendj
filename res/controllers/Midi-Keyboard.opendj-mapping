@@ -1,0 +1,179 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "MIDI Keyboard",
+  "description": "Generic MIDI Keyboard Mapping",
+  "controller": {
+    "name": "MIDI Keyboard",
+    "ports": [
+      "Midi-Keyboard"
+    ],
+    "category": "keys"
+  },
+  "rows": [
+    {
+      "midi": "B0 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],rate_perm_down"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel1],rate_perm_down"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],rate_perm_up"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],rate_perm_up"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "80 2D",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "80 2E",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 2F",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 34",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 3E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 40",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 41",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "80 43",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "80 44",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "80 45",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 47",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "80 4C",
+      "bind": "[Channel2],flanger"
+    }
+  ]
+}

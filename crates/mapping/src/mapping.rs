@@ -37,6 +37,17 @@ pub struct Mapping {
     pub tested_with: Option<Value>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub scripts: Vec<ScriptFile>,
+    /// Messages sent after the device file's `on_connect`, for a layout
+    /// this mapping picks.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_connect: Vec<String>,
+    /// Messages sent before the device file's `on_disconnect`.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_disconnect: Vec<String>,
+    /// 2.1: send MIDI clock to the controller (`true`), or not even when
+    /// its device file asks (`false`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub clock: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub settings: Option<Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -67,8 +78,29 @@ pub struct Controller {
     pub layout: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
+    /// The USB HID devices an all-script HID mapping runs on (Mixxx's
+    /// `<info><devices><product>`). A mapping with any is an HID mapping.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hid: Vec<HidProduct>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
+}
+
+/// One USB HID device (interface) a mapping is for. Numbers are lower-case
+/// hexadecimal without `0x`, as in `usb`.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct HidProduct {
+    /// `vendor:product`, as a device file's `match.usb`: `17cc:1720`.
+    pub usb: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub usage_page: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub usage: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub interface: Option<u8>,
+    /// `midi`: a keyboard whose keys come in over its own MIDI port.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub keys: Option<String>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -115,6 +147,24 @@ pub const MODIFIER_TYPES: &[&str] = &[
 ];
 pub const WHENS: &[&str] = &["press", "release", "long", "tap", "double"];
 pub const TAKEOVERS: &[&str] = &["jump", "pickup", "scale"];
+pub const CURVES: &[&str] = &["linear", "log", "exp"];
+/// The views a light's `draw` can show on a `display` control (2.1).
+pub const VIEWS: &[&str] = &["deck", "jog", "waveform", "fx", "macros", "browser"];
+
+/// A row's `curve` as a power: `log` 0.5, `exp` 2, a number as it is;
+/// `None` when it isn't one.
+pub fn curve_power(v: &Value) -> Option<f64> {
+    match v {
+        Value::String(s) => match s.as_str() {
+            "linear" => Some(1.0),
+            "log" => Some(0.5),
+            "exp" => Some(2.0),
+            _ => None,
+        },
+        Value::Number(n) => n.as_f64().filter(|p| *p > 0.0 && *p <= 10.0),
+        _ => None,
+    }
+}
 
 /// What one control does on one condition.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -150,6 +200,25 @@ pub struct Row {
     pub speed: Option<f64>,
     #[serde(default, skip_serializing_if = "is_false")]
     pub steps: bool,
+    /// For encoders: while this condition holds, moves are a tenth as big.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fine: Option<String>,
+    /// 2.1: a press row acts again every this long while held (`"80 ms"`,
+    /// `"1 beat"`).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeat: Option<String>,
+    /// 2.1: how long a held press waits before repeating (400 ms).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repeat_delay: Option<String>,
+    /// 2.1: for encoders, 0 to 1: how much faster turns multiply clicks.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub accel: Option<f64>,
+    /// 2.1: a pad's press hands its velocity (0 to 1) instead of 1.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub velocity: bool,
+    /// 2.1: for faders and knobs: `linear`, `log`, `exp` or a power.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub curve: Option<Value>,
     #[serde(default, skip_serializing_if = "is_false")]
     pub by_position: bool,
     #[serde(default, skip_serializing_if = "is_false")]
@@ -205,6 +274,37 @@ pub struct Light {
     pub original: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    /// On a `screen` control: `"touched"` (the name and value of the
+    /// parameter last moved) or fixed words.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub text: Option<String>,
+    /// With `text: "touched"`: while a knob or fader that picks up hasn't
+    /// caught its parameter, the value reads "Raise to 64%" or "Lower to".
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub pickup: bool,
+    /// How long touched text stays, in milliseconds (1500).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hold_ms: Option<u64>,
+    /// The words shown once the touched text has gone.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resting: Option<String>,
+    /// `"value"`: the light shows the bound control's value as brightness.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub show: Option<String>,
+    /// With `show: value`: `#RRGGBB`, `page` (the macro page's colour) or a
+    /// colour of the light's palette.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<String>,
+    /// 2.1: on a `display` control, the app-drawn view it shows: `deck`,
+    /// `jog`, `waveform`, `fx`, `macros` or `browser`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub draw: Option<String>,
+    /// With `draw`: the deck (1 to 4) or effect unit it shows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deck: Option<u8>,
+    /// With `draw`: frames a second at most (30).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fps: Option<f64>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -268,7 +368,11 @@ impl Light {
     }
 
     pub fn has_source(&self) -> bool {
-        self.bind.is_some() || self.js.is_some() || self.script.is_some()
+        self.bind.is_some()
+            || self.js.is_some()
+            || self.script.is_some()
+            || self.text.is_some()
+            || self.draw.is_some()
     }
 }
 

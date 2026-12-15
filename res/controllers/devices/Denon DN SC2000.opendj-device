@@ -4,7 +4,7 @@
   "name": "Denon DN SC2000",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon DN SC2000.midi.xml",
+  "mapping": "Denon DN SC2000.opendj-mapping",
   "controls": {
     "param1": {"kind": "knob", "label": "PARAM.1", "midi": "B0 56", "mode": "Flanger depth"},
     "param1.deck_b_flanger_depth": {"kind": "knob", "midi": "B1 56", "of": "param1", "mode": "Deck B + Flanger depth"},

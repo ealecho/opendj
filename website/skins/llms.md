@@ -291,7 +291,7 @@ files to download into `fonts/`, including the licence file.
 ## Layouts
 
 A layout file in `layouts/` starts from a built-in layout and changes only
-what it names. It shows in openDJ's layout menu while the skin is in use.
+what it names. While the skin is in use, openDJ's layout menu opens it in place of its base layout, so give it a base that fits.
 Write one only when the person wants things arranged differently (for
 example "waveforms on top" or "FX bar under the decks"); colours alone
 never need one.
@@ -320,7 +320,7 @@ default = true
 controls = "band.mic.show"
 ```
 
-- `name` (required): its name in the layout menu.
+- `name` (required): its name, shown dim beside its base's name in the layout menu.
 - `base` (required): `2-deck`, `player`, `4-deck` or `lite`.
 - `bands`: top to bottom, each at most once, from `top-bar`, `waveforms`,
   `decks`, `fx-bar`, `tools`, `sampler`, `mic`, `library`. Keep `top-bar`
@@ -398,6 +398,8 @@ logos:
 
 The sample skins that come with openDJ are complete, working examples:
 <https://github.com/openwave-studio/opendj/tree/main/crates/skin/samples>.
-Ember, Paper and Nocturne are colours only. Circuit also has its own
-icons, a knob face and a numbers font. The full guide for people is at
+Ember, Paper, Nocturne and Mono are colours only. Circuit also has its own
+icons, a knob face and a numbers font. openDJ's gallery-only skins are at
+<https://github.com/openwave-studio/opendj/tree/main/website/skins/starter>:
+Moss and Tape have knob faces, Phosphor a numbers font and a layout. The full guide for people is at
 <https://opendj.app/docs/guide/skins/>.

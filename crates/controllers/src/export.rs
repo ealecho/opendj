@@ -327,10 +327,10 @@ mod tests {
     #[test]
     fn exports_what_mixxx_can_hold_and_reports_the_rest() {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
-        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.midi.xml")).unwrap();
+        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.opendj-mapping")).unwrap();
         let mut m = OpenDjMapping::new("FLX4 mine");
         m.controller.name = "DDJ-FLX4".into();
-        m.based_on = Some("Pioneer-DDJ-FLX4.midi.xml".into());
+        m.based_on = Some("Pioneer-DDJ-FLX4.opendj-mapping".into());
         m.rows
             .push(Row::script(Midi::new(0x90, 0x0B), "deck 1 sync"));
         let mut long = Row::script(Midi::new(0x90, 0x0C), "deck 1 loop 4");

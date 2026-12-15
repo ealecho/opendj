@@ -759,7 +759,7 @@ export component SidePanel inherits Rectangle {
                                     Text { horizontal-stretch: 1; text: r.artist; color: dim; font-size: 13px * ListText.scale; overflow: elide; }
                                     HorizontalLayout {
                                         spacing: 2px;
-                                        Text { text: r.key; color: (i >= first-picked && i <= last-picked) ? (keys.has-focus ? Theme.on-row-selection : Theme.f-ffffff) : r.key-match ? Theme.lilac-text : Theme.text; font-size: 13px * ListText.scale; font-weight: 500; }
+                                        Text { text: r.key; color: (i >= first-picked && i <= last-picked) ? (keys.has-focus ? Theme.on-row-selection : Theme.f-ffffff) : Theme.list-key-color(r.key-wheel, r.key-match); font-size: 13px * ListText.scale; font-weight: 500; }
                                         if r.key-shift != 0: Text {
                                             text: r.key-shift > 0 ? "+" + r.key-shift : "−" + (-r.key-shift);
                                             color: (i >= first-picked && i <= last-picked) ? Theme.on-row-selection-dim : r.key-shift == 1 || r.key-shift == -1 ? Theme.lilac-dim : Theme.key-far;
@@ -855,8 +855,8 @@ export component SidePanel inherits Rectangle {
                 text: tab == 2 ? "Unlink" : "Remove";
                 text-color: Theme.c-ff6961;
                 clicked => {
-                    row-menu.close();
                     ask-remove();
+                    row-menu.close();
                 }
             }
         }

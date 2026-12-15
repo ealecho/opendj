@@ -20,13 +20,13 @@ caret (or a right-click) picks one from a short list. Each deck's side of
 the Stems bar has, from its outer edge:
 
 - the **HQ** ring (see [High quality stems](#high-quality-stems)),
-- **Vocals**, **Melody**, **Bass** and **Drums**, each a button and a level
-  slider. The button is lit in the stem's colour while it plays and dark
-  while it is muted: click it to mute or bring back the stem,
+- **Vocals**, **Melody**, **Bass** and **Drums**, each a button over its
+  level slider. The button is lit in the stem's colour while it plays and
+  dark while it is muted: click it to mute or bring back the stem,
   **Shift**-click to hear it alone (again for every stem). Drag the slider
-  for the stem's level; double-click it to reset,
-- **Acapella** over **Instrumental** at the deck's inner end: the vocals
-  alone, or everything but; press again for every stem.
+  for the stem's level; double-click it to reset.
+
+Acapella and Instrumental are on each deck's bar, beside the loop.
 
 The Stems bar and the [grid editor](music.md#grid-editor) share the slot
 under the FX bar: the **Stems | Grid** switch in the middle of either one

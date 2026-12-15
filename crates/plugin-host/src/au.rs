@@ -397,6 +397,9 @@ struct AuMain {
     view: Option<editor::View>,
     /// The shared parameters' ids, for reading their values back.
     param_ids: Vec<u32>,
+    /// Every parameter's range, by its id, for the values openDJ follows
+    /// (see `MainThread::values_of`).
+    ranges: std::collections::HashMap<u32, (f64, f64)>,
 }
 
 impl MainThread for AuMain {
@@ -462,6 +465,23 @@ impl MainThread for AuMain {
                 == 0
             {
                 *o = v as f64;
+            }
+        }
+        true
+    }
+
+    fn values_of(&mut self, ids: &[u32], out: &mut [f64]) -> bool {
+        for (o, id) in out.iter_mut().zip(ids) {
+            *o = -1.0;
+            let Some(&(min, max)) = self.ranges.get(id) else {
+                continue;
+            };
+            let mut v = 0.0f32;
+            // SAFETY: as in `param_values`.
+            if unsafe { AudioUnitGetParameter(self.unit, *id, kAudioUnitScope_Global, 0, &mut v) }
+                == 0
+            {
+                *o = crate::effects::normalized(v as f64, min, max);
             }
         }
         true
@@ -1209,6 +1229,7 @@ pub fn load(
             }
         }
 
+        let ranges = params.iter().map(|(id, p)| (*id, (p.min, p.max))).collect();
         // The DJ's picks first, then the plugin's own order.
         let listed = arrange(&mut params, &[], picks);
 
@@ -1226,6 +1247,7 @@ pub fn load(
                 unit,
                 view: None,
                 param_ids: params.iter().map(|(id, _)| *id).collect(),
+                ranges,
             })),
             info: Info {
                 name,

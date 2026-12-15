@@ -1,0 +1,187 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ-Tech MIX-101",
+  "author": "rasda",
+  "description": "MIDI mapping for DJ-Tech MIX-101",
+  "controller": {
+    "name": "DJ-Tech MIX-101",
+    "ports": [
+      "Mix-101 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "rows": [
+    {
+      "midi": "B0 10",
+      "bind": "[Master],headVolume",
+      "options": [
+        "rot64fast"
+      ]
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Master],volume",
+      "options": [
+        "rot64fast"
+      ]
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel1],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],jog",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Sampler1],play"
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "B0 22",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "80 02",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "80 03",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 25",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "80 04",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 26",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 27",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 28",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "80 07",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "B0 29",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 2A",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 2B",
+      "bind": "[Channel2],filterLow"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],pfl",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],pfl",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],play",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],play",
+      "min": 0.9,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/dj-tech-mix-101-mapping/12679",
+  "mixxx_manual": "dj_tech_mix_101"
+}

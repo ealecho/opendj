@@ -135,6 +135,9 @@ export global SourceUi {
     // The source shown is the DJ's own music server: files play from a
     // cache, and Download keeps them there; Add to Library keeps them.
     in property <bool> plays;
+    // The source shown lends its tracks to be heard only (a streaming
+    // service): double-click streams one onto a free deck; no downloads.
+    in property <bool> streams;
     // The source shown lets the DJ hear a file before downloading it.
     in property <bool> previews;
     // The search bar's options, kept while the app runs: what to search
@@ -437,7 +440,7 @@ component RowButton inherits Rectangle {
                 border-color: r.state == 3 ? Theme.f-2d6a43 : r.state == 4 ? Theme.f-6a2d2d : Theme.n-48484c;
                 background: r.state == 0 ? (ta.has-hover ? Theme.accent.brighter(0.15) : Theme.accent) : transparent;
                 label := Text {
-                    text: r.state == 0 ? (SourceUi.plays ? (r.kind == 1 ? "+ Album" : "+ Library") : r.kind == 1 ? "↓ Album" : "↓")
+                    text: r.state == 0 ? (SourceUi.streams ? "▶ Play" : SourceUi.plays ? (r.kind == 1 ? "+ Album" : "+ Library") : r.kind == 1 ? "↓ Album" : "↓")
                         : r.state == 1 ? (r.going != "" ? r.going : "Queued") : r.state == 3 ? (r.to-cache ? "✓ Cached" : "✓ Added") : "Retry";
                     color: r.state == 0 ? Theme.on-selection : r.state == 3 ? Theme.c-30d158 : r.state == 4 ? Theme.c-ff6b5e : Theme.text-dim;
                     font-size: 11px;
@@ -764,9 +767,9 @@ export component SourceResults inherits Rectangle {
                         if r.kind == 1 || (r.kind == 0 && r.note != "") { SourceUi.toggle-open(i); }
                     }
                     double-clicked => {
-                        if r.kind == 2 && SourceUi.plays && SourceUi.current-search >= 0 {
+                        if r.kind == 2 && (SourceUi.plays || SourceUi.streams) && SourceUi.current-search >= 0 {
                             SourceUi.play(i);
-                        } else if r.kind == 2 && r.state == 0 {
+                        } else if r.kind == 2 && r.state == 0 && !SourceUi.streams {
                             SourceUi.download(i);
                         }
                     }
@@ -868,7 +871,13 @@ export component SourceResults inherits Rectangle {
                             clicked => { SourceUi.preview-row(i); }
                         }
                     }
-                    RowButton { r: r; clicked => { SourceUi.download(i); } }
+                    // A streaming service's track plays; it can't be downloaded.
+                    RowButton {
+                        r: r;
+                        clicked => {
+                            if SourceUi.streams { SourceUi.play(i); } else { SourceUi.download(i); }
+                        }
+                    }
                     // On the Downloads list: take it off, stopping it if it's going.
                     if SourceUi.current-search == -1: Rectangle {
                         width: 22px;
@@ -899,7 +908,7 @@ export component SourceResults inherits Rectangle {
                     alignment: center;
                     PlainButton { text: "Download"; clicked => { SourceUi.cache-selected(); } }
                 }
-                VerticalLayout {
+                if !SourceUi.streams: VerticalLayout {
                     alignment: center;
                     Rectangle {
                         height: 28px;

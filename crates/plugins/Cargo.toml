@@ -7,6 +7,7 @@ license.workspace = true
 
 [dependencies]
 opendj-engine = { path = "../engine" }
+base64 = "0.22"
 serde_json = "1"
 md5 = "0.8"
 ureq = { version = "3", features = ["json"] }
@@ -27,3 +28,9 @@ rbox-masterdb = { version = "0.3.0", default-features = false, features = ["bund
 
 [target.'cfg(not(target_vendor = "apple"))'.dependencies]
 rbox-masterdb = { version = "0.3.0", default-features = false, features = ["bundled-vendored-openssl"] }
+
+# A protected test source for the add-on protocol's in-memory streams; its
+# tests run with the crate's.
+[[example]]
+name = "protected_tone"
+test = true

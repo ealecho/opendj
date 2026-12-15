@@ -1,0 +1,713 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ-Tech Kontrol One",
+  "author": "Rob K",
+  "description": "Mapping for the DJ Tech Kontrol One modular scratch controller.  Provides controls for Channel1 through Channel4.  March 2013.",
+  "controller": {
+    "name": "DJ-Tech Kontrol One",
+    "ports": [
+      "KONTROL1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "DJ-Tech-Kontrol-One-scripts.js",
+      "prefix": "KONTROL1"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 37",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 34",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 21",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1F",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 20",
+      "js": "KONTROL1.knob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 04",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 03",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 02",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 01",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1A",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 19",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1E",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1D",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 09",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "90 0E",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 13",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 12",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 11",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 10",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 18",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 17",
+      "js": "KONTROL1.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B1 37",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 36",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 35",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 34",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 21",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1F",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 20",
+      "js": "KONTROL1.knob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 04",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 03",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 02",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 01",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1A",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 19",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1E",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1D",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1C",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 1B",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 09",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 08",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 07",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 06",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 0E",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 0D",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 0C",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 0B",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 13",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 12",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 11",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 10",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 18",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 17",
+      "js": "KONTROL1.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 16",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "91 15",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B2 37",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B2 36",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B2 35",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B2 34",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B2 21",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 1F",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B2 20",
+      "js": "KONTROL1.knob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 04",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 03",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 02",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 01",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 1A",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 19",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 1E",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 1D",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 1C",
+      "bind": "[Channel3],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel3],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 09",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 08",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 07",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 06",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 0E",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 0D",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 0C",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 0B",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 13",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 12",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 11",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 10",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 18",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 17",
+      "js": "KONTROL1.button",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "92 16",
+      "bind": "[Channel3],loop_halve",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "92 15",
+      "bind": "[Channel3],loop_double",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B3 37",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 36",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 35",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 34",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 21",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 1F",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "B3 20",
+      "js": "KONTROL1.knob",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 04",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 03",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 02",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 01",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 1A",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 19",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 1E",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 1D",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 1C",
+      "bind": "[Channel4],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "93 1B",
+      "bind": "[Channel4],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "93 09",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 08",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 07",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 06",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 0E",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 0D",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 0C",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 0B",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 13",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 12",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 11",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 10",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 18",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 17",
+      "js": "KONTROL1.button",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "93 16",
+      "bind": "[Channel4],loop_halve",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "93 15",
+      "bind": "[Channel4],loop_double",
+      "options": [
+        "switch"
+      ]
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/dj-tech-kontrol-one-mapping-hotcue-loops-saves-loops-etc/13299",
+  "mixxx_manual": "dj_tech_kontrol_one"
+}

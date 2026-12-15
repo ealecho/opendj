@@ -330,10 +330,14 @@ impl AudioPlugins {
 
     /// Scans in the background at start-up when the DJ turned that on.
     pub fn scan_on_start(&mut self) {
-        let on = settings::load()[SCAN_ON_START].as_bool().unwrap_or(false);
-        if on && self.available() {
+        if self.scans_on_start() {
             self.start_scan();
         }
+    }
+
+    /// Whether [`Self::scan_on_start`] starts a scan.
+    pub fn scans_on_start(&self) -> bool {
+        settings::load()[SCAN_ON_START].as_bool().unwrap_or(false) && self.available()
     }
 
     /// Whether the plugin helper came with this copy of openDJ.
@@ -662,13 +666,14 @@ const OTHER: usize = KINDS.len() - 1;
 /// The built-in effects' kinds, by name.
 fn builtin_kind(name: &str) -> usize {
     match name {
-        "Echo" | "Echo Out" | "Spiral" | "Filter Echo" | "Tape Echo" => 0,
-        "Reverb" | "Hall" | "Rev Roll" | "Resonator" => 1,
-        "Filter" | "Ladder" | "Solo" => 2,
-        "Flanger" | "Phaser" | "Chorus" => 3,
+        "Echo" | "Echo Out" | "Spiral" | "Filter Echo" | "Tape Echo" | "Reverse Echo"
+        | "Multi Tap" | "Echo Up" | "Echo Down" | "Spiral Up" | "Spiral Down" | "Pitch Echo" => 0,
+        "Reverb" | "Hall" | "Rev Roll" | "Resonator" | "Reverb Up" | "Reverb Down" => 1,
+        "Filter" | "Ladder" | "Solo" | "Shepard" => 2,
+        "Flanger" | "Phaser" | "Chorus" | "Pan" | "Robot" => 3,
         "Bitcrusher" | "Drive" | "Noise" => 4,
         "Ducker" => 5,
-        "Gate" | "Roll" | "Brake" | "Rhythm" => 6,
+        "Gate" | "Roll" | "Brake" | "Rhythm" | "Stretch" | "Helix" | "Slip Roll" => 6,
         _ => OTHER,
     }
 }
@@ -1334,8 +1339,8 @@ mod tests {
         let (previous, following) = neighbours(2);
         assert_eq!(previous.len(), AVAILABLE_EFFECTS.len() + 2);
         // Echo (1) is first in the list: its neighbour back is the last
-        // plugin, and Echo Out (9) comes next.
-        assert_eq!(following[0], 9);
+        // plugin, and Echo Down (33) comes next.
+        assert_eq!(following[0], 33);
         let last_plugin = AVAILABLE_EFFECTS.len() + 2;
         assert_eq!(previous[0], last_plugin as i32);
         // The last plugin wraps round to Echo.
@@ -1455,12 +1460,28 @@ mod menu_tests {
         );
         assert_eq!(rows[0].label, "Delay & Echo");
         assert!(rows.iter().all(|r| r.label != "Other"));
-        // Two columns: Delay, Reverb and Filter first, the rest beside them.
+        // Two columns: Delay and Reverb first, the rest beside them.
         let second = rows.iter().position(|r| r.column == 1).unwrap();
-        assert_eq!(rows[second].label, "Modulation");
+        assert_eq!(rows[second].label, "Filter & EQ");
         assert!(rows[second..].iter().all(|r| r.column == 1));
-        // A to Z within a kind: Echo, Echo Out, Filter Echo, Spiral.
-        let first: Vec<&str> = rows[1..5].iter().map(|r| r.label.as_str()).collect();
-        assert_eq!(first, ["Echo", "Echo Out", "Filter Echo", "Spiral"]);
+        // A to Z within a kind.
+        let first: Vec<&str> = rows[1..13].iter().map(|r| r.label.as_str()).collect();
+        assert_eq!(
+            first,
+            [
+                "Echo",
+                "Echo Down",
+                "Echo Out",
+                "Echo Up",
+                "Filter Echo",
+                "Multi Tap",
+                "Pitch Echo",
+                "Reverse Echo",
+                "Spiral",
+                "Spiral Down",
+                "Spiral Up",
+                "Tape Echo"
+            ]
+        );
     }
 }

@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-RZX",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer DDJ-RZX.midi.xml",
+  "mapping": "Pioneer DDJ-RZX.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "knob", "label": "FX1-1", "midi": "B4 02+B4 22"},
     "deck1.fx1.shift": {"kind": "knob", "midi": "B4 12", "of": "deck1.fx1", "mode": "SHIFT"},

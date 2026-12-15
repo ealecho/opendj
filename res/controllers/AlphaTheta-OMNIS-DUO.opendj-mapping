@@ -1,0 +1,1462 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "AlphaTheta OMNIS-DUO",
+  "author": "openDJ",
+  "description": "openDJ mapping for the OMNIS-DUO all-in-one in PC control (MIDI) mode: four decks on two channels, the mixer, Beat FX and hot cue pads. Beta: written from AlphaTheta's OMNIS-DUO MIDI message list and rekordbox's OMNIS-DUO mapping, not yet tried on the hardware.",
+  "device": "AlphaTheta OMNIS-DUO",
+  "controller": {
+    "name": "AlphaTheta OMNIS-DUO",
+    "ports": [
+      "OMNIS-DUO"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-all-in-one-script.js"
+    },
+    {
+      "file": "AlphaTheta-OMNIS-DUO-script.js",
+      "prefix": "AlphaThetaOMNISDUO"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.padmode.beatloop",
+      "js": "AlphaThetaOMNISDUO.beatLoopTurn",
+      "group": "[Channel1]",
+      "description": "AutoLoop (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.beatloop",
+      "js": "AlphaThetaOMNISDUO.beatLoopTurn",
+      "group": "[Channel2]",
+      "description": "AutoLoop (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3",
+      "js": "AlphaThetaOMNISDUO.beatLoopTurn",
+      "group": "[Channel3]",
+      "description": "AutoLoop (deck 3)"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4",
+      "js": "AlphaThetaOMNISDUO.beatLoopTurn",
+      "group": "[Channel4]",
+      "description": "AutoLoop (deck 4)"
+    },
+    {
+      "control": "deck1.padmode.beatloop.press",
+      "js": "AlphaThetaOMNISDUO.beatLoopPressed",
+      "group": "[Channel1]",
+      "description": "AutoLoop+Press (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.beatloop.press",
+      "js": "AlphaThetaOMNISDUO.beatLoopPressed",
+      "group": "[Channel2]",
+      "description": "AutoLoop+Press (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3_press",
+      "js": "AlphaThetaOMNISDUO.beatLoopPressed",
+      "group": "[Channel3]",
+      "description": "AutoLoop+Press (deck 3)"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4_press",
+      "js": "AlphaThetaOMNISDUO.beatLoopPressed",
+      "group": "[Channel4]",
+      "description": "AutoLoop+Press (deck 4)"
+    },
+    {
+      "control": "deck1.padmode.beatloop.shift_press",
+      "js": "AlphaThetaOMNISDUO.reloop",
+      "group": "[Channel1]",
+      "description": "AutoLoop+Press+Shift (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.beatloop.shift_press",
+      "js": "AlphaThetaOMNISDUO.reloop",
+      "group": "[Channel2]",
+      "description": "AutoLoop+Press+Shift (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3_shift_press",
+      "js": "AlphaThetaOMNISDUO.reloop",
+      "group": "[Channel3]",
+      "description": "AutoLoop+Press+Shift (deck 3)"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4_shift_press",
+      "js": "AlphaThetaOMNISDUO.reloop",
+      "group": "[Channel4]",
+      "description": "AutoLoop+Press+Shift (deck 4)"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "AlphaThetaOMNISDUO.jogTurn",
+      "group": "[Channel1]",
+      "description": "JogScratch (deck 1)"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "AlphaThetaOMNISDUO.jogTurn",
+      "group": "[Channel2]",
+      "description": "JogScratch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_top",
+      "js": "AlphaThetaOMNISDUO.jogTurn",
+      "group": "[Channel3]",
+      "description": "JogScratch (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_top",
+      "js": "AlphaThetaOMNISDUO.jogTurn",
+      "group": "[Channel4]",
+      "description": "JogScratch (deck 4)"
+    },
+    {
+      "control": "deck1.jog.shift_top",
+      "js": "AlphaThetaOMNISDUO.jogSearch",
+      "group": "[Channel1]",
+      "description": "JogSearch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_top",
+      "js": "AlphaThetaOMNISDUO.jogSearch",
+      "group": "[Channel2]",
+      "description": "JogSearch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_top",
+      "js": "AlphaThetaOMNISDUO.jogSearch",
+      "group": "[Channel3]",
+      "description": "JogSearch (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_top",
+      "js": "AlphaThetaOMNISDUO.jogSearch",
+      "group": "[Channel4]",
+      "description": "JogSearch (deck 4)"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel1]",
+      "description": "JogTouch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel2]",
+      "description": "JogTouch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel3]",
+      "description": "JogTouch (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel4]",
+      "description": "JogTouch (deck 4)"
+    },
+    {
+      "control": "deck1.jog.shift_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel1]",
+      "description": "JogTouch+Shift (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel2]",
+      "description": "JogTouch+Shift (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel3]",
+      "description": "JogTouch+Shift (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_touch",
+      "js": "AlphaThetaOMNISDUO.jogTouch",
+      "group": "[Channel4]",
+      "description": "JogTouch+Shift (deck 4)"
+    },
+    {
+      "control": "deck1.jog.side",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel1]",
+      "description": "WheelPitchBend (deck 1)"
+    },
+    {
+      "control": "deck2.jog.side",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel2]",
+      "description": "WheelPitchBend (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_side",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel3]",
+      "description": "WheelPitchBend (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_side",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel4]",
+      "description": "WheelPitchBend (deck 4)"
+    },
+    {
+      "control": "deck1.jog.side_2",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel1]",
+      "description": "WheelPitchBend (deck 1)"
+    },
+    {
+      "control": "deck2.jog.side_2",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel2]",
+      "description": "WheelPitchBend (deck 2)"
+    },
+    {
+      "control": "deck1.jog.deck_3_side_2",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel3]",
+      "description": "WheelPitchBend (deck 3)"
+    },
+    {
+      "control": "deck2.jog.deck_4_side_2",
+      "js": "AlphaThetaOMNISDUO.jogBend",
+      "group": "[Channel4]",
+      "description": "WheelPitchBend (deck 4)"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "Cue (deck 1)"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "Cue (deck 2)"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_default",
+      "description": "Cue (deck 3)"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_default",
+      "description": "Cue (deck 4)"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "AlphaThetaOMNISDUO.toStart",
+      "group": "[Channel1]",
+      "description": "Cue+Shift (deck 1)"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "AlphaThetaOMNISDUO.toStart",
+      "group": "[Channel2]",
+      "description": "Cue+Shift (deck 2)"
+    },
+    {
+      "control": "deck1.cue.deck_3_shift",
+      "js": "AlphaThetaOMNISDUO.toStart",
+      "group": "[Channel3]",
+      "description": "Cue+Shift (deck 3)"
+    },
+    {
+      "control": "deck2.cue.deck_4_shift",
+      "js": "AlphaThetaOMNISDUO.toStart",
+      "group": "[Channel4]",
+      "description": "Cue+Shift (deck 4)"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad2.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad3.hot_cue_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad5.hot_cue_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.hot_cue_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 3)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 4)"
+    },
+    {
+      "control": "deck1.pad8.hot_cue_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.hot_cue_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 3)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 4)"
+    },
+    {
+      "midi": "B0 00",
+      "js": "AlphaThetaOMNISDUO.tempoSliderMSB",
+      "group": "[Channel1]",
+      "description": "TEMPO MSB (deck 1)"
+    },
+    {
+      "midi": "B0 20",
+      "js": "AlphaThetaOMNISDUO.tempoSliderLSB",
+      "group": "[Channel1]",
+      "description": "TEMPO LSB (deck 1)"
+    },
+    {
+      "midi": "B1 00",
+      "js": "AlphaThetaOMNISDUO.tempoSliderMSB",
+      "group": "[Channel2]",
+      "description": "TEMPO MSB (deck 2)"
+    },
+    {
+      "midi": "B1 20",
+      "js": "AlphaThetaOMNISDUO.tempoSliderLSB",
+      "group": "[Channel2]",
+      "description": "TEMPO LSB (deck 2)"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "AlphaThetaOMNISDUO.tempoSliderMSB",
+      "group": "[Channel3]",
+      "description": "TEMPO MSB (deck 3)"
+    },
+    {
+      "control": "deck1.tempo.deck_3_2",
+      "js": "AlphaThetaOMNISDUO.tempoSliderLSB",
+      "group": "[Channel3]",
+      "description": "TEMPO LSB (deck 3)"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "AlphaThetaOMNISDUO.tempoSliderMSB",
+      "group": "[Channel4]",
+      "description": "TEMPO MSB (deck 4)"
+    },
+    {
+      "control": "deck2.tempo.deck_4_2",
+      "js": "AlphaThetaOMNISDUO.tempoSliderLSB",
+      "group": "[Channel4]",
+      "description": "TEMPO LSB (deck 4)"
+    },
+    {
+      "control": "load1",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (deck 1)"
+    },
+    {
+      "control": "load2",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (deck 2)"
+    },
+    {
+      "control": "load3",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD (deck 3)"
+    },
+    {
+      "control": "load4",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD (deck 4)"
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "AlphaThetaOMNISDUO.jogMode",
+      "group": "[Channel1]",
+      "description": "Vinyl (deck 1)"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "AlphaThetaOMNISDUO.jogMode",
+      "group": "[Channel2]",
+      "description": "Vinyl (deck 2)"
+    },
+    {
+      "control": "deck1.vinyl.deck_3",
+      "js": "AlphaThetaOMNISDUO.jogMode",
+      "group": "[Channel3]",
+      "description": "Vinyl (deck 3)"
+    },
+    {
+      "control": "deck2.vinyl.deck_4",
+      "js": "AlphaThetaOMNISDUO.jogMode",
+      "group": "[Channel4]",
+      "description": "Vinyl (deck 4)"
+    },
+    {
+      "control": "deck1.quantize",
+      "js": "AlphaThetaOMNISDUO.quantize",
+      "group": "[Channel1]",
+      "description": "Quantize (deck 1)"
+    },
+    {
+      "control": "deck2.quantize",
+      "js": "AlphaThetaOMNISDUO.quantize",
+      "group": "[Channel2]",
+      "description": "Quantize (deck 2)"
+    },
+    {
+      "control": "deck1.quantize.deck_3",
+      "js": "AlphaThetaOMNISDUO.quantize",
+      "group": "[Channel3]",
+      "description": "Quantize (deck 3)"
+    },
+    {
+      "control": "deck2.quantize.deck_4",
+      "js": "AlphaThetaOMNISDUO.quantize",
+      "group": "[Channel4]",
+      "description": "Quantize (deck 4)"
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip (deck 1)"
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip (deck 2)"
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip (deck 3)"
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Slip (deck 4)"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 1)"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 2)"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 3)"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 4)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 1)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 2)"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 3)"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 4)"
+    },
+    {
+      "control": "mixer.master",
+      "js": "AlphaThetaOMNISDUO.master",
+      "group": "[Channel1]",
+      "description": "Master (deck 1)"
+    },
+    {
+      "control": "mixer.master_2",
+      "js": "AlphaThetaOMNISDUO.master",
+      "group": "[Channel2]",
+      "description": "Master (deck 2)"
+    },
+    {
+      "control": "mixer.master.deck_3",
+      "js": "AlphaThetaOMNISDUO.master",
+      "group": "[Channel3]",
+      "description": "Master (deck 3)"
+    },
+    {
+      "control": "mixer.master_2.deck_4",
+      "js": "AlphaThetaOMNISDUO.master",
+      "group": "[Channel4]",
+      "description": "Master (deck 4)"
+    },
+    {
+      "control": "deck1.param_right",
+      "js": "AlphaThetaOMNISDUO.loopDouble",
+      "group": "[Channel1]",
+      "description": "Parameter1Right_HotCue (deck 1)"
+    },
+    {
+      "control": "deck2.param_right",
+      "js": "AlphaThetaOMNISDUO.loopDouble",
+      "group": "[Channel2]",
+      "description": "Parameter1Right_HotCue (deck 2)"
+    },
+    {
+      "control": "deck1.param_right.deck_3",
+      "js": "AlphaThetaOMNISDUO.loopDouble",
+      "group": "[Channel3]",
+      "description": "Parameter1Right_HotCue (deck 3)"
+    },
+    {
+      "control": "deck2.param_right.deck_4",
+      "js": "AlphaThetaOMNISDUO.loopDouble",
+      "group": "[Channel4]",
+      "description": "Parameter1Right_HotCue (deck 4)"
+    },
+    {
+      "control": "deck1.param_left",
+      "js": "AlphaThetaOMNISDUO.loopHalve",
+      "group": "[Channel1]",
+      "description": "Parameter1Left_HotCue (deck 1)"
+    },
+    {
+      "control": "deck2.param_left",
+      "js": "AlphaThetaOMNISDUO.loopHalve",
+      "group": "[Channel2]",
+      "description": "Parameter1Left_HotCue (deck 2)"
+    },
+    {
+      "control": "deck1.param_left.deck_3",
+      "js": "AlphaThetaOMNISDUO.loopHalve",
+      "group": "[Channel3]",
+      "description": "Parameter1Left_HotCue (deck 3)"
+    },
+    {
+      "control": "deck2.param_left.deck_4",
+      "js": "AlphaThetaOMNISDUO.loopHalve",
+      "group": "[Channel4]",
+      "description": "Parameter1Left_HotCue (deck 4)"
+    },
+    {
+      "control": "deck1.needle",
+      "js": "AlphaThetaOMNISDUO.needle",
+      "group": "[Channel1]",
+      "description": "NeedleSearch (deck 1)"
+    },
+    {
+      "control": "deck2.needle",
+      "js": "AlphaThetaOMNISDUO.needle",
+      "group": "[Channel2]",
+      "description": "NeedleSearch (deck 2)"
+    },
+    {
+      "control": "deck1.needle.deck_3",
+      "js": "AlphaThetaOMNISDUO.needle",
+      "group": "[Channel3]",
+      "description": "NeedleSearch (deck 3)"
+    },
+    {
+      "control": "deck2.needle.deck_4",
+      "js": "AlphaThetaOMNISDUO.needle",
+      "group": "[Channel4]",
+      "description": "NeedleSearch (deck 4)"
+    },
+    {
+      "control": "fx_beat_down",
+      "js": "AlphaThetaOMNISDUO.beatFxBeatsDown",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1BeatDown"
+    },
+    {
+      "control": "fx_beat_up",
+      "js": "AlphaThetaOMNISDUO.beatFxBeatsUp",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1BeatUp"
+    },
+    {
+      "control": "fx_level",
+      "js": "AlphaThetaOMNISDUO.beatFxLevel",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1-1"
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "description": "FX1-1On"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.filter.deck_3",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.filter.deck_4",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 4)"
+    },
+    {
+      "control": "mixer.ch1.trim",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.trim",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.trim.deck_3",
+      "bind": "[Channel3],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.trim.deck_4",
+      "bind": "[Channel4],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 4)"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.high.deck_3",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.eq.high.deck_4",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 4)"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.mid.deck_3",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.eq.mid.deck_4",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 4)"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.low.deck_3",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.eq.low.deck_4",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 4)"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "HeadphoneCue (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "HeadphoneCue (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.cue.deck_3",
+      "bind": "[Channel3],pfl",
+      "description": "HeadphoneCue (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.cue.deck_4",
+      "bind": "[Channel4],pfl",
+      "description": "HeadphoneCue (channel 4)"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CrossFader"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.volume.deck_3",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 3)"
+    },
+    {
+      "control": "mixer.ch2.volume.deck_4",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 4)"
+    },
+    {
+      "control": "browse",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Browse"
+    },
+    {
+      "control": "browse.shift",
+      "js": "AlphaThetaOMNISDUO.waveformZoom",
+      "group": "[Library]",
+      "description": "Browse+Shift"
+    },
+    {
+      "control": "browse.press",
+      "bind": "[Library],GoToItem",
+      "description": "Browse+Press"
+    },
+    {
+      "control": "browse.shift_press",
+      "bind": "[Library],MoveFocusForward",
+      "description": "Browse+Press+Shift"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "min": 0.5,
+      "on_value": 127
+    }
+  ],
+  "mixxx_manual": "alphatheta_omnis_duo"
+}

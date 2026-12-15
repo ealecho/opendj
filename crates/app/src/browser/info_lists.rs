@@ -173,7 +173,7 @@ impl Browser {
             return;
         };
         let indices: Vec<usize> = self.info_tracks().iter().map(|(i, _)| *i).collect();
-        self.change_stage(&indices, *stage, None);
+        self.change_stage(&indices, *stage);
         self.refresh_shown_info();
     }
 

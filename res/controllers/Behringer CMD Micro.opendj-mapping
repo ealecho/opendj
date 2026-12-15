@@ -1,0 +1,326 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Behringer CMD Micro",
+  "author": "tecywiz121",
+  "controller": {
+    "name": "Behringer CMD Micro",
+    "ports": [
+      "CMD"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Behringer-CMD-Micro-scripts.js",
+      "prefix": "BehringerCMDMicro"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "80 21",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "2"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B0 30",
+      "bind": "[Master],gain",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "80 10",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "1"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel2],beatloop_4_toggle"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "90 11",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "1"
+    },
+    {
+      "midi": "80 31",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "B0 40",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 20",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "2"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "90 21",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "2"
+    },
+    {
+      "midi": "80 25",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 10",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "1"
+    },
+    {
+      "midi": "80 30",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "80 14",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 20",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "2"
+    },
+    {
+      "midi": "80 19",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel2],beatloop_8_toggle"
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel1],beatloop_8_toggle"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 22",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "80 02",
+      "js": "BehringerCMDMicro.wheelTouch",
+      "group": "2"
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 11",
+      "js": "BehringerCMDMicro.wheelTick",
+      "group": "1"
+    },
+    {
+      "midi": "80 18",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 32",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "spread64"
+      ]
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 12",
+      "bind": "[Channel1],beatloop_4_toggle"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],beatloop_8_toggle"
+    },
+    {
+      "midi": "B0 21",
+      "js": "BehringerCMDMicro.wheelTick",
+      "group": "2"
+    },
+    {
+      "midi": "80 01",
+      "js": "BehringerCMDMicro.wheelTouch",
+      "group": "1"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],beatloop_8_toggle"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 02",
+      "js": "BehringerCMDMicro.wheelTouch",
+      "group": "2"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 22",
+      "bind": "[Channel2],beatloop_4_toggle"
+    },
+    {
+      "midi": "B0 31",
+      "bind": "[Master],headGain",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 11",
+      "js": "BehringerCMDMicro.pitch",
+      "group": "1"
+    },
+    {
+      "midi": "B0 20",
+      "bind": "[Channel2],rate",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "80 27",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],beatloop_4_toggle"
+    },
+    {
+      "midi": "80 16",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "90 01",
+      "js": "BehringerCMDMicro.wheelTouch",
+      "group": "1"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel2],cue_default"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 28",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel2],pfl",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],pfl",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 1
+    }
+  ],
+  "mixxx_manual": "behringer_cmd_micro"
+}

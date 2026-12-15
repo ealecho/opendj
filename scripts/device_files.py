@@ -154,8 +154,31 @@ def join_14bit(plain, kind):
     return plain
 
 
+def v2_info(path):
+    """The same for a mapping moved to version 2: its lights name controls
+    of the device file made before, or give their MIDI."""
+    data = json.loads(path.read_text())
+    ctl = data.get("controller") or {}
+    device, ports = {}, []
+    for f in (MAPPINGS / "devices").glob("*.opendj-device"):
+        d = json.loads(f.read_text())
+        if d.get("mapping") == path.name:
+            device = d.get("controls", {})
+            # The ports came from the Mixxx file's <info><ports>: keep them.
+            ports = d.get("match", {}).get("midi_ports", [])
+    lit = set()
+    for light in data.get("lights", []):
+        midi = light.get("midi") or ((device.get(light.get("control")) or {}).get("light") or {}).get("midi")
+        if midi:
+            lit.add(" ".join(midi.split()[:2]))
+    name = re.sub(r"\s*-\s*Mixxx Mapping$", "", (data.get("name") or "").strip())
+    return name, ctl.get("category"), ports, lit
+
+
 def mixxx_info(path):
     """Name, category, ports, and the messages its outputs send to."""
+    if path.suffix == ".opendj-mapping":
+        return v2_info(path) if path.exists() else (None, None, [], set())
     try:
         root = ET.parse(path).getroot()
     except (ET.ParseError, FileNotFoundError):
@@ -180,7 +203,7 @@ def device_for(layout):
     mapping = MAPPINGS / layout["file"]
     name, category, ports, lit = mixxx_info(mapping)
     if not name:
-        name = re.sub(r"\.(midi|hid)\.xml$", "", layout["file"]).replace("-", " ")
+        name = re.sub(r"\.((midi|hid)\.xml|opendj-mapping)$", "", layout["file"]).replace("-", " ")
     channel = layout.get("channel")
     controls = {}
     parts = {}
@@ -265,6 +288,7 @@ def device_for(layout):
     if channel:
         dev["channel"] = channel
     dev["mapping"] = layout["file"]
+    controls.update(EXTRA_CONTROLS.get(layout["file"], {}))
     dev["controls"] = controls
     dev["drawing"] = {
         "width": layout["width"],
@@ -272,6 +296,31 @@ def device_for(layout):
         "parts": parts,
     }
     return dev
+
+
+def s4_mk3_screen(n):
+    """A Kontrol S4 MK3 deck screen (spec 2.1 `display`): 320 x 240, BGR565
+    high byte first, on USB bulk interface 4, endpoint 03, as Mixxx's
+    Traktor Kontrol S4 MK3.bulk.xml and its screens' QML send it."""
+    return {
+        "kind": "display", "label": "SCREEN", "width": 320, "height": 240,
+        "pixels": "bgr565be",
+        "frame": {
+            "via": "usb", "interface": 4, "endpoint": "03",
+            "header": f"84 00 0{n} 21 00 00 00 00 {{x}} {{y}} {{w}} {{h}}",
+            "footer": f"40 00 0{n} 00", "partial": True,
+        },
+    }
+
+
+# Controls a drawing doesn't have (pixel screens), by mapping file; added
+# after the drawn ones.
+EXTRA_CONTROLS = {
+    "Traktor Kontrol S4 MK3.opendj-mapping": {
+        "deck1.screen": s4_mk3_screen(0),
+        "deck2.screen": s4_mk3_screen(1),
+    },
+}
 
 
 def dump(dev):

@@ -1,0 +1,523 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark V7",
+  "author": "Mike Bucceroni",
+  "device": "Numark V7",
+  "controller": {
+    "name": "Numark V7",
+    "ports": [
+      "Numark V7"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-V7-scripts.js",
+      "prefix": "NumarkV7"
+    }
+  ],
+  "rows": [
+    {
+      "control": "fx_on",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "fx_on.deck_b",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 57",
+      "js": "NumarkV7.FxSliderACoarse",
+      "group": "[Flanger]"
+    },
+    {
+      "midi": "B0 77",
+      "js": "NumarkV7.FxSliderAFine",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_amount.deck_b",
+      "js": "NumarkV7.FxSliderBCoarse",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_amount.deck_b_2",
+      "js": "NumarkV7.FxSliderBFine",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_param",
+      "js": "NumarkV7.FxParam",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_param.deck_b",
+      "js": "NumarkV7.FxParam",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_select",
+      "js": "NumarkV7.FxSelect",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_select.deck_b",
+      "js": "NumarkV7.FxSelect",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_select.push",
+      "js": "NumarkV7.FxSelect",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "fx_select.deck_b_push",
+      "js": "NumarkV7.FxSelect",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "tap",
+      "bind": "[Channel1],bpm_tap",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "tap.deck_b",
+      "bind": "[Channel2],bpm_tap",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "reverse_2",
+      "js": "NumarkV7.ReverseA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "reverse",
+      "js": "NumarkV7.ReverseA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "reverse.deck_b",
+      "js": "NumarkV7.ReverseB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "reverse.deck_b_2",
+      "js": "NumarkV7.ReverseB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "motor_off",
+      "js": "NumarkV7.MotorOffButtonA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "motor_off.deck_b",
+      "js": "NumarkV7.MotorOffButtonB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "start",
+      "js": "NumarkV7.MotorStartKnobA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "start.deck_b",
+      "js": "NumarkV7.MotorStartKnobB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "stop",
+      "js": "NumarkV7.MotorStopKnobA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "stop.deck_b",
+      "js": "NumarkV7.MotorStopKnobB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "play",
+      "js": "NumarkV7.PlayA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "sync",
+      "bind": "[Channel1],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "play.deck_b",
+      "js": "NumarkV7.PlayB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue.deck_b",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "sync.deck_b",
+      "bind": "[Channel2],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "shift",
+      "js": "NumarkV7.ShiftA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "shift.deck_b",
+      "js": "NumarkV7.ShiftB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "hot1",
+      "js": "NumarkV7.Hot1A",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "hot2",
+      "js": "NumarkV7.Hot2A",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "hot3",
+      "js": "NumarkV7.Hot3A",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "hot4",
+      "js": "NumarkV7.Hot4A",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "hot5",
+      "js": "NumarkV7.Hot5A",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "hot1.deck_b",
+      "js": "NumarkV7.Hot1B",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "hot2.deck_b",
+      "js": "NumarkV7.Hot2B",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "hot3.deck_b",
+      "js": "NumarkV7.Hot3B",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "hot4.deck_b",
+      "js": "NumarkV7.Hot4B",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "hot5.deck_b",
+      "js": "NumarkV7.Hot5B",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "bend_down",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "bend_up",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "bend_down.deck_b",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "bend_up.deck_b",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 04",
+      "js": "NumarkV7.PitchACoarse",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 24",
+      "js": "NumarkV7.PitchAFine",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "pitch.deck_b",
+      "js": "NumarkV7.PitchBCoarse",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "pitch.deck_b_2",
+      "js": "NumarkV7.PitchBFine",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "range",
+      "js": "NumarkV7.RateRangeA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "range.deck_b",
+      "js": "NumarkV7.RateRangeB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "keylock.deck_b",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "browse",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "control": "auto_load",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "next_list",
+      "bind": "[Playlist],SelectNextPlaylist",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Playlist],SelectPrevPlaylist",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "load_a",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "load",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "load_b",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "strip",
+      "js": "NumarkV7.StripSearchA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "strip.deck_b",
+      "js": "NumarkV7.StripSearchB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "loop_mode",
+      "js": "NumarkV7.LoopModeA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loop_mode.deck_b",
+      "js": "NumarkV7.LoopModeB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "exit",
+      "bind": "[Channel1],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "exit.deck_b",
+      "bind": "[Channel2],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "loop_in",
+      "js": "NumarkV7.loop_inA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loop_out",
+      "js": "NumarkV7.loop_outA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loop_in.deck_b",
+      "js": "NumarkV7.loop_inB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loop_out.deck_b",
+      "js": "NumarkV7.loop_outB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "halve",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "double",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "halve.deck_b",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "double.deck_b",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "select",
+      "js": "NumarkV7.SelectA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "select.deck_b",
+      "js": "NumarkV7.SelectB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "reloop",
+      "js": "NumarkV7.ReloopA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "reloop.deck_b",
+      "js": "NumarkV7.ReloopB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "shift_up",
+      "js": "NumarkV7.LoopShiftUpA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "shift_down",
+      "js": "NumarkV7.LoopShiftDownA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "shift_up.deck_b",
+      "js": "NumarkV7.LoopShiftUpB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "shift_down.deck_b",
+      "js": "NumarkV7.LoopShiftDownB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck_l",
+      "js": "NumarkV7.DeckSelectL",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck_r",
+      "js": "NumarkV7.DeckSelectR",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "master_l",
+      "js": "NumarkV7.MasterL",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "master_r",
+      "js": "NumarkV7.MasterR",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter",
+      "js": "NumarkV7.ScratchA",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter.deck_b_turn",
+      "js": "NumarkV7.ScratchB",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3974",
+  "mixxx_manual": "numark_v7"
+}

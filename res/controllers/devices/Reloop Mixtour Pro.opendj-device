@@ -4,7 +4,7 @@
   "name": "Reloop Mixtour Pro",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Mixtour Pro.midi.xml",
+  "mapping": "Reloop Mixtour Pro.opendj-mapping",
   "controls": {
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 16"},
     "mixer.ch1.gain.deck_3": {"kind": "knob", "midi": "B2 16", "of": "mixer.ch1.gain", "mode": "Deck 3"},

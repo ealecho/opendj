@@ -5,6 +5,9 @@ use super::*;
 
 impl Prefs {
     pub(super) fn toggled(&mut self, id: &str, on: bool) {
+        if self.vinyl_toggled(id, on) {
+            return;
+        }
         if self.instruments_toggled(id, on) {
             return;
         }
@@ -34,6 +37,11 @@ impl Prefs {
         }
         if let Some(i) = id.strip_prefix("source:").and_then(|i| i.parse().ok()) {
             self.set_rail_shown(i, on);
+            self.refresh();
+            return;
+        }
+        if id == crate::splash::KEY {
+            settings::set(crate::splash::KEY, json!(on));
             self.refresh();
             return;
         }
@@ -165,6 +173,9 @@ impl Prefs {
     }
 
     pub(super) fn picked(&mut self, id: &str, index: usize) {
+        if self.vinyl_picked(id, index) {
+            return;
+        }
         if self.instruments_picked(id, index) {
             return;
         }
@@ -402,6 +413,11 @@ impl Prefs {
                 settings::set("bpm_max", json!(hi));
                 analysis::set_bpm_range(lo, hi);
             }
+            "compact_analysis_cache" if index < 2 => {
+                settings::set("compact_analysis_cache", json!(index == 1));
+                apply_analysis_cache_settings();
+                self.analysis_cache.disarm();
+            }
             "sources_cache_gb" => {
                 let Some(&gb) = SOURCES_CACHE_GB.get(index) else {
                     return;
@@ -521,6 +537,13 @@ impl Prefs {
                         .invoke_set_color_mode(index.min(3) as i32);
                 }
             }
+            "key_colors" => {
+                settings::set_key_colors(index.min(1) as u8);
+                if let Some(app) = self.app.upgrade() {
+                    app.global::<crate::Theme>()
+                        .set_key_colors(i32::from(settings::key_colors()));
+                }
+            }
             "key_notation" => {
                 let n = key::Notation::from_id(index as u8);
                 settings::set_key_notation(n);
@@ -535,6 +558,13 @@ impl Prefs {
                 };
                 settings::set("cue_mode", json!(mode));
                 self.each_deck("cue_mode", mode);
+            }
+            "hotcue_mode" => {
+                let Some(&mode) = HOTCUE_MODES.get(index) else {
+                    return;
+                };
+                settings::set("hotcue_mode", json!(mode));
+                self.each_deck("hotcue_mode", mode);
             }
             "tempo_direction" => {
                 settings::set("tempo_up_faster", json!(index == 1));
@@ -737,10 +767,6 @@ impl Prefs {
             settings::set_acoustid_key(text);
             return;
         }
-        if id == "grouping_name" {
-            settings::set_grouping_name(text);
-            return;
-        }
         if let Some(t) = id.strip_prefix("tag:").and_then(|x| x.parse::<i64>().ok()) {
             with_library(|db| db.rename_tag(t, text).map(|_| ()));
             settings::tags_changed();
@@ -761,6 +787,9 @@ impl Prefs {
     }
 
     pub(super) fn pressed(&mut self, id: &str) {
+        if self.analysis_cache_pressed(id) {
+            return;
+        }
         if self.instruments_pressed(id) {
             return;
         }
@@ -1029,17 +1058,6 @@ impl Prefs {
                     let _ = std::fs::create_dir_all(&dir);
                     crate::files::reveal(&dir);
                 }
-            }
-            "copy_grouping" => {
-                let name = settings::field_names().grouping;
-                let mut note = String::new();
-                with_library(|db| {
-                    let (_, n) = db.copy_grouping_to_group(&name)?;
-                    note = format!("Copied: {} tagged in {name}.", count(n, "track"));
-                    Ok(())
-                });
-                self.grouping_note = note;
-                settings::tags_changed();
             }
             "add_tag_group" => {
                 let n = settings::field_names().tags.len();

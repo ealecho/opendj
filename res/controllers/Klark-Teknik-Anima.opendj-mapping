@@ -1,0 +1,4991 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Klark Teknik Anima",
+  "author": "openDJ (from its XDJ-AZ mapping)",
+  "description": "Placeholder openDJ mapping for the Klark Teknik Anima, a four-channel standalone DJ system that is not out yet: a copy of the Pioneer XDJ-AZ mapping, until the Anima's own MIDI messages are known. Coming soon.",
+  "controller": {
+    "name": "Klark Teknik Anima",
+    "ports": [
+      "ANIMA"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-XDJ-AZ-script.js",
+      "prefix": "PioneerXDJAZ"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 4F",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "ROTARY SELECTOR - rotate - move through the list"
+    },
+    {
+      "midi": "B0 60",
+      "js": "PioneerXDJAZ.waveformZoom",
+      "group": "[Library]",
+      "description": "ROTARY SELECTOR +SHIFT - rotate - zoom the waveforms (openDJ)"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Library],GoToItem",
+      "description": "ROTARY SELECTOR - press - open the folder or load the track"
+    },
+    {
+      "midi": "90 61",
+      "bind": "[Library],MoveFocusForward",
+      "description": "ROTARY SELECTOR +SHIFT - press - move between the list and the sidebar"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "BACK - press - move between the list and the sidebar"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Library],AutoDjAddBottom",
+      "description": "TAG TRACK - press - add the track to the end of Automix"
+    },
+    {
+      "midi": "90 62",
+      "bind": "[Library],AutoDjAddTop",
+      "description": "TAG TRACK +SHIFT - press - add the track to the top of Automix"
+    },
+    {
+      "midi": "90 00",
+      "js": "PioneerXDJAZ.togglePlay",
+      "group": "[Channel1]",
+      "description": "PLAY/PAUSE (DECK1) - press - play or pause"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE (DECK1) - press - cue"
+    },
+    {
+      "midi": "90 02",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel1]",
+      "description": "SEARCH FWD (DECK1) - hold - jump ahead a beat at a time"
+    },
+    {
+      "midi": "90 03",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel1]",
+      "description": "SEARCH REV (DECK1) - hold - jump back a beat at a time"
+    },
+    {
+      "midi": "90 04",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH FWD (DECK1) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "midi": "90 05",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH REV (DECK1) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (DECK1) - press - load the selected track"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],loop_in",
+      "description": "LOOP IN (DECK1) - press - set the loop start"
+    },
+    {
+      "midi": "90 45",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel1]",
+      "description": "LOOP IN (DECK1) - long press - adjust the loop start with the jog"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],loop_out",
+      "description": "LOOP OUT (DECK1) - press - set the loop end"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK1) - press - loop on or off"
+    },
+    {
+      "midi": "90 0B",
+      "js": "PioneerXDJAZ.cueLoopCallRight",
+      "group": "[Channel1]",
+      "description": "CUE/LOOP CALL NEXT (DECK1) - press - double the loop (openDJ)"
+    },
+    {
+      "midi": "90 0C",
+      "js": "PioneerXDJAZ.cueLoopCallLeft",
+      "group": "[Channel1]",
+      "description": "CUE/LOOP CALL PREV (DECK1) - press - halve the loop (openDJ)"
+    },
+    {
+      "midi": "90 1A",
+      "js": "PioneerXDJAZ.toggleQuantize",
+      "group": "[Channel1]",
+      "description": "DECK QUANTIZE (DECK1) - press - quantize on or off"
+    },
+    {
+      "midi": "90 10",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel1]",
+      "description": "TEMPO RANGE (DECK1) - press - next tempo range"
+    },
+    {
+      "midi": "90 11",
+      "js": "PioneerXDJAZ.toggleKeylock",
+      "group": "[Channel1]",
+      "description": "MASTER TEMPO (DECK1) - press - key lock on or off"
+    },
+    {
+      "midi": "90 12",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel1]",
+      "description": "JOG MODE (DECK1) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "midi": "90 1E",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel1]",
+      "description": "MASTER (DECK1) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "midi": "90 1F",
+      "js": "PioneerXDJAZ.syncPressed",
+      "group": "[Channel1]",
+      "description": "BEAT SYNC (DECK1) - press - sync on or off"
+    },
+    {
+      "midi": "90 21",
+      "js": "PioneerXDJAZ.toggleReverse",
+      "group": "[Channel1]",
+      "description": "REVERSE (DECK1) - press - play backwards"
+    },
+    {
+      "midi": "90 2C",
+      "js": "PioneerXDJAZ.toggleSlip",
+      "group": "[Channel1]",
+      "description": "SLIP (DECK1) - press - slip on or off"
+    },
+    {
+      "midi": "B0 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (MSB)"
+    },
+    {
+      "midi": "B0 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (LSB)"
+    },
+    {
+      "midi": "90 20",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) (DECK1) - touch - scratch in VINYL mode"
+    },
+    {
+      "midi": "90 48",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK1) - touch"
+    },
+    {
+      "midi": "B0 22",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) (DECK1) - rotate - scratch or bend"
+    },
+    {
+      "midi": "B0 29",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK1) - rotate - search through the track"
+    },
+    {
+      "midi": "B0 21",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (SIDE) (DECK1) - rotate - bend"
+    },
+    {
+      "midi": "B0 26",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK1) - rotate - search through the track"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel1]",
+      "description": "NEEDLE POSITION (DECK1) - touch - jump there while paused"
+    },
+    {
+      "midi": "90 22",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "HOT CUE (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 23",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "BEAT LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 24",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SLIP LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 25",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 26",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + HOT CUE (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 27",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + BEAT LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 28",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + SLIP LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "90 29",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + BEAT JUMP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "95 00",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1 (DECK1) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "midi": "95 08",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1 (DECK1) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "midi": "95 10",
+      "bind": "[Channel1],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK1) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "midi": "95 18",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 20",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK1) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "midi": "95 28",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "95 30",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "95 38",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "95 40",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "95 48",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "95 50",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 60",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "95 68",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "95 01",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2 (DECK1) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "midi": "95 09",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2 (DECK1) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "midi": "95 11",
+      "bind": "[Channel1],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK1) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "midi": "95 19",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 21",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK1) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "midi": "95 29",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "95 31",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "95 39",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "95 41",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "95 49",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "95 51",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 61",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "95 69",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "95 02",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3 (DECK1) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "midi": "95 0A",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3 (DECK1) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "midi": "95 12",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "description": "PAD 3 (DECK1) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "midi": "95 1A",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 22",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK1) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "midi": "95 2A",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "95 32",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "95 3A",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "95 42",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "95 4A",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "95 52",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 62",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "95 6A",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "95 03",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4 (DECK1) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "midi": "95 0B",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4 (DECK1) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "midi": "95 13",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "description": "PAD 4 (DECK1) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "midi": "95 1B",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 23",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK1) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "midi": "95 2B",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "95 33",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "95 3B",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "95 43",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "95 4B",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "95 53",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "95 63",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "95 6B",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "99 04",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "PAD 5 (DECK1) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "midi": "99 0C",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "PAD 5 (DECK1) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "midi": "99 14",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "PAD 5 (DECK1) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "midi": "99 1C",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 24",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK1) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "midi": "99 2C",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "99 34",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "99 3C",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "99 44",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "99 4C",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "99 54",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 64",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "99 6C",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "99 05",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "PAD 6 (DECK1) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "midi": "99 0D",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "PAD 6 (DECK1) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "midi": "99 15",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "PAD 6 (DECK1) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "midi": "99 1D",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 25",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK1) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "midi": "99 2D",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "99 35",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "99 3D",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "99 45",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "99 4D",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "99 55",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 65",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "99 6D",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "99 06",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "PAD 7 (DECK1) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "midi": "99 0E",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "PAD 7 (DECK1) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "midi": "99 16",
+      "bind": "[Channel1],beatloop_16_toggle",
+      "description": "PAD 7 (DECK1) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "midi": "99 1E",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 26",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK1) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "midi": "99 2E",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "99 36",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "99 3E",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "99 46",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "99 4E",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "99 56",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 66",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "99 6E",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "99 07",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "PAD 8 (DECK1) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "midi": "99 0F",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "PAD 8 (DECK1) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "midi": "99 17",
+      "bind": "[Channel1],beatloop_32_toggle",
+      "description": "PAD 8 (DECK1) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "midi": "99 1F",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 27",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK1) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "midi": "99 2F",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "99 37",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "99 3F",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "99 47",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "99 4F",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "99 57",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "99 67",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "99 6F",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "91 00",
+      "js": "PioneerXDJAZ.togglePlay",
+      "group": "[Channel2]",
+      "description": "PLAY/PAUSE (DECK2) - press - play or pause"
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE (DECK2) - press - cue"
+    },
+    {
+      "midi": "91 02",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel2]",
+      "description": "SEARCH FWD (DECK2) - hold - jump ahead a beat at a time"
+    },
+    {
+      "midi": "91 03",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel2]",
+      "description": "SEARCH REV (DECK2) - hold - jump back a beat at a time"
+    },
+    {
+      "midi": "91 04",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH FWD (DECK2) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "midi": "91 05",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH REV (DECK2) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "midi": "91 51",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (DECK2) - press - load the selected track"
+    },
+    {
+      "midi": "91 06",
+      "bind": "[Channel2],loop_in",
+      "description": "LOOP IN (DECK2) - press - set the loop start"
+    },
+    {
+      "midi": "91 45",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel2]",
+      "description": "LOOP IN (DECK2) - long press - adjust the loop start with the jog"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel2],loop_out",
+      "description": "LOOP OUT (DECK2) - press - set the loop end"
+    },
+    {
+      "midi": "91 08",
+      "bind": "[Channel2],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK2) - press - loop on or off"
+    },
+    {
+      "midi": "91 0B",
+      "js": "PioneerXDJAZ.cueLoopCallRight",
+      "group": "[Channel2]",
+      "description": "CUE/LOOP CALL NEXT (DECK2) - press - double the loop (openDJ)"
+    },
+    {
+      "midi": "91 0C",
+      "js": "PioneerXDJAZ.cueLoopCallLeft",
+      "group": "[Channel2]",
+      "description": "CUE/LOOP CALL PREV (DECK2) - press - halve the loop (openDJ)"
+    },
+    {
+      "midi": "91 1A",
+      "js": "PioneerXDJAZ.toggleQuantize",
+      "group": "[Channel2]",
+      "description": "DECK QUANTIZE (DECK2) - press - quantize on or off"
+    },
+    {
+      "midi": "91 10",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel2]",
+      "description": "TEMPO RANGE (DECK2) - press - next tempo range"
+    },
+    {
+      "midi": "91 11",
+      "js": "PioneerXDJAZ.toggleKeylock",
+      "group": "[Channel2]",
+      "description": "MASTER TEMPO (DECK2) - press - key lock on or off"
+    },
+    {
+      "midi": "91 12",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel2]",
+      "description": "JOG MODE (DECK2) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "midi": "91 1E",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel2]",
+      "description": "MASTER (DECK2) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "midi": "91 1F",
+      "js": "PioneerXDJAZ.syncPressed",
+      "group": "[Channel2]",
+      "description": "BEAT SYNC (DECK2) - press - sync on or off"
+    },
+    {
+      "midi": "91 21",
+      "js": "PioneerXDJAZ.toggleReverse",
+      "group": "[Channel2]",
+      "description": "REVERSE (DECK2) - press - play backwards"
+    },
+    {
+      "midi": "91 2C",
+      "js": "PioneerXDJAZ.toggleSlip",
+      "group": "[Channel2]",
+      "description": "SLIP (DECK2) - press - slip on or off"
+    },
+    {
+      "midi": "B1 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (MSB)"
+    },
+    {
+      "midi": "B1 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (LSB)"
+    },
+    {
+      "midi": "91 20",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) (DECK2) - touch - scratch in VINYL mode"
+    },
+    {
+      "midi": "91 48",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK2) - touch"
+    },
+    {
+      "midi": "B1 22",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) (DECK2) - rotate - scratch or bend"
+    },
+    {
+      "midi": "B1 29",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK2) - rotate - search through the track"
+    },
+    {
+      "midi": "B1 21",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (SIDE) (DECK2) - rotate - bend"
+    },
+    {
+      "midi": "B1 26",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK2) - rotate - search through the track"
+    },
+    {
+      "midi": "B1 1C",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel2]",
+      "description": "NEEDLE POSITION (DECK2) - touch - jump there while paused"
+    },
+    {
+      "midi": "91 22",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "HOT CUE (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 23",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "BEAT LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 24",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SLIP LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 25",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 26",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + HOT CUE (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 27",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + BEAT LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 28",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + SLIP LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "91 29",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + BEAT JUMP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "96 00",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1 (DECK2) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "midi": "96 08",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1 (DECK2) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "midi": "96 10",
+      "bind": "[Channel2],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK2) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "midi": "96 18",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 20",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK2) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "midi": "96 28",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "96 30",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "96 38",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "96 40",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "96 48",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "96 50",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 60",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "96 68",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2 (DECK2) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "midi": "96 09",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2 (DECK2) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "midi": "96 11",
+      "bind": "[Channel2],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK2) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "midi": "96 19",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 21",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK2) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "midi": "96 29",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "96 31",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "96 39",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "96 41",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "96 49",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "96 51",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 61",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "96 69",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3 (DECK2) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "midi": "96 0A",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3 (DECK2) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "midi": "96 12",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "description": "PAD 3 (DECK2) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "midi": "96 1A",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 22",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK2) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "midi": "96 2A",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "96 32",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "96 3A",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "96 42",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "96 4A",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "96 52",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 62",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "96 6A",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4 (DECK2) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "midi": "96 0B",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4 (DECK2) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "midi": "96 13",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "description": "PAD 4 (DECK2) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "midi": "96 1B",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 23",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK2) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "midi": "96 2B",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "96 33",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "96 3B",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "96 43",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "96 4B",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "96 53",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "96 63",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "96 6B",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9A 04",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "PAD 5 (DECK2) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "midi": "9A 0C",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "PAD 5 (DECK2) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "midi": "9A 14",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "PAD 5 (DECK2) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "midi": "9A 1C",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 24",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK2) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "midi": "9A 2C",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9A 34",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9A 3C",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9A 44",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9A 4C",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9A 54",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 64",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9A 6C",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9A 05",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "PAD 6 (DECK2) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "midi": "9A 0D",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "PAD 6 (DECK2) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "midi": "9A 15",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "PAD 6 (DECK2) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "midi": "9A 1D",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 25",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK2) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "midi": "9A 2D",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9A 35",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9A 3D",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9A 45",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9A 4D",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9A 55",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 65",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9A 6D",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9A 06",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "PAD 7 (DECK2) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "midi": "9A 0E",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "PAD 7 (DECK2) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "midi": "9A 16",
+      "bind": "[Channel2],beatloop_16_toggle",
+      "description": "PAD 7 (DECK2) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "midi": "9A 1E",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 26",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK2) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "midi": "9A 2E",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9A 36",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9A 3E",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9A 46",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9A 4E",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9A 56",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 66",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9A 6E",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9A 07",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "PAD 8 (DECK2) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "midi": "9A 0F",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "PAD 8 (DECK2) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "midi": "9A 17",
+      "bind": "[Channel2],beatloop_32_toggle",
+      "description": "PAD 8 (DECK2) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "midi": "9A 1F",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 27",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK2) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "midi": "9A 2F",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9A 37",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9A 3F",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9A 47",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9A 4F",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9A 57",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9A 67",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9A 6F",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "92 00",
+      "js": "PioneerXDJAZ.togglePlay",
+      "group": "[Channel3]",
+      "description": "PLAY/PAUSE (DECK3) - press - play or pause"
+    },
+    {
+      "midi": "92 01",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE (DECK3) - press - cue"
+    },
+    {
+      "midi": "92 02",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel3]",
+      "description": "SEARCH FWD (DECK3) - hold - jump ahead a beat at a time"
+    },
+    {
+      "midi": "92 03",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel3]",
+      "description": "SEARCH REV (DECK3) - hold - jump back a beat at a time"
+    },
+    {
+      "midi": "92 04",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH FWD (DECK3) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "midi": "92 05",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH REV (DECK3) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "midi": "92 51",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD (DECK3) - press - load the selected track"
+    },
+    {
+      "midi": "92 06",
+      "bind": "[Channel3],loop_in",
+      "description": "LOOP IN (DECK3) - press - set the loop start"
+    },
+    {
+      "midi": "92 45",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel3]",
+      "description": "LOOP IN (DECK3) - long press - adjust the loop start with the jog"
+    },
+    {
+      "midi": "92 07",
+      "bind": "[Channel3],loop_out",
+      "description": "LOOP OUT (DECK3) - press - set the loop end"
+    },
+    {
+      "midi": "92 08",
+      "bind": "[Channel3],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK3) - press - loop on or off"
+    },
+    {
+      "midi": "92 0B",
+      "js": "PioneerXDJAZ.cueLoopCallRight",
+      "group": "[Channel3]",
+      "description": "CUE/LOOP CALL NEXT (DECK3) - press - double the loop (openDJ)"
+    },
+    {
+      "midi": "92 0C",
+      "js": "PioneerXDJAZ.cueLoopCallLeft",
+      "group": "[Channel3]",
+      "description": "CUE/LOOP CALL PREV (DECK3) - press - halve the loop (openDJ)"
+    },
+    {
+      "midi": "92 1A",
+      "js": "PioneerXDJAZ.toggleQuantize",
+      "group": "[Channel3]",
+      "description": "DECK QUANTIZE (DECK3) - press - quantize on or off"
+    },
+    {
+      "midi": "92 10",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel3]",
+      "description": "TEMPO RANGE (DECK3) - press - next tempo range"
+    },
+    {
+      "midi": "92 11",
+      "js": "PioneerXDJAZ.toggleKeylock",
+      "group": "[Channel3]",
+      "description": "MASTER TEMPO (DECK3) - press - key lock on or off"
+    },
+    {
+      "midi": "92 12",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel3]",
+      "description": "JOG MODE (DECK3) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "midi": "92 1E",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel3]",
+      "description": "MASTER (DECK3) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "midi": "92 1F",
+      "js": "PioneerXDJAZ.syncPressed",
+      "group": "[Channel3]",
+      "description": "BEAT SYNC (DECK3) - press - sync on or off"
+    },
+    {
+      "midi": "92 21",
+      "js": "PioneerXDJAZ.toggleReverse",
+      "group": "[Channel3]",
+      "description": "REVERSE (DECK3) - press - play backwards"
+    },
+    {
+      "midi": "92 2C",
+      "js": "PioneerXDJAZ.toggleSlip",
+      "group": "[Channel3]",
+      "description": "SLIP (DECK3) - press - slip on or off"
+    },
+    {
+      "midi": "B2 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (MSB)"
+    },
+    {
+      "midi": "B2 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (LSB)"
+    },
+    {
+      "midi": "92 20",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) (DECK3) - touch - scratch in VINYL mode"
+    },
+    {
+      "midi": "92 48",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK3) - touch"
+    },
+    {
+      "midi": "B2 22",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) (DECK3) - rotate - scratch or bend"
+    },
+    {
+      "midi": "B2 29",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK3) - rotate - search through the track"
+    },
+    {
+      "midi": "B2 21",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (SIDE) (DECK3) - rotate - bend"
+    },
+    {
+      "midi": "B2 26",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK3) - rotate - search through the track"
+    },
+    {
+      "midi": "B2 1C",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel3]",
+      "description": "NEEDLE POSITION (DECK3) - touch - jump there while paused"
+    },
+    {
+      "midi": "92 22",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "HOT CUE (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 23",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "BEAT LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 24",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SLIP LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 25",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 26",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + HOT CUE (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 27",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + BEAT LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 28",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + SLIP LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "92 29",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + BEAT JUMP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "97 00",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "PAD 1 (DECK3) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "PAD 1 (DECK3) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "midi": "97 10",
+      "bind": "[Channel3],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK3) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "midi": "97 18",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 20",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK3) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "midi": "97 28",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "97 30",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "97 38",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "97 40",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "97 48",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "97 50",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 60",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "97 68",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "97 01",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "PAD 2 (DECK3) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "PAD 2 (DECK3) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "midi": "97 11",
+      "bind": "[Channel3],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK3) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "midi": "97 19",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 21",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK3) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "midi": "97 29",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "97 31",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "97 39",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "97 41",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "97 49",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "97 51",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 61",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "97 69",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "97 02",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "PAD 3 (DECK3) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "midi": "97 0A",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "PAD 3 (DECK3) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel3],beatloop_1_toggle",
+      "description": "PAD 3 (DECK3) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "midi": "97 1A",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 22",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK3) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "midi": "97 2A",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "97 32",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "97 3A",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "97 42",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "97 4A",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "97 52",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 62",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "97 6A",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "97 03",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "PAD 4 (DECK3) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "midi": "97 0B",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "PAD 4 (DECK3) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel3],beatloop_2_toggle",
+      "description": "PAD 4 (DECK3) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "midi": "97 1B",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 23",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK3) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "midi": "97 2B",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "97 33",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "97 3B",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "97 43",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "97 4B",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "97 53",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "97 63",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "97 6B",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9B 04",
+      "bind": "[Channel3],hotcue_5_activate",
+      "description": "PAD 5 (DECK3) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "midi": "9B 0C",
+      "bind": "[Channel3],hotcue_5_clear",
+      "description": "PAD 5 (DECK3) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "midi": "9B 14",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "PAD 5 (DECK3) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "midi": "9B 1C",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 24",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK3) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "midi": "9B 2C",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9B 34",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9B 3C",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9B 44",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9B 4C",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9B 54",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 64",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9B 6C",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9B 05",
+      "bind": "[Channel3],hotcue_6_activate",
+      "description": "PAD 6 (DECK3) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "midi": "9B 0D",
+      "bind": "[Channel3],hotcue_6_clear",
+      "description": "PAD 6 (DECK3) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "midi": "9B 15",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "description": "PAD 6 (DECK3) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "midi": "9B 1D",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 25",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK3) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "midi": "9B 2D",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9B 35",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9B 3D",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9B 45",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9B 4D",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9B 55",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 65",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9B 6D",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9B 06",
+      "bind": "[Channel3],hotcue_7_activate",
+      "description": "PAD 7 (DECK3) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "midi": "9B 0E",
+      "bind": "[Channel3],hotcue_7_clear",
+      "description": "PAD 7 (DECK3) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "midi": "9B 16",
+      "bind": "[Channel3],beatloop_16_toggle",
+      "description": "PAD 7 (DECK3) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "midi": "9B 1E",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 26",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK3) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "midi": "9B 2E",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9B 36",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9B 3E",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9B 46",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9B 4E",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9B 56",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 66",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9B 6E",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9B 07",
+      "bind": "[Channel3],hotcue_8_activate",
+      "description": "PAD 8 (DECK3) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "midi": "9B 0F",
+      "bind": "[Channel3],hotcue_8_clear",
+      "description": "PAD 8 (DECK3) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "midi": "9B 17",
+      "bind": "[Channel3],beatloop_32_toggle",
+      "description": "PAD 8 (DECK3) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "midi": "9B 1F",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 27",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK3) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "midi": "9B 2F",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9B 37",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9B 3F",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9B 47",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9B 4F",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9B 57",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9B 67",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9B 6F",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "93 00",
+      "js": "PioneerXDJAZ.togglePlay",
+      "group": "[Channel4]",
+      "description": "PLAY/PAUSE (DECK4) - press - play or pause"
+    },
+    {
+      "midi": "93 01",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE (DECK4) - press - cue"
+    },
+    {
+      "midi": "93 02",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel4]",
+      "description": "SEARCH FWD (DECK4) - hold - jump ahead a beat at a time"
+    },
+    {
+      "midi": "93 03",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel4]",
+      "description": "SEARCH REV (DECK4) - hold - jump back a beat at a time"
+    },
+    {
+      "midi": "93 04",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH FWD (DECK4) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "midi": "93 05",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH REV (DECK4) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "midi": "93 51",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD (DECK4) - press - load the selected track"
+    },
+    {
+      "midi": "93 06",
+      "bind": "[Channel4],loop_in",
+      "description": "LOOP IN (DECK4) - press - set the loop start"
+    },
+    {
+      "midi": "93 45",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel4]",
+      "description": "LOOP IN (DECK4) - long press - adjust the loop start with the jog"
+    },
+    {
+      "midi": "93 07",
+      "bind": "[Channel4],loop_out",
+      "description": "LOOP OUT (DECK4) - press - set the loop end"
+    },
+    {
+      "midi": "93 08",
+      "bind": "[Channel4],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK4) - press - loop on or off"
+    },
+    {
+      "midi": "93 0B",
+      "js": "PioneerXDJAZ.cueLoopCallRight",
+      "group": "[Channel4]",
+      "description": "CUE/LOOP CALL NEXT (DECK4) - press - double the loop (openDJ)"
+    },
+    {
+      "midi": "93 0C",
+      "js": "PioneerXDJAZ.cueLoopCallLeft",
+      "group": "[Channel4]",
+      "description": "CUE/LOOP CALL PREV (DECK4) - press - halve the loop (openDJ)"
+    },
+    {
+      "midi": "93 1A",
+      "js": "PioneerXDJAZ.toggleQuantize",
+      "group": "[Channel4]",
+      "description": "DECK QUANTIZE (DECK4) - press - quantize on or off"
+    },
+    {
+      "midi": "93 10",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel4]",
+      "description": "TEMPO RANGE (DECK4) - press - next tempo range"
+    },
+    {
+      "midi": "93 11",
+      "js": "PioneerXDJAZ.toggleKeylock",
+      "group": "[Channel4]",
+      "description": "MASTER TEMPO (DECK4) - press - key lock on or off"
+    },
+    {
+      "midi": "93 12",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel4]",
+      "description": "JOG MODE (DECK4) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "midi": "93 1E",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel4]",
+      "description": "MASTER (DECK4) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "midi": "93 1F",
+      "js": "PioneerXDJAZ.syncPressed",
+      "group": "[Channel4]",
+      "description": "BEAT SYNC (DECK4) - press - sync on or off"
+    },
+    {
+      "midi": "93 21",
+      "js": "PioneerXDJAZ.toggleReverse",
+      "group": "[Channel4]",
+      "description": "REVERSE (DECK4) - press - play backwards"
+    },
+    {
+      "midi": "93 2C",
+      "js": "PioneerXDJAZ.toggleSlip",
+      "group": "[Channel4]",
+      "description": "SLIP (DECK4) - press - slip on or off"
+    },
+    {
+      "midi": "B3 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (MSB)"
+    },
+    {
+      "midi": "B3 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (LSB)"
+    },
+    {
+      "midi": "93 20",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) (DECK4) - touch - scratch in VINYL mode"
+    },
+    {
+      "midi": "93 48",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK4) - touch"
+    },
+    {
+      "midi": "B3 22",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) (DECK4) - rotate - scratch or bend"
+    },
+    {
+      "midi": "B3 29",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK4) - rotate - search through the track"
+    },
+    {
+      "midi": "B3 21",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (SIDE) (DECK4) - rotate - bend"
+    },
+    {
+      "midi": "B3 26",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK4) - rotate - search through the track"
+    },
+    {
+      "midi": "B3 1C",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel4]",
+      "description": "NEEDLE POSITION (DECK4) - touch - jump there while paused"
+    },
+    {
+      "midi": "93 22",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "HOT CUE (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 23",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "BEAT LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 24",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SLIP LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 25",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 26",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + HOT CUE (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 27",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + BEAT LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 28",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + SLIP LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "93 29",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + BEAT JUMP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "midi": "98 00",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "PAD 1 (DECK4) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "midi": "98 08",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "PAD 1 (DECK4) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "midi": "98 10",
+      "bind": "[Channel4],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK4) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "midi": "98 18",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 20",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK4) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "midi": "98 28",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "98 30",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "98 38",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "98 40",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "98 48",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "98 50",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 60",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "98 68",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "98 01",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "PAD 2 (DECK4) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "midi": "98 09",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "PAD 2 (DECK4) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "midi": "98 11",
+      "bind": "[Channel4],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK4) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "midi": "98 19",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 21",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK4) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "midi": "98 29",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "98 31",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "98 39",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "98 41",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "98 49",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "98 51",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 61",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "98 69",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "98 02",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "PAD 3 (DECK4) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "midi": "98 0A",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "PAD 3 (DECK4) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "midi": "98 12",
+      "bind": "[Channel4],beatloop_1_toggle",
+      "description": "PAD 3 (DECK4) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "midi": "98 1A",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 22",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK4) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "midi": "98 2A",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "98 32",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "98 3A",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "98 42",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "98 4A",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "98 52",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 62",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "98 6A",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "98 03",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "PAD 4 (DECK4) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "midi": "98 0B",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "PAD 4 (DECK4) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "midi": "98 13",
+      "bind": "[Channel4],beatloop_2_toggle",
+      "description": "PAD 4 (DECK4) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "midi": "98 1B",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 23",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK4) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "midi": "98 2B",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "98 33",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "98 3B",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "98 43",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "98 4B",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "98 53",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "98 63",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "98 6B",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9C 04",
+      "bind": "[Channel4],hotcue_5_activate",
+      "description": "PAD 5 (DECK4) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "midi": "9C 0C",
+      "bind": "[Channel4],hotcue_5_clear",
+      "description": "PAD 5 (DECK4) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "midi": "9C 14",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "PAD 5 (DECK4) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "midi": "9C 1C",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 24",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK4) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "midi": "9C 2C",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9C 34",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9C 3C",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9C 44",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9C 4C",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9C 54",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 64",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9C 6C",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9C 05",
+      "bind": "[Channel4],hotcue_6_activate",
+      "description": "PAD 6 (DECK4) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "midi": "9C 0D",
+      "bind": "[Channel4],hotcue_6_clear",
+      "description": "PAD 6 (DECK4) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "midi": "9C 15",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "description": "PAD 6 (DECK4) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "midi": "9C 1D",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 25",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK4) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "midi": "9C 2D",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9C 35",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9C 3D",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9C 45",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9C 4D",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9C 55",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 65",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9C 6D",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9C 06",
+      "bind": "[Channel4],hotcue_7_activate",
+      "description": "PAD 7 (DECK4) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "midi": "9C 0E",
+      "bind": "[Channel4],hotcue_7_clear",
+      "description": "PAD 7 (DECK4) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "midi": "9C 16",
+      "bind": "[Channel4],beatloop_16_toggle",
+      "description": "PAD 7 (DECK4) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "midi": "9C 1E",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 26",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK4) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "midi": "9C 2E",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9C 36",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9C 3E",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9C 46",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9C 4E",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9C 56",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 66",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9C 6E",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "9C 07",
+      "bind": "[Channel4],hotcue_8_activate",
+      "description": "PAD 8 (DECK4) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "midi": "9C 0F",
+      "bind": "[Channel4],hotcue_8_clear",
+      "description": "PAD 8 (DECK4) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "midi": "9C 17",
+      "bind": "[Channel4],beatloop_32_toggle",
+      "description": "PAD 8 (DECK4) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "midi": "9C 1F",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 27",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK4) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "midi": "9C 2F",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "midi": "9C 37",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "midi": "9C 3F",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "midi": "9C 47",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "midi": "9C 4F",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "midi": "9C 57",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "midi": "9C 67",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "midi": "9C 6F",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "midi": "B4 01",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK1) - rotate - gain"
+    },
+    {
+      "midi": "B4 02",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK1) - rotate"
+    },
+    {
+      "midi": "B4 03",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK1) - rotate"
+    },
+    {
+      "midi": "B4 04",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK1) - rotate"
+    },
+    {
+      "midi": "B4 05",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK1) - rotate - the Color FX"
+    },
+    {
+      "midi": "B4 11",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK1) - slide - volume"
+    },
+    {
+      "midi": "B4 46",
+      "js": "PioneerXDJAZ.pflPressed",
+      "group": "[Channel1]",
+      "description": "CH CUE (DECK1) - press - headphone cue"
+    },
+    {
+      "midi": "B4 06",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK2) - rotate - gain"
+    },
+    {
+      "midi": "B4 07",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK2) - rotate"
+    },
+    {
+      "midi": "B4 08",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK2) - rotate"
+    },
+    {
+      "midi": "B4 09",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK2) - rotate"
+    },
+    {
+      "midi": "B4 0A",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK2) - rotate - the Color FX"
+    },
+    {
+      "midi": "B4 12",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK2) - slide - volume"
+    },
+    {
+      "midi": "B4 47",
+      "js": "PioneerXDJAZ.pflPressed",
+      "group": "[Channel2]",
+      "description": "CH CUE (DECK2) - press - headphone cue"
+    },
+    {
+      "midi": "B4 0C",
+      "bind": "[Channel3],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK3) - rotate - gain"
+    },
+    {
+      "midi": "B4 0E",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK3) - rotate"
+    },
+    {
+      "midi": "B4 0F",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK3) - rotate"
+    },
+    {
+      "midi": "B4 15",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK3) - rotate"
+    },
+    {
+      "midi": "B4 16",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK3) - rotate - the Color FX"
+    },
+    {
+      "midi": "B4 13",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK3) - slide - volume"
+    },
+    {
+      "midi": "B4 48",
+      "js": "PioneerXDJAZ.pflPressed",
+      "group": "[Channel3]",
+      "description": "CH CUE (DECK3) - press - headphone cue"
+    },
+    {
+      "midi": "B4 50",
+      "bind": "[Channel4],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK4) - rotate - gain"
+    },
+    {
+      "midi": "B4 51",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK4) - rotate"
+    },
+    {
+      "midi": "B4 5C",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK4) - rotate"
+    },
+    {
+      "midi": "B4 52",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK4) - rotate"
+    },
+    {
+      "midi": "B4 53",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK4) - rotate - the Color FX"
+    },
+    {
+      "midi": "B4 14",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK4) - slide - volume"
+    },
+    {
+      "midi": "B4 49",
+      "js": "PioneerXDJAZ.pflPressed",
+      "group": "[Channel4]",
+      "description": "CH CUE (DECK4) - press - headphone cue"
+    },
+    {
+      "midi": "B4 0B",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CROSSFADER - slide"
+    },
+    {
+      "midi": "B4 1B",
+      "bind": "[Master],head_mix",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES MIXING - rotate - cue or master in the headphones"
+    },
+    {
+      "midi": "B4 1A",
+      "bind": "[Master],headGain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES LEVEL - rotate - headphone volume"
+    },
+    {
+      "midi": "B4 18",
+      "bind": "[Master],gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MASTER LEVEL - rotate - master volume"
+    },
+    {
+      "midi": "B4 19",
+      "bind": "[Master],booth_gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "BOOTH MONITOR LEVEL - rotate - booth volume"
+    },
+    {
+      "midi": "B4 69",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "SPACE - press - the COLOR knobs play space (openDJ)"
+    },
+    {
+      "midi": "B4 6B",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "DUB ECHO - press - the COLOR knobs play dub echo (openDJ)"
+    },
+    {
+      "midi": "B4 6A",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "SWEEP - press - the COLOR knobs play sweep (openDJ)"
+    },
+    {
+      "midi": "B4 55",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "NOISE - press - the COLOR knobs play noise (openDJ)"
+    },
+    {
+      "midi": "B4 56",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "CRUSH - press - the COLOR knobs play crush (openDJ)"
+    },
+    {
+      "midi": "B4 57",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "FILTER - press - the COLOR knobs play filter (openDJ)"
+    },
+    {
+      "midi": "B4 4C",
+      "js": "PioneerXDJAZ.beatFxLeftPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT LEFT - press - halve the Beat FX length"
+    },
+    {
+      "midi": "B4 4D",
+      "js": "PioneerXDJAZ.beatFxRightPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT RIGHT - press - double the Beat FX length"
+    },
+    {
+      "midi": "B4 4E",
+      "js": "PioneerXDJAZ.beatFxTapPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "TAP - press - tap the Beat FX tempo"
+    },
+    {
+      "midi": "B4 45",
+      "js": "PioneerXDJAZ.beatFxTapPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "AUTO/TAP - press - back to the track's tempo"
+    },
+    {
+      "midi": "B4 5B",
+      "js": "PioneerXDJAZ.beatFxLevelDepthRotate",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "LEVEL/DEPTH - rotate - the Beat FX depth"
+    },
+    {
+      "midi": "B4 72",
+      "js": "PioneerXDJAZ.beatFxOnOffPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT EFFECT ON/OFF - press - Beat FX on or off"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],rate_set_zero",
+      "description": "TEMPO RESET (DECK1) - press - tempo back to 0"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],sync_key",
+      "description": "KEY SYNC (DECK1) - press - match the key of the other deck"
+    },
+    {
+      "midi": "90 16",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ▶ (DECK1) - press - jump ahead by the beat jump size"
+    },
+    {
+      "midi": "90 17",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK1) - press - double the beat jump size"
+    },
+    {
+      "midi": "90 18",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ◀ (DECK1) - press - jump back by the beat jump size"
+    },
+    {
+      "midi": "90 19",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK1) - press - halve the beat jump size"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "4 BEAT (DECK1) - press - 4 beat loop"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "8 BEAT (DECK1) - press - 8 beat loop"
+    },
+    {
+      "midi": "B4 41",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "CROSSFADER ASSIGN CH1 - press - A, THRU or B"
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel2],rate_set_zero",
+      "description": "TEMPO RESET (DECK2) - press - tempo back to 0"
+    },
+    {
+      "midi": "91 14",
+      "bind": "[Channel2],sync_key",
+      "description": "KEY SYNC (DECK2) - press - match the key of the other deck"
+    },
+    {
+      "midi": "91 16",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ▶ (DECK2) - press - jump ahead by the beat jump size"
+    },
+    {
+      "midi": "91 17",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK2) - press - double the beat jump size"
+    },
+    {
+      "midi": "91 18",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ◀ (DECK2) - press - jump back by the beat jump size"
+    },
+    {
+      "midi": "91 19",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK2) - press - halve the beat jump size"
+    },
+    {
+      "midi": "91 43",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "4 BEAT (DECK2) - press - 4 beat loop"
+    },
+    {
+      "midi": "91 44",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "8 BEAT (DECK2) - press - 8 beat loop"
+    },
+    {
+      "midi": "B4 42",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "CROSSFADER ASSIGN CH2 - press - A, THRU or B"
+    },
+    {
+      "midi": "92 13",
+      "bind": "[Channel3],rate_set_zero",
+      "description": "TEMPO RESET (DECK3) - press - tempo back to 0"
+    },
+    {
+      "midi": "92 14",
+      "bind": "[Channel3],sync_key",
+      "description": "KEY SYNC (DECK3) - press - match the key of the other deck"
+    },
+    {
+      "midi": "92 16",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ▶ (DECK3) - press - jump ahead by the beat jump size"
+    },
+    {
+      "midi": "92 17",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK3) - press - double the beat jump size"
+    },
+    {
+      "midi": "92 18",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ◀ (DECK3) - press - jump back by the beat jump size"
+    },
+    {
+      "midi": "92 19",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK3) - press - halve the beat jump size"
+    },
+    {
+      "midi": "92 43",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "4 BEAT (DECK3) - press - 4 beat loop"
+    },
+    {
+      "midi": "92 44",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "description": "8 BEAT (DECK3) - press - 8 beat loop"
+    },
+    {
+      "midi": "B4 43",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "CROSSFADER ASSIGN CH3 - press - A, THRU or B"
+    },
+    {
+      "midi": "93 13",
+      "bind": "[Channel4],rate_set_zero",
+      "description": "TEMPO RESET (DECK4) - press - tempo back to 0"
+    },
+    {
+      "midi": "93 14",
+      "bind": "[Channel4],sync_key",
+      "description": "KEY SYNC (DECK4) - press - match the key of the other deck"
+    },
+    {
+      "midi": "93 16",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ▶ (DECK4) - press - jump ahead by the beat jump size"
+    },
+    {
+      "midi": "93 17",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK4) - press - double the beat jump size"
+    },
+    {
+      "midi": "93 18",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ◀ (DECK4) - press - jump back by the beat jump size"
+    },
+    {
+      "midi": "93 19",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK4) - press - halve the beat jump size"
+    },
+    {
+      "midi": "93 43",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "4 BEAT (DECK4) - press - 4 beat loop"
+    },
+    {
+      "midi": "93 44",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "description": "8 BEAT (DECK4) - press - 8 beat loop"
+    },
+    {
+      "midi": "B4 44",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "CROSSFADER ASSIGN CH4 - press - A, THRU or B"
+    },
+    {
+      "midi": "B4 2A",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT DELAY - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 37",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ECHO - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 33",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PING PONG - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 2B",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT SPIRAL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 3E",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT HELIX - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 36",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT REVERB - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 32",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FLANGER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 39",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PHASER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 3B",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FILTER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 3D",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRIPLET FILTER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 35",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRANS - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 2E",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ROLL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 3F",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRIPLET ROLL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 3A",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT MOBIUS - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "midi": "B4 22",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH3 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 23",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH1 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 24",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH2 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 25",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH4 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 1C",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT MIC - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 27",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CF.A - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 28",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CF.B - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "midi": "B4 29",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT MASTER - rotate - where the Beat FX goes (openDJ)"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 00",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 00",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 08",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 10",
+      "bind": "[Channel1],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 20",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 01",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 09",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 11",
+      "bind": "[Channel1],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 21",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 02",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 0A",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 12",
+      "bind": "[Channel1],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 22",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 03",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 0B",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 13",
+      "bind": "[Channel1],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "95 23",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 04",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 0C",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 14",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 24",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 05",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 0D",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 15",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 25",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 06",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 0E",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 16",
+      "bind": "[Channel1],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 26",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 07",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 0F",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 17",
+      "bind": "[Channel1],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "99 27",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 00",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 1A",
+      "bind": "[Channel2],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 11",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 1F",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 2C",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 00",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 08",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 10",
+      "bind": "[Channel2],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 20",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 09",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 11",
+      "bind": "[Channel2],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 21",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 0A",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 12",
+      "bind": "[Channel2],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 22",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 0B",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 13",
+      "bind": "[Channel2],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "96 23",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 04",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 0C",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 14",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 24",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 05",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 0D",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 15",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 25",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 06",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 0E",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 16",
+      "bind": "[Channel2],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 26",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 07",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 0F",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 17",
+      "bind": "[Channel2],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9A 27",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 00",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 01",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 1A",
+      "bind": "[Channel3],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 11",
+      "bind": "[Channel3],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 1F",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 21",
+      "bind": "[Channel3],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 2C",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 00",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 10",
+      "bind": "[Channel3],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 20",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 01",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 11",
+      "bind": "[Channel3],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 21",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 02",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 0A",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel3],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 22",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 03",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 0B",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel3],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "97 23",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 04",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 0C",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 14",
+      "bind": "[Channel3],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 24",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 05",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 0D",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 15",
+      "bind": "[Channel3],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 25",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 06",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 0E",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 16",
+      "bind": "[Channel3],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 26",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 07",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 0F",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 17",
+      "bind": "[Channel3],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9B 27",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 00",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 01",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 1A",
+      "bind": "[Channel4],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 11",
+      "bind": "[Channel4],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 1F",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 21",
+      "bind": "[Channel4],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 2C",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 00",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 08",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 10",
+      "bind": "[Channel4],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 20",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 01",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 09",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 11",
+      "bind": "[Channel4],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 21",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 02",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 0A",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 12",
+      "bind": "[Channel4],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 22",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 03",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 0B",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 13",
+      "bind": "[Channel4],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "98 23",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 04",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 0C",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 14",
+      "bind": "[Channel4],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 24",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 05",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 0D",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 15",
+      "bind": "[Channel4],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 25",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 06",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 0E",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 16",
+      "bind": "[Channel4],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 26",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 07",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 0F",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 17",
+      "bind": "[Channel4],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "9C 27",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "B4 46",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "B4 47",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "B4 48",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "B4 49",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 43",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "91 44",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 43",
+      "bind": "[Channel3],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "92 44",
+      "bind": "[Channel3],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 43",
+      "bind": "[Channel4],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "midi": "93 44",
+      "bind": "[Channel4],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    }
+  ]
+}

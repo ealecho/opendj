@@ -1,0 +1,588 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Korg KAOSS DJ",
+  "author": "Seb Dooris, Fayaaz Ahmed, Lee Arromba, Raphael Quast",
+  "description": "Controller mapping for the Korg KAOSS DJ Controller.",
+  "controller": {
+    "name": "Korg KAOSS DJ",
+    "ports": [
+      "KAOSS"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Korg-KAOSS-DJ-scripts.js",
+      "prefix": "KAOSSDJ"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "96 07",
+      "js": "KAOSSDJ.changeFocus",
+      "group": "[Channel1]",
+      "description": "Change focus between library and playlist"
+    },
+    {
+      "midi": "96 0B",
+      "js": "KAOSSDJ.tapButtonCallback",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B8 0C",
+      "js": "KAOSSDJ.fxTouchMoveHorizontal",
+      "group": "[Channel1]",
+      "description": "Fx Control"
+    },
+    {
+      "midi": "B8 0D",
+      "js": "KAOSSDJ.fxTouchMoveVertical",
+      "group": "[Channel1]",
+      "description": "Fx Control"
+    },
+    {
+      "midi": "97 0E",
+      "js": "KAOSSDJ.loadCallback",
+      "group": "[Channel1]",
+      "description": "Load into Deck 1"
+    },
+    {
+      "midi": "98 0E",
+      "js": "KAOSSDJ.loadCallback",
+      "group": "[Channel2]",
+      "description": "Load into Deck 2"
+    },
+    {
+      "midi": "B7 0E",
+      "js": "KAOSSDJ.wheelTurn",
+      "group": "[Channel1]",
+      "description": "Left Jog Wheel Turn"
+    },
+    {
+      "midi": "B8 0E",
+      "js": "KAOSSDJ.wheelTurn",
+      "group": "[Channel2]",
+      "description": "Right Jog Wheel Turn"
+    },
+    {
+      "midi": "97 0F",
+      "bind": "[Channel1],loop_halve",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "98 0F",
+      "bind": "[Channel2],loop_halve",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "B7 0F",
+      "js": "KAOSSDJ.wheelTurnShift",
+      "group": "[Channel1]",
+      "description": "Left Jog Wheel Turn Shift"
+    },
+    {
+      "midi": "B8 0F",
+      "js": "KAOSSDJ.wheelTurnShift",
+      "group": "[Channel2]",
+      "description": "Right Jog Wheel Turn Shift"
+    },
+    {
+      "midi": "97 10",
+      "js": "KAOSSDJ.toggleLoop",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B7 10",
+      "js": "KAOSSDJ.wheelTurn",
+      "group": "[Channel1]",
+      "description": "Left Jog Wheel Turn Scratch"
+    },
+    {
+      "midi": "98 10",
+      "js": "KAOSSDJ.toggleLoop",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B8 10",
+      "js": "KAOSSDJ.wheelTurn",
+      "group": "[Channel2]",
+      "description": "Right Jog Wheel Turn SCRATCH"
+    },
+    {
+      "midi": "97 11",
+      "bind": "[Channel1],loop_double",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "98 11",
+      "bind": "[Channel2],loop_double",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "B6 11",
+      "js": "KAOSSDJ.fxTouchMoveVerticalShift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "Left HotCue 1"
+    },
+    {
+      "midi": "98 12",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "Right HotCue 1"
+    },
+    {
+      "midi": "B6 12",
+      "js": "KAOSSDJ.fxTouchMoveHorizontalShift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "Left HotCue 2"
+    },
+    {
+      "midi": "98 13",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "Right HotCue 2"
+    },
+    {
+      "midi": "97 14",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "Left HotCue 3"
+    },
+    {
+      "midi": "98 14",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "Right HotCue 3"
+    },
+    {
+      "midi": "97 15",
+      "bind": "[Channel1],rate_temp_down",
+      "description": "Nudge (pitch -)"
+    },
+    {
+      "midi": "98 15",
+      "bind": "[Channel2],rate_temp_down",
+      "description": "Nudge (pitch-)"
+    },
+    {
+      "midi": "97 16",
+      "js": "KAOSSDJ.scratchMode",
+      "group": "[Channel1]",
+      "description": "Scratch mode button"
+    },
+    {
+      "midi": "98 16",
+      "js": "KAOSSDJ.scratchMode",
+      "group": "[Channel2]",
+      "description": "Scratch mode button"
+    },
+    {
+      "midi": "97 17",
+      "bind": "[Channel1],rate_temp_up",
+      "description": "Nudge (pitch +)"
+    },
+    {
+      "midi": "98 17",
+      "bind": "[Channel2],rate_temp_up",
+      "description": "Nudge (pitch+)"
+    },
+    {
+      "midi": "B6 17",
+      "bind": "[Master],crossfader",
+      "description": "X-Fader"
+    },
+    {
+      "midi": "97 18",
+      "js": "KAOSSDJ.fxToggleButton",
+      "group": "[Channel1]",
+      "description": "Left Fx Toggle Button"
+    },
+    {
+      "midi": "98 18",
+      "js": "KAOSSDJ.fxToggleButton",
+      "group": "[Channel2]",
+      "description": "Right Fx Toggle Button"
+    },
+    {
+      "midi": "B7 18",
+      "bind": "[Channel1],volume",
+      "description": "MIDI Learned from 150 messages."
+    },
+    {
+      "midi": "B8 18",
+      "bind": "[Channel2],volume",
+      "description": "MIDI Learned from 238 messages."
+    },
+    {
+      "midi": "97 19",
+      "bind": "[Channel1],pfl",
+      "description": "Left Headphones Button"
+    },
+    {
+      "midi": "98 19",
+      "bind": "[Channel2],pfl",
+      "description": "Right Headphones Button"
+    },
+    {
+      "midi": "B7 19",
+      "bind": "[Channel1],rate",
+      "description": "Left Pitch Bend"
+    },
+    {
+      "midi": "B8 19",
+      "bind": "[Channel2],rate",
+      "description": "Right Pitch Bend"
+    },
+    {
+      "midi": "97 1A",
+      "js": "KAOSSDJ.shiftLeftCallback",
+      "group": "[Channel1]",
+      "description": "Right shift button"
+    },
+    {
+      "midi": "98 1A",
+      "js": "KAOSSDJ.shiftRightCallback",
+      "group": "[Channel2]",
+      "description": "Left shift button"
+    },
+    {
+      "midi": "B7 1A",
+      "bind": "[Channel1],pregain",
+      "description": "Left Gain"
+    },
+    {
+      "midi": "B8 1A",
+      "bind": "[Channel2],pregain",
+      "description": "Right Gain"
+    },
+    {
+      "midi": "B8 1A",
+      "bind": "[Channel2],pregain",
+      "description": "Right Gain"
+    },
+    {
+      "midi": "97 1B",
+      "bind": "[Channel1],play",
+      "description": "Left Play"
+    },
+    {
+      "midi": "98 1B",
+      "bind": "[Channel2],play",
+      "description": "Right Play"
+    },
+    {
+      "midi": "B7 1B",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "Left Equaliser High"
+    },
+    {
+      "midi": "B8 1B",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "Right Equaliser High"
+    },
+    {
+      "midi": "B7 1C",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "Left Equaliser Mid"
+    },
+    {
+      "midi": "B8 1C",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "Right Equaliser Mid"
+    },
+    {
+      "midi": "97 1D",
+      "bind": "[Channel1],sync_enabled",
+      "description": "Left Sync"
+    },
+    {
+      "midi": "98 1D",
+      "bind": "[Channel2],sync_enabled",
+      "description": "Right Sync"
+    },
+    {
+      "midi": "B7 1D",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "Left Equaliser Low"
+    },
+    {
+      "midi": "B8 1D",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "Right Equaliser Low"
+    },
+    {
+      "midi": "97 1E",
+      "bind": "[Channel1],cue_default",
+      "description": "Left CUE"
+    },
+    {
+      "midi": "98 1E",
+      "bind": "[Channel2],cue_default",
+      "description": "Right CUE"
+    },
+    {
+      "midi": "B6 1E",
+      "js": "KAOSSDJ.browseKnob",
+      "group": "[Playlist]",
+      "description": "Library Browse"
+    },
+    {
+      "midi": "97 1F",
+      "js": "KAOSSDJ.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Left Jog Wheel Touch"
+    },
+    {
+      "midi": "98 1F",
+      "js": "KAOSSDJ.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Right Jog Wheel Touch"
+    },
+    {
+      "midi": "B6 1F",
+      "js": "KAOSSDJ.fxKnob",
+      "group": "[Channel1]",
+      "description": "Fx Knob"
+    },
+    {
+      "midi": "97 20",
+      "js": "KAOSSDJ.fxTouch",
+      "group": "[Channel1]",
+      "description": "Fx Control"
+    },
+    {
+      "midi": "98 20",
+      "js": "KAOSSDJ.fxTouch",
+      "group": "[Channel2]",
+      "description": "Fx Control"
+    },
+    {
+      "midi": "B7 21",
+      "bind": "[Channel1],playposition",
+      "description": "Track Seek"
+    },
+    {
+      "midi": "B8 21",
+      "bind": "[Channel2],playposition",
+      "description": "Track Seek"
+    },
+    {
+      "midi": "97 28",
+      "bind": "[Channel1],loop_in",
+      "description": "Left Loop in"
+    },
+    {
+      "midi": "98 28",
+      "bind": "[Channel2],loop_in",
+      "description": "Right Loop in"
+    },
+    {
+      "midi": "97 29",
+      "bind": "[Channel1],reloop_toggle",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "98 29",
+      "bind": "[Channel2],reloop_toggle",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "97 2A",
+      "bind": "[Channel1],loop_out",
+      "description": "Left Loop out"
+    },
+    {
+      "midi": "98 2A",
+      "bind": "[Channel2],loop_out",
+      "description": "Right Loop out"
+    },
+    {
+      "midi": "97 2B",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "Left HotCue 1 clear"
+    },
+    {
+      "midi": "98 2B",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "Right HotCue 1 clear"
+    },
+    {
+      "midi": "97 2C",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "Left HotCue 2 clear"
+    },
+    {
+      "midi": "98 2C",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "Right HotCue 2 clear"
+    },
+    {
+      "midi": "97 2D",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "Left HotCue 3 clear"
+    },
+    {
+      "midi": "98 2D",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "Right HotCue 3 clear"
+    },
+    {
+      "midi": "96 4A",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "Sampler 1 Play"
+    },
+    {
+      "midi": "96 4B",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "Sampler 2 Play"
+    },
+    {
+      "midi": "96 4C",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "Sampler 3 Play"
+    },
+    {
+      "midi": "96 4D",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "Sampler 4 Play"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "97 1E",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 12",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 13",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 14",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 10",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 19",
+      "bind": "[Channel1],pfl",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 1B",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "97 1D",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 1E",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 12",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 13",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 14",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 10",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 19",
+      "bind": "[Channel2],pfl",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 1B",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    },
+    {
+      "midi": "98 1D",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.0,
+      "max": 0.0,
+      "on_value": 0,
+      "off_value": 127
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=8479"
+}

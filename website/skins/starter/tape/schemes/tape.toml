@@ -1,0 +1,20 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Tape"
+
+[base-colors]
+background = "#16110d"
+panel = "#211a14"
+raised = "#2c231b"
+line = "#43362a"
+text = "#f3e6cf"
+muted-text = "#bba78b"
+accent = "#e0673a"
+selection = "#7a3a22"
+deck-1 = "#f2b544"
+deck-2 = "#e0673a"
+deck-3 = "#8fbfa0"
+deck-4 = "#c98bb9"
+waveform-bg = "#110d0a"
+
+[style]
+roundness = 0.15

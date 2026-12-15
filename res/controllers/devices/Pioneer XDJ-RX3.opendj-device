@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-RX3",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-RX3.midi.xml",
+  "mapping": "Pioneer-XDJ-RX3.opendj-mapping",
   "controls": {
     "deck1.loop.in": {"kind": "button", "label": "LOOP IN", "midi": "90 06"},
     "deck1.loop.in.long_press": {"kind": "button", "midi": "90 45", "of": "deck1.loop.in", "mode": "Long press"},
@@ -712,6 +712,8 @@
     "screen.deck_4_time_mode": {"kind": "switch", "midi": "93 0E", "of": "screen", "mode": "Deck 4 time mode"},
     "screen.deck_4_time_mode_long_press": {"kind": "switch", "midi": "93 0F", "of": "screen", "mode": "Deck 4 time mode long press"},
     "screen.deck_4_input": {"kind": "switch", "midi": "B3 63", "of": "screen", "mode": "Deck 4 input"},
+    "screen.x_pad_slider": {"kind": "switch", "midi": "B4 71", "of": "screen", "mode": "X-PAD slider"},
+    "screen.x_pad_beat": {"kind": "switch", "midi": "B4 73", "of": "screen", "mode": "X-PAD beat"},
     "browse": {"kind": "encoder", "label": "ROTARY SELECTOR", "midi": "B0 4F"},
     "browse.shift": {"kind": "encoder", "midi": "B0 60", "of": "browse", "mode": "SHIFT"},
     "browse.press": {"kind": "button", "midi": "90 33", "of": "browse", "mode": "Press"},

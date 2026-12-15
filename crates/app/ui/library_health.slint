@@ -1,6 +1,6 @@
 // Library Health panels and dialogs: clean-up, genres, lists, review
 // card, fix names and buy.
-import { LineEdit } from "line_edit.slint";
+import { LineEdit, FieldInput } from "line_edit.slint";
 import { ListView, ScrollView } from "scroll.slint";
 import { Theme, EdgeLine } from "theme.slint";
 import { TrackInfo } from "info.slint";
@@ -1037,6 +1037,7 @@ component TickLine inherits HorizontalLayout {
 
 // A text box for the Fix Names dialog.
 component FixBox inherits Rectangle {
+    clip: true;
     in property <string> hint;
     in-out property <string> text;
     in property <bool> autofocus;
@@ -1058,11 +1059,10 @@ component FixBox inherits Rectangle {
         font-size: 13px;
         vertical-alignment: center;
     }
-    input := TextInput {
-        x: 8px;
-        width: parent.width - 16px;
+    input := FieldInput {
+        inset: 8px;
+        room: parent.width - 16px;
         text <=> root.text;
-        single-line: true;
         color: Theme.text;
         font-size: 13px;
         vertical-alignment: center;

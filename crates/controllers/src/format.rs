@@ -5,8 +5,9 @@
 //! nothing. The reference is `website/docs/src/content/docs/dev/mapping-format.md`.
 
 use std::collections::BTreeMap;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
+use opendj_mapping::modifiers::Span;
 use serde_json::{json, Map, Value};
 
 use crate::mapping::{Input, Mapping, Options, Output, ScriptFile, When, REQUIRED_SCRIPT};
@@ -41,7 +42,8 @@ impl Midi {
             let status = u8::from_str_radix(parts.next()?, 16).ok()?;
             let number = match parts.next() {
                 Some(n) => u8::from_str_radix(n, 16).ok()?,
-                None if status & 0xF0 == 0xE0 => 0,
+                // Pitch bend and channel pressure have no number.
+                None if matches!(status & 0xF0, 0xE0 | 0xD0) => 0,
                 None => return None,
             };
             if status < 0x80 || number > 0x7F || parts.next().is_some() {
@@ -67,7 +69,7 @@ impl Midi {
 
     pub fn text(&self) -> String {
         let one = |s: u8, n: u8| {
-            if s & 0xF0 == 0xE0 {
+            if matches!(s & 0xF0, 0xE0 | 0xD0) {
                 format!("{s:02X}")
             } else {
                 format!("{s:02X} {n:02X}")
@@ -272,6 +274,8 @@ pub struct ControllerInfo {
     pub layout: Option<String>,
     /// What kind of controller it is: a [`crate::browse::Category`] slug.
     pub category: Option<String>,
+    /// The USB HID devices an HID mapping runs on.
+    pub hid: Vec<crate::hid::Product>,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -358,6 +362,10 @@ impl Row {
         } else if let Some(Value::String(f)) = o.remove("js") {
             Action::Js { function: f, group }
         } else if let Some(Value::String(s)) = o.remove("script") {
+            // A script row's options (`button`) stay with it.
+            if !options.is_empty() {
+                o.insert("options".into(), json!(options));
+            }
             Action::Script(s)
         } else {
             Action::Nothing
@@ -595,8 +603,18 @@ pub fn find_device<'s>(
             }
         }
     }
-    let dir = dir?;
-    for folder in [dir.to_path_buf(), dir.join("devices")] {
+    // Then beside the mapping, and last among the bundled device files, so
+    // a mapping added from a file or opendj.app finds its controller too.
+    let mut folders: Vec<PathBuf> = dir
+        .map(|d| vec![d.to_path_buf(), d.join("devices")])
+        .unwrap_or_default();
+    if let Some(bundled) = crate::default_mappings_dir() {
+        let bundled = bundled.join("devices");
+        if !folders.contains(&bundled) {
+            folders.push(bundled);
+        }
+    }
+    for folder in folders {
         let direct = folder.join(name);
         for path in [direct.clone(), direct.with_extension("opendj-device")] {
             if let Ok(text) = std::fs::read_to_string(&path) {
@@ -832,6 +850,18 @@ impl OpenDjMapping {
                     .get("category")
                     .and_then(Value::as_str)
                     .map(str::to_string),
+                hid: c
+                    .get("hid")
+                    .and_then(|h| {
+                        serde_json::from_value::<Vec<opendj_mapping::mapping::HidProduct>>(
+                            h.clone(),
+                        )
+                        .ok()
+                    })
+                    .unwrap_or_default()
+                    .iter()
+                    .filter_map(crate::hid::Product::from_v2)
+                    .collect(),
             },
             _ => ControllerInfo::default(),
         };
@@ -918,7 +948,12 @@ impl OpenDjMapping {
         put(&mut o, "author", &self.author);
         put(&mut o, "description", &self.description);
         let c = &self.controller;
-        if !c.name.is_empty() || !c.ports.is_empty() || c.layout.is_some() || c.category.is_some() {
+        if !c.name.is_empty()
+            || !c.ports.is_empty()
+            || c.layout.is_some()
+            || c.category.is_some()
+            || !c.hid.is_empty()
+        {
             let mut m = Map::new();
             put(&mut m, "name", &c.name);
             if !c.ports.is_empty() {
@@ -929,6 +964,10 @@ impl OpenDjMapping {
             }
             if let Some(cat) = &c.category {
                 m.insert("category".into(), json!(cat));
+            }
+            if !c.hid.is_empty() {
+                let hid: Vec<_> = c.hid.iter().map(crate::hid::Product::to_v2).collect();
+                m.insert("hid".into(), json!(hid));
             }
             o.insert("controller".into(), Value::Object(m));
         }
@@ -1218,9 +1257,27 @@ impl OpenDjMapping {
                 variables: Vec::new(),
                 modifiers: Vec::new(),
                 most_terms: false,
+                on_connect: Vec::new(),
+                clock: false,
+                on_disconnect: Vec::new(),
+                screens: Vec::new(),
+                displays: Vec::new(),
             },
         };
         m.name = self.name.clone();
+        // A converted Mixxx file keeps its `<settings>` as XML; the
+        // script reads them with engine.getSetting.
+        if let Some(xml) = self.settings.get("mixxx_xml").and_then(Value::as_str) {
+            let (settings, defs) = crate::mapping::settings_from_xml(xml);
+            for (name, value) in settings {
+                m.settings.retain(|(n, _)| n != &name);
+                m.settings.push((name, value));
+            }
+            for d in defs {
+                m.setting_defs.retain(|x| x.variable != d.variable);
+                m.setting_defs.push(d);
+            }
+        }
         if let Some(c) = self
             .controller
             .category
@@ -1231,6 +1288,55 @@ impl OpenDjMapping {
         }
         if !self.author.is_empty() {
             m.author = self.author.clone();
+        }
+        if !self.controller.hid.is_empty() {
+            m.products = self.controller.hid.clone();
+        }
+        // Set-up messages (a version 2 mapping's and its device file's).
+        let messages = |key: &str| -> Vec<Vec<u8>> {
+            self.extra
+                .get(key)
+                .and_then(Value::as_array)
+                .map(|a| {
+                    a.iter()
+                        .filter_map(Value::as_str)
+                        .filter_map(opendj_mapping::midi::message)
+                        .collect()
+                })
+                .unwrap_or_default()
+        };
+        if let Some(Value::Bool(on)) = self.extra.get("clock") {
+            m.clock = *on;
+        }
+        if self.extra.contains_key("on_connect") {
+            m.on_connect = messages("on_connect");
+        }
+        if self.extra.contains_key("on_disconnect") {
+            m.on_disconnect = messages("on_disconnect");
+        }
+        if let Some(Value::Array(a)) = self.extra.get("screens") {
+            m.screens = a
+                .iter()
+                .filter_map(crate::screen::Screen::from_json)
+                .collect();
+        }
+        if let Some(Value::Array(a)) = self.extra.get("displays") {
+            m.displays = a
+                .iter()
+                .filter_map(crate::display::DisplayDef::from_json)
+                .collect();
+            // A USB screen on a device the file doesn't match by USB: the
+            // HID device it runs on.
+            let ids: Vec<String> = m
+                .products
+                .iter()
+                .map(|p| format!("{:04x}:{:04x}", p.vendor_id, p.product_id))
+                .collect();
+            for d in &mut m.displays {
+                if d.usb.is_empty() {
+                    d.usb = ids.clone();
+                }
+            }
         }
         for (file, prefix) in &self.scripts {
             if m.scripts.is_empty() {
@@ -1316,6 +1422,18 @@ impl OpenDjMapping {
         for row in rows.iter().filter(|r| !r.off && !r.remove) {
             let layer = row.layer_conditions();
             let (condition, terms) = self.condition(v2, &row.layer, &layers);
+            // The device control's encoding, for an encoder's rows.
+            let encoding = match row.extra.get("encoding").and_then(Value::as_str) {
+                Some("rel64") => Options::REL64,
+                Some("signbit") => Options::SIGNBIT,
+                Some("twos") => Options::DIFF,
+                _ => 0,
+            };
+            let fine = row
+                .extra
+                .get("fine")
+                .and_then(Value::as_str)
+                .and_then(|t| self.condition(true, t, &layers).0);
             let base_input = Input {
                 layer: layer.clone(),
                 if_text: if condition.is_some() {
@@ -1332,7 +1450,38 @@ impl OpenDjMapping {
                     range: row.range,
                     smooth: row.smooth.clamp(0.0, 0.9),
                     speed: row.speed.max(0.0),
+                    accel: row
+                        .extra
+                        .get("accel")
+                        .and_then(Value::as_f64)
+                        .unwrap_or(0.0)
+                        .clamp(0.0, 1.0),
+                    curve: row
+                        .extra
+                        .get("curve")
+                        .and_then(opendj_mapping::mapping::curve_power)
+                        .filter(|p| *p != 1.0),
                 },
+                fine,
+                repeat: row
+                    .extra
+                    .get("repeat")
+                    .and_then(Value::as_str)
+                    .and_then(Span::parse)
+                    .map(|every| {
+                        let delay = row
+                            .extra
+                            .get("repeat_delay")
+                            .and_then(Value::as_str)
+                            .and_then(Span::parse)
+                            .unwrap_or(Span::Time(std::time::Duration::from_millis(400)));
+                        (delay, every)
+                    }),
+                velocity: row
+                    .extra
+                    .get("velocity")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false),
                 ..Default::default()
             };
             match &row.action {
@@ -1341,6 +1490,9 @@ impl OpenDjMapping {
                         continue;
                     };
                     let mut bits = Options::from_names(options.iter().map(String::as_str)).bits();
+                    if bits & RELATIVE_OPTIONS == 0 {
+                        bits |= encoding;
+                    }
                     if row.takeover.as_deref() == Some("pickup") {
                         bits |= Options::SOFT_TAKEOVER;
                     }
@@ -1392,21 +1544,55 @@ impl OpenDjMapping {
                         }
                     }
                 }
-                Action::Js { function, group } => push(
-                    &mut m,
-                    row.midi.key(),
-                    Input {
+                Action::Js { function, group } => {
+                    let input = Input {
                         group: group.clone(),
                         key: function.clone(),
                         options: Options::new(Options::SCRIPT),
                         ..base_input
-                    },
-                ),
+                    };
+                    match row.midi.lsb {
+                        // A 14-bit pair: the handler hears both halves,
+                        // as in Mixxx, and joins them itself.
+                        Some(lsb) => {
+                            push(
+                                &mut m,
+                                row.midi.key(),
+                                Input {
+                                    options: Options::new(
+                                        Options::SCRIPT | Options::FOURTEEN_BIT_MSB,
+                                    ),
+                                    ..input.clone()
+                                },
+                            );
+                            push(
+                                &mut m,
+                                lsb,
+                                Input {
+                                    options: Options::new(
+                                        Options::SCRIPT | Options::FOURTEEN_BIT_LSB,
+                                    ),
+                                    ..input
+                                },
+                            );
+                        }
+                        None => push(&mut m, row.midi.key(), input),
+                    }
+                }
                 Action::Script(line) => {
                     let input = Input {
                         action: Some(line.clone()),
                         options: if row.steps {
-                            Options::new(Options::SELECT_KNOB)
+                            Options::new(Options::SELECT_KNOB | encoding)
+                        } else if row
+                            .extra
+                            .get("options")
+                            .and_then(Value::as_array)
+                            .is_some_and(|o| o.iter().any(|v| v == "button"))
+                        {
+                            // A button sending CCs: presses and releases,
+                            // not every value.
+                            Options::new(Options::BUTTON)
                         } else {
                             Options::default()
                         },
@@ -1468,15 +1654,31 @@ impl OpenDjMapping {
                     let Some((group, key)) = split_control(control) else {
                         continue;
                     };
+                    let text = |k: &str| light.extra.get(k).and_then(Value::as_str);
+                    let color = text("color");
+                    // A palette colour: the light's on value.
+                    let on = color
+                        .and_then(|c| light.colors.iter().find(|(name, _)| name == c))
+                        .map_or(*on, |(_, b)| *b);
+                    let value = (text("show") == Some("value"))
+                        .then(|| {
+                            crate::mapping::ValueLight::new(
+                                text("light_type").unwrap_or("single"),
+                                text("rgb_message"),
+                                color,
+                            )
+                        })
+                        .flatten();
                     Output {
                         group,
                         key,
                         status: s,
                         control: n,
-                        on: *on,
+                        on,
                         off: *off,
                         min: *min,
                         max: *max,
+                        value,
                         ..Default::default()
                     }
                 }
@@ -1519,6 +1721,18 @@ impl OpenDjMapping {
     }
 }
 
+/// Options that say how a relative control's messages read.
+const RELATIVE_OPTIONS: u32 = Options::ROT64
+    | Options::ROT64_INV
+    | Options::ROT64_FAST
+    | Options::DIFF
+    | Options::SPREAD64
+    | Options::SELECT_KNOB
+    | Options::HERC_JOG
+    | Options::HERC_JOG_FAST
+    | Options::REL64
+    | Options::SIGNBIT;
+
 fn push(m: &mut Mapping, key: (u8, u8), input: Input) {
     m.inputs.entry(key).or_default().push(input);
 }
@@ -1526,6 +1740,322 @@ fn push(m: &mut Mapping, key: (u8, u8), input: Input) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn set_up_messages_go_out_after_init_and_last_on_shutdown() {
+        let dir = std::env::temp_dir().join(format!("opendj-v2-hello-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("devices")).unwrap();
+        std::fs::write(
+            dir.join("devices/Hello.opendj-device"),
+            r#"{ "format": "opendj-device", "version": 2, "name": "Hello Pad",
+                 "on_connect": ["9F 0C 7F", "F0 00 20 29 02 15 02 7F F7"],
+                 "on_disconnect": ["9F 0C 00"],
+                 "controls": { "pad1": { "kind": "pad", "midi": "90 24" } } }"#,
+        )
+        .unwrap();
+        let path = dir.join("Hello.opendj-mapping");
+        std::fs::write(
+            &path,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Hello",
+                 "device": "Hello Pad", "on_connect": ["B6 45 7F"],
+                 "rows": [ { "control": "pad1", "bind": "[Channel1],play" } ] }"#,
+        )
+        .unwrap();
+        let built = crate::mapping::Mapping::load(&path).unwrap();
+        assert_eq!(built.on_connect.len(), 3);
+        let reg = opendj_control::ControlRegistry::new();
+        reg.create(
+            "[Channel1]",
+            "play",
+            0.0,
+            0.0,
+            1.0,
+            opendj_control::Behavior::Toggle,
+        );
+        let mut c = crate::Controller::new("Hello", built, reg).unwrap();
+        let out = c.take_output();
+        assert_eq!(out[0], [0x9F, 0x0C, 0x7F]);
+        assert_eq!(out[1].len(), 9);
+        assert_eq!(out[2], [0xB6, 0x45, 0x7F]);
+        c.shutdown();
+        assert_eq!(c.take_output().last().unwrap(), &vec![0x9F, 0x0C, 0x00]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_script_knob_on_a_14_bit_pair_hears_both_halves() {
+        let dir = std::env::temp_dir().join(format!("opendj-v2-js14-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("devices")).unwrap();
+        std::fs::write(
+            dir.join("devices/Knob.opendj-device"),
+            r#"{ "format": "opendj-device", "version": 2, "name": "Knob Box",
+                 "controls": { "filter": { "kind": "knob", "midi": "B6 17+B6 37" } } }"#,
+        )
+        .unwrap();
+        let path = dir.join("Knob.opendj-mapping");
+        std::fs::write(
+            &path,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Knob",
+                 "device": "Knob Box",
+                 "rows": [ { "control": "filter", "js": "Box.filter", "group": "[Channel1]" } ] }"#,
+        )
+        .unwrap();
+        let built = crate::mapping::Mapping::load(&path).unwrap();
+        let msb = &built.inputs[&(0xB6, 0x17)][0];
+        let lsb = &built.inputs[&(0xB6, 0x37)][0];
+        assert_eq!(msb.key, "Box.filter");
+        assert_eq!(lsb.key, "Box.filter");
+        assert!(msb.options.has(Options::SCRIPT) && msb.options.has(Options::FOURTEEN_BIT_MSB));
+        assert!(lsb.options.has(Options::SCRIPT) && lsb.options.has(Options::FOURTEEN_BIT_LSB));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn a_screen_shows_the_fader_moved_and_its_pickup_hint() {
+        let dir = std::env::temp_dir().join(format!("opendj-v2-screen-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("devices")).unwrap();
+        std::fs::write(
+            dir.join("devices/Screen.opendj-device"),
+            r#"{ "format": "opendj-device", "version": 2, "name": "Screen Box",
+                 "controls": {
+                   "fader1": { "kind": "fader", "midi": "B0 05" },
+                   "display": { "kind": "screen",
+                     "text": "F0 00 20 29 02 15 06 {target} {field} {text} F7",
+                     "fields": { "title": 0, "value": 1 },
+                     "targets": { "flash": "36", "resting": "35" }, "length": 16 } } }"#,
+        )
+        .unwrap();
+        let path = dir.join("Screen.opendj-mapping");
+        std::fs::write(
+            &path,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Screen", "device": "Screen Box",
+                 "rows": [ { "control": "fader1", "bind": "[Channel1],volume" } ],
+                 "lights": [ { "control": "display", "text": "touched", "pickup": true } ] }"#,
+        )
+        .unwrap();
+        let built = crate::mapping::Mapping::load(&path).unwrap();
+        assert_eq!(built.screens.len(), 1);
+        let reg = opendj_control::ControlRegistry::new();
+        reg.create(
+            "[Channel1]",
+            "volume",
+            1.0,
+            0.0,
+            1.0,
+            opendj_control::Behavior::Linear,
+        );
+        let mut c = crate::Controller::new("Screen", built, reg.clone()).unwrap();
+        c.take_output();
+        let text = |out: &[Vec<u8>]| -> Vec<String> {
+            out.iter()
+                .filter(|m| m[0] == 0xF0)
+                .map(|m| String::from_utf8_lossy(&m[9..m.len() - 1]).into_owned())
+                .collect()
+        };
+        // At the top, where the volume is: it takes it.
+        c.receive(&[0xB0, 0x05, 0x7F]);
+        c.poll(std::time::Instant::now());
+        assert_eq!(text(&c.take_output()), ["Deck 1 volume", "100%"]);
+        // The volume moved on screen; the fader, still near the top,
+        // hasn't caught it.
+        std::thread::sleep(std::time::Duration::from_millis(60));
+        reg.get("[Channel1]", "volume").unwrap().set(0.2);
+        c.receive(&[0xB0, 0x05, 0x7E]);
+        c.poll(std::time::Instant::now());
+        let shown = text(&c.take_output());
+        assert_eq!(shown, ["Lower to 20%"]);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn version_2_1_screens_reach_the_runtime_mapping() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../res/controllers");
+        let m = crate::mapping::Mapping::load(&root.join("Traktor Kontrol S4 MK3.opendj-mapping"))
+            .unwrap();
+        let shown: Vec<_> = m
+            .displays
+            .iter()
+            .map(|d| (d.control.as_str(), d.deck))
+            .collect();
+        assert_eq!(shown, [("deck1.screen", 1), ("deck2.screen", 2)]);
+        let d = &m.displays[0];
+        assert_eq!((d.width, d.height), (320, 240));
+        assert_eq!(d.usb, ["17cc:1720"]);
+        assert!(matches!(
+            d.via,
+            opendj_mapping::device::Via::Usb {
+                interface: 4,
+                endpoint: 3,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn version_2_1_clock_from_the_device_file_unless_the_mapping_says_no() {
+        let dir = std::env::temp_dir().join(format!("opendj-v21-clock-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("devices")).unwrap();
+        std::fs::write(
+            dir.join("devices/Box.opendj-device"),
+            r#"{ "format": "opendj-device", "version": 2, "name": "Groove Box", "clock": true,
+                 "controls": { "pad1": { "kind": "pad", "midi": "90 24" } } }"#,
+        )
+        .unwrap();
+        let write = |name: &str, extra: &str| {
+            let path = dir.join(format!("{name}.opendj-mapping"));
+            std::fs::write(
+                &path,
+                format!(
+                    r#"{{ "format": "opendj-mapping", "version": 2, "name": "{name}", "device": "Groove Box"{extra},
+                         "rows": [ {{ "control": "pad1", "bind": "[Channel1],play" }} ] }}"#
+                ),
+            )
+            .unwrap();
+            crate::mapping::Mapping::load(&path).unwrap()
+        };
+        assert!(write("Asks", "").clock);
+        assert!(!write("Declines", r#", "clock": false"#).clock);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn version_2_1_repeat_curves_pressure_and_velocity() {
+        let dir = std::env::temp_dir().join(format!("opendj-v21-rows-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("Rows.opendj-mapping");
+        std::fs::write(
+            &path,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Rows",
+                 "rows": [
+                   { "midi": "90 01", "bind": "[Test],flip", "repeat": "30 ms", "repeat_delay": "60 ms" },
+                   { "midi": "B0 02", "bind": "[Test],curved", "curve": "log" },
+                   { "midi": "B0 03", "bind": "[Test],straight" },
+                   { "midi": "A0 24", "bind": "[Test],poly" },
+                   { "midi": "D0", "bind": "[Test],chan" },
+                   { "midi": "90 05", "bind": "[Test],vel", "velocity": true }
+                 ] }"#,
+        )
+        .unwrap();
+        let built = crate::mapping::Mapping::load(&path).unwrap();
+        let reg = opendj_control::ControlRegistry::new();
+        use opendj_control::Behavior;
+        let g = "[Test]";
+        reg.create(g, "flip", 0.0, 0.0, 1.0, Behavior::Toggle);
+        for k in ["curved", "straight", "poly", "chan", "vel"] {
+            reg.create(g, k, 0.0, 0.0, 1.0, Behavior::Linear);
+        }
+        let get = |k: &str| reg.get(g, k).unwrap().get();
+        let mut c = crate::Controller::new("Rows", built, reg.clone()).unwrap();
+
+        // Held: one flip on the press, then one every 30 ms after 60 ms.
+        let flip = reg.get(g, "flip").unwrap();
+        let start = flip.version();
+        c.receive(&[0x90, 0x01, 0x7F]);
+        assert_eq!(flip.version() - start, 1);
+        let t0 = std::time::Instant::now();
+        while t0.elapsed() < std::time::Duration::from_millis(200) {
+            c.poll(std::time::Instant::now());
+            std::thread::sleep(std::time::Duration::from_millis(3));
+        }
+        let held = flip.version() - start;
+        assert!((3..=7).contains(&held), "{held} flips in 200 ms");
+        c.receive(&[0x80, 0x01, 0x00]);
+        let after = flip.version();
+        std::thread::sleep(std::time::Duration::from_millis(80));
+        c.poll(std::time::Instant::now());
+        assert_eq!(flip.version(), after, "repeats stop on release");
+
+        // Faders sweep up to half way: the log curve is past half, the
+        // plain one at it. Pressure (poly and channel) moves like a knob.
+        for v in (0..=64u8).step_by(4) {
+            c.receive(&[0xB0, 0x02, v]);
+            c.receive(&[0xB0, 0x03, v]);
+            c.receive(&[0xA0, 0x24, v]);
+            c.receive(&[0xD0, v]);
+        }
+        assert!((get("straight") - 0.5).abs() < 0.02, "{}", get("straight"));
+        assert!(get("curved") > 0.65, "{}", get("curved"));
+        assert!((get("poly") - 0.5).abs() < 0.02, "{}", get("poly"));
+        assert!((get("chan") - 0.5).abs() < 0.02, "{}", get("chan"));
+
+        // Velocity: a soft hit sets about half; letting go leaves it.
+        c.receive(&[0x90, 0x05, 0x40]);
+        assert!((get("vel") - 0.5).abs() < 0.02, "{}", get("vel"));
+        c.receive(&[0x80, 0x05, 0x00]);
+        assert!((get("vel") - 0.5).abs() < 0.02, "{}", get("vel"));
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn macro_knobs_follow_the_page_with_value_lights_and_fine_moves() {
+        let dir = std::env::temp_dir().join(format!("opendj-v2-macros-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("devices")).unwrap();
+        std::fs::write(
+            dir.join("devices/Knobs.opendj-device"),
+            r#"{ "format": "opendj-device", "version": 2, "name": "Knob Box",
+                 "controls": {
+                   "shift": { "kind": "button", "midi": "90 3F" },
+                   "knob1": { "kind": "knob", "midi": "B0 0D",
+                     "light": { "midi": "B0 0D", "type": "rgb", "message": "F0 01 {r} {g} {b} F7" } },
+                   "enc1": { "kind": "encoder", "midi": "B0 4D", "encoding": "twos" } } }"#,
+        )
+        .unwrap();
+        let path = dir.join("Knobs.opendj-mapping");
+        std::fs::write(
+            &path,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Knobs", "device": "Knob Box",
+                 "modifiers": { "shift": { "type": "hold", "control": "shift" } },
+                 "rows": [
+                   { "control": "knob1", "bind": "[Instrument1],macro1" },
+                   { "control": "enc1", "bind": "[Instrument1],macro2", "options": ["diff"], "fine": "shift" }
+                 ],
+                 "lights": [ { "control": "knob1", "bind": "[Instrument1],macro1", "show": "value", "color": "page" } ] }"#,
+        )
+        .unwrap();
+        let built = crate::mapping::Mapping::load(&path).unwrap();
+        let reg = opendj_control::ControlRegistry::new();
+        let g = "[Instrument1]";
+        use opendj_control::Behavior;
+        reg.create(g, "knob_page", 0.0, 0.0, 3.0, Behavior::Free);
+        for k in 1..=32 {
+            reg.create(g, &format!("parameter{k}"), 0.0, 0.0, 1.0, Behavior::Linear);
+        }
+        let p = |k: usize| reg.get(g, &format!("parameter{k}")).unwrap().get();
+        let mut c = crate::Controller::new("Knobs", built, reg.clone()).unwrap();
+        let rgb = |c: &mut crate::Controller| -> Option<Vec<u8>> {
+            c.poll(std::time::Instant::now());
+            c.take_output()
+                .into_iter()
+                .rfind(|m| m[0] == 0xF0)
+                .map(|m| m[2..5].to_vec())
+        };
+        rgb(&mut c);
+        // Page 1: the knob turns parameter 1, and its light shows the
+        // value in page 1's colour.
+        c.receive(&[0xB0, 0x0D, 0x00]);
+        c.receive(&[0xB0, 0x0D, 0x7F]);
+        assert_eq!(p(1), 1.0);
+        let [r, gr, b] =
+            crate::macros::PAGE_COLORS[0].map(|v| (v as f64 / 255.0 * 127.0).round() as u8);
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        assert_eq!(rgb(&mut c), Some(vec![r, gr, b]));
+        // Page 2: the same knob is parameter 9, still at 0: the light goes out.
+        reg.get(g, "knob_page").unwrap().set(1.0);
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        assert_eq!(rgb(&mut c), Some(vec![0, 0, 0]));
+        c.receive(&[0xB0, 0x0D, 0x00]);
+        c.receive(&[0xB0, 0x0D, 0x40]);
+        assert!(p(9) > 0.4 && p(1) == 1.0);
+        // The encoder is macro 2, parameter 10: a click, then a fine one.
+        c.receive(&[0xB0, 0x4D, 0x01]);
+        let one = p(10);
+        assert!(one > 0.0 && one < 0.01, "{one}");
+        c.receive(&[0x90, 0x3F, 0x7F]);
+        c.receive(&[0xB0, 0x4D, 0x01]);
+        let fine = p(10) - one;
+        assert!((fine - one * 0.1).abs() < 1e-9, "{fine}");
+        let _ = std::fs::remove_dir_all(&dir);
+    }
 
     #[test]
     fn a_version_2_mapping_loads_through_its_device_file() {
@@ -1640,7 +2170,7 @@ mod tests {
     #[test]
     fn bound_notes_hear_their_note_off() {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
-        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.midi.xml")).unwrap();
+        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.opendj-mapping")).unwrap();
         let mut m = OpenDjMapping::new("Pads");
         m.rows = vec![Row::bind(
             Midi::new(0x9F, 0x7E),
@@ -1683,11 +2213,13 @@ mod tests {
 
     #[test]
     fn reads_opendj_0_4_files() {
-        let v =
-            json!({ "name": "FLX4 house", "based_on": "Pioneer-DDJ-FLX4.midi.xml", "changes": [] });
+        let v = json!({ "name": "FLX4 house", "based_on": "Pioneer-DDJ-FLX4.opendj-mapping", "changes": [] });
         let m = OpenDjMapping::from_json(&v).unwrap();
         assert_eq!(m.name, "FLX4 house");
-        assert_eq!(m.based_on.as_deref(), Some("Pioneer-DDJ-FLX4.midi.xml"));
+        assert_eq!(
+            m.based_on.as_deref(),
+            Some("Pioneer-DDJ-FLX4.opendj-mapping")
+        );
         assert!(m.rows.is_empty());
         assert!(OpenDjMapping::from_json(&json!({ "format": "x" })).is_err());
         assert!(OpenDjMapping::from_json(&json!({ "format": FORMAT, "version": 9 })).is_err());
@@ -1720,11 +2252,11 @@ mod tests {
     #[test]
     fn rows_go_over_the_base_mapping() {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
-        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.midi.xml")).unwrap();
+        let base = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.opendj-mapping")).unwrap();
         let play = (0x90, 0x0B);
         assert!(base.inputs.contains_key(&play));
         let mut own = OpenDjMapping::new("Mine");
-        own.based_on = Some("Pioneer-DDJ-FLX4.midi.xml".into());
+        own.based_on = Some("Pioneer-DDJ-FLX4.opendj-mapping".into());
         own.rows
             .push(Row::script(Midi::new(0x90, 0x0B), "deck 1 sync"));
         own.rows.push(Row::unsupported(
@@ -1749,9 +2281,9 @@ mod tests {
     fn a_mixxx_mapping_converts_and_builds_back_the_same() {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
         for file in [
-            "Pioneer-DDJ-FLX4.midi.xml",
-            "Allen and Heath Xone K2.midi.xml",
-            "DJ TechTools MIDI Fighter Twister.midi.xml",
+            "Pioneer-DDJ-FLX4.opendj-mapping",
+            "Allen and Heath Xone K2.opendj-mapping",
+            "DJ TechTools MIDI Fighter Twister.opendj-mapping",
         ] {
             let mixxx = Mapping::load(&dir.join(file)).unwrap();
             let own = OpenDjMapping::from_mixxx(&mixxx);

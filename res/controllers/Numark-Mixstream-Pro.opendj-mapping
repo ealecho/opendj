@@ -1,0 +1,519 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Mixstream Pro",
+  "author": "danielkinahan and ptrex (aka audministrator)",
+  "device": "Numark Mixstream Pro",
+  "controller": {
+    "name": "Numark Mixstream Pro",
+    "ports": [
+      "MixstreamPro"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-Mixstream-Pro.scripts.js",
+      "prefix": "MixstreamPro"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n        <group label=\"Buttons\">\n            <option\n                variable=\"shiftPlayBehaviour\"\n                type=\"enum\"\n                label=\":hwbtn:`Shift` + Play Behaviour\"\n                description=\"Select which behaviour to have when pressing :hwbtn:`Shift` + Play\">\n                <value label=\"Stutter-play (play from cue)\" default=\"true\">stutter</value>\n                <value label=\"Slow start/stop\">slow</value>\n            </option>\n            <option\n                variable=\"hotCueWhilePlaying\"\n                type=\"boolean\"\n                label=\"HotCue while playing\"\n                description=\"Enable hotcue usage and assignment while track is playing\"\n                default=\"true\">\n            </option>\n            <option\n                variable=\"defaultPadMode\"\n                type=\"enum\"\n                label=\"Default Pad Mode on Load\"\n                description=\"Select which pad mode to load by default on loading a new track. The default will use the previously selected mode.\">\n                <value label=\"Default\" default=\"true\"></value>\n                <value label=\"Hot Cue\">hotcue</value>\n                <value label=\"Saved Loop\">savedloop</value>\n                <value label=\"Auto Loop\">autoloop</value>\n                <value label=\"Roll\">roll</value>\n            </option>\n        </group>\n        <group label=\"Jog Wheels\">\n            <option\n                variable=\"jogWheelBufferSize\"\n                type=\"integer\"\n                label=\"Jog Wheel Buffer Size\"\n                description=\"The jog wheel uses a buffer to smooth the speed it turns. Raising this too high makes it lag behind your movement and lowering it makes it sound warbly\"\n                default=\"4\"\n                min=\"1\">\n            </option>\n            <option\n                variable=\"jogWheelLoopTrackEnd\"\n                type=\"boolean\"\n                label=\"Jog Wheel Loop on Track End\"\n                description=\"Enable looping the track when the jog wheel scrubs past the end or beginning of the track.\"\n                default=\"false\">\n            </option>\n            <option\n                variable=\"backspin\"\n                type=\"boolean\"\n                label=\"Enable Backspin (Only in Mixxx 2.6+)\"\n                description=\"Enable backspinning (or forward spinning) when you lift your finger off the platter. Not compatible with Mixxx versions below 2.6\"\n                default=\"false\">\n            </option>\n            <option\n                variable=\"jogWheelThreshold\"\n                type=\"real\"\n                label=\"Backspin Speed Threshold\"\n                description=\"The speed at which the scratching will turn off. This can make the track stuck in a speed if too low\"\n                default=\"0.5\"\n                min=\"0.1\"\n                step=\"0.1\">\n            </option>\n            <option\n                variable=\"jogWheelStuckTimeout\"\n                type=\"integer\"\n                label=\"Backspin Timeout\"\n                description=\"If the jog wheel speed gets stuck, this will reset it every n milliseconds\"\n                default=\"500\"\n                min=\"100\"\n                step=\"100\">\n            </option>\n        </group>\n    </settings>"
+  },
+  "rows": [
+    {
+      "control": "main",
+      "bind": "[Master],gain",
+      "description": "Master Volume"
+    },
+    {
+      "control": "speaker",
+      "bind": "[Master],booth_gain",
+      "description": "Booth Volume"
+    },
+    {
+      "control": "hp_mix",
+      "bind": "[Master],headMix",
+      "description": "Head Mix"
+    },
+    {
+      "control": "hp_vol",
+      "bind": "[Master],headGain",
+      "description": "Head Mix Volume"
+    },
+    {
+      "control": "fx1",
+      "js": "MixstreamPro.effectButton",
+      "group": "[Master]",
+      "description": "Effectbutton 1"
+    },
+    {
+      "control": "fx2",
+      "js": "MixstreamPro.effectButton",
+      "group": "[Master]",
+      "description": "Effectbutton 2"
+    },
+    {
+      "control": "fx3",
+      "js": "MixstreamPro.effectButton",
+      "group": "[Master]",
+      "description": "Effectbutton 3"
+    },
+    {
+      "control": "fx4",
+      "js": "MixstreamPro.effectButton",
+      "group": "[Master]",
+      "description": "Effectbutton 4"
+    },
+    {
+      "midi": "BF 12+BF 00",
+      "bind": "[Auxiliary1],pregain",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Auxiliary 1 Volume - LSB"
+    },
+    {
+      "control": "control_center",
+      "js": "MixstreamPro.playAux1",
+      "group": "[Auxiliary1]",
+      "description": "Auxiliary 1 Play Button"
+    },
+    {
+      "control": "deck1.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "EqualizerRack1 Deck1 Effect1 Param3"
+    },
+    {
+      "control": "deck2.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "EqualizerRack1 Deck2 Effect1 Param3"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "EqualizerRack1 Deck1 Effect1 Param2"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "EqualizerRack1 Deck2 Effect1 Param2"
+    },
+    {
+      "control": "deck1.hi",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "EqualizerRack1 Deck1 Effect1 Param1"
+    },
+    {
+      "control": "deck2.hi",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "EqualizerRack1 Deck2 Effect1 Param1"
+    },
+    {
+      "control": "deck1.load",
+      "js": "MixstreamPro.loadTrack",
+      "group": "[Channel1]",
+      "description": "Deck1 Load Selected Track"
+    },
+    {
+      "control": "deck2.load",
+      "js": "MixstreamPro.loadTrack",
+      "group": "[Channel2]",
+      "description": "Deck2 Load Selected Track"
+    },
+    {
+      "control": "deck1.gain",
+      "bind": "[Channel1],pregain",
+      "description": "Deck1 Volume"
+    },
+    {
+      "control": "deck2.gain",
+      "bind": "[Channel2],pregain",
+      "description": "Deck2 Volume"
+    },
+    {
+      "control": "deck1.fx",
+      "js": "MixstreamPro.effectToggleSwitch",
+      "group": "[Channel1]",
+      "description": "Deck1 Effect Toggle Switch"
+    },
+    {
+      "control": "deck2.fx",
+      "js": "MixstreamPro.effectToggleSwitch",
+      "group": "[Channel2]",
+      "description": "Deck2 Effect Toggle Switch"
+    },
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Library Browse"
+    },
+    {
+      "control": "browse.knob.press",
+      "bind": "[Library],GoToItem",
+      "description": "Library GoToItem"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "description": "Deck1 Sync Enabled"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "description": "Deck2 Sync Enabled"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "MixstreamPro.cue",
+      "group": "[Channel1]",
+      "description": "Deck1 Cue Button"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "MixstreamPro.cue",
+      "group": "[Channel2]",
+      "description": "Deck2 Cue Button"
+    },
+    {
+      "control": "deck1.play",
+      "js": "MixstreamPro.play",
+      "group": "[Channel1]",
+      "description": "Deck1 Play/Pause Button"
+    },
+    {
+      "control": "deck2.play",
+      "js": "MixstreamPro.play",
+      "group": "[Channel2]",
+      "description": "Deck2 Play/Pause Button"
+    },
+    {
+      "control": "deck1.cue_2",
+      "js": "MixstreamPro.toggleHotCueOrStems",
+      "group": "[Channel1]",
+      "description": "Deck1 Hotcue Toggle Button"
+    },
+    {
+      "control": "deck2.cue_2",
+      "js": "MixstreamPro.toggleHotCueOrStems",
+      "group": "[Channel2]",
+      "description": "Deck2 Hotcue Toggle Button"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "Deck1 Super FX Filter Button"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "Deck2 Super FX Filter Button"
+    },
+    {
+      "control": "deck1.m2",
+      "js": "MixstreamPro.toggleSavedLoop",
+      "group": "[Channel1]",
+      "description": "Deck1 Saved Loop Toggle"
+    },
+    {
+      "control": "deck2.m2",
+      "js": "MixstreamPro.toggleSavedLoop",
+      "group": "[Channel2]",
+      "description": "Deck2 Saved Loop Toggle"
+    },
+    {
+      "control": "deck1.pfl",
+      "bind": "[Channel1],pfl",
+      "description": "Deck1 Pre-Fader Listen"
+    },
+    {
+      "control": "deck2.pfl",
+      "bind": "[Channel2],pfl",
+      "description": "Deck2 Pre-Fader Listen"
+    },
+    {
+      "control": "deck1.padmode.roll",
+      "js": "MixstreamPro.toggleRollOrSampler",
+      "group": "[Channel1]",
+      "description": "Deck1 Roll Toggle Button"
+    },
+    {
+      "control": "deck2.padmode.roll",
+      "js": "MixstreamPro.toggleRollOrSampler",
+      "group": "[Channel2]",
+      "description": "Deck2 Roll Toggle Button"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "MixstreamPro.toggleAutoloop",
+      "group": "[Channel1]",
+      "description": "Deck1 Autoloop Toggle Button"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "MixstreamPro.toggleAutoloop",
+      "group": "[Channel2]",
+      "description": "Deck2 Autoloop Toggle Button"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "Deck1 Volume"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "Deck2 Volume"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Cross Fader"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel1]",
+      "description": "Deck1 Pad1 Script"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel2]",
+      "description": "Deck2 Pad1 Script"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel1]",
+      "description": "Deck1 Pad2 Script"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel2]",
+      "description": "Deck2 Pad2 Script"
+    },
+    {
+      "control": "browse.view",
+      "bind": "[Skin],show_maximized_library",
+      "description": "View"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusForward",
+      "description": "Back"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel1]",
+      "description": "Deck1 Pad3 Script"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel2]",
+      "description": "Deck2 Pad3 Script"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel1]",
+      "description": "Deck1 Pad4 Script"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "MixstreamPro.performancePad",
+      "group": "[Channel2]",
+      "description": "Deck2 Pad4 Script"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "MixstreamPro.shiftButton",
+      "group": "[Channel1]",
+      "description": "Deck1 shift Button"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "MixstreamPro.shiftButton",
+      "group": "[Channel2]",
+      "description": "Deck2 shift Button"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "MixstreamPro.pitchBend",
+      "group": "[Channel1]",
+      "description": "Deck1 Pitch Bend Down"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "MixstreamPro.pitchBend",
+      "group": "[Channel2]",
+      "description": "Deck2 Pitch Bend Down"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "MixstreamPro.pitchBend",
+      "group": "[Channel1]",
+      "description": "Deck1 Pitch Bend Up"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "MixstreamPro.pitchBend",
+      "group": "[Channel2]",
+      "description": "Deck2 Pitch Bend Up"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "MixstreamPro.deck[1].pitchSlider.inputMSB",
+      "group": "[Channel1]",
+      "description": "Deck1 Pitch Slider (Coarse)"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "MixstreamPro.deck[2].pitchSlider.inputMSB",
+      "group": "[Channel2]",
+      "description": "Deck2 Pitch Slide (Coarse)"
+    },
+    {
+      "control": "deck1.tempo_2",
+      "js": "MixstreamPro.deck[1].pitchSlider.inputLSB",
+      "group": "[Channel1]",
+      "description": "Deck1 Pitch Slider (Fine)"
+    },
+    {
+      "control": "deck2.tempo_2",
+      "js": "MixstreamPro.deck[2].pitchSlider.inputLSB",
+      "group": "[Channel2]",
+      "description": "Deck2 Slider (Fine)"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "MixstreamPro.WheelTouch",
+      "group": "[Channel1]",
+      "description": "Deck1 Wheel Touch"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "MixstreamPro.WheelTouch",
+      "group": "[Channel2]",
+      "description": "Deck2 Wheel Touch"
+    },
+    {
+      "control": "deck1.scratch",
+      "js": "MixstreamPro.toggleScratch",
+      "group": "[Channel1]",
+      "description": "Deck1 Slip Enabled Toggle"
+    },
+    {
+      "control": "deck2.scratch",
+      "js": "MixstreamPro.toggleScratch",
+      "group": "[Channel2]",
+      "description": "Deck2 Slip Enabled Toggle"
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "MixstreamPro.JogMSB",
+      "group": "[Channel1]",
+      "description": "Deck1 JogWheel MSB"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "MixstreamPro.JogMSB",
+      "group": "[Channel2]",
+      "description": "Deck2 JogWheel MSB"
+    },
+    {
+      "control": "deck1.jog.turn_2",
+      "js": "MixstreamPro.JogLSB",
+      "group": "[Channel1]",
+      "description": "Deck1 JogWheel LSB"
+    },
+    {
+      "control": "deck2.jog.turn_2",
+      "js": "MixstreamPro.JogLSB",
+      "group": "[Channel2]",
+      "description": "Deck2 JogWheel LSB"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_gotoandstop",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck1 Cue LED"
+    },
+    {
+      "control": "deck1.pfl",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck1 PFL LED"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.2,
+      "off_value": 1,
+      "note": "Deck1 Play LED"
+    },
+    {
+      "control": "deck1.scratch",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck1  Slip Mode LED"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck1 Sync LED"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_gotoandstop",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck2 Cue LED"
+    },
+    {
+      "control": "deck2.pfl",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck2 PFL LED"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.2,
+      "off_value": 1,
+      "note": "Deck2 Play LED"
+    },
+    {
+      "control": "deck2.scratch",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck2 Slip Mode LED"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "off_value": 1,
+      "note": "Deck2 Sync LED"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/numark-mixstream-pro-mapping/24858"
+}

@@ -4,7 +4,7 @@
   "name": "Hercules DJControl Jogvision",
   "generated": true,
   "category": "decks",
-  "mapping": "Hercules_DJControl_Jogvision.midi.xml",
+  "mapping": "Hercules_DJControl_Jogvision.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "PITCH", "midi": "B0 02+B0 22"},
     "deck1.keylock": {"kind": "button", "label": "KEY-LOCK · SLIP", "midi": "90 34", "light": {"midi": "90 34"}},

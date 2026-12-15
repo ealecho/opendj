@@ -1,0 +1,1350 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Vestax VCI-400",
+  "author": "Owen Williams, Tobias Rafreider",
+  "description": "Controller mapping for Vestax VCI-400",
+  "controller": {
+    "name": "Vestax VCI-400",
+    "ports": [
+      "Vestax"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Vestax-VCI-400-scripts.js",
+      "prefix": "VestaxVCI400"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "js": "VestaxVCI400.shiftActivate",
+      "group": "[Master]"
+    },
+    {
+      "midi": "92 01",
+      "bind": "[Channel1],sync_enabled",
+      "description": "MIDI Learned from 22 messages."
+    },
+    {
+      "midi": "93 01",
+      "bind": "[Channel2],sync_enabled",
+      "description": "MIDI Learned from 88 messages."
+    },
+    {
+      "midi": "94 01",
+      "bind": "[Channel3],sync_enabled",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "95 01",
+      "bind": "[Channel4],sync_enabled",
+      "description": "MIDI Learned from 90 messages."
+    },
+    {
+      "midi": "9C 01",
+      "js": "VestaxVCI400.fx1ToggleButton1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "9D 01",
+      "js": "VestaxVCI400.fx2ToggleButton1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B2 01",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "B3 01",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "BC 01",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],parameter1",
+      "description": "MIDI Learned from 54 messages."
+    },
+    {
+      "midi": "BD 01",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],parameter1",
+      "description": "MIDI Learned from 144 messages."
+    },
+    {
+      "midi": "92 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 96 messages."
+    },
+    {
+      "midi": "93 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 98 messages."
+    },
+    {
+      "midi": "94 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 100 messages."
+    },
+    {
+      "midi": "95 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 102 messages."
+    },
+    {
+      "midi": "9C 02",
+      "js": "VestaxVCI400.fx1ToggleButton2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "9D 02",
+      "js": "VestaxVCI400.fx2ToggleButton2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B2 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B3 02",
+      "js": "VestaxVCI400.loadTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "BC 02",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],parameter2",
+      "description": "MIDI Learned from 120 messages."
+    },
+    {
+      "midi": "BD 02",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],parameter2",
+      "description": "MIDI Learned from 308 messages."
+    },
+    {
+      "midi": "92 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "94 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "95 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "9C 03",
+      "js": "VestaxVCI400.fx1ToggleButton3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "9D 03",
+      "js": "VestaxVCI400.fx2ToggleButton3",
+      "group": "[Master]"
+    },
+    {
+      "midi": "BC 03",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],parameter3",
+      "description": "MIDI Learned from 116 messages."
+    },
+    {
+      "midi": "BD 03",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],parameter3",
+      "description": "MIDI Learned from 330 messages."
+    },
+    {
+      "midi": "92 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "94 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "95 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "9C 04",
+      "js": "VestaxVCI400.fx1ToggleButton4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "9D 04",
+      "js": "VestaxVCI400.fx2ToggleButton4",
+      "group": "[Master]"
+    },
+    {
+      "midi": "BC 04",
+      "js": "VestaxVCI400.fx1Knob",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "MIDI Learned from 144 messages."
+    },
+    {
+      "midi": "BD 04",
+      "js": "VestaxVCI400.fx2Knob",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "MIDI Learned from 144 messages."
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel1],pfl",
+      "description": "MIDI Learned from 46 messages."
+    },
+    {
+      "midi": "93 05",
+      "bind": "[Channel2],pfl",
+      "description": "MIDI Learned from 60 messages."
+    },
+    {
+      "midi": "94 05",
+      "bind": "[Channel3],pfl",
+      "description": "MIDI Learned from 17 messages."
+    },
+    {
+      "midi": "95 05",
+      "bind": "[Channel4],pfl",
+      "description": "MIDI Learned from 70 messages."
+    },
+    {
+      "midi": "B2 05",
+      "js": "VestaxVCI400.pitchKnob",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 35 messages."
+    },
+    {
+      "midi": "B3 05",
+      "js": "VestaxVCI400.pitchKnob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B4 05",
+      "js": "VestaxVCI400.pitchKnob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B5 05",
+      "js": "VestaxVCI400.pitchKnob",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 06",
+      "js": "VestaxVCI400.vinylButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 06",
+      "js": "VestaxVCI400.vinylButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "94 06",
+      "js": "VestaxVCI400.vinylButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "95 06",
+      "js": "VestaxVCI400.vinylButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B2 06",
+      "js": "VestaxVCI400.loopKnob",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 3 messages."
+    },
+    {
+      "midi": "B3 06",
+      "js": "VestaxVCI400.loopKnob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B4 06",
+      "js": "VestaxVCI400.loopKnob",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B5 06",
+      "js": "VestaxVCI400.loopKnob",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 07",
+      "js": "VestaxVCI400.padbutton1Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 07",
+      "js": "VestaxVCI400.padbutton1Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "94 07",
+      "js": "VestaxVCI400.padbutton1Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 26 messages."
+    },
+    {
+      "midi": "95 07",
+      "js": "VestaxVCI400.padbutton1Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 20 messages."
+    },
+    {
+      "midi": "92 08",
+      "js": "VestaxVCI400.padbutton2Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 08",
+      "js": "VestaxVCI400.padbutton2Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 08",
+      "js": "VestaxVCI400.padbutton2Activate",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 08",
+      "js": "VestaxVCI400.padbutton2Activate",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "9C 08",
+      "bind": "[EffectRack1_EffectUnit1],group_[Master]_enable",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "9D 08",
+      "bind": "[EffectRack1_EffectUnit2],group_[Master]_enable",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "92 09",
+      "js": "VestaxVCI400.padbutton3Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "93 09",
+      "js": "VestaxVCI400.padbutton3Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 18 messages."
+    },
+    {
+      "midi": "94 09",
+      "js": "VestaxVCI400.padbutton3Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "95 09",
+      "js": "VestaxVCI400.padbutton3Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "9C 09",
+      "bind": "[EffectRack1_EffectUnit1],next_chain",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "9D 09",
+      "bind": "[EffectRack1_EffectUnit2],next_chain",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "92 0A",
+      "js": "VestaxVCI400.padbutton4Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 0A",
+      "js": "VestaxVCI400.padbutton4Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "94 0A",
+      "js": "VestaxVCI400.padbutton4Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "95 0A",
+      "js": "VestaxVCI400.padbutton4Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 22 messages."
+    },
+    {
+      "midi": "92 0B",
+      "js": "VestaxVCI400.padbutton5Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "93 0B",
+      "js": "VestaxVCI400.padbutton5Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "94 0B",
+      "js": "VestaxVCI400.padbutton5Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "95 0B",
+      "js": "VestaxVCI400.padbutton5Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 32 messages."
+    },
+    {
+      "midi": "92 0C",
+      "js": "VestaxVCI400.padbutton6Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 0C",
+      "js": "VestaxVCI400.padbutton6Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 0C",
+      "js": "VestaxVCI400.padbutton6Activate",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 0C",
+      "js": "VestaxVCI400.padbutton6Activate",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B2 0C",
+      "bind": "[Channel1],pregain",
+      "description": "MIDI Learned from 770 messages."
+    },
+    {
+      "midi": "B3 0C",
+      "bind": "[Channel2],pregain",
+      "description": "MIDI Learned from 700 messages."
+    },
+    {
+      "midi": "B4 0C",
+      "bind": "[Channel3],pregain",
+      "description": "MIDI Learned from 368 messages."
+    },
+    {
+      "midi": "B5 0C",
+      "bind": "[Channel4],pregain",
+      "description": "MIDI Learned from 680 messages."
+    },
+    {
+      "midi": "92 0D",
+      "js": "VestaxVCI400.padbutton7Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 0D",
+      "js": "VestaxVCI400.padbutton7Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 20 messages."
+    },
+    {
+      "midi": "94 0D",
+      "js": "VestaxVCI400.padbutton7Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "95 0D",
+      "js": "VestaxVCI400.padbutton7Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 28 messages."
+    },
+    {
+      "midi": "B2 0D",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "MIDI Learned from 651 messages."
+    },
+    {
+      "midi": "B3 0D",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "MIDI Learned from 648 messages."
+    },
+    {
+      "midi": "B4 0D",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "description": "MIDI Learned from 405 messages."
+    },
+    {
+      "midi": "B5 0D",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "description": "MIDI Learned from 759 messages."
+    },
+    {
+      "midi": "92 0E",
+      "js": "VestaxVCI400.padbutton8Activate",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 0E",
+      "js": "VestaxVCI400.padbutton8Activate",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 18 messages."
+    },
+    {
+      "midi": "94 0E",
+      "js": "VestaxVCI400.padbutton8Activate",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "95 0E",
+      "js": "VestaxVCI400.padbutton8Activate",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 26 messages."
+    },
+    {
+      "midi": "B2 0E",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "MIDI Learned from 560 messages."
+    },
+    {
+      "midi": "B3 0E",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "MIDI Learned from 572 messages."
+    },
+    {
+      "midi": "B4 0E",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "description": "MIDI Learned from 378 messages."
+    },
+    {
+      "midi": "B5 0E",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "description": "MIDI Learned from 704 messages."
+    },
+    {
+      "midi": "B2 0F",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "MIDI Learned from 513 messages."
+    },
+    {
+      "midi": "B3 0F",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "MIDI Learned from 550 messages."
+    },
+    {
+      "midi": "B4 0F",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "description": "MIDI Learned from 338 messages."
+    },
+    {
+      "midi": "B5 0F",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "description": "MIDI Learned from 775 messages."
+    },
+    {
+      "midi": "B2 10",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "MIDI Learned from 106 messages."
+    },
+    {
+      "midi": "B3 10",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "MIDI Learned from 226 messages."
+    },
+    {
+      "midi": "B4 10",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "description": "MIDI Learned from 213 messages."
+    },
+    {
+      "midi": "B5 10",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "description": "MIDI Learned from 248 messages."
+    },
+    {
+      "midi": "92 11",
+      "bind": "[Channel1],pitch_adjust_set_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 11",
+      "bind": "[Channel2],pitch_adjust_set_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "94 11",
+      "bind": "[Channel3],pitch_adjust_set_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "95 11",
+      "bind": "[Channel4],pitch_adjust_set_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "B2 11+B2 31",
+      "bind": "[Channel1],volume",
+      "description": "MIDI Learned from 432 messages."
+    },
+    {
+      "midi": "B3 11+B3 31",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B4 11+B4 31",
+      "bind": "[Channel3],volume",
+      "description": "MIDI Learned from 48 messages."
+    },
+    {
+      "midi": "B5 11+B5 31",
+      "bind": "[Channel4],volume",
+      "description": "MIDI Learned from 1056 messages."
+    },
+    {
+      "midi": "B2 12+B2 32",
+      "bind": "[Channel1],rate",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MIDI Learned from 560 messages."
+    },
+    {
+      "midi": "B3 12+B3 32",
+      "bind": "[Channel2],rate",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MIDI Learned from 2184 messages."
+    },
+    {
+      "midi": "B4 12+B4 32",
+      "bind": "[Channel3],rate",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MIDI Learned from 540 messages."
+    },
+    {
+      "midi": "B5 12+B5 32",
+      "bind": "[Channel4],rate",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MIDI Learned from 3496 messages."
+    },
+    {
+      "midi": "B2 13",
+      "js": "VestaxVCI400.wheelMove",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B3 13",
+      "js": "VestaxVCI400.wheelMove",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B4 13",
+      "js": "VestaxVCI400.wheelMove",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B5 13",
+      "js": "VestaxVCI400.wheelMove",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 14",
+      "bind": "[Channel1],reloop_exit",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 14",
+      "bind": "[Channel2],reloop_exit",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "94 14",
+      "bind": "[Channel3],reloop_exit",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "95 14",
+      "bind": "[Channel4],reloop_exit",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B2 14",
+      "js": "VestaxVCI400.beatLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 15",
+      "js": "VestaxVCI400.modeHotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 15",
+      "js": "VestaxVCI400.modeHotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 15",
+      "js": "VestaxVCI400.modeHotcue",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 15",
+      "js": "VestaxVCI400.modeHotcue",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 16",
+      "js": "VestaxVCI400.modeLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 16",
+      "js": "VestaxVCI400.modeLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 16",
+      "js": "VestaxVCI400.modeLoop",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 16",
+      "js": "VestaxVCI400.modeLoop",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 17",
+      "js": "VestaxVCI400.modeRoll",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 17",
+      "js": "VestaxVCI400.modeRoll",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 17",
+      "js": "VestaxVCI400.modeRoll",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 17",
+      "js": "VestaxVCI400.modeRoll",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 18",
+      "js": "VestaxVCI400.modeSampler",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 18",
+      "js": "VestaxVCI400.modeSampler",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 18",
+      "js": "VestaxVCI400.modeSampler",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 18",
+      "js": "VestaxVCI400.modeSampler",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "92 19",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 19",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "92 1A",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 1A",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "93 1B",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 22 messages."
+    },
+    {
+      "midi": "94 1B",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "95 1B",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 18 messages."
+    },
+    {
+      "midi": "92 1C",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 1C",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 20 messages."
+    },
+    {
+      "midi": "94 1C",
+      "bind": "[Channel3],cue_default",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "95 1C",
+      "bind": "[Channel4],cue_default",
+      "description": "MIDI Learned from 80 messages."
+    },
+    {
+      "midi": "92 1D",
+      "bind": "[Channel1],vinylcontrol_mode",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "93 1D",
+      "bind": "[Channel2],vinylcontrol_mode",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "94 1D",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "95 1D",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 78 messages."
+    },
+    {
+      "midi": "92 1E",
+      "bind": "[Channel1],vinylcontrol_enabled",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "93 1E",
+      "bind": "[Channel2],vinylcontrol_enabled",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "94 1E",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "95 1E",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 82 messages."
+    },
+    {
+      "midi": "94 1F",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "95 1F",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "94 20",
+      "bind": "[Channel3],cue_default",
+      "description": "MIDI Learned from 25 messages."
+    },
+    {
+      "midi": "95 20",
+      "bind": "[Channel4],cue_default",
+      "description": "MIDI Learned from 42 messages."
+    },
+    {
+      "midi": "94 21",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "95 21",
+      "js": "VestaxVCI400.playButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 26 messages."
+    },
+    {
+      "midi": "92 22",
+      "js": "VestaxVCI400.deckSwitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 22",
+      "js": "VestaxVCI400.deckSwitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 22",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "95 22",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 30 messages."
+    },
+    {
+      "midi": "92 23",
+      "js": "VestaxVCI400.deckSwitch",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 23",
+      "js": "VestaxVCI400.deckSwitch",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 23",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 42 messages."
+    },
+    {
+      "midi": "95 23",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 48 messages."
+    },
+    {
+      "midi": "94 24",
+      "bind": "[Channel3],vinylcontrol_mode",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "95 24",
+      "bind": "[Channel4],vinylcontrol_mode",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "94 25",
+      "bind": "[Channel3],vinylcontrol_enabled",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "95 25",
+      "bind": "[Channel4],vinylcontrol_enabled",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "94 26",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 36 messages."
+    },
+    {
+      "midi": "95 26",
+      "js": "VestaxVCI400.censorButton",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 54 messages."
+    },
+    {
+      "midi": "92 27",
+      "js": "VestaxVCI400.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 27",
+      "js": "VestaxVCI400.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 27",
+      "js": "VestaxVCI400.wheelTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "95 27",
+      "js": "VestaxVCI400.wheelTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "BE 28",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "MIDI Learned from 7 messages."
+    },
+    {
+      "midi": "BE 2A",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "BE 2B",
+      "bind": "[Master],volume",
+      "description": "MIDI Learned from 928 messages."
+    },
+    {
+      "midi": "9E 71",
+      "bind": "[Library],MoveFocus",
+      "description": "MIDI Learned from 2 messages."
+    }
+  ],
+  "lights": [
+    {
+      "midi": "92 1B",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "92 19",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "92 05",
+      "bind": "[Channel1],pfl",
+      "min": 0.1
+    },
+    {
+      "midi": "92 1C",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "92 1A",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "94 26",
+      "bind": "[Channel1],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "94 22",
+      "bind": "[Channel1],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "94 1E",
+      "bind": "[Channel1],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "92 01",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "92 1E",
+      "bind": "[Channel1],vinylcontrol_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "92 1D",
+      "bind": "[Channel1],vinylcontrol_mode",
+      "min": 0.0,
+      "max": 0.2
+    },
+    {
+      "midi": "93 1B",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "93 19",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "93 05",
+      "bind": "[Channel2],pfl",
+      "min": 0.1
+    },
+    {
+      "midi": "93 1C",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "93 1A",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "95 23",
+      "bind": "[Channel2],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "95 1F",
+      "bind": "[Channel2],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "95 1B",
+      "bind": "[Channel2],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "93 01",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "93 1E",
+      "bind": "[Channel2],vinylcontrol_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "93 1D",
+      "bind": "[Channel2],vinylcontrol_mode",
+      "min": 0.0,
+      "max": 0.2
+    },
+    {
+      "midi": "94 20",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "94 1C",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "94 05",
+      "bind": "[Channel3],pfl",
+      "min": 0.1
+    },
+    {
+      "midi": "94 21",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "94 1D",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "94 23",
+      "bind": "[Channel3],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "94 1F",
+      "bind": "[Channel3],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "94 1B",
+      "bind": "[Channel3],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "94 01",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "94 25",
+      "bind": "[Channel3],vinylcontrol_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "94 24",
+      "bind": "[Channel3],vinylcontrol_mode",
+      "min": 0.0,
+      "max": 0.2
+    },
+    {
+      "midi": "95 20",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "95 1C",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "95 05",
+      "bind": "[Channel4],pfl",
+      "min": 0.1
+    },
+    {
+      "midi": "95 21",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "95 1D",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "95 26",
+      "bind": "[Channel4],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "95 22",
+      "bind": "[Channel4],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "95 1E",
+      "bind": "[Channel4],reverse",
+      "min": 0.5
+    },
+    {
+      "midi": "95 01",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "95 25",
+      "bind": "[Channel4],vinylcontrol_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "95 24",
+      "bind": "[Channel4],vinylcontrol_mode",
+      "min": 0.0,
+      "max": 0.2
+    },
+    {
+      "midi": "92 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "93 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "94 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "95 03",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "9C 08",
+      "bind": "[EffectRack1_EffectUnit1],group_[Master]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "9C 09",
+      "bind": "[EffectRack1_EffectUnit1],next_chain",
+      "min": 0.5
+    },
+    {
+      "midi": "92 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "93 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "94 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "95 04",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "9D 08",
+      "bind": "[EffectRack1_EffectUnit2],group_[Master]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "9D 09",
+      "bind": "[EffectRack1_EffectUnit2],next_chain",
+      "min": 0.5
+    }
+  ],
+  "mixxx_manual": "vestax_vci_400"
+}

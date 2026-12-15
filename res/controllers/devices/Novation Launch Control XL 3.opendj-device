@@ -1,0 +1,937 @@
+{
+  "format": "opendj-device",
+  "version": 2,
+  "name": "Novation Launch Control XL 3",
+  "vendor": "Novation",
+  "generated": false,
+  "category": "assignable",
+  "match": {
+    "midi_ports": [
+      "LCXL3 1 DAW",
+      "LCXL3 DAW",
+      "MIDIIN2 (LCXL3",
+      "Launch Control XL 3 DAW"
+    ]
+  },
+  "mapping": "Novation Launch Control XL 3.opendj-mapping",
+  "on_connect": [
+    "9F 0C 7F",
+    "B6 1E 02",
+    "B6 45 7F",
+    "B6 48 7F",
+    "B6 49 7F",
+    "F0 00 20 29 02 15 04 05 01 F7",
+    "F0 00 20 29 02 15 04 06 01 F7",
+    "F0 00 20 29 02 15 04 07 01 F7",
+    "F0 00 20 29 02 15 04 08 01 F7",
+    "F0 00 20 29 02 15 04 09 01 F7",
+    "F0 00 20 29 02 15 04 0A 01 F7",
+    "F0 00 20 29 02 15 04 0B 01 F7",
+    "F0 00 20 29 02 15 04 0C 01 F7",
+    "F0 00 20 29 02 15 04 0D 01 F7",
+    "F0 00 20 29 02 15 04 0E 01 F7",
+    "F0 00 20 29 02 15 04 0F 01 F7",
+    "F0 00 20 29 02 15 04 10 01 F7",
+    "F0 00 20 29 02 15 04 11 01 F7",
+    "F0 00 20 29 02 15 04 12 01 F7",
+    "F0 00 20 29 02 15 04 13 01 F7",
+    "F0 00 20 29 02 15 04 14 01 F7",
+    "F0 00 20 29 02 15 04 15 01 F7",
+    "F0 00 20 29 02 15 04 16 01 F7",
+    "F0 00 20 29 02 15 04 17 01 F7",
+    "F0 00 20 29 02 15 04 18 01 F7",
+    "F0 00 20 29 02 15 04 19 01 F7",
+    "F0 00 20 29 02 15 04 1A 01 F7",
+    "F0 00 20 29 02 15 04 1B 01 F7",
+    "F0 00 20 29 02 15 04 1C 01 F7",
+    "F0 00 20 29 02 15 04 1D 01 F7",
+    "F0 00 20 29 02 15 04 1E 01 F7",
+    "F0 00 20 29 02 15 04 1F 01 F7",
+    "F0 00 20 29 02 15 04 20 01 F7",
+    "F0 00 20 29 02 15 04 21 01 F7",
+    "F0 00 20 29 02 15 04 22 01 F7",
+    "F0 00 20 29 02 15 04 23 01 F7",
+    "F0 00 20 29 02 15 04 24 01 F7",
+    "F0 00 20 29 02 15 04 36 01 F7",
+    "F0 00 20 29 02 15 04 35 01 F7"
+  ],
+  "on_disconnect": [
+    "9F 0C 00"
+  ],
+  "controls": {
+    "enc1": {
+      "kind": "encoder",
+      "label": "ENCODER 1.1",
+      "midi": "BF 4D",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 0D",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 0D {r} {g} {b} F7"
+      }
+    },
+    "enc2": {
+      "kind": "encoder",
+      "label": "ENCODER 1.2",
+      "midi": "BF 4E",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 0E",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 0E {r} {g} {b} F7"
+      }
+    },
+    "enc3": {
+      "kind": "encoder",
+      "label": "ENCODER 1.3",
+      "midi": "BF 4F",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 0F",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 0F {r} {g} {b} F7"
+      }
+    },
+    "enc4": {
+      "kind": "encoder",
+      "label": "ENCODER 1.4",
+      "midi": "BF 50",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 10",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 10 {r} {g} {b} F7"
+      }
+    },
+    "enc5": {
+      "kind": "encoder",
+      "label": "ENCODER 1.5",
+      "midi": "BF 51",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 11",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 11 {r} {g} {b} F7"
+      }
+    },
+    "enc6": {
+      "kind": "encoder",
+      "label": "ENCODER 1.6",
+      "midi": "BF 52",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 12",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 12 {r} {g} {b} F7"
+      }
+    },
+    "enc7": {
+      "kind": "encoder",
+      "label": "ENCODER 1.7",
+      "midi": "BF 53",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 13",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 13 {r} {g} {b} F7"
+      }
+    },
+    "enc8": {
+      "kind": "encoder",
+      "label": "ENCODER 1.8",
+      "midi": "BF 54",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 14",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 14 {r} {g} {b} F7"
+      }
+    },
+    "enc9": {
+      "kind": "encoder",
+      "label": "ENCODER 2.1",
+      "midi": "BF 55",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 15",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 15 {r} {g} {b} F7"
+      }
+    },
+    "enc10": {
+      "kind": "encoder",
+      "label": "ENCODER 2.2",
+      "midi": "BF 56",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 16",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 16 {r} {g} {b} F7"
+      }
+    },
+    "enc11": {
+      "kind": "encoder",
+      "label": "ENCODER 2.3",
+      "midi": "BF 57",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 17",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 17 {r} {g} {b} F7"
+      }
+    },
+    "enc12": {
+      "kind": "encoder",
+      "label": "ENCODER 2.4",
+      "midi": "BF 58",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 18",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 18 {r} {g} {b} F7"
+      }
+    },
+    "enc13": {
+      "kind": "encoder",
+      "label": "ENCODER 2.5",
+      "midi": "BF 59",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 19",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 19 {r} {g} {b} F7"
+      }
+    },
+    "enc14": {
+      "kind": "encoder",
+      "label": "ENCODER 2.6",
+      "midi": "BF 5A",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1A",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1A {r} {g} {b} F7"
+      }
+    },
+    "enc15": {
+      "kind": "encoder",
+      "label": "ENCODER 2.7",
+      "midi": "BF 5B",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1B",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1B {r} {g} {b} F7"
+      }
+    },
+    "enc16": {
+      "kind": "encoder",
+      "label": "ENCODER 2.8",
+      "midi": "BF 5C",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1C",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1C {r} {g} {b} F7"
+      }
+    },
+    "enc17": {
+      "kind": "encoder",
+      "label": "ENCODER 3.1",
+      "midi": "BF 5D",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1D",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1D {r} {g} {b} F7"
+      }
+    },
+    "enc18": {
+      "kind": "encoder",
+      "label": "ENCODER 3.2",
+      "midi": "BF 5E",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1E",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1E {r} {g} {b} F7"
+      }
+    },
+    "enc19": {
+      "kind": "encoder",
+      "label": "ENCODER 3.3",
+      "midi": "BF 5F",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 1F",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 1F {r} {g} {b} F7"
+      }
+    },
+    "enc20": {
+      "kind": "encoder",
+      "label": "ENCODER 3.4",
+      "midi": "BF 60",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 20",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 20 {r} {g} {b} F7"
+      }
+    },
+    "enc21": {
+      "kind": "encoder",
+      "label": "ENCODER 3.5",
+      "midi": "BF 61",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 21",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 21 {r} {g} {b} F7"
+      }
+    },
+    "enc22": {
+      "kind": "encoder",
+      "label": "ENCODER 3.6",
+      "midi": "BF 62",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 22",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 22 {r} {g} {b} F7"
+      }
+    },
+    "enc23": {
+      "kind": "encoder",
+      "label": "ENCODER 3.7",
+      "midi": "BF 63",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 23",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 23 {r} {g} {b} F7"
+      }
+    },
+    "enc24": {
+      "kind": "encoder",
+      "label": "ENCODER 3.8",
+      "midi": "BF 64",
+      "encoding": "rel64",
+      "light": {
+        "midi": "B0 24",
+        "type": "rgb",
+        "message": "F0 00 20 29 02 15 01 53 24 {r} {g} {b} F7"
+      }
+    },
+    "fader1": {
+      "kind": "fader",
+      "label": "FADER 1",
+      "midi": "BF 05"
+    },
+    "fader2": {
+      "kind": "fader",
+      "label": "FADER 2",
+      "midi": "BF 06"
+    },
+    "fader3": {
+      "kind": "fader",
+      "label": "FADER 3",
+      "midi": "BF 07"
+    },
+    "fader4": {
+      "kind": "fader",
+      "label": "FADER 4",
+      "midi": "BF 08"
+    },
+    "fader5": {
+      "kind": "fader",
+      "label": "FADER 5",
+      "midi": "BF 09"
+    },
+    "fader6": {
+      "kind": "fader",
+      "label": "FADER 6",
+      "midi": "BF 0A"
+    },
+    "fader7": {
+      "kind": "fader",
+      "label": "FADER 7",
+      "midi": "BF 0B"
+    },
+    "fader8": {
+      "kind": "fader",
+      "label": "FADER 8",
+      "midi": "BF 0C"
+    },
+    "button1": {
+      "kind": "button",
+      "label": "BUTTON 1.1",
+      "midi": "B0 25",
+      "light": {
+        "midi": "B0 25",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button2": {
+      "kind": "button",
+      "label": "BUTTON 1.2",
+      "midi": "B0 26",
+      "light": {
+        "midi": "B0 26",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button3": {
+      "kind": "button",
+      "label": "BUTTON 1.3",
+      "midi": "B0 27",
+      "light": {
+        "midi": "B0 27",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button4": {
+      "kind": "button",
+      "label": "BUTTON 1.4",
+      "midi": "B0 28",
+      "light": {
+        "midi": "B0 28",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button5": {
+      "kind": "button",
+      "label": "BUTTON 1.5",
+      "midi": "B0 29",
+      "light": {
+        "midi": "B0 29",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button6": {
+      "kind": "button",
+      "label": "BUTTON 1.6",
+      "midi": "B0 2A",
+      "light": {
+        "midi": "B0 2A",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button7": {
+      "kind": "button",
+      "label": "BUTTON 1.7",
+      "midi": "B0 2B",
+      "light": {
+        "midi": "B0 2B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button8": {
+      "kind": "button",
+      "label": "BUTTON 1.8",
+      "midi": "B0 2C",
+      "light": {
+        "midi": "B0 2C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button9": {
+      "kind": "button",
+      "label": "BUTTON 2.1",
+      "midi": "B0 2D",
+      "light": {
+        "midi": "B0 2D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button10": {
+      "kind": "button",
+      "label": "BUTTON 2.2",
+      "midi": "B0 2E",
+      "light": {
+        "midi": "B0 2E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button11": {
+      "kind": "button",
+      "label": "BUTTON 2.3",
+      "midi": "B0 2F",
+      "light": {
+        "midi": "B0 2F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button12": {
+      "kind": "button",
+      "label": "BUTTON 2.4",
+      "midi": "B0 30",
+      "light": {
+        "midi": "B0 30",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button13": {
+      "kind": "button",
+      "label": "BUTTON 2.5",
+      "midi": "B0 31",
+      "light": {
+        "midi": "B0 31",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button14": {
+      "kind": "button",
+      "label": "BUTTON 2.6",
+      "midi": "B0 32",
+      "light": {
+        "midi": "B0 32",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button15": {
+      "kind": "button",
+      "label": "BUTTON 2.7",
+      "midi": "B0 33",
+      "light": {
+        "midi": "B0 33",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "button16": {
+      "kind": "button",
+      "label": "BUTTON 2.8",
+      "midi": "B0 34",
+      "light": {
+        "midi": "B0 34",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "shift": {
+      "kind": "button",
+      "label": "SHIFT",
+      "midi": "B6 3F"
+    },
+    "track_left": {
+      "kind": "button",
+      "label": "TRACK <",
+      "midi": "B0 67"
+    },
+    "track_right": {
+      "kind": "button",
+      "label": "TRACK >",
+      "midi": "B0 66"
+    },
+    "page_up": {
+      "kind": "button",
+      "label": "PAGE UP",
+      "midi": "B0 6A"
+    },
+    "page_down": {
+      "kind": "button",
+      "label": "PAGE DOWN",
+      "midi": "B0 6B"
+    },
+    "play": {
+      "kind": "button",
+      "label": "PLAY",
+      "midi": "B0 74",
+      "light": {
+        "midi": "B0 74",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "record": {
+      "kind": "button",
+      "label": "RECORD",
+      "midi": "B0 76",
+      "light": {
+        "midi": "B0 76",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "display": {
+      "kind": "screen",
+      "label": "SCREEN",
+      "text": "F0 00 20 29 02 15 06 {target} {field} {text} F7",
+      "fields": {
+        "title": 0,
+        "value": 1
+      },
+      "targets": {
+        "flash": "36",
+        "resting": "35"
+      },
+      "length": 24,
+      "show": "F0 00 20 29 02 15 04 {target} 7F F7"
+    }
+  },
+  "palettes": {
+    "novation": {
+      "off": 0,
+      "white": 3,
+      "red": 5,
+      "orange": 9,
+      "yellow": 13,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53
+    }
+  },
+  "drawing": {
+    "width": 900,
+    "height": 560,
+    "parts": {
+      "enc1": [
+        40,
+        30,
+        56,
+        56
+      ],
+      "enc2": [
+        130,
+        30,
+        56,
+        56
+      ],
+      "enc3": [
+        220,
+        30,
+        56,
+        56
+      ],
+      "enc4": [
+        310,
+        30,
+        56,
+        56
+      ],
+      "enc5": [
+        400,
+        30,
+        56,
+        56
+      ],
+      "enc6": [
+        490,
+        30,
+        56,
+        56
+      ],
+      "enc7": [
+        580,
+        30,
+        56,
+        56
+      ],
+      "enc8": [
+        670,
+        30,
+        56,
+        56
+      ],
+      "enc9": [
+        40,
+        110,
+        56,
+        56
+      ],
+      "enc10": [
+        130,
+        110,
+        56,
+        56
+      ],
+      "enc11": [
+        220,
+        110,
+        56,
+        56
+      ],
+      "enc12": [
+        310,
+        110,
+        56,
+        56
+      ],
+      "enc13": [
+        400,
+        110,
+        56,
+        56
+      ],
+      "enc14": [
+        490,
+        110,
+        56,
+        56
+      ],
+      "enc15": [
+        580,
+        110,
+        56,
+        56
+      ],
+      "enc16": [
+        670,
+        110,
+        56,
+        56
+      ],
+      "enc17": [
+        40,
+        190,
+        56,
+        56
+      ],
+      "enc18": [
+        130,
+        190,
+        56,
+        56
+      ],
+      "enc19": [
+        220,
+        190,
+        56,
+        56
+      ],
+      "enc20": [
+        310,
+        190,
+        56,
+        56
+      ],
+      "enc21": [
+        400,
+        190,
+        56,
+        56
+      ],
+      "enc22": [
+        490,
+        190,
+        56,
+        56
+      ],
+      "enc23": [
+        580,
+        190,
+        56,
+        56
+      ],
+      "enc24": [
+        670,
+        190,
+        56,
+        56
+      ],
+      "fader1": [
+        58,
+        280,
+        20,
+        150
+      ],
+      "fader2": [
+        148,
+        280,
+        20,
+        150
+      ],
+      "fader3": [
+        238,
+        280,
+        20,
+        150
+      ],
+      "fader4": [
+        328,
+        280,
+        20,
+        150
+      ],
+      "fader5": [
+        418,
+        280,
+        20,
+        150
+      ],
+      "fader6": [
+        508,
+        280,
+        20,
+        150
+      ],
+      "fader7": [
+        598,
+        280,
+        20,
+        150
+      ],
+      "fader8": [
+        688,
+        280,
+        20,
+        150
+      ],
+      "button1": [
+        40,
+        460,
+        56,
+        36
+      ],
+      "button2": [
+        130,
+        460,
+        56,
+        36
+      ],
+      "button3": [
+        220,
+        460,
+        56,
+        36
+      ],
+      "button4": [
+        310,
+        460,
+        56,
+        36
+      ],
+      "button5": [
+        400,
+        460,
+        56,
+        36
+      ],
+      "button6": [
+        490,
+        460,
+        56,
+        36
+      ],
+      "button7": [
+        580,
+        460,
+        56,
+        36
+      ],
+      "button8": [
+        670,
+        460,
+        56,
+        36
+      ],
+      "button9": [
+        40,
+        510,
+        56,
+        36
+      ],
+      "button10": [
+        130,
+        510,
+        56,
+        36
+      ],
+      "button11": [
+        220,
+        510,
+        56,
+        36
+      ],
+      "button12": [
+        310,
+        510,
+        56,
+        36
+      ],
+      "button13": [
+        400,
+        510,
+        56,
+        36
+      ],
+      "button14": [
+        490,
+        510,
+        56,
+        36
+      ],
+      "button15": [
+        580,
+        510,
+        56,
+        36
+      ],
+      "button16": [
+        670,
+        510,
+        56,
+        36
+      ],
+      "shift": [
+        790,
+        30,
+        70,
+        40
+      ],
+      "page_up": [
+        790,
+        102,
+        70,
+        40
+      ],
+      "page_down": [
+        790,
+        174,
+        70,
+        40
+      ],
+      "track_left": [
+        790,
+        246,
+        70,
+        40
+      ],
+      "track_right": [
+        790,
+        318,
+        70,
+        40
+      ],
+      "record": [
+        790,
+        390,
+        70,
+        40
+      ],
+      "play": [
+        790,
+        462,
+        70,
+        40
+      ]
+    }
+  }
+}

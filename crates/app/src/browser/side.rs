@@ -40,6 +40,7 @@ impl Browser {
                 },
                 key: show_key(&t.key, self.camelot).into(),
                 key_match: self.mixes_with_deck(&t.key),
+                key_wheel: key_wheel(&t.key),
                 key_shift: self.key_shift_to_deck(&t.key),
                 // Tonight: when it was played, not how long it is.
                 length: if tab == TONIGHT_TAB {
@@ -133,6 +134,7 @@ impl Browser {
             },
             key: show_key(&t.key, self.camelot).into(),
             key_match: self.mixes_with_deck(&t.key),
+            key_wheel: key_wheel(&t.key),
             key_shift: self.key_shift_to_deck(&t.key),
             length: short_time(t.duration),
             has_cover: cover.is_some(),

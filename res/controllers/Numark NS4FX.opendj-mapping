@@ -1,0 +1,2011 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark NS4FX",
+  "author": "Tomáš Bažant, Erik Puschendorf, Matthew Nicholson",
+  "description": "Numark NS4FX mapping with support for LCD screens and 4 deck playback.",
+  "device": "Numark NS4FX",
+  "controller": {
+    "name": "Numark NS4FX",
+    "ports": [
+      "NS4FX"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-NS4FX-scripts.js",
+      "prefix": "NS4FX"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n        <group label=\"Global Settings\">\n            <option type=\"boolean\" variable=\"EnableWheel\" label=\"Enable Wheel on startup\" default=\"true\" description=\"When enabled, the jog wheels will be in vinyl/scratch mode by default. When disabled, they will be in pitch bend/nudge mode.\"/>\n            <option type=\"boolean\" variable=\"ShiftLoadEjects\" label=\"Shift+Load ejects track\" default=\"true\" description=\"When enabled, holding the SHIFT button and pressing LOAD will eject the track from the deck. If disabled, it will load and play the selected track.\"/>\n            <option type=\"boolean\" variable=\"OnlyActiveDeckEffect\" label=\"Use effect only on active deck\" default=\"false\" description=\"When enabled, effects are only applied to the currently active deck (e.g., Deck 1 or 3). When disabled, effects are applied to both decks on that side (e.g., Deck 1 and 3).\"/>\n            <option type=\"boolean\" variable=\"displayVUFromBothDecks\" label=\"Display VU from both decks\" default=\"false\" description=\"When enabled, the channel VU meters will display the left and right master output levels. When disabled, they will display the individual level for each active deck.\"/>\n            <option type=\"boolean\"\n                variable=\"exitSlipmodeAfterScratching\"\n                label=\"Exit slip mode after scratching\"\n                default=\"false\"\n                description=\"When the slip mode is on and you start scratching, exit the slip mode after you finish the scratching so that the track can continue playing from the position where it originally should have been.\"/>\n        </group>\n        <group label=\"Performance Pads\">\n            <option type=\"enum\" variable=\"defaultPadMode\" label=\"Select default pad mode after Mixxx startup\" description=\"Sets the performance pad mode that is active when Mixxx starts.\">\n                <value label=\"Hot Cues\" default=\"true\">hotcue</value>\n                <value label=\"Auto Loop\">autoloop</value>\n                <value label=\"Fader Cuts\">fadercuts</value>\n                <value label=\"Sampler\">sampler</value>\n            </option>\n            <option type=\"boolean\" variable=\"useFadercutsAsStems\" label=\"Control stems with Fader Cuts pads\" default=\"false\" description=\"When enabled, the 'Fader Cuts' pad mode is replaced with a mode to control Stems (mute, volume, and quick effects).\"/>\n            <option type=\"boolean\" variable=\"useAdditionalHotcues\" label=\"Add hotcues 5-8 to the second row of pads\" default=\"false\" description=\"When enabled, the bottom row of transport pads (CUE, START, BACK, FWD) will function as hotcues 5-8 when the pad mode is set to 'Hot Cue'.\"/>\n        </group>\n    </settings>"
+  },
+  "rows": [
+    {
+      "midi": "80 00",
+      "js": "NS4FX.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 02",
+      "js": "NS4FX.decks[1].sync_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 00",
+      "js": "NS4FX.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 00",
+      "js": "NS4FX.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 00",
+      "js": "NS4FX.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.play",
+      "js": "NS4FX.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.play",
+      "js": "NS4FX.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "js": "NS4FX.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "js": "NS4FX.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.m1",
+      "js": "NS4FX.decks[1].padMode.pad_hotcue.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m1",
+      "js": "NS4FX.decks[2].padMode.pad_hotcue.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m1.deck_3",
+      "js": "NS4FX.decks[3].padMode.pad_hotcue.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.m1.deck_4",
+      "js": "NS4FX.decks[4].padMode.pad_hotcue.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "fx_hpf",
+      "js": "NS4FX.effectUnit.effectButtons.hpf.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "control": "browse.knob",
+      "js": "NS4FX.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "80 01",
+      "js": "NS4FX.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 01",
+      "js": "NS4FX.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 01",
+      "js": "NS4FX.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 01",
+      "js": "NS4FX.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 05",
+      "js": "NS4FX.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 05",
+      "js": "NS4FX.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 05",
+      "js": "NS4FX.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 05",
+      "js": "NS4FX.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "NS4FX.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "NS4FX.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "NS4FX.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "NS4FX.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue.deck_3_shift",
+      "js": "NS4FX.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.cue.deck_4_shift",
+      "js": "NS4FX.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "NS4FX.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "js": "NS4FX.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "js": "NS4FX.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "fx_lpf",
+      "js": "NS4FX.effectUnit.effectButtons.lpf.input",
+      "group": "[EffectRack1_EffectUnit1_Effect2]"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "NS4FX.decks[1].sync_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "NS4FX.decks[2].sync_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 02",
+      "js": "NS4FX.decks[2].sync_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "js": "NS4FX.decks[3].sync_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 02",
+      "js": "NS4FX.decks[3].sync_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "js": "NS4FX.decks[4].sync_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "83 02",
+      "js": "NS4FX.decks[4].sync_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.m1.second_press",
+      "js": "NS4FX.decks[1].padMode.pad_pitchplay.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "fx_flanger",
+      "js": "NS4FX.effectUnit.effectButtons.flanger.input",
+      "group": "[EffectRack1_EffectUnit1_Effect3]"
+    },
+    {
+      "control": "deck1.load",
+      "js": "NS4FX.decks[1].load.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "js": "NS4FX.decks[1].sync_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "js": "NS4FX.decks[2].sync_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.sync.deck_3_shift",
+      "js": "NS4FX.decks[3].sync_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.sync.deck_4_shift",
+      "js": "NS4FX.decks[4].sync_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "fx_echo",
+      "js": "NS4FX.effectUnit.effectButtons.echo.input",
+      "group": "[EffectRack1_EffectUnit1_Effect4]"
+    },
+    {
+      "control": "deck2.load",
+      "js": "NS4FX.decks[2].load.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.fx_paddle",
+      "js": "NS4FX.effectUnit.leftSwitch",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.fx_paddle",
+      "js": "NS4FX.effectUnit.rightSwitch",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "fx_reverb",
+      "js": "NS4FX.effectUnit.effectButtons.reverb.input",
+      "group": "[EffectRack1_EffectUnit1_Effect5]"
+    },
+    {
+      "control": "deck1.load.deck_3",
+      "js": "NS4FX.decks[3].load.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "fx_wet",
+      "js": "NS4FX.effectUnit.dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "tap",
+      "js": "NS4FX.effectUnit.bpmTap.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "midi": "88 09",
+      "js": "NS4FX.effectUnit.bpmTap.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "tap_2",
+      "js": "NS4FX.effectUnit.bpmTap.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "89 09",
+      "js": "NS4FX.effectUnit.bpmTap.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "fx_phaser",
+      "js": "NS4FX.effectUnit.effectButtons.phaser.input",
+      "group": "[EffectRack1_EffectUnit1_Effect6]"
+    },
+    {
+      "control": "deck2.load.deck_4",
+      "js": "NS4FX.decks[4].load.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "NS4FX.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "NS4FX.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "NS4FX.wheelTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "NS4FX.wheelTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.m2.second_press",
+      "js": "NS4FX.decks[1].padMode.pad_roll.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "NS4FX.browse.button.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "NS4FX.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "NS4FX.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.deck_3_turn",
+      "js": "NS4FX.wheelTurn",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.jog.deck_4_turn",
+      "js": "NS4FX.wheelTurn",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.scratch",
+      "js": "NS4FX.wheelToggle",
+      "group": "[Channel1]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "control": "deck2.scratch",
+      "js": "NS4FX.wheelToggle",
+      "group": "[Channel2]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "control": "deck1.scratch.deck_3",
+      "js": "NS4FX.wheelToggle",
+      "group": "[Channel3]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "control": "deck2.scratch.deck_4",
+      "js": "NS4FX.wheelToggle",
+      "group": "[Channel4]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "control": "deck1.m3",
+      "js": "NS4FX.decks[1].padMode.pad_fadercuts.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m3",
+      "js": "NS4FX.decks[2].padMode.pad_fadercuts.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m3.deck_3",
+      "js": "NS4FX.decks[3].padMode.pad_fadercuts.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.m3.deck_4",
+      "js": "NS4FX.decks[4].padMode.pad_fadercuts.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "browse.knob.shift_press",
+      "js": "NS4FX.browse.button.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "80 08",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel1]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "81 08",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel2]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "82 08",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel3]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "83 08",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel4]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "control": "deck1.layer",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel1]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "control": "deck2.layer",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel2]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "control": "deck1.layer.deck_3",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel3]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "control": "deck2.layer.deck_4",
+      "js": "NS4FX.deckSwitch",
+      "group": "[Channel4]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "NS4FX.crossfader.input",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 09",
+      "js": "NS4FX.decks[1].pitch.input",
+      "group": "[Channel1]",
+      "description": "pitch fader msb"
+    },
+    {
+      "midi": "B1 09",
+      "js": "NS4FX.decks[2].pitch.input",
+      "group": "[Channel2]",
+      "description": "pitch fader msb"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "NS4FX.decks[3].pitch.input",
+      "group": "[Channel3]",
+      "description": "pitch fader msb"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "NS4FX.decks[4].pitch.input",
+      "group": "[Channel4]",
+      "description": "pitch fader msb"
+    },
+    {
+      "control": "main",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "80 0B",
+      "js": "NS4FX.decks[1].pitch_bend_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 0B",
+      "js": "NS4FX.decks[2].pitch_bend_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 0B",
+      "js": "NS4FX.decks[3].pitch_bend_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 0B",
+      "js": "NS4FX.decks[4].pitch_bend_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "NS4FX.decks[1].pitch_bend_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "NS4FX.decks[2].pitch_bend_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.up.deck_3",
+      "js": "NS4FX.decks[3].pitch_bend_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.up.deck_4",
+      "js": "NS4FX.decks[4].pitch_bend_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.m4",
+      "js": "NS4FX.decks[1].padMode.pad_sampler.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m4",
+      "js": "NS4FX.decks[2].padMode.pad_sampler.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m4.deck_3",
+      "js": "NS4FX.decks[3].padMode.pad_sampler.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.m4.deck_4",
+      "js": "NS4FX.decks[4].padMode.pad_sampler.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "NS4FX.decks[1].pitch_bend_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 0C",
+      "js": "NS4FX.decks[2].pitch_bend_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 0C",
+      "js": "NS4FX.decks[3].pitch_bend_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 0C",
+      "js": "NS4FX.decks[4].pitch_bend_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "NS4FX.decks[1].pitch_bend_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "NS4FX.decks[2].pitch_bend_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.down.deck_3",
+      "js": "NS4FX.decks[3].pitch_bend_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.down.deck_4",
+      "js": "NS4FX.decks[4].pitch_bend_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "cue_gain",
+      "js": "NS4FX.head_gain.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck1.m2",
+      "js": "NS4FX.decks[1].padMode.pad_autoloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.m2",
+      "js": "NS4FX.decks[1].padMode.pad_autoloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.m2",
+      "js": "NS4FX.decks[2].padMode.pad_autoloop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m2.deck_3",
+      "js": "NS4FX.decks[3].padMode.pad_autoloop.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.m2.deck_4",
+      "js": "NS4FX.decks[4].padMode.pad_autoloop.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "fx_beats",
+      "js": "NS4FX.beatsKnob.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "fx_beats_2",
+      "js": "NS4FX.beatsKnob.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "cue_mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "deck1.m3.second_press",
+      "js": "NS4FX.decks[1].padMode.pad_slicer.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.m4.second_press",
+      "js": "NS4FX.decks[1].padMode.pad_scratchbanks.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 14",
+      "js": "NS4FX.decks[1].hotcues[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 14",
+      "js": "NS4FX.decks[2].hotcues[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 14",
+      "js": "NS4FX.decks[3].hotcues[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 14",
+      "js": "NS4FX.decks[4].hotcues[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "NS4FX.decks[1].hotcues[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "NS4FX.decks[2].hotcues[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1.deck_3",
+      "js": "NS4FX.decks[3].hotcues[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad1.deck_4",
+      "js": "NS4FX.decks[4].hotcues[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 15",
+      "js": "NS4FX.decks[1].hotcues[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 15",
+      "js": "NS4FX.decks[2].hotcues[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 15",
+      "js": "NS4FX.decks[3].hotcues[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 15",
+      "js": "NS4FX.decks[4].hotcues[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "NS4FX.decks[1].hotcues[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "NS4FX.decks[2].hotcues[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2.deck_3",
+      "js": "NS4FX.decks[3].hotcues[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad2.deck_4",
+      "js": "NS4FX.decks[4].hotcues[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 16",
+      "js": "NS4FX.decks[1].hotcues[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 16",
+      "js": "NS4FX.decks[2].hotcues[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 16",
+      "js": "NS4FX.decks[3].hotcues[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 16",
+      "js": "NS4FX.decks[4].hotcues[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "NS4FX.decks[1].hotcues[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "NS4FX.decks[2].hotcues[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3.deck_3",
+      "js": "NS4FX.decks[3].hotcues[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad3.deck_4",
+      "js": "NS4FX.decks[4].hotcues[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "js": "NS4FX.decks[1].gain.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "js": "NS4FX.decks[2].gain.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch3.gain",
+      "js": "NS4FX.decks[3].gain.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch4.gain",
+      "js": "NS4FX.decks[4].gain.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 17",
+      "js": "NS4FX.decks[1].hotcues[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 17",
+      "js": "NS4FX.decks[2].hotcues[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 17",
+      "js": "NS4FX.decks[3].hotcues[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 17",
+      "js": "NS4FX.decks[4].hotcues[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "NS4FX.decks[1].hotcues[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "NS4FX.decks[2].hotcues[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.deck_3",
+      "js": "NS4FX.decks[3].hotcues[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad4.deck_4",
+      "js": "NS4FX.decks[4].hotcues[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.hi",
+      "js": "NS4FX.decks[1].high_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "mixer.ch2.hi",
+      "js": "NS4FX.decks[2].high_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch3.hi",
+      "js": "NS4FX.decks[3].high_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "control": "mixer.ch4.hi",
+      "js": "NS4FX.decks[4].high_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "NS4FX.decks[1].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "NS4FX.decks[2].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch3.eq.mid",
+      "js": "NS4FX.decks[3].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "control": "mixer.ch4.eq.mid",
+      "js": "NS4FX.decks[4].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "midi": "84 19",
+      "bind": "[Channel1],start",
+      "description": "Back to start"
+    },
+    {
+      "midi": "85 19",
+      "bind": "[Channel2],start",
+      "description": "Back to start"
+    },
+    {
+      "midi": "86 19",
+      "bind": "[Channel3],start",
+      "description": "Back to start"
+    },
+    {
+      "midi": "87 19",
+      "bind": "[Channel4],start",
+      "description": "Back to start"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "NS4FX.decks[1].transport_pad_1.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 18",
+      "js": "NS4FX.decks[1].transport_pad_1.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "NS4FX.decks[2].transport_pad_1.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 18",
+      "js": "NS4FX.decks[2].transport_pad_1.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad5.deck_3",
+      "js": "NS4FX.decks[3].transport_pad_1.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "86 18",
+      "js": "NS4FX.decks[3].transport_pad_1.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad5.deck_4",
+      "js": "NS4FX.decks[4].transport_pad_1.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "87 18",
+      "js": "NS4FX.decks[4].transport_pad_1.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "NS4FX.decks[1].transport_pad_2.input",
+      "group": "[Channel1]",
+      "description": "Back to start"
+    },
+    {
+      "midi": "84 19",
+      "js": "NS4FX.decks[1].transport_pad_2.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "NS4FX.decks[2].transport_pad_2.input",
+      "group": "[Channel2]",
+      "description": "Back to start"
+    },
+    {
+      "midi": "85 19",
+      "js": "NS4FX.decks[2].transport_pad_2.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad6.deck_3",
+      "js": "NS4FX.decks[3].transport_pad_2.input",
+      "group": "[Channel3]",
+      "description": "Back to start"
+    },
+    {
+      "midi": "86 19",
+      "js": "NS4FX.decks[3].transport_pad_2.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad6.deck_4",
+      "js": "NS4FX.decks[4].transport_pad_2.input",
+      "group": "[Channel4]",
+      "description": "Back to start"
+    },
+    {
+      "midi": "87 19",
+      "js": "NS4FX.decks[4].transport_pad_2.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.low",
+      "js": "NS4FX.decks[1].low_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "mixer.ch2.low",
+      "js": "NS4FX.decks[2].low_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch3.low",
+      "js": "NS4FX.decks[3].low_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "control": "mixer.ch4.low",
+      "js": "NS4FX.decks[4].low_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "midi": "84 1A",
+      "bind": "[Channel1],back",
+      "description": "Rewind"
+    },
+    {
+      "midi": "85 1A",
+      "bind": "[Channel2],back",
+      "description": "Rewind"
+    },
+    {
+      "midi": "86 1A",
+      "bind": "[Channel3],back",
+      "description": "Rewind"
+    },
+    {
+      "midi": "87 1A",
+      "bind": "[Channel4],back",
+      "description": "Rewind"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "NS4FX.decks[1].transport_pad_3.input",
+      "group": "[Channel1]",
+      "description": "Rewind"
+    },
+    {
+      "midi": "84 1A",
+      "js": "NS4FX.decks[1].transport_pad_3.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "NS4FX.decks[2].transport_pad_3.input",
+      "group": "[Channel2]",
+      "description": "Rewind"
+    },
+    {
+      "midi": "85 1A",
+      "js": "NS4FX.decks[2].transport_pad_3.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad7.deck_3",
+      "js": "NS4FX.decks[3].transport_pad_3.input",
+      "group": "[Channel3]",
+      "description": "Rewind"
+    },
+    {
+      "midi": "86 1A",
+      "js": "NS4FX.decks[3].transport_pad_3.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad7.deck_4",
+      "js": "NS4FX.decks[4].transport_pad_3.input",
+      "group": "[Channel4]",
+      "description": "Rewind"
+    },
+    {
+      "midi": "87 1A",
+      "js": "NS4FX.decks[4].transport_pad_3.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "NS4FX.decks[1].filter.input",
+      "group": "[QuickEffectRack1_[Channel1]]"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "NS4FX.decks[2].filter.input",
+      "group": "[QuickEffectRack1_[Channel2]]"
+    },
+    {
+      "control": "mixer.ch3.filter",
+      "js": "NS4FX.decks[3].filter.input",
+      "group": "[QuickEffectRack1_[Channel3]]"
+    },
+    {
+      "control": "mixer.ch4.filter",
+      "js": "NS4FX.decks[4].filter.input",
+      "group": "[QuickEffectRack1_[Channel4]]"
+    },
+    {
+      "midi": "84 1B",
+      "bind": "[Channel1],fwd",
+      "description": "Forward"
+    },
+    {
+      "midi": "85 1B",
+      "bind": "[Channel2],fwd",
+      "description": "Forward"
+    },
+    {
+      "midi": "86 1B",
+      "bind": "[Channel3],fwd",
+      "description": "Forward"
+    },
+    {
+      "midi": "87 1B",
+      "bind": "[Channel4],fwd",
+      "description": "Forward"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "NS4FX.decks[1].transport_pad_4.input",
+      "group": "[Channel1]",
+      "description": "Forward"
+    },
+    {
+      "midi": "84 1B",
+      "js": "NS4FX.decks[1].transport_pad_4.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "NS4FX.decks[2].transport_pad_4.input",
+      "group": "[Channel2]",
+      "description": "Forward"
+    },
+    {
+      "midi": "85 1B",
+      "js": "NS4FX.decks[2].transport_pad_4.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad8.deck_3",
+      "js": "NS4FX.decks[3].transport_pad_4.input",
+      "group": "[Channel3]",
+      "description": "Forward"
+    },
+    {
+      "midi": "86 1B",
+      "js": "NS4FX.decks[3].transport_pad_4.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad8.deck_4",
+      "js": "NS4FX.decks[4].transport_pad_4.input",
+      "group": "[Channel4]",
+      "description": "Forward"
+    },
+    {
+      "midi": "87 1B",
+      "js": "NS4FX.decks[4].transport_pad_4.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "NS4FX.decks[1].hotcues[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "NS4FX.decks[2].hotcues[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad1.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad1.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "NS4FX.decks[1].hotcues[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "NS4FX.decks[2].hotcues[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad2.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "NS4FX.decks[1].hotcues[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "NS4FX.decks[2].hotcues[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad3.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.xf",
+      "js": "NS4FX.decks[1].orientation.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.xf",
+      "js": "NS4FX.decks[2].orientation.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch3.xf",
+      "js": "NS4FX.decks[3].orientation.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch4.xf",
+      "js": "NS4FX.decks[4].orientation.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "NS4FX.decks[1].hotcues[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "NS4FX.decks[2].hotcues[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad4.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 20",
+      "js": "NS4FX.shiftToggle",
+      "group": "[Shift]",
+      "description": "The shift key."
+    },
+    {
+      "midi": "81 20",
+      "js": "NS4FX.shiftToggle",
+      "group": "[Shift]",
+      "description": "The shift key."
+    },
+    {
+      "midi": "84 20",
+      "js": "NS4FX.decks[1].hotcues[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 20",
+      "js": "NS4FX.decks[2].hotcues[5].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 20",
+      "js": "NS4FX.decks[3].hotcues[5].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 20",
+      "js": "NS4FX.decks[4].hotcues[5].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "NS4FX.shiftToggle",
+      "group": "[Shift]",
+      "description": "The shift key."
+    },
+    {
+      "control": "deck2.shift",
+      "js": "NS4FX.shiftToggle",
+      "group": "[Shift]",
+      "description": "The shift key."
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "NS4FX.decks[1].hotcues[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "NS4FX.decks[2].hotcues[5].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad5.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[5].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad5.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[5].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 21",
+      "js": "NS4FX.decks[1].hotcues[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 21",
+      "js": "NS4FX.decks[2].hotcues[6].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 21",
+      "js": "NS4FX.decks[3].hotcues[6].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 21",
+      "js": "NS4FX.decks[4].hotcues[6].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "NS4FX.decks[1].hotcues[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "NS4FX.decks[2].hotcues[6].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad6.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[6].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad6.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[6].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 22",
+      "js": "NS4FX.decks[1].hotcues[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 22",
+      "js": "NS4FX.decks[2].hotcues[7].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 22",
+      "js": "NS4FX.decks[3].hotcues[7].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 22",
+      "js": "NS4FX.decks[4].hotcues[7].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "NS4FX.decks[1].hotcues[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "NS4FX.decks[2].hotcues[7].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad7.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[7].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad7.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[7].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 23",
+      "js": "NS4FX.decks[1].hotcues[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 23",
+      "js": "NS4FX.decks[2].hotcues[8].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 23",
+      "js": "NS4FX.decks[3].hotcues[8].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 23",
+      "js": "NS4FX.decks[4].hotcues[8].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "NS4FX.decks[1].hotcues[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "NS4FX.decks[2].hotcues[8].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad8.deck_3_shift",
+      "js": "NS4FX.decks[3].hotcues[8].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad8.deck_4_shift",
+      "js": "NS4FX.decks[4].hotcues[8].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 29",
+      "js": "NS4FX.decks[1].pitch.inputLSB",
+      "group": "[Channel1]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "midi": "B1 29",
+      "js": "NS4FX.decks[2].pitch.inputLSB",
+      "group": "[Channel2]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "control": "deck1.tempo.deck_3_2",
+      "js": "NS4FX.decks[3].pitch.inputLSB",
+      "group": "[Channel3]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "control": "deck2.tempo.deck_4_2",
+      "js": "NS4FX.decks[4].pitch.inputLSB",
+      "group": "[Channel4]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "midi": "80 2B",
+      "js": "NS4FX.decks[1].key_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 2B",
+      "js": "NS4FX.decks[2].key_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 2B",
+      "js": "NS4FX.decks[3].key_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 2B",
+      "js": "NS4FX.decks[4].key_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.bend.up.shift",
+      "js": "NS4FX.decks[1].key_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.up.shift",
+      "js": "NS4FX.decks[2].key_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.up.deck_3_shift",
+      "js": "NS4FX.decks[3].key_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.up.deck_4_shift",
+      "js": "NS4FX.decks[4].key_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 2C",
+      "js": "NS4FX.decks[1].key_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 2C",
+      "js": "NS4FX.decks[2].key_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 2C",
+      "js": "NS4FX.decks[3].key_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 2C",
+      "js": "NS4FX.decks[4].key_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.bend.down.shift",
+      "js": "NS4FX.decks[1].key_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.down.shift",
+      "js": "NS4FX.decks[2].key_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.bend.down.deck_3_shift",
+      "js": "NS4FX.decks[3].key_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.down.deck_4_shift",
+      "js": "NS4FX.decks[4].key_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.jog.shift_turn",
+      "bind": "[Channel1],playposition"
+    },
+    {
+      "control": "deck2.jog.shift_turn",
+      "bind": "[Channel2],playposition"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_turn",
+      "bind": "[Channel3],playposition"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_turn",
+      "bind": "[Channel4],playposition"
+    },
+    {
+      "midi": "84 34",
+      "js": "NS4FX.decks[1].loopControls.loop_halve.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 34",
+      "js": "NS4FX.decks[2].loopControls.loop_halve.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 34",
+      "js": "NS4FX.decks[3].loopControls.loop_halve.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 34",
+      "js": "NS4FX.decks[4].loopControls.loop_halve.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.half",
+      "js": "NS4FX.decks[1].loopControls.loop_halve.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.half",
+      "js": "NS4FX.decks[2].loopControls.loop_halve.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.half.deck_3",
+      "js": "NS4FX.decks[3].loopControls.loop_halve.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.half.deck_4",
+      "js": "NS4FX.decks[4].loopControls.loop_halve.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 35",
+      "js": "NS4FX.decks[1].loopControls.loop_double.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 35",
+      "js": "NS4FX.decks[2].loopControls.loop_double.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 35",
+      "js": "NS4FX.decks[3].loopControls.loop_double.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 35",
+      "js": "NS4FX.decks[4].loopControls.loop_double.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.double",
+      "js": "NS4FX.decks[1].loopControls.loop_double.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.double",
+      "js": "NS4FX.decks[2].loopControls.loop_double.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.double.deck_3",
+      "js": "NS4FX.decks[3].loopControls.loop_double.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.double.deck_4",
+      "js": "NS4FX.decks[4].loopControls.loop_double.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 36",
+      "js": "NS4FX.decks[1].loopControls.loop_in.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 36",
+      "js": "NS4FX.decks[2].loopControls.loop_out.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 36",
+      "js": "NS4FX.decks[3].loopControls.loop_in.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 36",
+      "js": "NS4FX.decks[4].loopControls.loop_out.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.half.shift",
+      "js": "NS4FX.decks[1].loopControls.loop_in.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.half.shift",
+      "js": "NS4FX.decks[2].loopControls.loop_out.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.half.deck_3_shift",
+      "js": "NS4FX.decks[3].loopControls.loop_in.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.half.deck_4_shift",
+      "js": "NS4FX.decks[4].loopControls.loop_out.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 37",
+      "js": "NS4FX.decks[1].loopControls.loop_out.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "85 37",
+      "js": "NS4FX.decks[2].loopControls.loop_in.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 37",
+      "js": "NS4FX.decks[3].loopControls.loop_out.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "87 37",
+      "js": "NS4FX.decks[4].loopControls.loop_in.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.double.shift",
+      "js": "NS4FX.decks[1].loopControls.loop_out.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.double.shift",
+      "js": "NS4FX.decks[2].loopControls.loop_in.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.double.deck_3_shift",
+      "js": "NS4FX.decks[3].loopControls.loop_out.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.double.deck_4_shift",
+      "js": "NS4FX.decks[4].loopControls.loop_in.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "NS4FX.decks[1].loopControls.loop_toggle.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "NS4FX.decks[2].loopControls.loop_toggle.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3",
+      "js": "NS4FX.decks[3].loopControls.loop_toggle.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4",
+      "js": "NS4FX.decks[4].loopControls.loop_toggle.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 04",
+      "js": "NS4FX.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 04",
+      "js": "NS4FX.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 04",
+      "js": "NS4FX.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 04",
+      "js": "NS4FX.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.play.shift",
+      "js": "NS4FX.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.play.shift",
+      "js": "NS4FX.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play.deck_3_shift",
+      "js": "NS4FX.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.play.deck_4_shift",
+      "js": "NS4FX.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.loop.auto.shift",
+      "js": "NS4FX.decks[1].loopControls.reloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto.shift",
+      "js": "NS4FX.decks[2].loopControls.reloop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3_shift",
+      "js": "NS4FX.decks[3].loopControls.reloop.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4_shift",
+      "js": "NS4FX.decks[4].loopControls.reloop.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.m1.second_press",
+      "js": "NS4FX.decks[2].padMode.pad_pitchplay.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.m2.second_press",
+      "js": "NS4FX.decks[2].padMode.pad_roll.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.m3.second_press",
+      "js": "NS4FX.decks[2].padMode.pad_slicer.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.m4.second_press",
+      "js": "NS4FX.decks[2].padMode.pad_scratchbanks.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.m1.deck_3_second_press",
+      "js": "NS4FX.decks[3].padMode.pad_pitchplay.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.m2.deck_3_second_press",
+      "js": "NS4FX.decks[3].padMode.pad_roll.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.m3.deck_3_second_press",
+      "js": "NS4FX.decks[3].padMode.pad_slicer.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.m4.deck_3_second_press",
+      "js": "NS4FX.decks[3].padMode.pad_scratchbanks.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.m1.deck_4_second_press",
+      "js": "NS4FX.decks[4].padMode.pad_pitchplay.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.m2.deck_4_second_press",
+      "js": "NS4FX.decks[4].padMode.pad_roll.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.m3.deck_4_second_press",
+      "js": "NS4FX.decks[4].padMode.pad_slicer.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.m4.deck_4_second_press",
+      "js": "NS4FX.decks[4].padMode.pad_scratchbanks.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "fx_wet_2",
+      "js": "NS4FX.effectUnit.dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "mixer.xfader_2",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.0
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.0
+    },
+    {
+      "midi": "80 0D",
+      "bind": "[Channel1],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "81 0D",
+      "bind": "[Channel2],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel2],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "81 0F",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "91 0F",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "82 0D",
+      "bind": "[Channel3],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "92 0D",
+      "bind": "[Channel3],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "82 0F",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "92 0F",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "83 0D",
+      "bind": "[Channel4],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "93 0D",
+      "bind": "[Channel4],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "83 0F",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "93 0F",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=8863"
+}

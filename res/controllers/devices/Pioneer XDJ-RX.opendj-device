@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-RX",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-RX.midi.xml",
+  "mapping": "Pioneer-XDJ-RX.opendj-mapping",
   "controls": {
     "deck1.loop.in": {"kind": "button", "label": "LOOP IN", "midi": "90 06", "light": {"midi": "90 06"}},
     "deck1.loop.in.long_press": {"kind": "button", "midi": "90 45", "of": "deck1.loop.in", "mode": "Long press"},

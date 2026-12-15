@@ -1,0 +1,10 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.tape"
+name = "Tape"
+version = "1.0.0"
+author = "openDJ"
+description = "Cassette browns, cream labels and a rust accent; square corners and a ridged knob."
+license = "CC0-1.0"
+skin_api = 1
+base = "dark"
+schemes = ["schemes/tape.toml", "schemes/tape-light.toml"]

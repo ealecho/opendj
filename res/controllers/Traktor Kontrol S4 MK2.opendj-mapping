@@ -1,0 +1,35 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Traktor Kontrol S4 MK2",
+  "author": "Owen Williams, Fayaaz Ahmed",
+  "description": "HID Mapping for Traktor Kontrol S4 MK2",
+  "controller": {
+    "name": "Traktor Kontrol S4 MK2",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "17cc:1310",
+        "usage_page": "ff01",
+        "usage": "1",
+        "interface": 4
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "common-hid-packet-parser.js"
+    },
+    {
+      "file": "Traktor-Kontrol-S4-MK2-hid-scripts.js",
+      "prefix": "TraktorS4MK2"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n      <option variable=\"remixSlotButtonAction\" type=\"enum\"\n              label=\"Action to trigger with remix slot buttons\">\n        <value label=\"Samplers\" default=\"true\">SAMPLES</value>\n        <value label=\"Loop Rolls\">LOOPROLLS</value>\n      </option>\n      <option variable=\"shiftCueButtonAction\" type=\"enum\"\n              label=\"The action to trigger when Shift+Cue is pressed\">\n        <value label=\"Rewind to start of track\" default=\"true\">REWIND</value>\n        <value label=\"Reverse playback direction\">REVERSEROLL</value>\n      </option>\n    </settings>"
+  },
+  "mixxx_manual": "native_instruments_traktor_kontrol_s4_mk2"
+}

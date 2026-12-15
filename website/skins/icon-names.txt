@@ -243,6 +243,7 @@ step-back	24x24	one-colour
 step-forward	24x24	one-colour
 step-left	5x9	one-colour
 step-right	5x9	one-colour
+stream-lock	10x12	one-colour
 strike	10x14	one-colour
 synth-keys	18x18	one-colour
 task-cancel	9x9	one-colour

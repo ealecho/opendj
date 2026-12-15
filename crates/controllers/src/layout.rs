@@ -15,7 +15,7 @@ use serde_json::Value;
 
 use crate::probe::message_key;
 
-const LAYOUTS: [&str; 114] = [
+const LAYOUTS: [&str; 116] = [
     include_str!("../layouts/flx4.json"),
     include_str!("../layouts/ddj-flx6.json"),
     include_str!("../layouts/ddj-flx10.json"),
@@ -79,6 +79,8 @@ const LAYOUTS: [&str; 114] = [
     include_str!("../layouts/reloop-jockey-3-me.json"),
     include_str!("../layouts/xone-k2.json"),
     include_str!("../layouts/twister.json"),
+    include_str!("../layouts/novation-launch-control-xl-3.json"),
+    include_str!("../layouts/novation-launchpad-x.json"),
     include_str!("../layouts/numark-v7.json"),
     include_str!("../layouts/numark-ns4fx.json"),
     include_str!("../layouts/numark-dj2go2-touch.json"),
@@ -349,14 +351,14 @@ mod tests {
     #[test]
     fn layouts_parse_and_find_controls() {
         for file in [
-            "Pioneer-DDJ-FLX4.midi.xml",
-            "Allen and Heath Xone K2.midi.xml",
-            "DJ TechTools MIDI Fighter Twister.midi.xml",
+            "Pioneer-DDJ-FLX4.opendj-mapping",
+            "Allen and Heath Xone K2.opendj-mapping",
+            "DJ TechTools MIDI Fighter Twister.opendj-mapping",
         ] {
             let l = Layout::for_file(file).unwrap_or_else(|| panic!("{file}"));
             assert!(!l.parts.is_empty());
         }
-        let flx = Layout::for_file("Pioneer-DDJ-FLX4.midi.xml").unwrap();
+        let flx = Layout::for_file("Pioneer-DDJ-FLX4.opendj-mapping").unwrap();
         let (p, m) = flx.find(0x90, 0x0E).unwrap();
         assert_eq!(
             (p.label.as_str(), m.layer.as_str()),
@@ -367,7 +369,7 @@ mod tests {
             (p.id.as_str(), m.layer.as_str()),
             ("l-pad2", "Keyboard + SHIFT")
         );
-        let k2 = Layout::for_file("Allen and Heath Xone K2.midi.xml").unwrap();
+        let k2 = Layout::for_file("Allen and Heath Xone K2.opendj-mapping").unwrap();
         assert_eq!(k2.find(0x8E, 0x0F).unwrap().0.label, "SHIFT");
         assert!(k2.shows_channel(0x9E) && !k2.shows_channel(0x9D));
     }

@@ -1,0 +1,609 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark DJ2GO2 Touch",
+  "author": "tandy1000",
+  "description": "Numark DJ2GO2 Touch Mapping",
+  "device": "Numark DJ2GO2 Touch",
+  "controller": {
+    "name": "Numark DJ2GO2 Touch",
+    "ports": [
+      "Numark DJ2GO2 Touch"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark_DJ2GO2_Touch_scripts.js",
+      "prefix": "DJ2GO2Touch"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "8F 02",
+      "js": "DJ2GO2Touch.leftDeck.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.load",
+      "js": "DJ2GO2Touch.leftDeck.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 06",
+      "js": "DJ2GO2Touch.leftDeck.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "DJ2GO2Touch.leftDeck.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "DJ2GO2Touch.leftDeck.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 11",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.auto",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 12",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.auto",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 13",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3.auto",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 14",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.auto",
+      "js": "DJ2GO2Touch.leftDeck.beatloopButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 01",
+      "js": "DJ2GO2Touch.leftDeck.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cue_2",
+      "js": "DJ2GO2Touch.leftDeck.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 01",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 02",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 03",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 04",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 09",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 0A",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 0B",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 0C",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.leftDeck.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 21",
+      "js": "DJ2GO2Touch.leftDeck.loopIn.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.manual",
+      "js": "DJ2GO2Touch.leftDeck.loopIn.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 22",
+      "js": "DJ2GO2Touch.leftDeck.loopOut.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.manual",
+      "js": "DJ2GO2Touch.leftDeck.loopOut.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 24",
+      "js": "DJ2GO2Touch.leftDeck.reLoopStop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.manual",
+      "js": "DJ2GO2Touch.leftDeck.reLoopStop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "DJ2GO2Touch.leftDeck.pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "DJ2GO2Touch.leftDeck.pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 00",
+      "js": "DJ2GO2Touch.leftDeck.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.play",
+      "js": "DJ2GO2Touch.leftDeck.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "DJ2GO2Touch.leftDeck.tempoFader.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "84 23",
+      "js": "DJ2GO2Touch.leftDeck.LoopToggleButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3.manual",
+      "js": "DJ2GO2Touch.leftDeck.LoopToggleButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.gain",
+      "js": "DJ2GO2Touch.leftDeck.preGain.input",
+      "group": "[QuickEffectRack1_[Channel1]]"
+    },
+    {
+      "midi": "80 02",
+      "js": "DJ2GO2Touch.leftDeck.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "DJ2GO2Touch.leftDeck.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "8F 03",
+      "js": "DJ2GO2Touch.rightDeck.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.load",
+      "js": "DJ2GO2Touch.rightDeck.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 06",
+      "js": "DJ2GO2Touch.rightDeck.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "DJ2GO2Touch.rightDeck.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "DJ2GO2Touch.rightDeck.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 11",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.auto",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 12",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.auto",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 13",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3.auto",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 14",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4.auto",
+      "js": "DJ2GO2Touch.rightDeck.beatloopButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 01",
+      "js": "DJ2GO2Touch.rightDeck.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.cue_2",
+      "js": "DJ2GO2Touch.rightDeck.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 01",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 02",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 03",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 04",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 09",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 0A",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 0B",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 0C",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.cues_pad_mode_held",
+      "js": "DJ2GO2Touch.rightDeck.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 21",
+      "js": "DJ2GO2Touch.rightDeck.loopIn.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.manual",
+      "js": "DJ2GO2Touch.rightDeck.loopIn.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 22",
+      "js": "DJ2GO2Touch.rightDeck.loopOut.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.manual",
+      "js": "DJ2GO2Touch.rightDeck.loopOut.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.manual",
+      "js": "DJ2GO2Touch.rightDeck.reLoopStop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.manual",
+      "js": "DJ2GO2Touch.rightDeck.reLoopStop.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "DJ2GO2Touch.rightDeck.pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "DJ2GO2Touch.rightDeck.pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 00",
+      "js": "DJ2GO2Touch.rightDeck.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.play",
+      "js": "DJ2GO2Touch.rightDeck.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "DJ2GO2Touch.rightDeck.tempoFader.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "85 23",
+      "js": "DJ2GO2Touch.rightDeck.LoopToggleButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3.manual",
+      "js": "DJ2GO2Touch.rightDeck.LoopToggleButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.gain",
+      "js": "DJ2GO2Touch.rightDeck.preGain.input",
+      "group": "[QuickEffectRack1_[Channel2]]"
+    },
+    {
+      "midi": "81 02",
+      "js": "DJ2GO2Touch.rightDeck.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "DJ2GO2Touch.rightDeck.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "browse.knob",
+      "js": "DJ2GO2Touch.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB"
+    },
+    {
+      "midi": "8F 06",
+      "js": "DJ2GO2Touch.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB PRESS"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "DJ2GO2Touch.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB PRESS"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "mixer.master",
+      "bind": "[Master],gain"
+    },
+    {
+      "control": "cue_level",
+      "bind": "[Master],headGain"
+    },
+    {
+      "midi": "84 31",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[1].input",
+      "group": "[Sampler1]"
+    },
+    {
+      "control": "deck1.pad1.sampler",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[1].input",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "84 32",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[2].input",
+      "group": "[Sampler2]"
+    },
+    {
+      "control": "deck1.pad2.sampler",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[2].input",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "84 33",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[3].input",
+      "group": "[Sampler3]"
+    },
+    {
+      "control": "deck1.pad3.sampler",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[3].input",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "84 34",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[4].input",
+      "group": "[Sampler4]"
+    },
+    {
+      "control": "deck1.pad4.sampler",
+      "js": "DJ2GO2Touch.leftDeck.samplerButtons[4].input",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "85 31",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[1].input",
+      "group": "[Sampler5]"
+    },
+    {
+      "control": "deck2.pad1.sampler",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[1].input",
+      "group": "[Sampler5]"
+    },
+    {
+      "midi": "85 32",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[2].input",
+      "group": "[Sampler6]"
+    },
+    {
+      "control": "deck2.pad2.sampler",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[2].input",
+      "group": "[Sampler6]"
+    },
+    {
+      "midi": "85 33",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[3].input",
+      "group": "[Sampler7]"
+    },
+    {
+      "control": "deck2.pad3.sampler",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[3].input",
+      "group": "[Sampler7]"
+    },
+    {
+      "midi": "85 34",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[4].input",
+      "group": "[Sampler8]"
+    },
+    {
+      "control": "deck2.pad4.sampler",
+      "js": "DJ2GO2Touch.rightDeck.samplerButtons[4].input",
+      "group": "[Sampler8]"
+    }
+  ]
+}

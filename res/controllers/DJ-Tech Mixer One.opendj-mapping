@@ -1,0 +1,344 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ-Tech Mixer One",
+  "author": "Rob K",
+  "description": "DJ-Tech Mixer One preset. Pretty straightforward - all controls do what they're labelled to do on the controller, except (1) the Xfader slope knob controls master balance; and (2) the Inverse button mutes the master output momentarily.",
+  "controller": {
+    "name": "DJ-Tech Mixer One",
+    "ports": [
+      "MIXER1"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "DJ-Tech-Mixer-One-scripts.js",
+      "prefix": "MIXER1"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B5 0B",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B7 0B",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B5 0C",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B7 0C",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B5 0D",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B7 0D",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B5 0F",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B7 0F",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "97 0A",
+      "js": "MIXER1.clearVolumeLEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "95 0A",
+      "js": "MIXER1.clearVolumeLEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B5 0E",
+      "js": "MIXER1.xfaderCurve",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B7 0E",
+      "js": "MIXER1.xfaderCurve",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 05",
+      "js": "MIXER1.mute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "95 05",
+      "js": "MIXER1.mute",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B5 10",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B5 11",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B5 12",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B5 13",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "95 08",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "95 09",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "95 06",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "95 07",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B5 14",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B7 10",
+      "bind": "[Channel3],pregain"
+    },
+    {
+      "midi": "B7 11",
+      "bind": "[Channel3],filterHigh"
+    },
+    {
+      "midi": "B7 12",
+      "bind": "[Channel3],filterMid"
+    },
+    {
+      "midi": "B7 13",
+      "bind": "[Channel3],filterLow"
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel3],filterLowKill"
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel3],filterMidKill"
+    },
+    {
+      "midi": "97 06",
+      "bind": "[Channel3],filterHighKill"
+    },
+    {
+      "midi": "97 07",
+      "bind": "[Channel3],pfl"
+    },
+    {
+      "midi": "B7 14",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "midi": "B6 15",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B6 16",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B6 17",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B6 18",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "96 04",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B6 19",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B8 15",
+      "bind": "[Channel4],pregain"
+    },
+    {
+      "midi": "B8 16",
+      "bind": "[Channel4],filterHigh"
+    },
+    {
+      "midi": "B8 17",
+      "bind": "[Channel4],filterMid"
+    },
+    {
+      "midi": "B8 18",
+      "bind": "[Channel4],filterLow"
+    },
+    {
+      "midi": "98 04",
+      "bind": "[Channel4],filterLowKill"
+    },
+    {
+      "midi": "98 01",
+      "bind": "[Channel4],filterMidKill"
+    },
+    {
+      "midi": "98 02",
+      "bind": "[Channel4],filterHighKill"
+    },
+    {
+      "midi": "98 03",
+      "bind": "[Channel4],pfl"
+    },
+    {
+      "midi": "B8 19",
+      "bind": "[Channel4],volume"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "95 08",
+      "bind": "[Channel1],filterLowKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "95 09",
+      "bind": "[Channel1],filterMidKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "95 06",
+      "bind": "[Channel1],filterHighKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "95 07",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Channel3],filterLowKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Channel3],filterMidKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "97 06",
+      "bind": "[Channel3],filterHighKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "97 07",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "96 04",
+      "bind": "[Channel2],filterLowKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "96 01",
+      "bind": "[Channel2],filterMidKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "96 02",
+      "bind": "[Channel2],filterHighKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "96 03",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "98 04",
+      "bind": "[Channel4],filterLowKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "98 01",
+      "bind": "[Channel4],filterMidKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "98 02",
+      "bind": "[Channel4],filterHighKill",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "98 03",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4693",
+  "mixxx_manual": "dj_tech_mixer_one"
+}

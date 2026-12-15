@@ -748,6 +748,8 @@ component AudioMenu inherits Rectangle {
     in property <int> phones-pair;
     in property <int> buffer;
     in property <bool> external-mixer;
+    // What the engine plays through, or why there is no sound.
+    in property <string> status;
     callback pick(int, int, int, bool);
     property <bool> four: channels >= 4;
     height: 32px;
@@ -789,6 +791,12 @@ component AudioMenu inherits Rectangle {
                 color: Theme.text;
                 font-size: 15px;
                 font-weight: 600;
+            }
+            if root.status != "": Text {
+                text: root.status;
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
             }
             Text {
                 text: root.four
@@ -850,6 +858,114 @@ component AudioMenu inherits Rectangle {
                 chosen: root.buffer;
                 picked(i) => {
                     root.pick(root.master, root.phones-pair, i, root.external-mixer);
+                }
+            }
+        }
+    }
+}
+
+// A MIDI device the iPad sees: its name, and whether a mapping runs for
+// it (or why not).
+export struct ControllerRow {
+    name: string,
+    status: string,
+    ok: bool,
+}
+
+// The CONTROLLER pill and its menu: each MIDI device the iPad sees, the
+// mapping it runs, and Reload to read the mappings again.
+component ControllerMenu inherits Rectangle {
+    in property <string> controllers;
+    in property <[ControllerRow]> rows;
+    callback reload();
+    height: 32px;
+    width: pill.preferred-width;
+    pill := Pill {
+        label: "CONTROLLER";
+        text: root.controllers != "" ? root.controllers : "None";
+        ok: root.controllers != "";
+    }
+    TouchArea {
+        clicked => {
+            menu.show();
+        }
+    }
+    menu := PopupWindow {
+        x: 0;
+        y: root.height + 6px;
+        width: 380px;
+        close-policy: close-on-click-outside;
+        Rectangle {
+            background: Theme.pill-list;
+            border-radius: 10px;
+            border-width: 1px;
+            border-color: Theme.border;
+            drop-shadow-blur: 14px;
+            drop-shadow-color: #000000a0;
+        }
+        VerticalLayout {
+            padding: 12px;
+            spacing: 8px;
+            Text {
+                text: "MIDI DEVICES";
+                color: Theme.label;
+                font-size: 11px;
+                font-weight: 600;
+            }
+            if root.rows.length == 0: Text {
+                text: "None seen. Plug the controller in with a USB-C cable (or a hub); it shows here once iPadOS sees it.";
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            for row in root.rows: HorizontalLayout {
+                spacing: 8px;
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 8px;
+                        height: 8px;
+                        border-radius: 4px;
+                        background: row.ok ? Theme.lilac-text : Theme.text-dim;
+                    }
+                }
+                VerticalLayout {
+                    Text {
+                        text: row.name;
+                        color: Theme.text;
+                        font-size: 15px;
+                        font-weight: 600;
+                    }
+                    Text {
+                        text: row.status;
+                        color: Theme.text-dim;
+                        font-size: 12px;
+                        wrap: word-wrap;
+                    }
+                }
+            }
+            Text {
+                text: "On the iPad for now: Pioneer DDJ-FLX4, Allen & Heath Xone:K2 (2 decks).";
+                color: Theme.text-dim;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            Rectangle {
+                height: 36px;
+                border-radius: Theme.radius;
+                border-width: 1px;
+                border-color: Theme.border;
+                background: reload-touch.pressed ? Theme.control-pressed : Theme.control;
+                Text {
+                    text: "Reload mappings";
+                    color: Theme.text;
+                    font-size: 13px;
+                    font-weight: 600;
+                }
+                reload-touch := TouchArea {
+                    clicked => {
+                        root.reload();
+                    }
                 }
             }
         }
@@ -938,6 +1054,7 @@ export component AppWindow inherits Window {
     // The tree beside the track list, and the folder open in it.
     in property <[Folder]> folders;
     in property <int> current-folder;
+    in property <bool> shared;
     // How long the listed tracks last together.
     in property <string> duration;
     in property <string> status;
@@ -947,6 +1064,9 @@ export component AppWindow inherits Window {
     in property <bool> can-pick-folder;
     // What's connected: controllers by name, and where the audio goes.
     in property <string> controllers;
+    in property <[ControllerRow]> controller-rows;
+    in property <string> audio-status;
+    callback reload-controllers();
     in property <string> outputs;
     in property <bool> phones;
     // The AUDIO menu: the output and its channels, and the pairs and
@@ -1116,10 +1236,12 @@ export component AppWindow inherits Window {
                 padding-top: 6px;
                 padding-bottom: 6px;
                 spacing: 8px;
-                Pill {
-                    label: "CONTROLLER";
-                    text: root.controllers != "" ? root.controllers : "None";
-                    ok: root.controllers != "";
+                ControllerMenu {
+                    controllers: root.controllers;
+                    rows: root.controller-rows;
+                    reload => {
+                        root.reload-controllers();
+                    }
                 }
                 AudioMenu {
                     outputs: root.outputs;
@@ -1130,6 +1252,7 @@ export component AppWindow inherits Window {
                     phones-pair: root.audio-phones;
                     buffer: root.audio-buffer;
                     external-mixer: root.audio-external-mixer;
+                    status: root.audio-status;
                     pick(master, phones, buffer, ext) => {
                         root.audio-pick(master, phones, buffer, ext);
                     }
@@ -1342,6 +1465,7 @@ export component AppWindow inherits Window {
                         scroll-index: root.scroll-index;
                         folders: root.folders;
                         current-folder: root.current-folder;
+                        shared: root.shared;
                         rows: root.rows;
                         selected <=> root.selected;
                         folder-name: root.folder;

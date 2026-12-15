@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-XP2",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-XP2.midi.xml",
+  "mapping": "Pioneer-DDJ-XP2.opendj-mapping",
   "controls": {
     "deck1.mode1": {"kind": "button", "label": "PAD MODE 1", "midi": "90 1B"},
     "deck1.mode1.deck_3": {"kind": "button", "midi": "92 1B", "of": "deck1.mode1", "mode": "Deck 3"},

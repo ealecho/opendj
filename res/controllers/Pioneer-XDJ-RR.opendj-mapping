@@ -1,0 +1,1536 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DJ XDJ-RR",
+  "author": "openDJ",
+  "description": "openDJ mapping for the XDJ-RR all-in-one in PC control (MIDI) mode: two decks, the mixer, Beat FX and Sound Color FX, hot cue, pad FX, beat loop and beat jump pads. Beta: written from the XDJ-RR's MIDI messages as rekordbox maps them, not yet tried on the hardware.",
+  "device": "Pioneer DJ XDJ-RR",
+  "controller": {
+    "name": "Pioneer DJ XDJ-RR",
+    "ports": [
+      "XDJ-RR"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-all-in-one-script.js"
+    },
+    {
+      "file": "Pioneer-XDJ-RR-script.js",
+      "prefix": "PioneerXDJRR"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Browse"
+    },
+    {
+      "control": "browse.shift",
+      "js": "PioneerXDJRR.waveformZoom",
+      "group": "[Library]",
+      "description": "Browse+Shift"
+    },
+    {
+      "control": "browse.press",
+      "bind": "[Library],GoToItem",
+      "description": "Browse+Press"
+    },
+    {
+      "control": "browse.shift_press",
+      "bind": "[Library],MoveFocusForward",
+      "description": "Browse+Press+Shift"
+    },
+    {
+      "control": "load1",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (deck 1)"
+    },
+    {
+      "control": "load2",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (deck 2)"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "Back"
+    },
+    {
+      "control": "tag",
+      "bind": "[Library],AutoDjAddBottom",
+      "description": "AddToTagList"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "Cue (deck 1)"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "Cue (deck 2)"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "PioneerXDJRR.jogTurn",
+      "group": "[Channel1]",
+      "description": "JogScratch (deck 1)"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "PioneerXDJRR.jogTurn",
+      "group": "[Channel2]",
+      "description": "JogScratch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.shift_top",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel1]",
+      "description": "JogSearch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_top",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel2]",
+      "description": "JogSearch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.top",
+      "js": "PioneerXDJRR.jogTurn",
+      "group": "[Channel1]",
+      "description": "JogScratch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.top",
+      "js": "PioneerXDJRR.jogTurn",
+      "group": "[Channel2]",
+      "description": "JogScratch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.shift_top_2",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel1]",
+      "description": "JogSearch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_top_2",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel2]",
+      "description": "JogSearch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "PioneerXDJRR.jogTouch",
+      "group": "[Channel1]",
+      "description": "JogTouch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "PioneerXDJRR.jogTouch",
+      "group": "[Channel2]",
+      "description": "JogTouch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.shift_touch",
+      "js": "PioneerXDJRR.jogTouch",
+      "group": "[Channel1]",
+      "description": "JogTouch+Shift (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_touch",
+      "js": "PioneerXDJRR.jogTouch",
+      "group": "[Channel2]",
+      "description": "JogTouch+Shift (deck 2)"
+    },
+    {
+      "control": "deck1.jog.side",
+      "js": "PioneerXDJRR.jogBend",
+      "group": "[Channel1]",
+      "description": "WheelPitchBend (deck 1)"
+    },
+    {
+      "control": "deck2.jog.side",
+      "js": "PioneerXDJRR.jogBend",
+      "group": "[Channel2]",
+      "description": "WheelPitchBend (deck 2)"
+    },
+    {
+      "control": "deck1.jog.shift_side",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel1]",
+      "description": "WheelSearch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_side",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel2]",
+      "description": "WheelSearch (deck 2)"
+    },
+    {
+      "control": "deck1.jog.side_2",
+      "js": "PioneerXDJRR.jogBend",
+      "group": "[Channel1]",
+      "description": "WheelPitchBend (deck 1)"
+    },
+    {
+      "control": "deck2.jog.side_2",
+      "js": "PioneerXDJRR.jogBend",
+      "group": "[Channel2]",
+      "description": "WheelPitchBend (deck 2)"
+    },
+    {
+      "control": "deck1.jog.shift_side_2",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel1]",
+      "description": "WheelSearch (deck 1)"
+    },
+    {
+      "control": "deck2.jog.shift_side_2",
+      "js": "PioneerXDJRR.jogSearch",
+      "group": "[Channel2]",
+      "description": "WheelSearch (deck 2)"
+    },
+    {
+      "midi": "B0 00",
+      "js": "PioneerXDJRR.tempoSliderMSB",
+      "group": "[Channel1]",
+      "description": "TEMPO MSB (deck 1)"
+    },
+    {
+      "midi": "B0 20",
+      "js": "PioneerXDJRR.tempoSliderLSB",
+      "group": "[Channel1]",
+      "description": "TEMPO LSB (deck 1)"
+    },
+    {
+      "midi": "B1 00",
+      "js": "PioneerXDJRR.tempoSliderMSB",
+      "group": "[Channel2]",
+      "description": "TEMPO MSB (deck 2)"
+    },
+    {
+      "midi": "B1 20",
+      "js": "PioneerXDJRR.tempoSliderLSB",
+      "group": "[Channel2]",
+      "description": "TEMPO LSB (deck 2)"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 1)"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MasterTempo (deck 2)"
+    },
+    {
+      "control": "deck1.tempo_range",
+      "js": "PioneerXDJRR.tempoRange",
+      "group": "[Channel1]",
+      "description": "TempoRange (deck 1)"
+    },
+    {
+      "control": "deck2.tempo_range",
+      "js": "PioneerXDJRR.tempoRange",
+      "group": "[Channel2]",
+      "description": "TempoRange (deck 2)"
+    },
+    {
+      "control": "deck1.quantize",
+      "js": "PioneerXDJRR.quantize",
+      "group": "[Channel1]",
+      "description": "Quantize (deck 1)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 1)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sync (deck 2)"
+    },
+    {
+      "control": "deck1.sync.long_press",
+      "js": "PioneerXDJRR.master",
+      "group": "[Channel1]",
+      "description": "Sync+LongPress (deck 1)"
+    },
+    {
+      "control": "deck2.sync.long_press",
+      "js": "PioneerXDJRR.master",
+      "group": "[Channel2]",
+      "description": "Sync+LongPress (deck 2)"
+    },
+    {
+      "control": "mixer.master",
+      "js": "PioneerXDJRR.master",
+      "group": "[Channel1]",
+      "description": "Master (deck 1)"
+    },
+    {
+      "control": "mixer.master_2",
+      "js": "PioneerXDJRR.master",
+      "group": "[Channel2]",
+      "description": "Master (deck 2)"
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_in",
+      "description": "LoopIn (deck 1)"
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_in",
+      "description": "LoopIn (deck 2)"
+    },
+    {
+      "control": "deck1.loop.in.long_press",
+      "js": "PioneerXDJRR.loopAdjust",
+      "group": "[Channel1]",
+      "description": "LoopIn+LongPress (deck 1)"
+    },
+    {
+      "control": "deck2.loop.in.long_press",
+      "js": "PioneerXDJRR.loopAdjust",
+      "group": "[Channel2]",
+      "description": "LoopIn+LongPress (deck 2)"
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_out",
+      "description": "LoopOut (deck 1)"
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_out",
+      "description": "LoopOut (deck 2)"
+    },
+    {
+      "control": "deck1.reloop",
+      "js": "PioneerXDJRR.reloop",
+      "group": "[Channel1]",
+      "description": "ReloopExit (deck 1)"
+    },
+    {
+      "control": "deck2.reloop",
+      "js": "PioneerXDJRR.reloop",
+      "group": "[Channel2]",
+      "description": "ReloopExit (deck 2)"
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "PioneerXDJRR.jogMode",
+      "group": "[Channel1]",
+      "description": "Vinyl (deck 1)"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "PioneerXDJRR.jogMode",
+      "group": "[Channel2]",
+      "description": "Vinyl (deck 2)"
+    },
+    {
+      "control": "deck1.track_fwd",
+      "js": "PioneerXDJRR.quickJumpForward",
+      "group": "[Channel1]",
+      "description": "TrackNext (deck 1)"
+    },
+    {
+      "control": "deck2.track_fwd",
+      "js": "PioneerXDJRR.quickJumpForward",
+      "group": "[Channel2]",
+      "description": "TrackNext (deck 2)"
+    },
+    {
+      "control": "deck1.track_rev",
+      "js": "PioneerXDJRR.quickJumpBack",
+      "group": "[Channel1]",
+      "description": "TrackPrev (deck 1)"
+    },
+    {
+      "control": "deck2.track_rev",
+      "js": "PioneerXDJRR.quickJumpBack",
+      "group": "[Channel2]",
+      "description": "TrackPrev (deck 2)"
+    },
+    {
+      "control": "deck1.search_fwd",
+      "js": "PioneerXDJRR.searchForward",
+      "group": "[Channel1]",
+      "description": "SearchFwd (deck 1)"
+    },
+    {
+      "control": "deck2.search_fwd",
+      "js": "PioneerXDJRR.searchForward",
+      "group": "[Channel2]",
+      "description": "SearchFwd (deck 2)"
+    },
+    {
+      "control": "deck1.search_rev",
+      "js": "PioneerXDJRR.searchBack",
+      "group": "[Channel1]",
+      "description": "SearchRev (deck 1)"
+    },
+    {
+      "control": "deck2.search_rev",
+      "js": "PioneerXDJRR.searchBack",
+      "group": "[Channel2]",
+      "description": "SearchRev (deck 2)"
+    },
+    {
+      "control": "deck1.call_next",
+      "js": "PioneerXDJRR.loopDouble",
+      "group": "[Channel1]",
+      "description": "CallNext (deck 1)"
+    },
+    {
+      "control": "deck2.call_next",
+      "js": "PioneerXDJRR.loopDouble",
+      "group": "[Channel2]",
+      "description": "CallNext (deck 2)"
+    },
+    {
+      "control": "deck1.call_prev",
+      "js": "PioneerXDJRR.loopHalve",
+      "group": "[Channel1]",
+      "description": "CallPrev (deck 1)"
+    },
+    {
+      "control": "deck2.call_prev",
+      "js": "PioneerXDJRR.loopHalve",
+      "group": "[Channel2]",
+      "description": "CallPrev (deck 2)"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CrossFader"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "ChannelFader (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.trim",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.trim",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Gain (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQHigh (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQMid (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQLow (channel 2)"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "HeadphoneCue (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "HeadphoneCue (channel 2)"
+    },
+    {
+      "control": "fx_level",
+      "js": "PioneerXDJRR.beatFxLevel",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1-1"
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "description": "FX1-1On"
+    },
+    {
+      "control": "fx_beat_down",
+      "js": "PioneerXDJRR.beatFxBeatsDown",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1BeatDown"
+    },
+    {
+      "control": "fx_beat_up",
+      "js": "PioneerXDJRR.beatFxBeatsUp",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "FX1BeatUp"
+    },
+    {
+      "control": "fx_echo",
+      "js": "PioneerXDJRR.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT FX ECHO"
+    },
+    {
+      "control": "fx_reverb",
+      "js": "PioneerXDJRR.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT FX REVERB"
+    },
+    {
+      "control": "fx_flanger",
+      "js": "PioneerXDJRR.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT FX FLANGER"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 1)"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (channel 2)"
+    },
+    {
+      "control": "cfx_dub_echo",
+      "js": "PioneerXDJRR.colorFxPressed",
+      "group": "[Master]",
+      "description": "SOUND COLOR FX DUB ECHO"
+    },
+    {
+      "control": "cfx_noise",
+      "js": "PioneerXDJRR.colorFxPressed",
+      "group": "[Master]",
+      "description": "SOUND COLOR FX NOISE"
+    },
+    {
+      "control": "cfx_pitch",
+      "js": "PioneerXDJRR.colorFxPressed",
+      "group": "[Master]",
+      "description": "SOUND COLOR FX PITCH"
+    },
+    {
+      "control": "cfx_filter",
+      "js": "PioneerXDJRR.colorFxPressed",
+      "group": "[Master]",
+      "description": "SOUND COLOR FX FILTER"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.pad_fx",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 1 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad1.pad_fx",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 1 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 1 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad1.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 1 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad1.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad1",
+      "group": "[Channel1]",
+      "description": "PAD 1 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad1.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad1",
+      "group": "[Channel2]",
+      "description": "PAD 1 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "PAD 5 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.hot_cue_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.hot_cue_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "PAD 5 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.beat_loop",
+      "js": "PioneerXDJRR.loopPad5",
+      "group": "[Channel1]",
+      "description": "PAD 5 Beat loop (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.beat_loop",
+      "js": "PioneerXDJRR.loopPad5",
+      "group": "[Channel2]",
+      "description": "PAD 5 Beat loop (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad5",
+      "group": "[Channel1]",
+      "description": "PAD 5 Beat loop SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad5",
+      "group": "[Channel2]",
+      "description": "PAD 5 Beat loop SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.pad_fx",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 5 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.pad_fx",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 5 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 5 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 5 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad5.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad5",
+      "group": "[Channel1]",
+      "description": "PAD 5 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad5.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad5",
+      "group": "[Channel2]",
+      "description": "PAD 5 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.pad_fx",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad2.pad_fx",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad2.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad2.beat_jump",
+      "bind": "[Channel1],beatjump",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad2.beat_jump",
+      "bind": "[Channel2],beatjump",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 2 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "PAD 6 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "PAD 6 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.beat_loop",
+      "js": "PioneerXDJRR.loopPad6",
+      "group": "[Channel1]",
+      "description": "PAD 6 Beat loop (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.beat_loop",
+      "js": "PioneerXDJRR.loopPad6",
+      "group": "[Channel2]",
+      "description": "PAD 6 Beat loop (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad6",
+      "group": "[Channel1]",
+      "description": "PAD 6 Beat loop SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad6",
+      "group": "[Channel2]",
+      "description": "PAD 6 Beat loop SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.pad_fx",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 6 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.pad_fx",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 6 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 6 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 6 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad6.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad6",
+      "group": "[Channel1]",
+      "description": "PAD 6 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad6.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad6",
+      "group": "[Channel2]",
+      "description": "PAD 6 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.hot_cue_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.pad_fx",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 3 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.pad_fx",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 3 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 3 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 3 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad3",
+      "group": "[Channel1]",
+      "description": "PAD 3 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad3",
+      "group": "[Channel2]",
+      "description": "PAD 3 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad3.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad3",
+      "group": "[Channel1]",
+      "description": "PAD 3 Beat jump SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad3.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad3",
+      "group": "[Channel2]",
+      "description": "PAD 3 Beat jump SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "PAD 7 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "PAD 7 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.beat_loop",
+      "js": "PioneerXDJRR.loopPad7",
+      "group": "[Channel1]",
+      "description": "PAD 7 Beat loop (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.beat_loop",
+      "js": "PioneerXDJRR.loopPad7",
+      "group": "[Channel2]",
+      "description": "PAD 7 Beat loop (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad7",
+      "group": "[Channel1]",
+      "description": "PAD 7 Beat loop SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad7",
+      "group": "[Channel2]",
+      "description": "PAD 7 Beat loop SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.pad_fx",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 7 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.pad_fx",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 7 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 7 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 7 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad7",
+      "group": "[Channel1]",
+      "description": "PAD 7 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad7",
+      "group": "[Channel2]",
+      "description": "PAD 7 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad7.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad7",
+      "group": "[Channel1]",
+      "description": "PAD 7 Beat jump SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad7.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad7",
+      "group": "[Channel2]",
+      "description": "PAD 7 Beat jump SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.pad_fx",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 4 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.pad_fx",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 4 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 4 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 4 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad4",
+      "group": "[Channel1]",
+      "description": "PAD 4 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad4",
+      "group": "[Channel2]",
+      "description": "PAD 4 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad4.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad4",
+      "group": "[Channel1]",
+      "description": "PAD 4 Beat jump SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad4.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad4",
+      "group": "[Channel2]",
+      "description": "PAD 4 Beat jump SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 1)"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "PAD 8 Hot cue (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.hot_cue_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.hot_cue_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "PAD 8 Hot cue SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.beat_loop",
+      "js": "PioneerXDJRR.loopPad8",
+      "group": "[Channel1]",
+      "description": "PAD 8 Beat loop (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.beat_loop",
+      "js": "PioneerXDJRR.loopPad8",
+      "group": "[Channel2]",
+      "description": "PAD 8 Beat loop (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad8",
+      "group": "[Channel1]",
+      "description": "PAD 8 Beat loop SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.beat_loop_shift",
+      "js": "PioneerXDJRR.loopPad8",
+      "group": "[Channel2]",
+      "description": "PAD 8 Beat loop SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.pad_fx",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 8 Pad FX (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.pad_fx",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 8 Pad FX (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.pad_fx_shift",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 8 Pad FX SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.pad_fx_shift",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ],
+      "description": "PAD 8 Pad FX SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad8",
+      "group": "[Channel1]",
+      "description": "PAD 8 Beat jump (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.beat_jump",
+      "js": "PioneerXDJRR.beatJumpPad8",
+      "group": "[Channel2]",
+      "description": "PAD 8 Beat jump (deck 2)"
+    },
+    {
+      "control": "deck1.pad8.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad8",
+      "group": "[Channel1]",
+      "description": "PAD 8 Beat jump SHIFT (deck 1)"
+    },
+    {
+      "control": "deck2.pad8.beat_jump_shift",
+      "js": "PioneerXDJRR.beatJumpShiftPad8",
+      "group": "[Channel2]",
+      "description": "PAD 8 Beat jump SHIFT (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.hotcue",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel1]",
+      "description": "HotCueMode (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.hotcue",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel2]",
+      "description": "HotCueMode (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.beatloop",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel1]",
+      "description": "BeatLoop (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.beatloop",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel2]",
+      "description": "BeatLoop (deck 2)"
+    },
+    {
+      "control": "deck1.mode_sliploop",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel1]",
+      "description": "SlipLoop (deck 1)"
+    },
+    {
+      "control": "deck2.mode_sliploop",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel2]",
+      "description": "SlipLoop (deck 2)"
+    },
+    {
+      "control": "deck1.padmode.beatjump",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel1]",
+      "description": "BeatJump (deck 1)"
+    },
+    {
+      "control": "deck2.padmode.beatjump",
+      "js": "PioneerXDJRR.padModePressed",
+      "group": "[Channel2]",
+      "description": "BeatJump (deck 2)"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.quantize",
+      "bind": "[Channel1],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.master",
+      "bind": "[Channel1],sync_leader",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.master_2",
+      "bind": "[Channel2],sync_leader",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.reloop",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.reloop",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    }
+  ],
+  "mixxx_manual": "pioneer_xdj_rr"
+}

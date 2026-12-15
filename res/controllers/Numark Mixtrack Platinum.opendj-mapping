@@ -1,0 +1,1415 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Mixtrack Platinum",
+  "author": "Matthew Nicholson",
+  "description": "Numark Mixtrack Platinum mapping with support for LCD screens and 4 deck playback.",
+  "controller": {
+    "name": "Numark Mixtrack Platinum",
+    "ports": [
+      "MixTrack"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-Mixtrack-Platinum-scripts.js",
+      "prefix": "MixtrackPlatinum"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 00",
+      "js": "MixtrackPlatinum.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 00",
+      "js": "MixtrackPlatinum.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 00",
+      "js": "MixtrackPlatinum.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 00",
+      "js": "MixtrackPlatinum.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 00",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],enabled",
+      "options": [
+        "switch"
+      ],
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "99 00",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[1].input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "midi": "B8 00",
+      "js": "MixtrackPlatinum.effects[1].touch_strip.input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]"
+    },
+    {
+      "midi": "B9 00",
+      "js": "MixtrackPlatinum.effects[2].touch_strip.input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]"
+    },
+    {
+      "midi": "BF 00",
+      "js": "MixtrackPlatinum.browse.knob.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "90 01",
+      "js": "MixtrackPlatinum.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 01",
+      "js": "MixtrackPlatinum.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 01",
+      "js": "MixtrackPlatinum.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 01",
+      "js": "MixtrackPlatinum.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 01",
+      "js": "MixtrackPlatinum.effects[1].enableButtons[2].input",
+      "group": "[EffectRack1_EffectUnit1_Effect2]"
+    },
+    {
+      "midi": "99 01",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[2].input",
+      "group": "[EffectRack1_EffectUnit2_Effect2]"
+    },
+    {
+      "midi": "90 02",
+      "js": "MixtrackPlatinum.decks[1].sync_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 02",
+      "js": "MixtrackPlatinum.decks[2].sync_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 02",
+      "js": "MixtrackPlatinum.decks[3].sync_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 02",
+      "js": "MixtrackPlatinum.decks[4].sync_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 02",
+      "js": "MixtrackPlatinum.effects[1].enableButtons[3].input",
+      "group": "[EffectRack1_EffectUnit1_Effect3]"
+    },
+    {
+      "midi": "99 02",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[3].input",
+      "group": "[EffectRack1_EffectUnit2_Effect3]"
+    },
+    {
+      "midi": "90 03",
+      "js": "MixtrackPlatinum.decks[1].sync_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 03",
+      "js": "MixtrackPlatinum.decks[2].sync_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 03",
+      "js": "MixtrackPlatinum.decks[3].sync_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 03",
+      "js": "MixtrackPlatinum.decks[4].sync_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B8 03",
+      "js": "MixtrackPlatinum.effects[1].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "midi": "B9 03",
+      "js": "MixtrackPlatinum.effects[2].dryWetKnob.input",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "90 04",
+      "js": "MixtrackPlatinum.decks[1].play_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 04",
+      "js": "MixtrackPlatinum.decks[2].play_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 04",
+      "js": "MixtrackPlatinum.decks[3].play_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 04",
+      "js": "MixtrackPlatinum.decks[4].play_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 04",
+      "js": "MixtrackPlatinum.effects[1].bpmTap.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "99 04",
+      "js": "MixtrackPlatinum.effects[2].bpmTap.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 05",
+      "js": "MixtrackPlatinum.decks[1].cue_button.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 05",
+      "js": "MixtrackPlatinum.decks[2].cue_button.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 05",
+      "js": "MixtrackPlatinum.decks[3].cue_button.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 05",
+      "js": "MixtrackPlatinum.decks[4].cue_button.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 06",
+      "js": "MixtrackPlatinum.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 06",
+      "js": "MixtrackPlatinum.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 06",
+      "js": "MixtrackPlatinum.wheelTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 06",
+      "js": "MixtrackPlatinum.wheelTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 06",
+      "js": "MixtrackPlatinum.decks[1].pad_mode.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 06",
+      "js": "MixtrackPlatinum.decks[2].pad_mode.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 06",
+      "js": "MixtrackPlatinum.decks[3].pad_mode.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 06",
+      "js": "MixtrackPlatinum.decks[4].pad_mode.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 06",
+      "js": "MixtrackPlatinum.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 06",
+      "js": "MixtrackPlatinum.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B2 06",
+      "js": "MixtrackPlatinum.wheelTurn",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B3 06",
+      "js": "MixtrackPlatinum.wheelTurn",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 07",
+      "js": "MixtrackPlatinum.wheelToggle",
+      "group": "[Channel1]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "midi": "91 07",
+      "js": "MixtrackPlatinum.wheelToggle",
+      "group": "[Channel2]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "midi": "92 07",
+      "js": "MixtrackPlatinum.wheelToggle",
+      "group": "[Channel3]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "midi": "93 07",
+      "js": "MixtrackPlatinum.wheelToggle",
+      "group": "[Channel4]",
+      "description": "wheel button to toggle vinyl mode"
+    },
+    {
+      "midi": "80 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel1]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "81 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel2]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "82 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel3]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "83 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel4]",
+      "description": "Fires when a deck is disabled."
+    },
+    {
+      "midi": "90 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel1]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "midi": "91 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel2]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "midi": "92 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel3]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "midi": "93 08",
+      "js": "MixtrackPlatinum.deckSwitch",
+      "group": "[Channel4]",
+      "description": "Fires when a deck is activated."
+    },
+    {
+      "midi": "BF 08",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 09",
+      "js": "MixtrackPlatinum.decks[1].pitch.inputMSB",
+      "group": "[Channel1]",
+      "description": "pitch fader msb"
+    },
+    {
+      "midi": "B1 09",
+      "js": "MixtrackPlatinum.decks[2].pitch.inputMSB",
+      "group": "[Channel2]",
+      "description": "pitch fader msb"
+    },
+    {
+      "midi": "B2 09",
+      "js": "MixtrackPlatinum.decks[3].pitch.inputMSB",
+      "group": "[Channel3]",
+      "description": "pitch fader msb"
+    },
+    {
+      "midi": "B3 09",
+      "js": "MixtrackPlatinum.decks[4].pitch.inputMSB",
+      "group": "[Channel4]",
+      "description": "pitch fader msb"
+    },
+    {
+      "midi": "BF 0A",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "90 0B",
+      "js": "MixtrackPlatinum.decks[1].pitch_bend_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 0B",
+      "js": "MixtrackPlatinum.decks[2].pitch_bend_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 0B",
+      "js": "MixtrackPlatinum.decks[3].pitch_bend_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 0B",
+      "js": "MixtrackPlatinum.decks[4].pitch_bend_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 0B",
+      "js": "MixtrackPlatinum.decks[1].pad_mode.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 0B",
+      "js": "MixtrackPlatinum.decks[2].pad_mode.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 0B",
+      "js": "MixtrackPlatinum.decks[3].pad_mode.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 0B",
+      "js": "MixtrackPlatinum.decks[4].pad_mode.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 0B",
+      "js": "MixtrackPlatinum.effects[1].enableButtons[1].input",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "shift fx1"
+    },
+    {
+      "midi": "99 0B",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[1].input",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "shift fx1"
+    },
+    {
+      "midi": "90 0C",
+      "js": "MixtrackPlatinum.decks[1].pitch_bend_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 0C",
+      "js": "MixtrackPlatinum.decks[2].pitch_bend_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 0C",
+      "js": "MixtrackPlatinum.decks[3].pitch_bend_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 0C",
+      "js": "MixtrackPlatinum.decks[4].pitch_bend_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "98 0C",
+      "js": "MixtrackPlatinum.effects[1].enableButtons[2].input",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "shift fx2"
+    },
+    {
+      "midi": "99 0C",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[2].input",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "shift fx2"
+    },
+    {
+      "midi": "BF 0C",
+      "js": "MixtrackPlatinum.head_gain.input",
+      "group": "[Master]"
+    },
+    {
+      "midi": "98 0D",
+      "js": "MixtrackPlatinum.effects[1].enableButtons[3].input",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "shift fx3"
+    },
+    {
+      "midi": "99 0D",
+      "js": "MixtrackPlatinum.effects[2].enableButtons[3].input",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "shift fx3"
+    },
+    {
+      "midi": "BF 0D",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "94 0E",
+      "js": "MixtrackPlatinum.decks[1].pad_mode.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 0E",
+      "js": "MixtrackPlatinum.decks[2].pad_mode.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 0E",
+      "js": "MixtrackPlatinum.decks[3].pad_mode.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 0E",
+      "js": "MixtrackPlatinum.decks[4].pad_mode.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 10",
+      "js": "MixtrackPlatinum.decks[1].load.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 10",
+      "js": "MixtrackPlatinum.decks[2].load.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 10",
+      "js": "MixtrackPlatinum.decks[3].load.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 10",
+      "js": "MixtrackPlatinum.decks[4].load.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 14",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 14",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 14",
+      "bind": "[Channel3],beatloop_1_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 14",
+      "bind": "[Channel4],beatloop_1_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 15",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 15",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 15",
+      "bind": "[Channel3],beatloop_2_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 15",
+      "bind": "[Channel4],beatloop_2_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 16",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 16",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 16",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 16",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 16",
+      "js": "MixtrackPlatinum.decks[1].gain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 16",
+      "js": "MixtrackPlatinum.decks[2].gain.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B2 16",
+      "js": "MixtrackPlatinum.decks[3].gain.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B3 16",
+      "js": "MixtrackPlatinum.decks[4].gain.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 17",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 17",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 17",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 17",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 17",
+      "js": "MixtrackPlatinum.decks[1].high_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "midi": "B1 17",
+      "js": "MixtrackPlatinum.decks[2].high_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "midi": "B2 17",
+      "js": "MixtrackPlatinum.decks[3].high_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "midi": "B3 17",
+      "js": "MixtrackPlatinum.decks[4].high_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "midi": "94 18",
+      "js": "MixtrackPlatinum.decks[1].hotcues[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 18",
+      "js": "MixtrackPlatinum.decks[2].hotcues[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 18",
+      "js": "MixtrackPlatinum.decks[3].hotcues[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 18",
+      "js": "MixtrackPlatinum.decks[4].hotcues[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "MixtrackPlatinum.decks[1].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "midi": "B1 18",
+      "js": "MixtrackPlatinum.decks[2].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "midi": "B2 18",
+      "js": "MixtrackPlatinum.decks[3].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "midi": "B3 18",
+      "js": "MixtrackPlatinum.decks[4].mid_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "midi": "94 19",
+      "js": "MixtrackPlatinum.decks[1].hotcues[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 19",
+      "js": "MixtrackPlatinum.decks[2].hotcues[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 19",
+      "js": "MixtrackPlatinum.decks[3].hotcues[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 19",
+      "js": "MixtrackPlatinum.decks[4].hotcues[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "MixtrackPlatinum.decks[1].low_eq.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "midi": "B1 19",
+      "js": "MixtrackPlatinum.decks[2].low_eq.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "midi": "B2 19",
+      "js": "MixtrackPlatinum.decks[3].low_eq.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]"
+    },
+    {
+      "midi": "B3 19",
+      "js": "MixtrackPlatinum.decks[4].low_eq.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]"
+    },
+    {
+      "midi": "94 1A",
+      "js": "MixtrackPlatinum.decks[1].hotcues[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 1A",
+      "js": "MixtrackPlatinum.decks[2].hotcues[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 1A",
+      "js": "MixtrackPlatinum.decks[3].hotcues[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 1A",
+      "js": "MixtrackPlatinum.decks[4].hotcues[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "MixtrackPlatinum.decks[1].filter.input",
+      "group": "[QuickEffectRack1_[Channel1]]"
+    },
+    {
+      "midi": "B1 1A",
+      "js": "MixtrackPlatinum.decks[2].filter.input",
+      "group": "[QuickEffectRack1_[Channel2]]"
+    },
+    {
+      "midi": "B2 1A",
+      "js": "MixtrackPlatinum.decks[3].filter.input",
+      "group": "[QuickEffectRack1_[Channel3]]"
+    },
+    {
+      "midi": "B3 1A",
+      "js": "MixtrackPlatinum.decks[4].filter.input",
+      "group": "[QuickEffectRack1_[Channel4]]"
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 1B",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "93 1B",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 1B",
+      "js": "MixtrackPlatinum.decks[1].hotcues[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 1B",
+      "js": "MixtrackPlatinum.decks[2].hotcues[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 1B",
+      "js": "MixtrackPlatinum.decks[3].hotcues[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 1B",
+      "js": "MixtrackPlatinum.decks[4].hotcues[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 1C",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 1C",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 1C",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 1C",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B1 1C",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B2 1C",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "midi": "B3 1C",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "midi": "94 1D",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 1D",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 1D",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 1D",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 1E",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 1E",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 1E",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 1E",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 1F",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 1F",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 1F",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 1F",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "9F 1F",
+      "js": "MixtrackPlatinum.browse.button.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "94 20",
+      "js": "MixtrackPlatinum.decks[1].hotcues[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 20",
+      "js": "MixtrackPlatinum.decks[2].hotcues[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 20",
+      "js": "MixtrackPlatinum.decks[3].hotcues[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 20",
+      "js": "MixtrackPlatinum.decks[4].hotcues[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 21",
+      "js": "MixtrackPlatinum.decks[1].hotcues[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 21",
+      "js": "MixtrackPlatinum.decks[2].hotcues[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 21",
+      "js": "MixtrackPlatinum.decks[3].hotcues[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 21",
+      "js": "MixtrackPlatinum.decks[4].hotcues[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "9F 21",
+      "js": "MixtrackPlatinum.sampler[1].input",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "94 22",
+      "js": "MixtrackPlatinum.decks[1].hotcues[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 22",
+      "js": "MixtrackPlatinum.decks[2].hotcues[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 22",
+      "js": "MixtrackPlatinum.decks[3].hotcues[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 22",
+      "js": "MixtrackPlatinum.decks[4].hotcues[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "9F 22",
+      "js": "MixtrackPlatinum.sampler[2].input",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "94 23",
+      "js": "MixtrackPlatinum.decks[1].hotcues[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 23",
+      "js": "MixtrackPlatinum.decks[2].hotcues[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 23",
+      "js": "MixtrackPlatinum.decks[3].hotcues[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 23",
+      "js": "MixtrackPlatinum.decks[4].hotcues[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "9F 23",
+      "js": "MixtrackPlatinum.sampler[3].input",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9F 24",
+      "js": "MixtrackPlatinum.sampler[4].input",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9F 28",
+      "js": "MixtrackPlatinum.sampler[1].input",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "9F 29",
+      "js": "MixtrackPlatinum.sampler[2].input",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "9F 2A",
+      "js": "MixtrackPlatinum.sampler[3].input",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "MixtrackPlatinum.decks[1].key_up.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2B",
+      "js": "MixtrackPlatinum.decks[2].key_up.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 2B",
+      "js": "MixtrackPlatinum.decks[3].key_up.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 2B",
+      "js": "MixtrackPlatinum.decks[4].key_up.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "9F 2B",
+      "js": "MixtrackPlatinum.sampler[4].input",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "MixtrackPlatinum.decks[1].key_down.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2C",
+      "js": "MixtrackPlatinum.decks[2].key_down.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 2C",
+      "js": "MixtrackPlatinum.decks[3].key_down.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "93 2C",
+      "js": "MixtrackPlatinum.decks[4].key_down.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 2D",
+      "bind": "[Channel1],playposition"
+    },
+    {
+      "midi": "B1 2D",
+      "bind": "[Channel2],playposition"
+    },
+    {
+      "midi": "B2 2D",
+      "bind": "[Channel3],playposition"
+    },
+    {
+      "midi": "B3 2D",
+      "bind": "[Channel4],playposition"
+    },
+    {
+      "midi": "94 32",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 32",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 32",
+      "bind": "[Channel3],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 32",
+      "bind": "[Channel4],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "9F 32",
+      "js": "MixtrackPlatinum.shiftToggle",
+      "group": "[Shift]",
+      "description": "The shift key."
+    },
+    {
+      "midi": "94 34",
+      "js": "MixtrackPlatinum.decks[1].manloop.loop_halve.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 34",
+      "js": "MixtrackPlatinum.decks[2].manloop.loop_halve.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 34",
+      "js": "MixtrackPlatinum.decks[3].manloop.loop_halve.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 34",
+      "js": "MixtrackPlatinum.decks[4].manloop.loop_halve.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 35",
+      "js": "MixtrackPlatinum.decks[1].manloop.loop_double.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 35",
+      "js": "MixtrackPlatinum.decks[2].manloop.loop_double.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 35",
+      "js": "MixtrackPlatinum.decks[3].manloop.loop_double.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "97 35",
+      "js": "MixtrackPlatinum.decks[4].manloop.loop_double.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "94 38",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 38",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 38",
+      "bind": "[Channel3],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 38",
+      "bind": "[Channel4],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 39",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 39",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "96 39",
+      "bind": "[Channel3],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "97 39",
+      "bind": "[Channel4],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 46",
+      "js": "MixtrackPlatinum.elapsedToggle",
+      "group": "[Channel1]",
+      "description": "shift-wheel press to toggle time elapsed/remaining"
+    },
+    {
+      "midi": "91 46",
+      "js": "MixtrackPlatinum.elapsedToggle",
+      "group": "[Channel2]",
+      "description": "shift-wheel press to toggle time elapsed/remaining"
+    },
+    {
+      "midi": "92 46",
+      "js": "MixtrackPlatinum.elapsedToggle",
+      "group": "[Channel3]",
+      "description": "shift-wheel press to toggle time elapsed/remaining"
+    },
+    {
+      "midi": "93 46",
+      "js": "MixtrackPlatinum.elapsedToggle",
+      "group": "[Channel4]",
+      "description": "shift-wheel press to toggle time elapsed/remaining"
+    },
+    {
+      "midi": "B0 77",
+      "js": "MixtrackPlatinum.decks[1].pitch.inputLSB",
+      "group": "[Channel1]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "midi": "B1 77",
+      "js": "MixtrackPlatinum.decks[2].pitch.inputLSB",
+      "group": "[Channel2]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "midi": "B2 77",
+      "js": "MixtrackPlatinum.decks[3].pitch.inputLSB",
+      "group": "[Channel3]",
+      "description": "pitch fader lsb"
+    },
+    {
+      "midi": "B3 77",
+      "js": "MixtrackPlatinum.decks[4].pitch.inputLSB",
+      "group": "[Channel4]",
+      "description": "pitch fader lsb"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "80 0D",
+      "bind": "[Channel1],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel2],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "81 0D",
+      "bind": "[Channel2],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "91 0F",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "81 0F",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "92 0D",
+      "bind": "[Channel3],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "82 0D",
+      "bind": "[Channel3],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "92 0F",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "82 0F",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "93 0D",
+      "bind": "[Channel4],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "83 0D",
+      "bind": "[Channel4],keylock",
+      "min": 0.5
+    },
+    {
+      "midi": "93 0F",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "83 0F",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=8863"
+}

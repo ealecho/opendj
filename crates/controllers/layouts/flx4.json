@@ -1,6 +1,6 @@
 {
- "file": "Pioneer-DDJ-FLX4.midi.xml",
- "also": ["Pioneer-DDJ-FLX4-Lite.midi.xml"],
+ "file": "Pioneer-DDJ-FLX4.opendj-mapping",
+ "also": ["Pioneer-DDJ-FLX4-Lite.midi.xml", "Pioneer-DDJ-FLX4-Stems.opendj-mapping"],
  "width": 1600,
  "height": 925,
  "panels": [[0, 0, 1600, 925, 40], [542, 0, 514, 925, 0]],
@@ -65,8 +65,8 @@
   {"id": "r-cfx", "label": "CFX", "kind": "knob", "round": true, "x": 837, "y": 445, "w": 57, "h": 57, "midi": ["B6 18", "B6 38"]},
   {"id": "r-pfl", "label": "CUE 2", "kind": "button", "round": false, "x": 843, "y": 549, "w": 46, "h": 19, "midi": ["91 54", "SHIFT|91 68"]},
   {"id": "r-fader", "label": "CHANNEL FADER 2", "kind": "fader", "round": false, "x": 843, "y": 622, "w": 46, "h": 161, "midi": ["B1 13", "B1 33"]},
-  {"id": "load-l", "label": "LOAD ◀", "kind": "button", "round": false, "x": 671, "y": 50, "w": 44, "h": 21, "midi": ["96 46", "SHIFT|96 58"]},
-  {"id": "load-r", "label": "LOAD ▶", "kind": "button", "round": false, "x": 886, "y": 50, "w": 44, "h": 21, "midi": ["96 47", "SHIFT|96 59"]},
+  {"id": "load-l", "label": "LOAD ◀", "kind": "button", "round": false, "x": 671, "y": 50, "w": 44, "h": 21, "midi": ["96 46", "SHIFT|96 58", "SHIFT|96 68"]},
+  {"id": "load-r", "label": "LOAD ▶", "kind": "button", "round": false, "x": 886, "y": 50, "w": 44, "h": 21, "midi": ["96 47", "SHIFT|96 59", "SHIFT|96 7A"]},
   {"id": "browse", "label": "BROWSE", "kind": "encoder", "round": true, "x": 775, "y": 25, "w": 46, "h": 46, "midi": ["B6 40", "SHIFT|B6 64", "Press|96 41", "SHIFT press|96 42"]},
   {"id": "mic", "label": "MIC LEVEL", "kind": "knob", "round": true, "x": 588, "y": 281, "w": 44, "h": 44, "midi": []},
   {"id": "smart-cfx", "label": "SMART CFX", "kind": "button", "round": true, "x": 591, "y": 455, "w": 36, "h": 36, "midi": ["96 00", "96 08"]},
@@ -79,7 +79,7 @@
   {"id": "fx-select", "label": "FX SELECT", "kind": "button", "round": false, "x": 965, "y": 463, "w": 46, "h": 19, "midi": ["94 63", "SHIFT|94 64"]},
   {"id": "beat-l", "label": "BEAT ◀", "kind": "button", "round": false, "x": 948, "y": 548, "w": 28, "h": 19, "midi": ["94 4A"]},
   {"id": "beat-r", "label": "BEAT ▶", "kind": "button", "round": false, "x": 1000, "y": 548, "w": 28, "h": 19, "midi": ["94 4B"]},
-  {"id": "fx-level", "label": "LEVEL/DEPTH", "kind": "knob", "round": true, "x": 961, "y": 636, "w": 54, "h": 54, "midi": ["B4 02", "B4 22"]},
+  {"id": "fx-level", "label": "LEVEL/DEPTH", "kind": "knob", "round": true, "x": 961, "y": 636, "w": 54, "h": 54, "midi": ["B4 02", "B4 22", "B5 02", "B5 22"]},
   {"id": "fx-on", "label": "BEAT FX ON/OFF", "kind": "button", "round": true, "x": 964, "y": 741, "w": 49, "h": 49, "midi": ["94 47", "95 47", "SHIFT|94 43", "SHIFT|95 43"]},
   {"id": "xfader", "label": "CROSSFADER", "kind": "fader", "round": false, "x": 723, "y": 825, "w": 155, "h": 72, "midi": ["B6 1F", "B6 3F"]}
  ]

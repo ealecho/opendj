@@ -483,6 +483,11 @@ fn link_question(skin: &opendj_skin::Skin, name: &str, light: bool) -> String {
 /// downloaded and checked, then a question before switching. Other
 /// `opendj://` links are ignored (logged).
 pub fn open_link(app: &AppWindow, url: &str) {
+    // openDJ Lite has no skin gallery (see skins.slint).
+    if crate::edition::LITE {
+        eprintln!("links: openDJ Lite doesn't get skins from links: {url}");
+        return;
+    }
     let Some(slug) = link_slug(url) else {
         eprintln!("links: not a link openDJ opens: {url}");
         return;

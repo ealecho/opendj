@@ -2,6 +2,7 @@
 // with Adjust skin, the DJ's skins, Get more skins (the gallery on
 // opendj.app) and Make your own skin. skins.rs and gallery.rs fill SkinsUi.
 import { Theme } from "theme.slint";
+import { Edition } from "edition.slint";
 import { MenuField } from "mixer.slint";
 import { LineEdit } from "line_edit.slint";
 import { Switch } from "controls.slint";
@@ -806,7 +807,9 @@ export component SkinsPanel inherits VerticalLayout {
         text: "Your skins";
         VerticalLayout {
             alignment: center;
-            MainButton { text: "Get more skins"; clicked => { SkinsUi.open-gallery(); } }
+            // openDJ Lite: no gallery of skins others share (App Store
+            // guideline 1.2 asks for reporting and blocking with user-made content).
+            if !Edition.lite: MainButton { text: "Get more skins"; clicked => { SkinsUi.open-gallery(); } }
         }
     }
     if !SkinsUi.gallery-open && SkinsUi.list.length > 0: Rectangle {

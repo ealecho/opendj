@@ -1,0 +1,1381 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark N4",
+  "author": "Swiftb0y",
+  "description": "4 channel MIDI Mapping for Numark N4",
+  "controller": {
+    "name": "Numark N4",
+    "ports": [
+      "N4 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "common-controller-scripts.js"
+    },
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Numark-N4-scripts.js",
+      "prefix": "NumarkN4"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 44",
+      "js": "NumarkN4.Mixer.navigationEncoderTick.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "80 08",
+      "js": "NumarkN4.Mixer.navigationEncoderButton.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "90 08",
+      "js": "NumarkN4.Mixer.navigationEncoderButton.input",
+      "group": "[Library]"
+    },
+    {
+      "midi": "90 35",
+      "js": "NumarkN4.Decks[1].orientationButtonLeft.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 36",
+      "js": "NumarkN4.Decks[1].orientationButtonRight.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 37",
+      "js": "NumarkN4.Decks[2].orientationButtonLeft.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 38",
+      "js": "NumarkN4.Decks[2].orientationButtonRight.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 39",
+      "js": "NumarkN4.Decks[3].orientationButtonLeft.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "NumarkN4.Decks[3].orientationButtonRight.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "NumarkN4.Decks[4].orientationButtonLeft.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "NumarkN4.Decks[4].orientationButtonRight.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 35",
+      "js": "NumarkN4.Decks[1].orientationButtonLeft.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 36",
+      "js": "NumarkN4.Decks[1].orientationButtonRight.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 37",
+      "js": "NumarkN4.Decks[2].orientationButtonLeft.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 38",
+      "js": "NumarkN4.Decks[2].orientationButtonRight.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 39",
+      "js": "NumarkN4.Decks[3].orientationButtonLeft.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 3A",
+      "js": "NumarkN4.Decks[3].orientationButtonRight.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 3B",
+      "js": "NumarkN4.Decks[4].orientationButtonLeft.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 3C",
+      "js": "NumarkN4.Decks[4].orientationButtonRight.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 13",
+      "js": "NumarkN4.Decks[1].topContainer.btnEffect1.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 13",
+      "js": "NumarkN4.Decks[2].topContainer.btnEffect1.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 13",
+      "js": "NumarkN4.Decks[3].topContainer.btnEffect1.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 13",
+      "js": "NumarkN4.Decks[4].topContainer.btnEffect1.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 14",
+      "js": "NumarkN4.Decks[1].topContainer.btnEffect2.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 14",
+      "js": "NumarkN4.Decks[2].topContainer.btnEffect2.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 14",
+      "js": "NumarkN4.Decks[3].topContainer.btnEffect2.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 14",
+      "js": "NumarkN4.Decks[4].topContainer.btnEffect2.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 15",
+      "js": "NumarkN4.Decks[1].topContainer.btnSample3.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 15",
+      "js": "NumarkN4.Decks[2].topContainer.btnSample3.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 15",
+      "js": "NumarkN4.Decks[3].topContainer.btnSample3.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 15",
+      "js": "NumarkN4.Decks[4].topContainer.btnSample3.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 16",
+      "js": "NumarkN4.Decks[1].topContainer.btnSample4.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 16",
+      "js": "NumarkN4.Decks[2].topContainer.btnSample4.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 16",
+      "js": "NumarkN4.Decks[3].topContainer.btnSample4.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 16",
+      "js": "NumarkN4.Decks[4].topContainer.btnSample4.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 13",
+      "js": "NumarkN4.Decks[1].topContainer.btnEffect1.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 13",
+      "js": "NumarkN4.Decks[2].topContainer.btnEffect1.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 13",
+      "js": "NumarkN4.Decks[3].topContainer.btnEffect1.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 13",
+      "js": "NumarkN4.Decks[4].topContainer.btnEffect1.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 14",
+      "js": "NumarkN4.Decks[1].topContainer.btnEffect2.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 14",
+      "js": "NumarkN4.Decks[2].topContainer.btnEffect2.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 14",
+      "js": "NumarkN4.Decks[3].topContainer.btnEffect2.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 14",
+      "js": "NumarkN4.Decks[4].topContainer.btnEffect2.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 15",
+      "js": "NumarkN4.Decks[1].topContainer.btnSample3.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 15",
+      "js": "NumarkN4.Decks[2].topContainer.btnSample3.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 15",
+      "js": "NumarkN4.Decks[3].topContainer.btnSample3.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 15",
+      "js": "NumarkN4.Decks[4].topContainer.btnSample3.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 16",
+      "js": "NumarkN4.Decks[1].topContainer.btnSample4.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 16",
+      "js": "NumarkN4.Decks[2].topContainer.btnSample4.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 16",
+      "js": "NumarkN4.Decks[3].topContainer.btnSample4.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 16",
+      "js": "NumarkN4.Decks[4].topContainer.btnSample4.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 27",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[0].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 27",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[0].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 27",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[0].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 27",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[0].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 28",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 28",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 28",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 28",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 29",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 29",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 29",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 29",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 2A",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2A",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 2A",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 2A",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 27",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[0].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 27",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[0].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 27",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[0].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 27",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[0].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 28",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 28",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 28",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 28",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 29",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 29",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 29",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 29",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 2A",
+      "js": "NumarkN4.Decks[1].topContainer.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 2A",
+      "js": "NumarkN4.Decks[2].topContainer.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 2A",
+      "js": "NumarkN4.Decks[3].topContainer.hotcueButtons[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 2A",
+      "js": "NumarkN4.Decks[4].topContainer.hotcueButtons[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B1 57",
+      "js": "NumarkN4.Decks[1].topContainer.encFxParam1.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 57",
+      "js": "NumarkN4.Decks[2].topContainer.encFxParam1.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 57",
+      "js": "NumarkN4.Decks[3].topContainer.encFxParam1.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 57",
+      "js": "NumarkN4.Decks[4].topContainer.encFxParam1.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B1 58",
+      "js": "NumarkN4.Decks[1].topContainer.encFxParam2.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 58",
+      "js": "NumarkN4.Decks[2].topContainer.encFxParam2.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 58",
+      "js": "NumarkN4.Decks[3].topContainer.encFxParam2.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 58",
+      "js": "NumarkN4.Decks[4].topContainer.encFxParam2.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B1 59",
+      "js": "NumarkN4.Decks[1].topContainer.encSample3.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 59",
+      "js": "NumarkN4.Decks[2].topContainer.encSample3.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 59",
+      "js": "NumarkN4.Decks[3].topContainer.encSample3.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 59",
+      "js": "NumarkN4.Decks[4].topContainer.encSample3.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B1 5A",
+      "js": "NumarkN4.Decks[1].topContainer.encSample4.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 5A",
+      "js": "NumarkN4.Decks[2].topContainer.encSample4.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 5A",
+      "js": "NumarkN4.Decks[3].topContainer.encSample4.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 5A",
+      "js": "NumarkN4.Decks[4].topContainer.encSample4.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 5C",
+      "js": "NumarkN4.Mixer.pflVuMeter",
+      "group": "[Master]"
+    },
+    {
+      "midi": "91 06",
+      "js": "NumarkN4.Decks[1].loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 06",
+      "js": "NumarkN4.Decks[2].loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 06",
+      "js": "NumarkN4.Decks[3].loadButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 06",
+      "js": "NumarkN4.Decks[4].loadButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 06",
+      "js": "NumarkN4.Decks[1].loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 06",
+      "js": "NumarkN4.Decks[2].loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 06",
+      "js": "NumarkN4.Decks[3].loadButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 06",
+      "js": "NumarkN4.Decks[4].loadButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 31",
+      "js": "NumarkN4.Decks[1].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 32",
+      "js": "NumarkN4.Decks[2].pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 33",
+      "js": "NumarkN4.Decks[3].pflButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "90 34",
+      "js": "NumarkN4.Decks[4].pflButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 31",
+      "js": "NumarkN4.Decks[1].pflButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 32",
+      "js": "NumarkN4.Decks[2].pflButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 33",
+      "js": "NumarkN4.Decks[3].pflButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 34",
+      "js": "NumarkN4.Decks[4].pflButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 10",
+      "js": "NumarkN4.Decks[1].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 10",
+      "js": "NumarkN4.Decks[2].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 10",
+      "js": "NumarkN4.Decks[3].cueButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 10",
+      "js": "NumarkN4.Decks[4].cueButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 10",
+      "js": "NumarkN4.Decks[1].cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 10",
+      "js": "NumarkN4.Decks[2].cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 10",
+      "js": "NumarkN4.Decks[3].cueButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 10",
+      "js": "NumarkN4.Decks[4].cueButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 21",
+      "js": "NumarkN4.Decks[1].searchButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 21",
+      "js": "NumarkN4.Decks[2].searchButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 21",
+      "js": "NumarkN4.Decks[3].searchButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 21",
+      "js": "NumarkN4.Decks[4].searchButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 21",
+      "js": "NumarkN4.Decks[1].searchButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 21",
+      "js": "NumarkN4.Decks[2].searchButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 21",
+      "js": "NumarkN4.Decks[3].searchButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 21",
+      "js": "NumarkN4.Decks[4].searchButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "NumarkN4.Mixer.changeCrossfaderContour.input",
+      "group": "[Mixer Profile]"
+    },
+    {
+      "midi": "80 4B",
+      "js": "NumarkN4.Mixer.changeCrossfaderContour.input",
+      "group": "[Mixer Profile]"
+    },
+    {
+      "midi": "90 49",
+      "js": "NumarkN4.Mixer.channelInputSwitcherL.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "NumarkN4.Mixer.channelInputSwitcherR.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 49",
+      "js": "NumarkN4.Mixer.channelInputSwitcherL.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 4A",
+      "js": "NumarkN4.Mixer.channelInputSwitcherR.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B0 50",
+      "js": "NumarkN4.Mixer.deckChangeL.input",
+      "group": "[Master]",
+      "description": "handles deck assignment led feedback right"
+    },
+    {
+      "midi": "B0 51",
+      "js": "NumarkN4.Mixer.deckChangeR.input",
+      "group": "[Master]",
+      "description": "handles deck assignment led feedback left"
+    },
+    {
+      "midi": "91 11",
+      "js": "NumarkN4.Decks[1].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 11",
+      "js": "NumarkN4.Decks[2].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 11",
+      "js": "NumarkN4.Decks[3].playButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 11",
+      "js": "NumarkN4.Decks[4].playButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 11",
+      "js": "NumarkN4.Decks[1].playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 11",
+      "js": "NumarkN4.Decks[2].playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 11",
+      "js": "NumarkN4.Decks[3].playButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 11",
+      "js": "NumarkN4.Decks[4].playButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 0F",
+      "js": "NumarkN4.Decks[1].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 0F",
+      "js": "NumarkN4.Decks[2].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 0F",
+      "js": "NumarkN4.Decks[3].syncButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 0F",
+      "js": "NumarkN4.Decks[4].syncButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 0F",
+      "js": "NumarkN4.Decks[1].syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 0F",
+      "js": "NumarkN4.Decks[2].syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 0F",
+      "js": "NumarkN4.Decks[3].syncButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 0F",
+      "js": "NumarkN4.Decks[4].syncButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 1E",
+      "js": "NumarkN4.Decks[1].tapButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 1E",
+      "js": "NumarkN4.Decks[2].tapButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 1E",
+      "js": "NumarkN4.Decks[3].tapButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 1E",
+      "js": "NumarkN4.Decks[4].tapButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 1E",
+      "js": "NumarkN4.Decks[1].tapButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 1E",
+      "js": "NumarkN4.Decks[2].tapButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 1E",
+      "js": "NumarkN4.Decks[3].tapButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 1E",
+      "js": "NumarkN4.Decks[4].tapButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 1B",
+      "js": "NumarkN4.Decks[1].keylockButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 1B",
+      "js": "NumarkN4.Decks[2].keylockButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 1B",
+      "js": "NumarkN4.Decks[3].keylockButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 1B",
+      "js": "NumarkN4.Decks[4].keylockButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "NumarkN4.Decks[1].keylockButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 1B",
+      "js": "NumarkN4.Decks[2].keylockButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 1B",
+      "js": "NumarkN4.Decks[3].keylockButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "84 1B",
+      "js": "NumarkN4.Decks[4].keylockButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 1A",
+      "js": "NumarkN4.Decks[1].pitchRange.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 1A",
+      "js": "NumarkN4.Decks[2].pitchRange.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 1A",
+      "js": "NumarkN4.Decks[3].pitchRange.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 1A",
+      "js": "NumarkN4.Decks[4].pitchRange.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 2C",
+      "js": "NumarkN4.Decks[1].jogWheelScratchEnable.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 2C",
+      "js": "NumarkN4.Decks[1].jogWheelScratchEnable.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2C",
+      "js": "NumarkN4.Decks[2].jogWheelScratchEnable.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 2C",
+      "js": "NumarkN4.Decks[2].jogWheelScratchEnable.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 2C",
+      "js": "NumarkN4.Decks[3].jogWheelScratchEnable.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 2C",
+      "js": "NumarkN4.Decks[3].jogWheelScratchEnable.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 2C",
+      "js": "NumarkN4.Decks[4].jogWheelScratchEnable.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 2C",
+      "js": "NumarkN4.Decks[4].jogWheelScratchEnable.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B1 20",
+      "js": "NumarkN4.Decks[1].jogWheelTurn.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 20",
+      "js": "NumarkN4.Decks[2].jogWheelTurn.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 20",
+      "js": "NumarkN4.Decks[3].jogWheelTurn.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 20",
+      "js": "NumarkN4.Decks[4].jogWheelTurn.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 12",
+      "js": "NumarkN4.Decks[1].shiftButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 12",
+      "js": "NumarkN4.Decks[1].shiftButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 12",
+      "js": "NumarkN4.Decks[2].shiftButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 12",
+      "js": "NumarkN4.Decks[2].shiftButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 12",
+      "js": "NumarkN4.Decks[3].shiftButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 12",
+      "js": "NumarkN4.Decks[3].shiftButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "94 12",
+      "js": "NumarkN4.Decks[4].shiftButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "84 12",
+      "js": "NumarkN4.Decks[4].shiftButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "91 18",
+      "js": "NumarkN4.Decks[1].pitchBendMinus.input",
+      "group": "[Channel1]",
+      "description": "pitchBendMinus left on"
+    },
+    {
+      "midi": "92 18",
+      "js": "NumarkN4.Decks[2].pitchBendMinus.input",
+      "group": "[Channel2]",
+      "description": "pitchBendMinus right on"
+    },
+    {
+      "midi": "81 18",
+      "js": "NumarkN4.Decks[1].pitchBendMinus.input",
+      "group": "[Channel1]",
+      "description": "pitchBendMinus right off"
+    },
+    {
+      "midi": "82 18",
+      "js": "NumarkN4.Decks[2].pitchBendMinus.input",
+      "group": "[Channel2]",
+      "description": "pitchBendMinus right off"
+    },
+    {
+      "midi": "91 19",
+      "js": "NumarkN4.Decks[1].pitchBendPlus.input",
+      "group": "[Channel1]",
+      "description": "pitchBendPlus left on"
+    },
+    {
+      "midi": "92 19",
+      "js": "NumarkN4.Decks[2].pitchBendPlus.input",
+      "group": "[Channel2]",
+      "description": "pitchBendPlus right on"
+    },
+    {
+      "midi": "81 19",
+      "js": "NumarkN4.Decks[1].pitchBendPlus.input",
+      "group": "[Channel1]",
+      "description": "pitchBendPlus left off"
+    },
+    {
+      "midi": "82 19",
+      "js": "NumarkN4.Decks[2].pitchBendPlus.input",
+      "group": "[Channel2]",
+      "description": "pitchBendPlus right off"
+    },
+    {
+      "midi": "93 18",
+      "js": "NumarkN4.Decks[3].pitchBendMinus.input",
+      "group": "[Channel3]",
+      "description": "pitchBendMinus left on"
+    },
+    {
+      "midi": "94 18",
+      "js": "NumarkN4.Decks[4].pitchBendMinus.input",
+      "group": "[Channel4]",
+      "description": "pitchBendMinus right on"
+    },
+    {
+      "midi": "83 18",
+      "js": "NumarkN4.Decks[3].pitchBendMinus.input",
+      "group": "[Channel3]",
+      "description": "pitchBendMinus right off"
+    },
+    {
+      "midi": "84 18",
+      "js": "NumarkN4.Decks[4].pitchBendMinus.input",
+      "group": "[Channel4]",
+      "description": "pitchBendMinus right off"
+    },
+    {
+      "midi": "93 19",
+      "js": "NumarkN4.Decks[3].pitchBendPlus.input",
+      "group": "[Channel3]",
+      "description": "pitchBendPlus left on"
+    },
+    {
+      "midi": "94 19",
+      "js": "NumarkN4.Decks[4].pitchBendPlus.input",
+      "group": "[Channel4]",
+      "description": "pitchBendPlus right on"
+    },
+    {
+      "midi": "83 19",
+      "js": "NumarkN4.Decks[3].pitchBendPlus.input",
+      "group": "[Channel3]",
+      "description": "pitchBendPlus left off"
+    },
+    {
+      "midi": "84 19",
+      "js": "NumarkN4.Decks[4].pitchBendPlus.input",
+      "group": "[Channel4]",
+      "description": "pitchBendPlus right off"
+    },
+    {
+      "midi": "B0 07+B0 27",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "B0 29",
+      "js": "NumarkN4.Decks[1].eqKnobs[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_LOW LSB"
+    },
+    {
+      "midi": "B0 09",
+      "js": "NumarkN4.Decks[1].eqKnobs[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_LOW MSB"
+    },
+    {
+      "midi": "B0 2E",
+      "js": "NumarkN4.Decks[2].eqKnobs[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_LOW LSB"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "NumarkN4.Decks[2].eqKnobs[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_LOW MSB"
+    },
+    {
+      "midi": "B0 34",
+      "js": "NumarkN4.Decks[3].eqKnobs[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_LOW LSB"
+    },
+    {
+      "midi": "B0 14",
+      "js": "NumarkN4.Decks[3].eqKnobs[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_LOW MSB"
+    },
+    {
+      "midi": "B0 39",
+      "js": "NumarkN4.Decks[4].eqKnobs[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_LOW LSB"
+    },
+    {
+      "midi": "B0 19",
+      "js": "NumarkN4.Decks[4].eqKnobs[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_LOW MSB"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "NumarkN4.Decks[1].eqKnobs[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_MID LSB"
+    },
+    {
+      "midi": "B0 0A",
+      "js": "NumarkN4.Decks[1].eqKnobs[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_MID MSB"
+    },
+    {
+      "midi": "B0 2F",
+      "js": "NumarkN4.Decks[2].eqKnobs[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_MID LSB"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "NumarkN4.Decks[2].eqKnobs[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_MID MSB"
+    },
+    {
+      "midi": "B0 35",
+      "js": "NumarkN4.Decks[3].eqKnobs[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_MID LSB"
+    },
+    {
+      "midi": "B0 15",
+      "js": "NumarkN4.Decks[3].eqKnobs[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_MID MSB"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "NumarkN4.Decks[4].eqKnobs[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_MID LSB"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "NumarkN4.Decks[4].eqKnobs[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_MID MSB"
+    },
+    {
+      "midi": "B0 2B",
+      "js": "NumarkN4.Decks[1].eqKnobs[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_HIGH LSB"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "NumarkN4.Decks[1].eqKnobs[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 EQ_HIGH MSB"
+    },
+    {
+      "midi": "B0 30",
+      "js": "NumarkN4.Decks[2].eqKnobs[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_HIGH LSB"
+    },
+    {
+      "midi": "B0 10",
+      "js": "NumarkN4.Decks[2].eqKnobs[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 EQ_HIGH MSB"
+    },
+    {
+      "midi": "B0 36",
+      "js": "NumarkN4.Decks[3].eqKnobs[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_HIGH LSB"
+    },
+    {
+      "midi": "B0 16",
+      "js": "NumarkN4.Decks[3].eqKnobs[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 EQ_HIGH MSB"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "NumarkN4.Decks[4].eqKnobs[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_HIGH LSB"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "NumarkN4.Decks[4].eqKnobs[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 EQ_HIGH MSB"
+    },
+    {
+      "midi": "B0 2C",
+      "js": "NumarkN4.Decks[1].gainKnob.inputLSB",
+      "group": "[Channel1]",
+      "description": "Channel1 GAIN LSB"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "NumarkN4.Decks[1].gainKnob.inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Channel1 GAIN MSB"
+    },
+    {
+      "midi": "B0 31",
+      "js": "NumarkN4.Decks[2].gainKnob.inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 GAIN LSB"
+    },
+    {
+      "midi": "B0 11",
+      "js": "NumarkN4.Decks[2].gainKnob.inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Channel2 GAIN MSB"
+    },
+    {
+      "midi": "B0 37",
+      "js": "NumarkN4.Decks[3].gainKnob.inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 GAIN LSB"
+    },
+    {
+      "midi": "B0 17",
+      "js": "NumarkN4.Decks[3].gainKnob.inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Channel3 GAIN MSB"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "NumarkN4.Decks[4].gainKnob.inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 GAIN LSB"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "NumarkN4.Decks[4].gainKnob.inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Channel4 GAIN MSB"
+    },
+    {
+      "midi": "B0 08+B0 28",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Channel1 Volume LSB"
+    },
+    {
+      "midi": "B0 0D+B0 2D",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Channel2 Volume LSB"
+    },
+    {
+      "midi": "B0 13+B0 33",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Channel3 Volume LSB"
+    },
+    {
+      "midi": "B0 18+B0 38",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "Channel4 Volume LSB"
+    },
+    {
+      "midi": "B1 01",
+      "js": "NumarkN4.Decks[1].bpmSlider.inputMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 21",
+      "js": "NumarkN4.Decks[1].bpmSlider.inputLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 01",
+      "js": "NumarkN4.Decks[2].bpmSlider.inputMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B2 21",
+      "js": "NumarkN4.Decks[2].bpmSlider.inputLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B3 01",
+      "js": "NumarkN4.Decks[3].bpmSlider.inputMSB",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B3 21",
+      "js": "NumarkN4.Decks[3].bpmSlider.inputLSB",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "B4 01",
+      "js": "NumarkN4.Decks[4].bpmSlider.inputMSB",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "B4 21",
+      "js": "NumarkN4.Decks[4].bpmSlider.inputLSB",
+      "group": "[Channel4]"
+    }
+  ],
+  "mixxx_manual": "numark_n4"
+}

@@ -59,12 +59,80 @@ impl Drop for Loading {
     }
 }
 
+/// How long a load may take, from the LOAD press or drop, until the deck
+/// plays the track (its file open; cached waveform and grid on it). A
+/// load past this is logged as slow. The track's name and tags show
+/// before any of that, on the next frame (see [`asked`]).
+pub const PLAYABLE_BUDGET: Duration = Duration::from_millis(300);
+
+/// A track asked for on a deck that isn't on it yet.
+struct Asked {
+    track: Arc<Track>,
+    at: Instant,
+}
+
+/// The track each deck was last asked to load, until it is on the deck
+/// or its load ends.
+static ASKED: Mutex<[Option<Asked>; NUM_DECKS]> = Mutex::new([const { None }; NUM_DECKS]);
+
+/// Notes that `track` was asked for on `deck`, before anything is read
+/// from its file, so the deck can show its name and tags at once.
+pub(crate) fn ask(deck: usize, track: &Arc<Track>) {
+    if let Some(a) = ASKED.lock().unwrap().get_mut(deck) {
+        *a = Some(Asked {
+            track: track.clone(),
+            at: Instant::now(),
+        });
+    }
+}
+
+/// The track asked for on `deck` and not on it yet: the library's copy,
+/// with its name, tags, tempo and key but no audio or waveform. The deck
+/// shows it while the file opens.
+pub fn asked(deck: usize) -> Option<Arc<Track>> {
+    ASKED
+        .lock()
+        .unwrap()
+        .get(deck)?
+        .as_ref()
+        .map(|a| a.track.clone())
+}
+
+/// Ends the wait for `track` on `deck` (on it, or its load gave up), unless
+/// another track was asked for since; how long it waited.
+fn answered(deck: usize, track: &Track) -> Option<Duration> {
+    let mut asked = ASKED.lock().unwrap();
+    let slot = asked.get_mut(deck)?;
+    if !slot
+        .as_ref()
+        .is_some_and(|a| std::ptr::eq(Arc::as_ptr(&a.track), track))
+    {
+        return None;
+    }
+    slot.take().map(|a| a.at.elapsed())
+}
+
+/// The name a load is logged by.
+fn load_name(track: &Track) -> String {
+    match &track.source {
+        Source::File(p) => p
+            .file_name()
+            .map_or_else(|| p.display().to_string(), |n| n.to_string_lossy().into()),
+        Source::Synth { .. } => track.title.clone(),
+        Source::Stream { service, id } => format!("{service} {id}"),
+    }
+}
+
 /// Produces the playable copy of `track` in one go: audio, waveform, tempo
 /// and first beat.
 pub fn prepare(track: &Track) -> Result<Track, String> {
     let audio = match &track.source {
         Source::Synth { seed } => synth::render(track, *seed),
         Source::File(path) => decode(path)?,
+        Source::Stream { service, id } => {
+            let audio = crate::streams::decode(service, id)?;
+            Arc::try_unwrap(audio).unwrap_or_else(|_| unreachable!("the writer is gone"))
+        }
     };
     let analysis = analyse(&audio, analysis_hint(track));
     if let Some(l) = analysis.loudness {
@@ -195,11 +263,11 @@ pub fn analyse_file(track: &Track, fresh: bool) -> Result<Track, String> {
         base.info.fixed_grid = false;
     }
     if beatthis::wanted(&analysis) && grid_replaceable(&base) {
-        let decoded = match audio.take() {
+        let decoded = match audio.as_ref() {
             Some(a) => a,
-            None => decode(path)?,
+            None => audio.insert(decode(path)?),
         };
-        match beatthis::refine(&mut analysis, &decoded, hint) {
+        match beatthis::refine(&mut analysis, decoded, hint) {
             Ok(()) => {
                 changed = true;
                 base.info.fixed_grid = false;
@@ -207,16 +275,25 @@ pub fn analyse_file(track: &Track, fresh: bool) -> Result<Track, String> {
             Err(e) => eprintln!("no beats from Beat This!: {e}"),
         }
     }
+    let mut t = with_analysis(&base, &analysis, detected);
+    let detect_phrases = !phrases::imported(&t);
+    if detect_phrases && cache::needs_waveform_detail(&analysis.waveform) {
+        if let Some(decoded) = &audio {
+            cache::restore_waveform_detail(&mut analysis.waveform, decoded, || true);
+        } else {
+            cache::restore_file_waveform_detail(&mut analysis, path)?;
+        }
+        changed |= !cache::compact_analysis_enabled();
+    }
     if changed {
         cache::store(path, &analysis);
     }
-    let mut t = with_analysis(&base, &analysis, detected);
     let finest = analysis.waveform.levels.first().map_or(0, Vec::len);
     if t.duration <= 0.0 && analysis.waveform.bins_per_second > 0.0 && finest > 0 {
         t.duration = finest as f64 / analysis.waveform.bins_per_second;
     }
     t.waveform = Arc::new(analysis.waveform);
-    if !phrases::imported(&t) {
+    if detect_phrases {
         let found = phrases::to_markers(&phrases::detect(&t), t.duration);
         t.info.markers = phrases::with_phrases(&t.info.markers, found);
     }
@@ -243,8 +320,10 @@ fn with_grid(t: &mut Track, base: &Track, analysis: &Analysis) {
     }
     match base.source {
         Source::Synth { .. } => t.bpm = analysis.bpm,
-        Source::File(_) if !analysis.grid.is_empty() => t.set_grid(analysis.grid.clone()),
-        Source::File(_) => {
+        Source::File(_) | Source::Stream { .. } if !analysis.grid.is_empty() => {
+            t.set_grid(analysis.grid.clone())
+        }
+        Source::File(_) | Source::Stream { .. } => {
             t.bpm = analysis.bpm;
             t.first_beat = analysis.first_beat;
         }
@@ -434,7 +513,7 @@ fn edit_grid(
             let before = current.beat_grid();
             let grid = match &current.source {
                 Source::File(path) => refitted(path, &t).map(|a| (a.grid, a.grid_unsure)),
-                Source::Synth { .. } => None,
+                Source::Synth { .. } | Source::Stream { .. } => None,
             };
             let (grid, unsure) = match grid {
                 Some(g) => g,
@@ -631,7 +710,17 @@ pub(crate) fn run(
             .name(format!("load-deck-{}", req.deck + 1))
             .spawn(move || {
                 let _loading = loading;
-                if let Err(e) = load(&shared, req.deck, generation, &req.track) {
+                // Not on the deck after all (an error, a newer load, even a
+                // panic): the deck stops showing it as on its way.
+                struct Answer<'a>(usize, &'a Track);
+                impl Drop for Answer<'_> {
+                    fn drop(&mut self) {
+                        answered(self.0, self.1);
+                    }
+                }
+                let _answer = Answer(req.deck, &req.track);
+                let result = load(&shared, req.deck, generation, &req.track);
+                if let Err(e) = result {
                     eprintln!("could not load track: {e}");
                     let name = if req.track.title.is_empty() {
                         "The track".to_string()
@@ -656,7 +745,9 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
     let latest = || shared.is_latest(deck, generation);
     let path = match &base.source {
         Source::File(p) => Some(p.as_path()),
-        Source::Synth { .. } => None,
+        // A stream has no file: nothing is cached, separated to disk or
+        // looked up beside it.
+        Source::Synth { .. } | Source::Stream { .. } => None,
     };
     let cached = path.and_then(cache::load);
     let detected = key_is_detected(base);
@@ -666,6 +757,7 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
     let mut decoder = None;
     let audio = match (&base.source, path) {
         (Source::Synth { seed }, _) => Arc::new(synth::render(base, *seed)),
+        (Source::Stream { service, id }, _) => crate::streams::decode(service, id)?,
         (_, Some(path)) => {
             let d = Decoder::open(path)?;
             if d.length_known() {
@@ -704,7 +796,9 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
     match &cached {
         Some(c) => with_grid(&mut first, base, c),
         // Unknown until analysed; the beat grid starts at zero meanwhile.
-        None if !base.info.fixed_grid && matches!(base.source, Source::File(_)) => {
+        None if !base.info.fixed_grid
+            && matches!(base.source, Source::File(_) | Source::Stream { .. }) =>
+        {
             first.first_beat = 0.0
         }
         None => {}
@@ -713,7 +807,20 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
     if !shared.put_on_deck(deck, generation, first.clone()) {
         return Ok(());
     }
+    let started = Instant::now();
+    if let Some(waited) = answered(deck, base) {
+        if waited > PLAYABLE_BUDGET {
+            eprintln!(
+                "slow load: {} on deck {} after {} ms (budget {} ms)",
+                load_name(base),
+                deck + 1,
+                waited.as_millis(),
+                PLAYABLE_BUDGET.as_millis()
+            );
+        }
+    }
 
+    let cached_analysis = cached.is_some();
     // Album art is looked up alongside decoding, so neither waits for the other.
     let cover: OnceLock<Arc<Cover>> = OnceLock::new();
     let with_cover = |t: Track| match cover.get() {
@@ -784,15 +891,19 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
             }
         }
         Ok(match (cached, analyser) {
-            (Some(mut c), _) if redetect => {
-                c.key = detect_key(&audio, detector).or(c.key);
-                c.key_detector = detector;
-                if let Some(path) = path {
+            (Some(mut c), _) => {
+                let detailed = cache::restore_waveform_detail(&mut c.waveform, &audio, latest);
+                if redetect && latest() {
+                    c.key = detect_key(&audio, detector).or(c.key);
+                    c.key_detector = detector;
+                }
+                if let Some(path) = path.filter(|_| {
+                    latest() && (redetect || (detailed && !cache::compact_analysis_enabled()))
+                }) {
                     cache::store(path, &c);
                 }
                 c
             }
-            (Some(c), _) => c,
             (None, Some(a)) => {
                 let analysis = a.finish(analysis_hint(base));
                 if let Some(path) = path {
@@ -845,6 +956,17 @@ fn load(shared: &Arc<Shared>, deck: usize, generation: u64, base: &Track) -> Res
             deck,
             track: done.clone(),
         });
+        eprintln!(
+            "load: {} on deck {}, {} in {} ms",
+            load_name(base),
+            deck + 1,
+            if cached_analysis {
+                "cached analysis"
+            } else {
+                "analysed"
+            },
+            started.elapsed().as_millis()
+        );
     }
     // Analysed before the key over time was kept: found now, once the deck
     // is ready, as it takes a second or more over a whole track.
@@ -1160,5 +1282,70 @@ mod tests {
         stale.info.grid_analysed = true;
         assert_eq!(tempo_hint(&stale), None);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_track_asked_for_shows_at_once_and_is_playable_within_budget() {
+        // Deck 4: ASKED is shared with the other tests.
+        let n = 3;
+        let dir = std::env::temp_dir().join(format!("opendj-asked-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let path = dir.join("asked.wav");
+        let audio = synth::render_with(124.0, 0.25, 20.0, 5);
+        let samples: Vec<i16> = audio
+            .decoded_chunks()
+            .flatten()
+            .flat_map(|f| f.map(|v| (v * 32_000.0) as i16))
+            .collect();
+        write_wav(&path, audio.sample_rate, 2, &samples);
+        let track = Arc::new(Track {
+            title: "Asked".into(),
+            source: Source::File(path),
+            ..(*synth::sample_library()[0]).clone()
+        });
+
+        // Shown before anything is read from the file.
+        ask(n, &track);
+        assert!(asked(n).is_some_and(|t| Arc::ptr_eq(&t, &track)));
+
+        let reg = ControlRegistry::new();
+        let (mut engine, input) = Engine::new(&reg, 48_000.0);
+        let loaded: LoadedTracks = Default::default();
+        let (requests, rx) = mpsc::channel();
+        {
+            let loaded = loaded.clone();
+            std::thread::spawn(move || run(rx, input, loaded, Default::default()));
+        }
+        let start = Instant::now();
+        requests
+            .send(LoadRequest {
+                deck: n,
+                track: track.clone(),
+            })
+            .unwrap();
+        run_until(&mut engine, || loaded.read().unwrap()[n].is_some());
+        let took = start.elapsed();
+        assert!(asked(n).is_none(), "on the deck, so no longer waiting");
+        // Debug builds decode many times slower than the app's.
+        let budget = if cfg!(debug_assertions) {
+            PLAYABLE_BUDGET * 10
+        } else {
+            PLAYABLE_BUDGET
+        };
+        assert!(took < budget, "playable after {took:?}");
+
+        // A load that fails stops waiting too, but never for a newer track.
+        let missing = Arc::new(Track {
+            source: Source::File(dir.join("gone.wav")),
+            ..(*track).clone()
+        });
+        let newer = Arc::new((*track).clone());
+        ask(n, &missing);
+        ask(n, &newer);
+        assert_eq!(answered(n, &missing), None);
+        assert!(asked(n).is_some_and(|t| Arc::ptr_eq(&t, &newer)));
+        assert!(answered(n, &newer).is_some());
+        assert!(asked(n).is_none());
+        std::fs::remove_dir_all(&dir).ok();
     }
 }

@@ -1,0 +1,1450 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon Prime 4 - Mixxx Mapping",
+  "author": "Levi \"Whanake\" Williams",
+  "description": "This is a Work-In-Progress mapping to allow the Denon Prime 4 to be used with Mixxx, ideally with the same (if not more) functionality that the Prime 4 provides as a standalone device.",
+  "device": "Denon Prime 4",
+  "controller": {
+    "name": "Denon Prime 4 - Mixxx Mapping",
+    "ports": [
+      "denonprime4"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Denon-Prime-4-scripts.js",
+      "prefix": "Prime4"
+    }
+  ],
+  "rows": [
+    {
+      "control": "main",
+      "bind": "[Master],gain",
+      "description": "MIDI Learned from 506 messages."
+    },
+    {
+      "control": "fx1on",
+      "js": "Prime4.effectBank[0].enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "fx1parambtn",
+      "js": "Prime4.effectBank[0].enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "fx1reset",
+      "js": "Prime4.effectBank[0].enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fx1beats",
+      "js": "Prime4.effectBank[0].effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "midi": "86 06",
+      "js": "Prime4.effectBank[0].enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "86 07",
+      "js": "Prime4.effectBank[0].enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "86 08",
+      "js": "Prime4.effectBank[0].enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "86 0A",
+      "js": "Prime4.effectBank[0].effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "fx1select",
+      "js": "Prime4.effectBank[0].knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "fx1param",
+      "js": "Prime4.effectBank[0].knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "fx1freq",
+      "js": "Prime4.effectBank[0].knobs[3].input",
+      "group": ""
+    },
+    {
+      "control": "fx1drywet",
+      "js": "Prime4.effectBank[0].dryWetKnob.input",
+      "group": ""
+    },
+    {
+      "control": "fx2on",
+      "js": "Prime4.effectBank[1].enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "fx2parambtn",
+      "js": "Prime4.effectBank[1].enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "fx2reset",
+      "js": "Prime4.effectBank[1].enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fx2beats",
+      "js": "Prime4.effectBank[1].effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "midi": "87 06",
+      "js": "Prime4.effectBank[1].enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 07",
+      "js": "Prime4.effectBank[1].enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 08",
+      "js": "Prime4.effectBank[1].enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 0A",
+      "js": "Prime4.effectBank[1].effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "fx2select",
+      "js": "Prime4.effectBank[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "fx2param",
+      "js": "Prime4.effectBank[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "fx2freq",
+      "js": "Prime4.effectBank[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "control": "fx2drywet",
+      "js": "Prime4.effectBank[1].dryWetKnob.input",
+      "group": ""
+    },
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "Prime4.encoderLoad.input",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "midi": "8F 06",
+      "js": "Prime4.encoderLoad.input",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "browse.back",
+      "js": "Prime4.moveBack.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "fwd",
+      "js": "Prime4.moveForward.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "midi": "8F 03",
+      "js": "Prime4.moveBack.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "midi": "8F 04",
+      "js": "Prime4.moveForward.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "load2",
+      "js": "Prime4.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "midi": "8F 01",
+      "js": "Prime4.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "load1",
+      "js": "Prime4.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "midi": "8F 02",
+      "js": "Prime4.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "MIDI Learned from 210 messages."
+    },
+    {
+      "control": "browse.view",
+      "js": "Prime4.maxView.input",
+      "group": "[Master]",
+      "description": "Maximize Mixxx Library View"
+    },
+    {
+      "midi": "8F 07",
+      "js": "Prime4.maxView.input",
+      "group": "[Master]",
+      "description": "Maximize Mixxx Library View"
+    },
+    {
+      "control": "mixer.phones.level",
+      "bind": "[Master],headGain",
+      "description": "MIDI Learned from 408 messages."
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix",
+      "description": "MIDI Learned from 390 messages."
+    },
+    {
+      "control": "split",
+      "js": "Prime4.split.input",
+      "group": "",
+      "description": "MIDI Learned from 28 messages."
+    },
+    {
+      "midi": "8F 0B",
+      "js": "Prime4.split.input",
+      "group": "",
+      "description": "MIDI Learned from 28 messages."
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "control": "sfilter",
+      "js": "Prime4.sweepFilter.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "control": "secho",
+      "js": "Prime4.sweepEcho.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "control": "swash",
+      "js": "Prime4.sweepWash.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "control": "snoise",
+      "js": "Prime4.sweepNoise.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "midi": "8F 0C",
+      "js": "Prime4.sweepFilter.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "midi": "8F 0D",
+      "js": "Prime4.sweepEcho.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "midi": "8F 0E",
+      "js": "Prime4.sweepWash.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "midi": "8F 0F",
+      "js": "Prime4.sweepNoise.input",
+      "group": "",
+      "description": "MIDI Learned from 1089 messages."
+    },
+    {
+      "control": "ch1thru",
+      "js": "Prime4.mixerA.xFaderSwitch.input",
+      "group": "[Channel1]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch2thru",
+      "js": "Prime4.mixerB.xFaderSwitch.input",
+      "group": "[Channel2]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch3thru",
+      "js": "Prime4.mixerC.xFaderSwitch.input",
+      "group": "[Channel3]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch4thru",
+      "js": "Prime4.mixerD.xFaderSwitch.input",
+      "group": "[Channel4]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch1fx1",
+      "js": "Prime4.mixerA.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "control": "ch1fx2",
+      "js": "Prime4.mixerA.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "midi": "80 01",
+      "js": "Prime4.mixerA.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "midi": "80 02",
+      "js": "Prime4.mixerA.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "control": "ch1level",
+      "js": "Prime4.mixerA.gain.input",
+      "group": "",
+      "description": "MIDI Learned from 576 messages."
+    },
+    {
+      "control": "ch1hi",
+      "js": "Prime4.mixerA.eqHigh.input",
+      "group": "",
+      "description": "MIDI Learned from 540 messages."
+    },
+    {
+      "control": "ch1mid",
+      "js": "Prime4.mixerA.eqMid.input",
+      "group": "",
+      "description": "MIDI Learned from 528 messages."
+    },
+    {
+      "control": "ch1low",
+      "js": "Prime4.mixerA.eqLow.input",
+      "group": "",
+      "description": "MIDI Learned from 518 messages."
+    },
+    {
+      "control": "ch1sweep",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch1cue",
+      "js": "Prime4.mixerA.headphoneCue.input",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "80 0D",
+      "js": "Prime4.mixerA.headphoneCue.input",
+      "group": "[Channel1]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "ch1fader",
+      "js": "Prime4.mixerA.volumeFader.input",
+      "group": "",
+      "description": "Deck 1 Volume Slider"
+    },
+    {
+      "control": "ch2fx1",
+      "js": "Prime4.mixerB.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "control": "ch2fx2",
+      "js": "Prime4.mixerB.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "midi": "81 01",
+      "js": "Prime4.mixerB.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "midi": "81 02",
+      "js": "Prime4.mixerB.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "control": "ch2level",
+      "js": "Prime4.mixerB.gain.input",
+      "group": "",
+      "description": "MIDI Learned from 576 messages."
+    },
+    {
+      "control": "ch2hi",
+      "js": "Prime4.mixerB.eqHigh.input",
+      "group": "",
+      "description": "MIDI Learned from 540 messages."
+    },
+    {
+      "control": "ch2mid",
+      "js": "Prime4.mixerB.eqMid.input",
+      "group": "",
+      "description": "MIDI Learned from 528 messages."
+    },
+    {
+      "control": "ch2low",
+      "js": "Prime4.mixerB.eqLow.input",
+      "group": "",
+      "description": "MIDI Learned from 518 messages."
+    },
+    {
+      "control": "ch2sweep",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch2cue",
+      "js": "Prime4.mixerB.headphoneCue.input",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "81 0D",
+      "js": "Prime4.mixerB.headphoneCue.input",
+      "group": "[Channel2]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "ch2fader",
+      "js": "Prime4.mixerB.volumeFader.input",
+      "group": "",
+      "description": "Deck 2 Volume Slider"
+    },
+    {
+      "control": "ch3fx1",
+      "js": "Prime4.mixerC.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "control": "ch3fx2",
+      "js": "Prime4.mixerC.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "midi": "82 01",
+      "js": "Prime4.mixerC.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "midi": "82 02",
+      "js": "Prime4.mixerC.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "control": "ch3level",
+      "js": "Prime4.mixerC.gain.input",
+      "group": "",
+      "description": "MIDI Learned from 576 messages."
+    },
+    {
+      "control": "ch3hi",
+      "js": "Prime4.mixerC.eqHigh.input",
+      "group": "",
+      "description": "MIDI Learned from 540 messages."
+    },
+    {
+      "control": "ch3mid",
+      "js": "Prime4.mixerC.eqMid.input",
+      "group": "",
+      "description": "MIDI Learned from 528 messages."
+    },
+    {
+      "control": "ch3low",
+      "js": "Prime4.mixerC.eqLow.input",
+      "group": "",
+      "description": "MIDI Learned from 518 messages."
+    },
+    {
+      "control": "ch3sweep",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch3cue",
+      "js": "Prime4.mixerC.headphoneCue.input",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "82 0D",
+      "js": "Prime4.mixerC.headphoneCue.input",
+      "group": "[Channel3]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "ch3fader",
+      "js": "Prime4.mixerC.volumeFader.input",
+      "group": "",
+      "description": "Deck 3 Volume Slider"
+    },
+    {
+      "control": "ch4fx1",
+      "js": "Prime4.mixerD.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "control": "ch4fx2",
+      "js": "Prime4.mixerD.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "midi": "83 01",
+      "js": "Prime4.mixerD.fxBankSelect[1].input",
+      "group": "",
+      "description": "MIDI Learned from 50 messages."
+    },
+    {
+      "midi": "83 02",
+      "js": "Prime4.mixerD.fxBankSelect[2].input",
+      "group": "",
+      "description": "MIDI Learned from 52 messages."
+    },
+    {
+      "control": "ch4level",
+      "js": "Prime4.mixerD.gain.input",
+      "group": "",
+      "description": "MIDI Learned from 576 messages."
+    },
+    {
+      "control": "ch4hi",
+      "js": "Prime4.mixerD.eqHigh.input",
+      "group": "",
+      "description": "MIDI Learned from 540 messages."
+    },
+    {
+      "control": "ch4mid",
+      "js": "Prime4.mixerD.eqMid.input",
+      "group": "",
+      "description": "MIDI Learned from 528 messages."
+    },
+    {
+      "control": "ch4low",
+      "js": "Prime4.mixerD.eqLow.input",
+      "group": "",
+      "description": "MIDI Learned from 518 messages."
+    },
+    {
+      "control": "ch4sweep",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch4cue",
+      "js": "Prime4.mixerD.headphoneCue.input",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "83 0D",
+      "js": "Prime4.mixerD.headphoneCue.input",
+      "group": "[Channel4]",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "control": "ch4fader",
+      "js": "Prime4.mixerD.volumeFader.input",
+      "group": "",
+      "description": "Deck 4 Volume Slider"
+    },
+    {
+      "control": "lin",
+      "js": "Prime4.leftDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop In"
+    },
+    {
+      "midi": "84 25",
+      "js": "Prime4.leftDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop In"
+    },
+    {
+      "control": "lout",
+      "js": "Prime4.leftDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop Out"
+    },
+    {
+      "midi": "84 26",
+      "js": "Prime4.leftDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop Out"
+    },
+    {
+      "control": "lautoloop",
+      "js": "Prime4.leftDeck.loopEncoder.input",
+      "group": ""
+    },
+    {
+      "control": "lautoloop.press",
+      "js": "Prime4.leftDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "midi": "84 27",
+      "js": "Prime4.leftDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "control": "lcensor",
+      "js": "Prime4.leftDeck.censorButton.input",
+      "group": "[Channel1]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "midi": "84 01",
+      "js": "Prime4.leftDeck.censorButton.input",
+      "group": "[Channel1]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "control": "ldeck1",
+      "js": "Prime4.assignmentButtons[0].input",
+      "group": ""
+    },
+    {
+      "midi": "8F 1C",
+      "js": "Prime4.assignmentButtons[0].input",
+      "group": ""
+    },
+    {
+      "control": "ldeck3",
+      "js": "Prime4.assignmentButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8F 1E",
+      "js": "Prime4.assignmentButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "lskipb",
+      "js": "Prime4.leftDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "control": "lskipf",
+      "js": "Prime4.leftDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "midi": "84 04",
+      "js": "Prime4.leftDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "midi": "84 05",
+      "js": "Prime4.leftDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "control": "ljumpb",
+      "js": "Prime4.leftDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "midi": "84 06",
+      "js": "Prime4.leftDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "control": "ljumpf",
+      "js": "Prime4.leftDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "midi": "84 07",
+      "js": "Prime4.leftDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "control": "lsync",
+      "js": "Prime4.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "midi": "84 08",
+      "js": "Prime4.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "control": "lcue",
+      "js": "Prime4.leftDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Cue Button"
+    },
+    {
+      "midi": "84 09",
+      "js": "Prime4.leftDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Cue Button"
+    },
+    {
+      "control": "lplay",
+      "js": "Prime4.leftDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Play/Stop Button"
+    },
+    {
+      "midi": "84 0A",
+      "js": "Prime4.leftDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Play/Stop Button"
+    },
+    {
+      "control": "ljog",
+      "js": "Prime4.leftDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "midi": "84 21",
+      "js": "Prime4.leftDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "control": "ljog.turn",
+      "js": "Prime4.leftDeck.jogWheel.inputWheelMSB",
+      "group": ""
+    },
+    {
+      "control": "ljog.turn_fine",
+      "js": "Prime4.leftDeck.jogWheel.inputWheelLSB",
+      "group": ""
+    },
+    {
+      "control": "lgridl",
+      "js": "Prime4.leftDeck.gridShiftLeft.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Left / Beatgrid Half"
+    },
+    {
+      "control": "lgridr",
+      "js": "Prime4.leftDeck.gridShiftRight.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Right / Beatgrid Double"
+    },
+    {
+      "midi": "84 19",
+      "js": "Prime4.leftDeck.gridShiftLeft.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Left / Beatgrid Half"
+    },
+    {
+      "midi": "84 1A",
+      "js": "Prime4.leftDeck.gridShiftRight.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Right / Beatgrid Double"
+    },
+    {
+      "control": "leditgrid",
+      "js": "Prime4.leftDeck.gridEditButton.input",
+      "group": "",
+      "description": "Edit Beatgrid / Reset Beatgrid"
+    },
+    {
+      "midi": "84 1B",
+      "js": "Prime4.leftDeck.gridEditButton.input",
+      "group": "",
+      "description": "Edit Beatgrid / Reset Beatgrid"
+    },
+    {
+      "control": "shift",
+      "js": "Prime4.shiftState",
+      "group": "[Shift]",
+      "description": "Shift Button"
+    },
+    {
+      "midi": "84 1C",
+      "js": "Prime4.shiftState",
+      "group": "[Shift]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "lpitch.fine",
+      "js": "Prime4.leftDeck.tempoFader.inputLSB",
+      "group": ""
+    },
+    {
+      "control": "lpitch",
+      "js": "Prime4.leftDeck.tempoFader.inputMSB",
+      "group": ""
+    },
+    {
+      "control": "lbend",
+      "js": "Prime4.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "control": "lbend_2",
+      "js": "Prime4.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "midi": "84 1D",
+      "js": "Prime4.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "midi": "84 1E",
+      "js": "Prime4.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "control": "lkeylock",
+      "js": "Prime4.leftDeck.keylockButton.input",
+      "group": "[Channel1]",
+      "description": "Key Lock / Reset Keylock (Key Sync)"
+    },
+    {
+      "control": "lvinyl",
+      "js": "Prime4.leftDeck.vinylButton.input",
+      "group": "[Channel1]",
+      "description": "Vinyl Mode"
+    },
+    {
+      "control": "lslip",
+      "js": "Prime4.leftDeck.slipButton.input",
+      "group": "[Channel1]",
+      "description": "Slip Mode"
+    },
+    {
+      "midi": "84 24",
+      "js": "Prime4.leftDeck.slipButton.input",
+      "group": "[Channel1]",
+      "description": "Slip Mode"
+    },
+    {
+      "control": "lhotcue",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "control": "lloop",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "control": "lroll",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "control": "lslicer",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "midi": "84 0B",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "midi": "84 0C",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "midi": "84 0D",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "midi": "84 0E",
+      "js": "Prime4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "control": "lpad1",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "control": "lpad2",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "control": "lpad3",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "control": "lpad4",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "control": "lpad5",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "control": "lpad6",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "control": "lpad7",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "control": "lpad8",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "midi": "84 0F",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "midi": "84 10",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "midi": "84 11",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "midi": "84 12",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "midi": "84 13",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "midi": "84 14",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "midi": "84 15",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "midi": "84 16",
+      "js": "Prime4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "control": "rin",
+      "js": "Prime4.rightDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop In"
+    },
+    {
+      "control": "rout",
+      "js": "Prime4.rightDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop Out"
+    },
+    {
+      "midi": "85 25",
+      "js": "Prime4.rightDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop In"
+    },
+    {
+      "midi": "85 26",
+      "js": "Prime4.rightDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop Out"
+    },
+    {
+      "control": "rautoloop",
+      "js": "Prime4.rightDeck.loopEncoder.input",
+      "group": ""
+    },
+    {
+      "control": "rautoloop.press",
+      "js": "Prime4.rightDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "midi": "85 27",
+      "js": "Prime4.rightDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "control": "rcensor",
+      "js": "Prime4.rightDeck.censorButton.input",
+      "group": "[Channel2]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "midi": "85 01",
+      "js": "Prime4.rightDeck.censorButton.input",
+      "group": "[Channel2]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "control": "rdeck2",
+      "js": "Prime4.assignmentButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8F 1D",
+      "js": "Prime4.assignmentButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "rdeck4",
+      "js": "Prime4.assignmentButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8F 1F",
+      "js": "Prime4.assignmentButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "rskipb",
+      "js": "Prime4.rightDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "control": "rskipf",
+      "js": "Prime4.rightDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "midi": "85 04",
+      "js": "Prime4.rightDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "midi": "85 05",
+      "js": "Prime4.rightDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "control": "rjumpb",
+      "js": "Prime4.rightDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "midi": "85 06",
+      "js": "Prime4.rightDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "control": "rjumpf",
+      "js": "Prime4.rightDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "midi": "85 07",
+      "js": "Prime4.rightDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "control": "rsync",
+      "js": "Prime4.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "midi": "85 08",
+      "js": "Prime4.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "control": "rcue",
+      "js": "Prime4.rightDeck.cueButton.input",
+      "group": "[Channel2]",
+      "description": "Cue"
+    },
+    {
+      "midi": "85 09",
+      "js": "Prime4.rightDeck.cueButton.input",
+      "group": "[Channel2]",
+      "description": "Cue"
+    },
+    {
+      "control": "rplay",
+      "js": "Prime4.rightDeck.playButton.input",
+      "group": "[Channel2]",
+      "description": "Play/Stop"
+    },
+    {
+      "control": "rjog",
+      "js": "Prime4.rightDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "midi": "85 21",
+      "js": "Prime4.rightDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "control": "rjog.turn",
+      "js": "Prime4.rightDeck.jogWheel.inputWheelMSB",
+      "group": ""
+    },
+    {
+      "control": "rjog.turn_fine",
+      "js": "Prime4.rightDeck.jogWheel.inputWheelLSB",
+      "group": ""
+    },
+    {
+      "control": "rgridl",
+      "js": "Prime4.rightDeck.gridShiftLeft.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Left / Beatgrid Half"
+    },
+    {
+      "control": "rgridr",
+      "js": "Prime4.rightDeck.gridShiftRight.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Right / Beatgrid Double"
+    },
+    {
+      "midi": "85 19",
+      "js": "Prime4.rightDeck.gridShiftLeft.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Left / Beatgrid Half"
+    },
+    {
+      "midi": "85 1A",
+      "js": "Prime4.rightDeck.gridShiftRight.input",
+      "group": "",
+      "description": "Beatgrid Downbeat Right / Beatgrid Double"
+    },
+    {
+      "control": "reditgrid",
+      "js": "Prime4.rightDeck.gridEditButton.input",
+      "group": "",
+      "description": "Edit Beatgrid / Reset Beatgrid"
+    },
+    {
+      "midi": "85 1B",
+      "js": "Prime4.rightDeck.gridEditButton.input",
+      "group": "",
+      "description": "Edit Beatgrid / Reset Beatgrid"
+    },
+    {
+      "control": "shift_2",
+      "js": "Prime4.shiftState",
+      "group": "",
+      "description": "Shift Button"
+    },
+    {
+      "midi": "85 1C",
+      "js": "Prime4.shiftState",
+      "group": "",
+      "description": "Shift Button"
+    },
+    {
+      "control": "rpitch.fine",
+      "js": "Prime4.rightDeck.tempoFader.inputLSB",
+      "group": ""
+    },
+    {
+      "control": "rpitch",
+      "js": "Prime4.rightDeck.tempoFader.inputMSB",
+      "group": ""
+    },
+    {
+      "control": "rbend",
+      "js": "Prime4.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "control": "rbend_2",
+      "js": "Prime4.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "midi": "85 1D",
+      "js": "Prime4.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "midi": "85 1E",
+      "js": "Prime4.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "control": "rkeylock",
+      "js": "Prime4.rightDeck.keylockButton.input",
+      "group": "",
+      "description": "Key Lock / Reset Keylock (Key Sync)"
+    },
+    {
+      "control": "rslip",
+      "js": "Prime4.rightDeck.slipButton.input",
+      "group": "[Channel2]",
+      "description": "Slip Mode"
+    },
+    {
+      "control": "rhotcue",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "control": "rloop",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "control": "rroll",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "control": "rslicer",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "midi": "85 0B",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "midi": "85 0C",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "midi": "85 0D",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "midi": "85 0E",
+      "js": "Prime4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "control": "rpad1",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "control": "rpad2",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "control": "rpad3",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "control": "rpad4",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "control": "rpad5",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "control": "rpad6",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "control": "rpad7",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "control": "rpad8",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "midi": "85 0F",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "midi": "85 10",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "midi": "85 11",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "midi": "85 12",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "midi": "85 13",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "midi": "85 14",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "midi": "85 15",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "midi": "85 16",
+      "js": "Prime4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    }
+  ],
+  "mixxx_wiki": "https://github.com/mixxxdj/mixxx/wiki/Denon-Prime-4"
+}

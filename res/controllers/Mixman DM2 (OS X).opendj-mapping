@@ -1,0 +1,215 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Mixman DM2 (OS X)",
+  "author": "Joe M.",
+  "description": "MIDI Mapping for Mixman DM2 (OS/X Version)",
+  "controller": {
+    "name": "Mixman DM2 (OS X)",
+    "ports": [
+      "Mixman DM2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Mixman DM2 (OS X).js",
+      "prefix": "DM2"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "E4",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "E0",
+      "js": "DM2.wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "E1",
+      "js": "DM2.wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 01",
+      "js": "DM2.playlist",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "DM2.playlist",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 28",
+      "js": "DM2.middle",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 1E",
+      "js": "DM2.filterKill",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 10",
+      "js": "DM2.filterKill",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1D",
+      "js": "DM2.filterKill",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 11",
+      "js": "DM2.filterKill",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1C",
+      "js": "DM2.filterKill",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 12",
+      "js": "DM2.filterKill",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 03",
+      "js": "DM2.filter",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 04",
+      "js": "DM2.filter",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 05",
+      "js": "DM2.filter",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 06",
+      "js": "DM2.filter",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 07",
+      "js": "DM2.filter",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 08",
+      "js": "DM2.filter",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 09",
+      "js": "DM2.filter",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0A",
+      "js": "DM2.filter",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "DM2.volume",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "DM2.volume",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "DM2.rate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "DM2.rate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1F",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 1B",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 18",
+      "js": "DM2.trigger",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 16",
+      "js": "DM2.trigger",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1A",
+      "js": "DM2.trigger",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 14",
+      "js": "DM2.trigger",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_manual": "mixman_dm2",
+  "lights": []
+}

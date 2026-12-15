@@ -1,0 +1,1587 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon MC6000MK2",
+  "author": "Uwe Klotz a/k/a tapir",
+  "device": "Denon MC6000MK2",
+  "controller": {
+    "name": "Denon MC6000MK2",
+    "ports": [
+      "MC6000MK2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Denon-MC6000MK2-scripts.js",
+      "prefix": "DenonMC6000MK2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.pad4",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.assign2",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvDeckButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 55",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "filter_r_on",
+      "js": "DenonMC6000MK2.oldRightSide.recvFilterButton",
+      "group": ""
+    },
+    {
+      "midi": "80 53",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "80 18",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 18",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.fx1_on",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "82 18",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 18",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 51",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 51",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 51",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 51",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.fx3",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "80 16",
+      "js": "DenonMC6000MK2.oldLeftSide.recvFilterButton",
+      "group": ""
+    },
+    {
+      "control": "deck2.fx3_on",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "deck2.fx1",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[2].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[2].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch_vinyl",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 4D",
+      "js": "DenonMC6000MK2.recvAreaButton",
+      "group": ""
+    },
+    {
+      "control": "deck2.jog",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch_vinyl",
+      "js": "DenonMC6000MK2.recvJogTouchVinyl",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.fx3",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.knobs[3].input",
+      "group": ""
+    },
+    {
+      "control": "filter_l_on",
+      "js": "DenonMC6000MK2.oldLeftSide.recvFilterButton",
+      "group": ""
+    },
+    {
+      "midi": "80 12",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "deck1.fx1",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "area",
+      "js": "DenonMC6000MK2.recvAreaButton",
+      "group": ""
+    },
+    {
+      "control": "deck1.fx2_on",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "80 47",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvTapButton",
+      "group": ""
+    },
+    {
+      "control": "deck1.jog.turn_vinyl",
+      "js": "DenonMC6000MK2.recvJogSpinVinyl",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.deck_3_turn_vinyl",
+      "js": "DenonMC6000MK2.recvJogSpinVinyl",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.jog.turn_vinyl",
+      "js": "DenonMC6000MK2.recvJogSpinVinyl",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.deck_4_turn_vinyl",
+      "js": "DenonMC6000MK2.recvJogSpinVinyl",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 0C",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 0C",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 0C",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "deck2.tap",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvTapButton",
+      "group": ""
+    },
+    {
+      "control": "mixer.ch4.eq.low",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1"
+    },
+    {
+      "midi": "80 43",
+      "js": "DenonMC6000MK2.leftDeck1.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 43",
+      "js": "DenonMC6000MK2.leftDeck3.playButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 43",
+      "js": "DenonMC6000MK2.rightDeck2.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 43",
+      "js": "DenonMC6000MK2.rightDeck4.playButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.bend.up.deck_3",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.bend.up.deck_4",
+      "js": "DenonMC6000MK2.recvBendPlusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch4.eq.high",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3"
+    },
+    {
+      "midi": "80 41",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "deck2.deck.deck_4",
+      "js": "DenonMC6000MK2.oldRightSide.recvDeckButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.play",
+      "js": "DenonMC6000MK2.leftDeck1.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.playButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "control": "deck2.play",
+      "js": "DenonMC6000MK2.rightDeck2.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.playButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.deck",
+      "js": "DenonMC6000MK2.oldRightSide.recvDeckButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.beats.press_v_fx_sel",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "mixer.ch3.eq.mid",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2"
+    },
+    {
+      "control": "deck1.keylock",
+      "js": "DenonMC6000MK2.recvKeyLockButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "js": "DenonMC6000MK2.recvKeyLockButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.keylock",
+      "js": "DenonMC6000MK2.recvKeyLockButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "js": "DenonMC6000MK2.recvKeyLockButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch4.xf.b",
+      "js": "DenonMC6000MK2.recvXfaderAssignRightButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch3.level",
+      "bind": "[Channel3],pregain"
+    },
+    {
+      "control": "contour",
+      "js": "DenonMC6000MK2.recvXfaderContourKnob",
+      "group": ""
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "DenonMC6000MK2.recvVinylButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.vinyl.deck_3",
+      "js": "DenonMC6000MK2.recvVinylButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "DenonMC6000MK2.recvVinylButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.vinyl.deck_4",
+      "js": "DenonMC6000MK2.recvVinylButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch4.xf",
+      "js": "DenonMC6000MK2.recvXfaderAssignLeftButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "control": "pan",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "js": "DenonMC6000MK2.recvCueMixButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch3.xf.thru",
+      "js": "DenonMC6000MK2.recvXfaderAssignThruButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "control": "deck2.loop.out",
+      "js": "DenonMC6000MK2.rightDeck2.loopOutButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.loop.out.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.loopOutButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.loop.out",
+      "js": "DenonMC6000MK2.leftDeck1.loopOutButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.out.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.loopOutButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 39",
+      "js": "DenonMC6000MK2.rightDeck2.loopOutButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 39",
+      "js": "DenonMC6000MK2.rightDeck4.loopOutButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 39",
+      "js": "DenonMC6000MK2.leftDeck1.loopOutButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 39",
+      "js": "DenonMC6000MK2.leftDeck3.loopOutButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 37",
+      "js": "DenonMC6000MK2.rightDeck2.loopInButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 37",
+      "js": "DenonMC6000MK2.rightDeck4.loopInButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 37",
+      "js": "DenonMC6000MK2.leftDeck1.loopInButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 37",
+      "js": "DenonMC6000MK2.leftDeck3.loopInButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.loop.in",
+      "js": "DenonMC6000MK2.rightDeck2.loopInButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.loop.in.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.loopInButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.loop.in",
+      "js": "DenonMC6000MK2.leftDeck1.loopInButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.in.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.loopInButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "control": "mixer.ch2.xf.thru",
+      "js": "DenonMC6000MK2.recvXfaderAssignThruButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "80 6A",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 6A",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 6A",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 6A",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.xf.b",
+      "js": "DenonMC6000MK2.recvXfaderAssignRightButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch1.xf",
+      "js": "DenonMC6000MK2.recvXfaderAssignLeftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cut_2",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cut_2.deck_3",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.cut_2",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.cut_2.deck_4",
+      "js": "DenonMC6000MK2.recvLoopCutPlusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 64",
+      "js": "DenonMC6000MK2.recvPanelButton",
+      "group": ""
+    },
+    {
+      "midi": "80 62",
+      "js": "DenonMC6000MK2.leftDeck1.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 62",
+      "js": "DenonMC6000MK2.leftDeck3.loadButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "panel",
+      "js": "DenonMC6000MK2.recvPanelButton",
+      "group": ""
+    },
+    {
+      "midi": "80 60",
+      "js": "DenonMC6000MK2.leftSide.shiftButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 60",
+      "js": "DenonMC6000MK2.leftSide.shiftButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "fwd",
+      "js": "DenonMC6000MK2.recvFwdButton",
+      "group": ""
+    },
+    {
+      "control": "load_l",
+      "js": "DenonMC6000MK2.leftDeck1.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "load_l.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.loadButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 23",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler3]"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "DenonMC6000MK2.leftSide.shiftButtonInput",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 23",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler7]"
+    },
+    {
+      "control": "deck1.shift.deck_3",
+      "js": "DenonMC6000MK2.leftSide.shiftButtonInput",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "filter_l",
+      "js": "DenonMC6000MK2.oldLeftSide.recvFilterKnob",
+      "group": ""
+    },
+    {
+      "midi": "80 21",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "control": "deck2.assign3",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvDeckButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 21",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler5]"
+    },
+    {
+      "control": "deck1.pad3.sampler_3",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler3]"
+    },
+    {
+      "control": "deck2.pad3.sampler_7",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler7]"
+    },
+    {
+      "control": "deck2.assign1",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvDeckButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.sampler_1",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler1]"
+    },
+    {
+      "control": "deck2.pad1.sampler_5",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler5]"
+    },
+    {
+      "control": "deck1.assign3",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvDeckButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 56",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 56",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 56",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 56",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.assign1",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvDeckButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "DenonMC6000MK2.recvAutoLoopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.auto.deck_3",
+      "js": "DenonMC6000MK2.recvAutoLoopButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 19",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "DenonMC6000MK2.recvAutoLoopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 19",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.loop.auto.deck_4",
+      "js": "DenonMC6000MK2.recvAutoLoopButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 19",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "83 19",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 52",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "DenonMC6000MK2.recvJogTouch",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.beats",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.dryWetKnob.input",
+      "group": ""
+    },
+    {
+      "midi": "80 17",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 17",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 17",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 17",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "80 50",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 50",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 50",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 50",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.fx2",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad3.deck_3_hot_cue",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[3].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 15",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3.deck_4_hot_cue",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[3].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck2.fx2_on",
+      "js": "DenonMC6000MK2.rightSide.effectUnit.enableButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "deck1.beats",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.dryWetKnob.input",
+      "group": ""
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[1].input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 13",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[1].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.censor",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.censor.deck_3",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 4C",
+      "js": "DenonMC6000MK2.recvViewButton",
+      "group": ""
+    },
+    {
+      "control": "deck2.censor",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.censor.deck_4",
+      "js": "DenonMC6000MK2.recvCensorButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.fx2",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "deck1.fx1_on",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "browse",
+      "js": "DenonMC6000MK2.recvTrackSelectKnob",
+      "group": ""
+    },
+    {
+      "control": "deck1.fx3_on",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.enableButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "browse.view",
+      "js": "DenonMC6000MK2.recvViewButton",
+      "group": ""
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "DenonMC6000MK2.recvJogSpin",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.deck_3_turn",
+      "js": "DenonMC6000MK2.recvJogSpin",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "DenonMC6000MK2.recvJogSpin",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0D",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.deck_4_turn",
+      "js": "DenonMC6000MK2.recvJogSpin",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "81 0D",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 0D",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 0D",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.xfader.video",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "80 46",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvTapButton",
+      "group": ""
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.bend.down.deck_3",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.bend.down.deck_4",
+      "js": "DenonMC6000MK2.recvBendMinusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.tap",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvTapButton",
+      "group": ""
+    },
+    {
+      "control": "mixer.ch4.eq.mid",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2"
+    },
+    {
+      "midi": "80 42",
+      "js": "DenonMC6000MK2.leftDeck1.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 42",
+      "js": "DenonMC6000MK2.leftDeck3.cueButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 42",
+      "js": "DenonMC6000MK2.rightDeck2.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 42",
+      "js": "DenonMC6000MK2.rightDeck4.cueButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch4.level",
+      "bind": "[Channel4],pregain"
+    },
+    {
+      "midi": "80 40",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "deck1.deck.deck_3",
+      "js": "DenonMC6000MK2.oldLeftSide.recvDeckButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "DenonMC6000MK2.leftDeck1.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.cueButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch3.eq.low",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "DenonMC6000MK2.rightDeck2.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.cueButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "js": "DenonMC6000MK2.recvCueMixButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.beats.press_v_fx_sel",
+      "js": "DenonMC6000MK2.leftSide.effectUnit.effectFocusButton.input",
+      "group": ""
+    },
+    {
+      "control": "mixer.ch3.eq.high",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3"
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "bind": "[Channel3],rate"
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "js": "DenonMC6000MK2.recvCueMixButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "bind": "[Channel4],rate"
+    },
+    {
+      "control": "mixer.ch4.xf.thru",
+      "js": "DenonMC6000MK2.recvXfaderAssignThruButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "phones",
+      "bind": "[Master],headGain"
+    },
+    {
+      "control": "deck1.deck",
+      "js": "DenonMC6000MK2.oldLeftSide.recvDeckButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch3.xf.b",
+      "js": "DenonMC6000MK2.recvXfaderAssignRightButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "js": "DenonMC6000MK2.recvCueMixButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch3.xf",
+      "js": "DenonMC6000MK2.recvXfaderAssignLeftButton",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "mixer.ch2.level",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "mixer.ch2.xf.b",
+      "js": "DenonMC6000MK2.recvXfaderAssignRightButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "80 6B",
+      "js": "DenonMC6000MK2.leftDeck1.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 6B",
+      "js": "DenonMC6000MK2.leftDeck3.syncButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 6B",
+      "js": "DenonMC6000MK2.rightDeck2.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 6B",
+      "js": "DenonMC6000MK2.rightDeck4.syncButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch2.xf",
+      "js": "DenonMC6000MK2.recvXfaderAssignLeftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.level",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "80 69",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 69",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "82 69",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 69",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "mixer.ch1.xf.thru",
+      "js": "DenonMC6000MK2.recvXfaderAssignThruButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "DenonMC6000MK2.leftDeck1.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "js": "DenonMC6000MK2.leftDeck3.syncButton.input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "DenonMC6000MK2.rightDeck2.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.syncButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "browse.back",
+      "js": "DenonMC6000MK2.recvBackButton",
+      "group": ""
+    },
+    {
+      "control": "deck1.cut",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.cut.deck_3",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel3]"
+    },
+    {
+      "midi": "80 65",
+      "js": "DenonMC6000MK2.recvListButton",
+      "group": ""
+    },
+    {
+      "control": "deck2.cut",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.cut.deck_4",
+      "js": "DenonMC6000MK2.recvLoopCutMinusButton",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "82 63",
+      "js": "DenonMC6000MK2.rightDeck2.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 63",
+      "js": "DenonMC6000MK2.rightDeck4.loadButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "list",
+      "js": "DenonMC6000MK2.recvListButton",
+      "group": ""
+    },
+    {
+      "midi": "82 61",
+      "js": "DenonMC6000MK2.rightSide.shiftButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 61",
+      "js": "DenonMC6000MK2.rightSide.shiftButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "load_r",
+      "js": "DenonMC6000MK2.rightDeck2.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "load_r.deck_4",
+      "js": "DenonMC6000MK2.rightDeck4.loadButton.input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "browse.press",
+      "js": "DenonMC6000MK2.recvTrackSelectButton",
+      "group": ""
+    },
+    {
+      "midi": "80 24",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "82 24",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler8]"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "DenonMC6000MK2.rightSide.shiftButtonInput",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.shift.deck_4",
+      "js": "DenonMC6000MK2.rightSide.shiftButtonInput",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "filter_r",
+      "js": "DenonMC6000MK2.oldRightSide.recvFilterKnob",
+      "group": ""
+    },
+    {
+      "midi": "80 22",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "control": "deck2.assign4",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvDeckButton",
+      "group": "[Channel4]"
+    },
+    {
+      "midi": "82 22",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler6]"
+    },
+    {
+      "control": "deck1.pad4.sampler_4",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "80 20",
+      "js": "DenonMC6000MK2.leftDeck1.hotcueButtons[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4.sampler_8",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler8]"
+    },
+    {
+      "midi": "81 20",
+      "js": "DenonMC6000MK2.leftDeck3.hotcueButtons[4].input",
+      "group": "[Channel3]"
+    },
+    {
+      "control": "deck2.assign2",
+      "js": "DenonMC6000MK2.oldRightSide.efxUnit.recvDeckButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 20",
+      "js": "DenonMC6000MK2.rightDeck2.hotcueButtons[4].input",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 20",
+      "js": "DenonMC6000MK2.rightDeck4.hotcueButtons[4].input",
+      "group": "[Channel4]"
+    },
+    {
+      "control": "deck1.pad2.sampler_2",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "80 1E",
+      "js": "DenonMC6000MK2.oldRightSide.recvFilterButton",
+      "group": ""
+    },
+    {
+      "control": "deck2.pad2.sampler_6",
+      "js": "DenonMC6000MK2.recvSamplerButton",
+      "group": "[Sampler6]"
+    },
+    {
+      "control": "deck1.assign4",
+      "js": "DenonMC6000MK2.oldLeftSide.efxUnit.recvDeckButton",
+      "group": "[Channel4]"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "B1 53",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.2,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 54",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.4,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 55",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.6,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 56",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.75,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 57",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.85,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 58",
+      "bind": "[Channel3],vu_meter",
+      "min": 0.92,
+      "on_value": 1
+    },
+    {
+      "midi": "B0 53",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.2,
+      "on_value": 1
+    },
+    {
+      "control": "browse",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.4,
+      "on_value": 1
+    },
+    {
+      "control": "deck1.fx1",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.6,
+      "on_value": 1
+    },
+    {
+      "control": "deck1.fx2",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.75,
+      "on_value": 1
+    },
+    {
+      "control": "deck1.fx3",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.85,
+      "on_value": 1
+    },
+    {
+      "control": "deck1.beats",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.92,
+      "on_value": 1
+    },
+    {
+      "control": "deck2.fx1",
+      "bind": "[Channel1],peak_indicator",
+      "min": 0.5,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 53",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.2,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 54",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.4,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 55",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.6,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 56",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.75,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 57",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.85,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 58",
+      "bind": "[Channel4],vu_meter",
+      "min": 0.92,
+      "on_value": 1
+    },
+    {
+      "midi": "B1 59",
+      "bind": "[Channel3],peak_indicator",
+      "min": 0.5,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 53",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.2,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 54",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.4,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 55",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.6,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 56",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.75,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 57",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.85,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 58",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.92,
+      "on_value": 1
+    },
+    {
+      "midi": "B2 59",
+      "bind": "[Channel2],peak_indicator",
+      "min": 0.5,
+      "on_value": 1
+    },
+    {
+      "midi": "B3 59",
+      "bind": "[Channel4],peak_indicator",
+      "min": 0.5,
+      "on_value": 1
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=6251",
+  "mixxx_manual": "denon_mc6000mk2"
+}

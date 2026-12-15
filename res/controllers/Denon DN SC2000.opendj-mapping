@@ -1,0 +1,582 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon DN SC2000",
+  "author": "Jan Riewe, Moba",
+  "device": "Denon DN SC2000",
+  "controller": {
+    "name": "Denon DN SC2000",
+    "ports": [
+      "Denon DN-SC2000"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Denon-DN-SC2000.midi.js",
+      "prefix": "DenonDNSC2000"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deckchg",
+      "js": "DenonDNSC2000.changeDeck",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "jog",
+      "js": "DenonDNSC2000.jogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 51",
+      "js": "DenonDNSC2000.jogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "jog.turn",
+      "js": "DenonDNSC2000.jog",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "shift",
+      "js": "DenonDNSC2000.shift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 60",
+      "js": "DenonDNSC2000.shift",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue1",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue2",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue3",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue4",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue1.cue_5",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue2.cue_6",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue3.cue_7",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue4.cue_8",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loopin",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "loopout",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "autoloop",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 17",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 18",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 19",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 20",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 21",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 22",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 23",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 24",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 37",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 39",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "beat",
+      "js": "DenonDNSC2000.moveLoopLeft",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "beat_2",
+      "js": "DenonDNSC2000.moveLoopRight",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "filter",
+      "js": "DenonDNSC2000.resizeLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "previous",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "control": "next",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "control": "trackselect.press_load",
+      "js": "DenonDNSC2000.loadSelectedTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "trackselect",
+      "js": "DenonDNSC2000.selectTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "ffwd",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "control": "rew",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 10",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 11",
+      "bind": "[Channel1],back"
+    },
+    {
+      "control": "play",
+      "js": "DenonDNSC2000.play",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 43",
+      "js": "DenonDNSC2000.play",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "cue",
+      "js": "DenonDNSC2000.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 42",
+      "js": "DenonDNSC2000.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "pitch",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "sync",
+      "bind": "[Channel1],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "fxon1",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "param1",
+      "js": "DenonDNSC2000.changeDepth",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param2",
+      "js": "DenonDNSC2000.changeDelay",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param3",
+      "js": "DenonDNSC2000.changeLFO",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param1.press_reset",
+      "js": "DenonDNSC2000.resetDepth",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param2.press_reset",
+      "js": "DenonDNSC2000.resetDelay",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param3.press_reset",
+      "js": "DenonDNSC2000.resetLFO",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "bend",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0D",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "bend_2",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deckchg.deck_b",
+      "js": "DenonDNSC2000.changeDeck",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "jog.deck_b_touch",
+      "js": "DenonDNSC2000.jogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 51",
+      "js": "DenonDNSC2000.jogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "jog.deck_b_turn",
+      "js": "DenonDNSC2000.jog",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "shift.deck_b",
+      "js": "DenonDNSC2000.shift",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 60",
+      "js": "DenonDNSC2000.shift",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue1.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue2.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue3.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue4.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue1.deck_b_cue_5",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue2.deck_b_cue_6",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue3.deck_b_cue_7",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue4.deck_b_cue_8",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "loopin.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "loopout.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "autoloop.deck_b",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 17",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 18",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 19",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 20",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 21",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 22",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 23",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 24",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 37",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 39",
+      "js": "DenonDNSC2000.loopOrHotcues",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "beat.deck_b_move_loop_back",
+      "js": "DenonDNSC2000.moveLoopLeft",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "beat_2.deck_b_move_loop_on",
+      "js": "DenonDNSC2000.moveLoopRight",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "filter.deck_b_loop_size",
+      "js": "DenonDNSC2000.resizeLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "previous.deck_b",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "control": "next.deck_b",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "control": "trackselect.deck_b_press_load",
+      "js": "DenonDNSC2000.loadSelectedTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "trackselect.deck_b_turn",
+      "js": "DenonDNSC2000.selectTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "ffwd.deck_b",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "control": "rew.deck_b",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "81 10",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "81 11",
+      "bind": "[Channel2],back"
+    },
+    {
+      "control": "play.deck_b",
+      "js": "DenonDNSC2000.play",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 43",
+      "js": "DenonDNSC2000.play",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "cue.deck_b",
+      "js": "DenonDNSC2000.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 42",
+      "js": "DenonDNSC2000.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "keylock.deck_b",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "pitch.deck_b",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "sync.deck_b",
+      "bind": "[Channel2],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "fxon1.deck_b_flanger",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "param1.deck_b_flanger_depth",
+      "js": "DenonDNSC2000.changeDepth",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param2.deck_b_flanger_delay",
+      "js": "DenonDNSC2000.changeDelay",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param3.deck_b_flanger_lfo",
+      "js": "DenonDNSC2000.changeLFO",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param1.deck_b_press_reset",
+      "js": "DenonDNSC2000.resetDepth",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param2.deck_b_press_reset",
+      "js": "DenonDNSC2000.resetDelay",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "param3.deck_b_press_reset",
+      "js": "DenonDNSC2000.resetLFO",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "bend.deck_b",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 0D",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "bend_2.deck_b",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 0C",
+      "js": "DenonDNSC2000.pitchBend",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=2048",
+  "mixxx_manual": "denon_dn_sc2000"
+}

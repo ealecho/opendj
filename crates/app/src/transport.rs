@@ -5,7 +5,7 @@
 
 use slint::{ComponentHandle, Model};
 
-use crate::{AppWindow, Controls};
+use crate::{AppWindow, Controls, DeckClock, DeckClocks};
 
 /// The deck the Player bar shows (Automix's live deck, else the master
 /// deck) and its play control's index.
@@ -20,6 +20,14 @@ fn set(app: &AppWindow, deck: usize, key: &str, value: f32) {
     let controls = app.global::<Controls>();
     let index = controls.invoke_resolve(format!("[Channel{}]", deck + 1).into(), key.into());
     controls.invoke_set_value(index, value);
+}
+
+/// A deck's times and progress (see `DeckClocks` in deck_state.slint).
+pub fn clock(app: &AppWindow, deck: usize) -> DeckClock {
+    app.global::<DeckClocks>()
+        .get_decks()
+        .row_data(deck)
+        .unwrap_or_default()
 }
 
 /// Whether the deck the bar shows is playing.

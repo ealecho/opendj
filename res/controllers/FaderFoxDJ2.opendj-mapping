@@ -1,0 +1,495 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "FaderFox DJ2",
+  "author": "Sacha Berger, Gosseyn",
+  "description": "MIDI Mapping for FaderFoxDJ2",
+  "controller": {
+    "name": "FaderFox DJ2",
+    "ports": [
+      "FaderFoxDJ2"
+    ],
+    "category": "decks"
+  },
+  "rows": [
+    {
+      "midi": "B0 03",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Channel1],mute"
+    },
+    {
+      "midi": "80 48",
+      "bind": "[Channel1],mute"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],jog",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "80 09",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Channel1],rate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "80 1D",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "80 1C",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 1A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "80 21",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],beats_translate_curpos"
+    },
+    {
+      "midi": "80 18",
+      "bind": "[Channel1],beats_translate_curpos"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 19",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],beatjump_1_backward"
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel1],beatjump_1_backward"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],beatjump_1_forward"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel1],beatjump_1_forward"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel1],quantize"
+    },
+    {
+      "midi": "80 27",
+      "bind": "[Channel1],quantize"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 30",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1"
+    },
+    {
+      "midi": "80 17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2"
+    },
+    {
+      "midi": "80 20",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3"
+    },
+    {
+      "midi": "B0 00",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 11",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable"
+    },
+    {
+      "midi": "80 14",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 15",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable"
+    },
+    {
+      "midi": "80 15",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable"
+    },
+    {
+      "midi": "80 23",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 4D",
+      "bind": "[Channel2],mute"
+    },
+    {
+      "midi": "80 4D",
+      "bind": "[Channel2],mute"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel2],jog",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "80 0A",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel2],rate",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "80 10",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "80 3B",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "80 3A",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel2],rate_temp_up_small"
+    },
+    {
+      "midi": "80 4A",
+      "bind": "[Channel2],rate_temp_up_small"
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel2],rate_temp_down_small"
+    },
+    {
+      "midi": "80 49",
+      "bind": "[Channel2],rate_temp_down_small"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 38",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "80 3F",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "80 36",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 37",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],beatjump_1_backward"
+    },
+    {
+      "midi": "80 47",
+      "bind": "[Channel2],beatjump_1_backward"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],beatjump_1_forward"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel2],beatjump_1_forward"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],quantize"
+    },
+    {
+      "midi": "80 45",
+      "bind": "[Channel2],quantize"
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 4E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1"
+    },
+    {
+      "midi": "80 35",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2"
+    },
+    {
+      "midi": "80 22",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3"
+    },
+    {
+      "midi": "80 44",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 22",
+      "bind": "[Channel2],filter"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable"
+    },
+    {
+      "midi": "80 33",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable"
+    },
+    {
+      "midi": "80 32",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable"
+    },
+    {
+      "midi": "80 42",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 41",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable"
+    },
+    {
+      "midi": "80 41",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[EffectRack1_EffectUnit1],mix"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[EffectRack1_EffectUnit2],mix"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Playlist],SelectPrevTrack"
+    }
+  ],
+  "mixxx_manual": "faderfox_dj2"
+}

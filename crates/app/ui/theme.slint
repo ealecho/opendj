@@ -429,6 +429,18 @@ export global Theme {
         deck == 0 ? root.deck1 : deck == 1 ? root.deck2 : deck == 2 ? root.deck3 : root.deck4
     }
 
+    // Settings › Appearance › Library › Key color: 0 Accent (keys white,
+    // the ones that mix with the track playing now in the accent), 1
+    // Camelot (every key in its wheel colour, `key-wheel-color`).
+    in property <int> key-colors: 0;
+
+    // A key's colour in the track lists, by its Camelot number (0 for no
+    // key) and whether it mixes with the track playing now.
+    public pure function list-key-color(wheel: int, match: bool) -> color {
+        root.key-colors == 1 && wheel > 0 ? root.key-wheel-color(wheel)
+        : match ? root.lilac-text : root.text
+    }
+
     // A key's colour by its Camelot number (1 to 12), round the wheel as
     // DJ key charts colour it, so keys that mix sit in neighbouring hues;
     // grey for no key.

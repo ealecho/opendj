@@ -1,0 +1,374 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon HS5500",
+  "author": "Owen Williams",
+  "device": "Denon HS5500",
+  "controller": {
+    "name": "Denon HS5500",
+    "ports": [
+      "DN-HS5500"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Denon-DN-HS5500-scripts.js",
+      "prefix": "DNHS5500"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "80 10",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 37",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "control": "keyadjust",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "80 42",
+      "bind": "[Channel1],cue_gotoandstop"
+    },
+    {
+      "control": "keyadjust.deck_2_key_lock",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "control": "search",
+      "bind": "[Channel1],back"
+    },
+    {
+      "control": "platter.turn",
+      "js": "DNHS5500.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 51",
+      "js": "DNHS5500.wheelRelease",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter.platter_motor",
+      "js": "DNHS5500.platterTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter.deck_2_turn",
+      "js": "DNHS5500.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "platter.deck_2_touch",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 51",
+      "js": "DNHS5500.wheelRelease",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "platter.deck_2_platter_motor",
+      "js": "DNHS5500.platterTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "search.deck_2",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "81 11",
+      "bind": "[Channel2],back"
+    },
+    {
+      "control": "play",
+      "js": "DNHS5500.playButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "play.deck_2",
+      "js": "DNHS5500.playButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "search_2",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "control": "a1.loop_in",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "control": "search_2.deck_2",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "81 10",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 09",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "control": "a1.deck_2_loop_in",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "81 37",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "control": "cue",
+      "bind": "[Channel1],cue_gotoandstop"
+    },
+    {
+      "control": "cue.deck_2",
+      "bind": "[Channel2],cue_gotoandstop"
+    },
+    {
+      "midi": "81 42",
+      "bind": "[Channel2],cue_gotoandstop"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 40",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "80 08",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "control": "bend",
+      "bind": "[Channel1],rate_temp_down_small"
+    },
+    {
+      "control": "bend.deck_2",
+      "bind": "[Channel2],rate_temp_down_small"
+    },
+    {
+      "midi": "81 09",
+      "bind": "[Channel2],rate_temp_down_small"
+    },
+    {
+      "control": "select",
+      "js": "DNHS5500.selectTrack",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "select.deck_2_turn",
+      "js": "DNHS5500.selectTrack",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "reverse",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "control": "reverse.deck_2",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "81 46",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 07",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "control": "pitch",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "pitch.deck_2",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "exit",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "control": "exit.deck_2",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "81 40",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "80 39",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "control": "bend_2",
+      "bind": "[Channel1],rate_temp_up_small"
+    },
+    {
+      "control": "bend_2.deck_2",
+      "bind": "[Channel2],rate_temp_up_small"
+    },
+    {
+      "midi": "81 08",
+      "bind": "[Channel2],rate_temp_up_small"
+    },
+    {
+      "control": "select.press_load",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "control": "select.deck_2_press_load",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "81 28",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "80 11",
+      "bind": "[Channel1],back"
+    },
+    {
+      "control": "tap",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "80 43",
+      "js": "DNHS5500.playButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 43",
+      "js": "DNHS5500.playButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "tap.deck_2",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "81 07",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "control": "b.loop_out",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "control": "b.deck_2_loop_out",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "81 39",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Channel1],eject"
+    },
+    {
+      "midi": "80 30",
+      "bind": "[Channel1],eject"
+    },
+    {
+      "control": "browse.back.deck_2_eject",
+      "bind": "[Channel2],eject"
+    },
+    {
+      "midi": "81 30",
+      "bind": "[Channel2],eject"
+    },
+    {
+      "control": "cont",
+      "bind": "[Channel1],repeat"
+    },
+    {
+      "control": "cont.deck_2_repeat",
+      "bind": "[Channel2],repeat"
+    },
+    {
+      "control": "a1",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "control": "a2",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "control": "b",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "control": "a1.deck_2_hot_cue_1",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "control": "a2.deck_2_hot_cue_2",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "control": "b.deck_2_hot_cue_3",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "control": "platter.touch_scratch",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 04",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "platter.deck_2_touch_scratch",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 04",
+      "js": "DNHS5500.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "brake",
+      "js": "DNHS5500.brake",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 44",
+      "js": "DNHS5500.brake",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "brake.deck_2",
+      "js": "DNHS5500.brake",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 44",
+      "js": "DNHS5500.brake",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=6547",
+  "mixxx_manual": "denon_dn_hs5500"
+}

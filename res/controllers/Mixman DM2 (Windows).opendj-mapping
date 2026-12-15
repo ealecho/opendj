@@ -1,0 +1,189 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Mixman DM2 (Windows)",
+  "author": "Joe M.",
+  "description": "MIDI Mapping for Mixman DM2 (Windows)",
+  "controller": {
+    "name": "Mixman DM2 (Windows)",
+    "ports": [
+      "Mixman DM2 (Windows)"
+    ],
+    "category": "decks"
+  },
+  "rows": [
+    {
+      "midi": "B0 02",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],rate_perm_down"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel1],rate_perm_down"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],rate_perm_up"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],rate_perm_up"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel1],rate_perm_down_small"
+    },
+    {
+      "midi": "80 35",
+      "bind": "[Channel1],rate_perm_down_small"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel1],rate_perm_up_small"
+    },
+    {
+      "midi": "80 36",
+      "bind": "[Channel1],rate_perm_up_small"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel1],cue_set"
+    },
+    {
+      "midi": "80 2F",
+      "bind": "[Channel1],cue_set"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel1],cue_preview"
+    },
+    {
+      "midi": "80 30",
+      "bind": "[Channel1],cue_preview"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],cue_goto"
+    },
+    {
+      "midi": "80 32",
+      "bind": "[Channel1],cue_goto"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 34",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Channel1],wheel"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 3E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "80 43",
+      "bind": "[Channel2],rate_perm_down"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "80 44",
+      "bind": "[Channel2],rate_perm_up"
+    },
+    {
+      "midi": "90 4D",
+      "bind": "[Channel2],rate_perm_down_small"
+    },
+    {
+      "midi": "80 4D",
+      "bind": "[Channel2],rate_perm_down_small"
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],rate_perm_up_small"
+    },
+    {
+      "midi": "80 4E",
+      "bind": "[Channel2],rate_perm_up_small"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],cue_set"
+    },
+    {
+      "midi": "80 47",
+      "bind": "[Channel2],cue_set"
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Channel2],cue_preview"
+    },
+    {
+      "midi": "80 48",
+      "bind": "[Channel2],cue_preview"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel2],cue_goto"
+    },
+    {
+      "midi": "80 4A",
+      "bind": "[Channel2],cue_goto"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "80 4C",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel2],wheel"
+    }
+  ],
+  "mixxx_manual": "mixman_dm2"
+}

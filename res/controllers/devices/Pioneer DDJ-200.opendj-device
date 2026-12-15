@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-200",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer DDJ-200.midi.xml",
+  "mapping": "Pioneer DDJ-200.opendj-mapping",
   "controls": {
     "deck1.sync": {"kind": "button", "label": "BEAT SYNC", "midi": "90 58"},
     "deck1.sync.shift": {"kind": "button", "midi": "90 60", "of": "deck1.sync", "mode": "SHIFT"},

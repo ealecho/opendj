@@ -190,6 +190,9 @@ impl Prefs {
                 shown.push(d.name.clone());
             }
             let mut device = 0;
+            // The saved device isn't plugged in: its menu already says
+            // "(not connected)", so the row shows no status beside it.
+            let mut missing = false;
             // Each choice's first channel and whether it is mono: the
             // microphone takes one channel; an auxiliary input a pair, or
             // one.
@@ -213,6 +216,7 @@ impl Prefs {
                             shown.push(name.to_string());
                         } else {
                             shown.push(format!("{name} (not connected)"));
+                            missing = true;
                         }
                         device = names.len() - 1;
                         starts = vec![(r.channel, r.mono)];
@@ -260,7 +264,7 @@ impl Prefs {
                 channels: strings(&channels),
                 channel: channel as i32,
                 ok: !state.contains("can't") && !state.contains("not "),
-                status: if saved.is_some() {
+                status: if saved.is_some() && !missing {
                     state
                 } else {
                     String::new()

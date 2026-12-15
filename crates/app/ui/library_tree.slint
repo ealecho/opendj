@@ -1,6 +1,6 @@
 // The folder tree: lists, crates, sources, Inbox and Files options.
 import { BrowserFocus, BrowserPane } from "browser_focus.slint";
-import { LineEdit } from "line_edit.slint";
+import { LineEdit, FieldInput } from "line_edit.slint";
 import { ListView } from "scroll.slint";
 import { Theme, EdgeLine } from "theme.slint";
 import { FilterUi } from "filters.slint";
@@ -183,6 +183,8 @@ export component FolderTree inherits Rectangle {
     // Which source the rail has selected; only the collection has lists yet.
     in property <int> source;
     in-out property <int> tab;
+    // The Lists and History tabs over the library (the tablet has no history).
+    in property <bool> show-tabs: true;
     in property <bool> spotify-connected;
     in property <string> spotify-user;
     in property <string> spotify-status;
@@ -208,6 +210,9 @@ export component FolderTree inherits Rectangle {
     property <duration> spring-since;
     property <duration> drag-last;
     property <int> drag-edge: 0;
+    // The row a track drag is over that takes no tracks but says why
+    // (a smart or imported list): its grey tag shows while the drag stays.
+    property <int> refused-row: -1;
     function drag-moved(row: int, closed-folder: bool, y: length, height: length) {
         drag-last = animation-tick();
         if !closed-folder {
@@ -220,14 +225,16 @@ export component FolderTree inherits Rectangle {
     }
     function drag-ended() {
         spring-row = -1;
+        refused-row = -1;
         drag-edge = 0;
     }
     Timer {
         interval: 100ms;
-        running: spring-row >= 0;
+        running: spring-row >= 0 || refused-row >= 0;
         triggered => {
             if animation-tick() - drag-last > 1200ms {
                 spring-row = -1;
+                refused-row = -1;
             } else if animation-tick() - spring-since >= 700ms {
                 let row = spring-row;
                 spring-row = -1;
@@ -644,8 +651,8 @@ export component FolderTree inherits Rectangle {
                 text-color: Theme.c-ff6b5e;
                 clicked => {
                     delete-detail = LibraryEdit.delete-detail(menu-index);
-                    folder-menu.close();
                     delete-popup.show();
+                    folder-menu.close();
                 }
             }
         }
@@ -792,7 +799,7 @@ export component FolderTree inherits Rectangle {
         // underlined in the accent when selected. Only over the collection:
         // the history is the collection's, not Files', a store's or
         // Library Health's.
-        if !HealthUi.view && source == 0: HorizontalLayout {
+        if !HealthUi.view && source == 0 && show-tabs: HorizontalLayout {
             height: 38px;
             for name[i] in ["Lists", "History"]: Rectangle {
                 property <bool> on: i == tab;
@@ -956,8 +963,10 @@ export component FolderTree inherits Rectangle {
                     // Where a dragged list would land on this row: 0 before,
                     // 1 into, 2 after; -1 for tracks.
                     property <int> zone: -1;
-                    // For tracks: "Add 3" or "Move 3" (with ⌥).
+                    // For tracks: "Add 3", "Move 3" (with ⌥), "New playlist"
+                    // on a folder, or why the row takes none.
                     property <string> badge;
+                    property <bool> takes-tracks;
                     property <bool> list-over: drop.has-drag && zone >= 0;
                     y: parent.height - tree-list.tree-row;
                     height: tree-list.tree-row;
@@ -1018,29 +1027,31 @@ export component FolderTree inherits Rectangle {
                             }
                             cell.zone = -1;
                             cell.badge = LibraryEdit.drop-badge(i, e.data, TrackDrag.alt-held);
-                            (((f.editable && (f.kind == 2 || f.kind == 17)) || f.stage) && LibraryEdit.accepts-drop(i, e.data)) ? DragAction.copy : DragAction.none
+                            cell.takes-tracks = ((f.editable && (f.kind == 1 || f.kind == 2 || f.kind == 17)) || f.stage) && LibraryEdit.accepts-drop(i, e.data);
+                            refused-row = !cell.takes-tracks && cell.badge != "" ? i : -1;
+                            cell.takes-tracks ? DragAction.copy : DragAction.none
                         }
                         dropped(e) => {
                             drag-ended();
                             if cell.zone >= 0 {
                                 LibraryEdit.drop-list(i, e.data, cell.zone);
                             } else {
-                                LibraryEdit.drop(i, e.data, TrackDrag.alt-held);
+                                name-in-place(LibraryEdit.drop(i, e.data, TrackDrag.alt-held));
                             }
                             TrackDrag.active = false;
                             DragAction.copy
                         }
                     }
-                    if drop.has-drag && zone < 0 && badge != "": Rectangle {
+                    if (drop.has-drag && zone < 0 && badge != "") || (TrackDrag.active && refused-row == i): Rectangle {
                         x: parent.width - self.width - 8px;
                         y: (parent.height - self.height) / 2;
                         width: badge-text.preferred-width + 14px;
                         height: 20px;
                         border-radius: Theme.corner(10px);
-                        background: Theme.accent;
+                        background: drop.has-drag ? Theme.accent : Theme.n-3a3a3d;
                         badge-text := Text {
                             text: badge;
-                            color: white;
+                            color: drop.has-drag ? white : Theme.text-dim;
                             font-size: 11px * ListText.scale;
                             font-weight: 700;
                             vertical-alignment: center;
@@ -1089,19 +1100,19 @@ export component FolderTree inherits Rectangle {
                             padding-right: 4px;
                             horizontal-stretch: 1;
                             Rectangle {
+                                clip: true;
                                 height: 26px;
                                 border-radius: Theme.corner(4px);
                                 background: Theme.well;
-                                name-input := TextInput {
-                                    x: 6px;
-                                    width: parent.width - 12px;
+                                name-input := FieldInput {
+                                    inset: 6px;
+                                    room: parent.width - 12px;
                                     text <=> naming-text;
                                     color: Theme.text;
                                     selection-background-color: Theme.accent;
                                     selection-foreground-color: Theme.f-ffffff;
                                     font-size: 15px * ListText.scale;
                                     vertical-alignment: center;
-                                    single-line: true;
                                     accepted => { finish-naming(true); }
                                     key-pressed(e) => {
                                         if e.text == Key.Escape {

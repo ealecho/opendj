@@ -4,7 +4,7 @@
   "name": "Pioneer DJ DJM-S9",
   "generated": true,
   "category": "mixers",
-  "mapping": "Pioneer-DJM-S9.midi.xml",
+  "mapping": "Pioneer-DJM-S9.opendj-mapping",
   "controls": {
     "browse.knob": {"kind": "encoder", "label": "BROWSE", "midi": "B6 40"},
     "browse.knob.shift": {"kind": "encoder", "midi": "B6 64", "of": "browse.knob", "mode": "SHIFT"},

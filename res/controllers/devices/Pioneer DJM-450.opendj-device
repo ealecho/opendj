@@ -4,7 +4,7 @@
   "name": "Pioneer DJM-450",
   "generated": true,
   "category": "mixers",
-  "mapping": "Pioneer-DJM-450.midi.xml",
+  "mapping": "Pioneer-DJM-450.opendj-mapping",
   "controls": {
     "mixer.ch1.input": {"kind": "switch", "label": "INPUT SELECT 1", "midi": "90 35", "mode": "USB A"},
     "mixer.ch1.input.line": {"kind": "switch", "midi": "90 33", "of": "mixer.ch1.input", "mode": "LINE"},

@@ -64,8 +64,12 @@ pub fn name_controls(m: &mut Mapping, d: &crate::device::Device) -> usize {
                 } else {
                     c.midi.as_deref()
                 };
+                // A 14-bit row keeps its own MIDI unless the device names
+                // the same pair: the name alone would lose the LSB.
                 have.and_then(Midi::parse).is_some_and(|h| {
-                    h.status == want.status && h.number == want.number
+                    (light || h.lsb == want.lsb)
+                        && h.status == want.status
+                        && h.number == want.number
                         || (!light
                             && h.status & 0xF0 == 0x90
                             && want.status == (0x80 | (h.status & 0x0F))
@@ -74,8 +78,37 @@ pub fn name_controls(m: &mut Mapping, d: &crate::device::Device) -> usize {
             })
             .map(|(name, _)| name.clone())
     };
+    // A note's release, named, would turn into the press of its control:
+    // it keeps its own MIDI unless the device names it as the release, or
+    // the row already says it acts on release.
+    let release_of = |text: &Option<String>| -> Option<String> {
+        let want = Midi::parse(text.as_deref()?)?;
+        d.controls
+            .iter()
+            .find(|(_, c)| {
+                c.release
+                    .as_deref()
+                    .and_then(Midi::parse)
+                    .is_some_and(|h| h.status == want.status && h.number == want.number)
+            })
+            .map(|(name, _)| name.clone())
+    };
+    let is_release = |text: &Option<String>| {
+        text.as_deref()
+            .and_then(Midi::parse)
+            .is_some_and(|m| m.status & 0xF0 == 0x80)
+    };
     let mut n = 0;
     for r in &mut m.rows {
+        if r.control.is_none() && is_release(&r.midi) && r.when() != "release" {
+            if let Some(name) = release_of(&r.midi) {
+                r.control = Some(name);
+                r.midi = None;
+                r.when = Some("release".into());
+                n += 1;
+            }
+            continue;
+        }
         if r.control.is_none() {
             if let Some(name) = find(&r.midi, false) {
                 r.control = Some(name);
@@ -143,6 +176,29 @@ mod tests {
         assert_eq!(m.rows[1].control.as_deref(), Some("deck1.play"));
         assert_eq!(m.rows[2].midi.as_deref(), Some("90 0C"));
         assert!(crate::validate::mapping(&m, Some(&d)).is_empty());
+    }
+
+    #[test]
+    fn keeps_releases_and_14_bit_pairs_the_device_does_not_name() {
+        let d = crate::device::Device::from_json(
+            r#"{ "format": "opendj-device", "version": 2, "name": "Tiny",
+                 "controls": { "deck1.play": { "kind": "button", "midi": "90 0B" },
+                               "deck1.tempo": { "kind": "fader", "midi": "B0 00" } } }"#,
+        )
+        .unwrap();
+        let mut m = Mapping::from_json(
+            r#"{ "format": "opendj-mapping", "version": 1, "name": "T",
+                 "rows": [ { "midi": "90 0B", "js": "T.play" },
+                           { "midi": "80 0B", "js": "T.play" },
+                           { "midi": "B0 00+B0 20", "bind": "[Channel1],rate" } ] }"#,
+        )
+        .unwrap();
+        assert_eq!(name_controls(&mut m, &d), 1);
+        assert_eq!(m.rows[0].control.as_deref(), Some("deck1.play"));
+        // Named, the release would act on the press too; the pair would
+        // lose its LSB.
+        assert_eq!(m.rows[1].midi.as_deref(), Some("80 0B"));
+        assert!(m.rows[2].control.is_none());
     }
 
     #[test]

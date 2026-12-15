@@ -7,6 +7,8 @@ import { BrowserFocus, BrowserPane } from "browser_focus.slint";
 // stopped one, makes it a track deck again.
 
 import { Theme } from "theme.slint";
+import { EffectList } from "deck_state.slint";
+import { FieldInput } from "line_edit.slint";
 import { SessionUi } from "session.slint";
 import { Controls, TipWatch } from "controls.slint";
 import { ListView, ScrollView } from "scroll.slint";
@@ -250,6 +252,9 @@ export struct ParamRow {
     id: int,
     name: string,
     knob: int,
+    // From 0 to 1 while the row is on screen and its value is read; -1
+    // otherwise.
+    value: float,
 }
 
 // One preset in the hardware synth picker: its place in the synth's list,
@@ -518,6 +523,9 @@ export global InstrumentsUi {
     in property <int> all-params-total;
     in-out property <string> all-params-text;
     callback list-params(inst: int, text: string);
+    // The list's rows `first` to `first + count - 1` are on screen: their
+    // values are followed (up to 32).
+    callback watch-rows(inst: int, first: int, count: int);
     // The step sequencer's lane tools: fills lane `lane` (the engine's
     // numbering: 0 on, 1 chance, 2 pitch, 3 vel, 4 oct, 5 gate, 6 slide) of
     // instrument slot `inst`'s pattern `slot` at random, or clears it.
@@ -575,6 +583,7 @@ export global InstrumentsUi {
     }
     // The deck showing instrument slot `inst`, from 0; -1 while on none.
     public pure function deck-of(inst: int) -> int {
+        inst >= 4 ? (live(inst - 4) == session-track-live ? inst - 4 : -1) :
         live(0) == live-of(inst) ? 0 : live(1) == live-of(inst) ? 1 : live(2) == live-of(inst) ? 2 : live(3) == live-of(inst) ? 3 : -1
     }
     // The instrument slot (0 for `[Instrument1]`) a deck playing `live`
@@ -592,7 +601,25 @@ export global InstrumentsUi {
     }
     // Slot `inst`'s control group, `[Instrument1]` to `[Instrument4]`.
     public pure function group-of(inst: int) -> string {
-        "[Instrument" + (clamp(inst, 0, 3) + 1) + "]"
+        inst >= 4 ? "[SessionDeck" + (min(inst, 7) - 3) + "]" : "[Instrument" + (clamp(inst, 0, 3) + 1) + "]"
+    }
+    // The slot deck `deck` shows a Session track's instrument face from,
+    // after the four instrument slots: its controls are
+    // `[SessionDeckN]`, which the app keeps in step with the track's
+    // instrument and its MIDI Effect Rack.
+    public pure function session-slot(deck: int) -> int {
+        4 + deck
+    }
+    // Each deck's Session track instrument, its format (CLAP, VST3, AU,
+    // or empty for a built-in) and its color as a place in the strips'
+    // palette, set by the app.
+    in property <[string]> session-names;
+    in property <[string]> session-formats;
+    in property <[int]> session-colors;
+    // The name slot `inst`'s deck title shows.
+    public pure function name-of(inst: int) -> string {
+        inst >= 4 ? (inst - 4 < session-names.length ? session-names[inst - 4] : "Instrument")
+            : instrument-in(inst) > 0 && instrument-in(inst) <= EffectList.instruments.length ? EffectList.instruments[instrument-in(inst) - 1] : "Instrument"
     }
     // Slot `inst` holds nothing: no plugin, hardware synth or guitar, and
     // no deck shows it.
@@ -815,11 +842,13 @@ export global InstrumentsUi {
 
     // Slot `inst`'s plugin's color, as a place in the strips' palette.
     public pure function color-index(inst: int) -> int {
+        inst >= 4 ? (inst - 4 < session-colors.length ? session-colors[inst - 4] : 13) :
         instrument-in(inst) > 0 && instrument-in(inst) <= plugin-colors.length ? plugin-colors[instrument-in(inst) - 1] : 13
     }
 
     // Slot `inst`'s plugin's format (CLAP, VST3, AU); empty for none.
     public pure function format(inst: int) -> string {
+        inst >= 4 ? (inst - 4 < session-formats.length ? session-formats[inst - 4] : "") :
         instrument-in(inst) > 0 && instrument-in(inst) <= plugin-formats.length ? plugin-formats[instrument-in(inst) - 1] : ""
     }
     // Slot `inst` plays a CLAP, VST3 or AU plugin, which has a window of
@@ -888,6 +917,14 @@ export global InstrumentsUi {
     public function drop(deck: int, item: int) {
         if item < 0 {
             return;
+        }
+        // With the Session running, an instrument plugin (or a preset of
+        // one) comes in as a new Session track the deck shows.
+        if SessionUi.open && ((item >= 200000 && item < 300000) || (item >= 500000 && item < 600000)) {
+            if SessionUi.drop-on-deck(deck, item) {
+                played(item);
+                return;
+            }
         }
         if item >= 100000 && item < 200000 {
             // The deck keeps the kit it last had; KIT on the deck changes it.
@@ -1356,16 +1393,20 @@ export component JamColumn inherits Rectangle {
             HorizontalLayout {
                 padding-left: 8px;
                 padding-right: 8px;
-                search := TextInput {
-                    text <=> query;
-                    color: Theme.text;
-                    font-size: 12px;
-                    vertical-alignment: center;
-                    single-line: true;
-                    key-pressed(e) => {
-                        if e.text == Key.Escape { query = ""; column-keys.focus(); return accept; }
-                        if e.text == Key.DownArrow { column-keys.focus(); BrowserFocus.navigate(1, 1); return accept; }
-                        reject
+                Rectangle {
+                    clip: true;
+                    search := FieldInput {
+                        room: parent.width;
+                        height: parent.height;
+                        text <=> query;
+                        color: Theme.text;
+                        font-size: 12px;
+                        vertical-alignment: center;
+                        key-pressed(e) => {
+                            if e.text == Key.Escape { query = ""; column-keys.focus(); return accept; }
+                            if e.text == Key.DownArrow { column-keys.focus(); BrowserFocus.navigate(1, 1); return accept; }
+                            reject
+                        }
                     }
                 }
             }

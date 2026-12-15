@@ -1,0 +1,1140 @@
+{
+  "file": "Pioneer-DDJ-FLX4-Stems.opendj-mapping",
+  "parts": {
+    "beat-l": {
+      "normal": [
+        "FX 1 Focused effect"
+      ]
+    },
+    "beat-r": {
+      "normal": [
+        "FX 1 Focused effect"
+      ]
+    },
+    "browse": {
+      "Press": [
+        "Folders or tracks"
+      ],
+      "SHIFT": [
+        "Zoom waveform"
+      ],
+      "SHIFT press": [
+        "currently unused"
+      ],
+      "normal": [
+        "Scroll list"
+      ]
+    },
+    "fx-ch": {
+      "CH1": [
+        "FX 1 Assign to Deck 1"
+      ],
+      "CH2": [
+        "FX 1 Assign to Deck 2"
+      ]
+    },
+    "fx-level": {
+      "SHIFT": [
+        "FX 1 Effect 1 knob"
+      ],
+      "normal": [
+        "FX 1 Wet / dry",
+        "Reserved for overlay",
+        "rotate (LSB) CH2"
+      ]
+    },
+    "fx-on": {
+      "SHIFT": [
+        "FX 1 Effect 1 on",
+        "FX 1 Effect 2 on",
+        "FX 1 Effect 3 on",
+        "FX 1 Wet / dry"
+      ],
+      "normal": [
+        "FX 1 Effect 1 on"
+      ]
+    },
+    "fx-select": {
+      "SHIFT": [
+        "FX 1 Effect 1 previous"
+      ],
+      "normal": [
+        "FX 1 Effect 1 next"
+      ]
+    },
+    "l-call-l": {
+      "SHIFT": [
+        "Jump 32 beats back"
+      ],
+      "normal": [
+        "half active loop"
+      ]
+    },
+    "l-call-r": {
+      "SHIFT": [
+        "Jump 32 beats forward"
+      ],
+      "normal": [
+        "double active loop"
+      ]
+    },
+    "l-cfx": {
+      "normal": [
+        "Filter",
+        "Filter Effect Knob (MSB, script)"
+      ]
+    },
+    "l-cue": {
+      "SHIFT": [
+        "Back to start and stop"
+      ],
+      "normal": [
+        "Cue"
+      ]
+    },
+    "l-exit": {
+      "SHIFT": [
+        "Reserved (no action in Basic)"
+      ],
+      "normal": [
+        "(loop off) 4-beat loop, (loop on) Loop exit"
+      ]
+    },
+    "l-fader": {
+      "normal": [
+        "Channel fader"
+      ]
+    },
+    "l-hi": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "l-in": {
+      "SHIFT": [
+        "Loop in adjust (using jog wheel)"
+      ],
+      "normal": [
+        "Set loop in"
+      ]
+    },
+    "l-jog": {
+      "SHIFT": [
+        "Position"
+      ],
+      "SHIFT touch": [
+        "Increase search speed while held"
+      ],
+      "Side": [
+        "Jog nudge"
+      ],
+      "Top": [
+        "Scratch"
+      ],
+      "Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Touch": [
+        "Scratch (platter touch)"
+      ]
+    },
+    "l-low": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "l-m-fx": {
+      "SHIFT": [
+        "set pad fx2 mode"
+      ],
+      "normal": [
+        "set pad fx1 mode"
+      ]
+    },
+    "l-m-hot": {
+      "SHIFT": [
+        "set keyboard mode"
+      ],
+      "normal": [
+        "set hotcue mode"
+      ]
+    },
+    "l-m-jump": {
+      "SHIFT": [
+        "set beat loop mode"
+      ],
+      "normal": [
+        "set beat jump mode"
+      ]
+    },
+    "l-m-samp": {
+      "SHIFT": [
+        "set key shift mode"
+      ],
+      "normal": [
+        "set sampler mode"
+      ]
+    },
+    "l-mid": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "l-out": {
+      "SHIFT": [
+        "Loop out adjust (using jog wheel)"
+      ],
+      "normal": [
+        "Set loop out"
+      ]
+    },
+    "l-pad1": {
+      "Beat jump": [
+        "Jump 1 beat back"
+      ],
+      "Beat loop": [
+        "Loop 1/4 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +4"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 1 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 1 Load selected track"
+      ]
+    },
+    "l-pad2": {
+      "Beat jump": [
+        "Jump 1 beat forward"
+      ],
+      "Beat loop": [
+        "Loop 1/2 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +5"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 2 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 2 Load selected track"
+      ]
+    },
+    "l-pad3": {
+      "Beat jump": [
+        "Jump 2 beats back"
+      ],
+      "Beat loop": [
+        "Loop 1 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +6"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 3 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 3 Load selected track"
+      ]
+    },
+    "l-pad4": {
+      "Beat jump": [
+        "Jump 2 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 2 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +7"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 4 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 4 Load selected track"
+      ]
+    },
+    "l-pad5": {
+      "Beat jump": [
+        "Jump 4 beats back"
+      ],
+      "Beat loop": [
+        "Loop 4 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key back to original"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 9 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 9 Load selected track"
+      ]
+    },
+    "l-pad6": {
+      "Beat jump": [
+        "Jump 4 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 8 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +1"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 10 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 10 Load selected track"
+      ]
+    },
+    "l-pad7": {
+      "Beat jump": [
+        "Jump 32 beats back"
+      ],
+      "Beat loop": [
+        "Loop 16 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +2"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 11 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 11 Load selected track"
+      ]
+    },
+    "l-pad8": {
+      "Beat jump": [
+        "Jump 32 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 32 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +3"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 12 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 12 Load selected track"
+      ]
+    },
+    "l-pfl": {
+      "SHIFT": [
+        "Quantize"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "l-play": {
+      "SHIFT": [
+        "Reverse roll (censor)"
+      ],
+      "normal": [
+        "Play / pause"
+      ]
+    },
+    "l-shift": {
+      "normal": [
+        "SHIFT"
+      ]
+    },
+    "l-sync": {
+      "Long press": [
+        "Sync"
+      ],
+      "SHIFT": [
+        "Tempo range"
+      ],
+      "normal": [
+        "Sync once"
+      ]
+    },
+    "l-tempo": {
+      "normal": [
+        "Tempo",
+        "Tempo control MSB"
+      ]
+    },
+    "l-trim": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "load-l": {
+      "SHIFT": [
+        "toggle maximize/minimize library"
+      ],
+      "normal": [
+        "load selected track / double press instant doubles"
+      ]
+    },
+    "load-r": {
+      "SHIFT": [
+        "Right"
+      ],
+      "normal": [
+        "load selected track / double press instant doubles"
+      ]
+    },
+    "mix": {
+      "normal": [
+        "Headphone mix"
+      ]
+    },
+    "r-call-l": {
+      "SHIFT": [
+        "Jump 32 beats back"
+      ],
+      "normal": [
+        "half active loop"
+      ]
+    },
+    "r-call-r": {
+      "SHIFT": [
+        "Jump 32 beats forward"
+      ],
+      "normal": [
+        "double active loop"
+      ]
+    },
+    "r-cfx": {
+      "normal": [
+        "Filter",
+        "Filter Effect Knob (MSB, script)"
+      ]
+    },
+    "r-cue": {
+      "SHIFT": [
+        "Back to start and stop"
+      ],
+      "normal": [
+        "Cue"
+      ]
+    },
+    "r-exit": {
+      "SHIFT": [
+        "Reserved (no action in Basic)"
+      ],
+      "normal": [
+        "(loop off) 4-beat loop, (loop on) Loop exit"
+      ]
+    },
+    "r-fader": {
+      "normal": [
+        "Channel fader"
+      ]
+    },
+    "r-hi": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "r-in": {
+      "SHIFT": [
+        "Loop in adjust (using jog wheel)"
+      ],
+      "normal": [
+        "Set loop in"
+      ]
+    },
+    "r-jog": {
+      "SHIFT": [
+        "Position"
+      ],
+      "SHIFT touch": [
+        "Increase search speed while held"
+      ],
+      "Side": [
+        "Jog nudge"
+      ],
+      "Top": [
+        "Scratch"
+      ],
+      "Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Touch": [
+        "Scratch (platter touch)"
+      ]
+    },
+    "r-low": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "r-m-fx": {
+      "SHIFT": [
+        "set pad fx2 mode"
+      ],
+      "normal": [
+        "set pad fx1 mode"
+      ]
+    },
+    "r-m-hot": {
+      "SHIFT": [
+        "set keyboard mode"
+      ],
+      "normal": [
+        "set hotcue mode"
+      ]
+    },
+    "r-m-jump": {
+      "SHIFT": [
+        "set beat loop mode"
+      ],
+      "normal": [
+        "set beat jump mode"
+      ]
+    },
+    "r-m-samp": {
+      "SHIFT": [
+        "set key shift mode"
+      ],
+      "normal": [
+        "set sampler mode"
+      ]
+    },
+    "r-mid": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "r-out": {
+      "SHIFT": [
+        "Loop out adjust (using jog wheel)"
+      ],
+      "normal": [
+        "Set loop out"
+      ]
+    },
+    "r-pad1": {
+      "Beat jump": [
+        "Jump 1 beat back"
+      ],
+      "Beat loop": [
+        "Loop 1/4 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +4"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 5 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 5 Load selected track"
+      ]
+    },
+    "r-pad2": {
+      "Beat jump": [
+        "Jump 1 beat forward"
+      ],
+      "Beat loop": [
+        "Loop 1/2 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +5"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 6 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 6 Load selected track"
+      ]
+    },
+    "r-pad3": {
+      "Beat jump": [
+        "Jump 2 beats back"
+      ],
+      "Beat loop": [
+        "Loop 1 beat"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +6"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 7 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 7 Load selected track"
+      ]
+    },
+    "r-pad4": {
+      "Beat jump": [
+        "Jump 2 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 2 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +7"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 8 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 8 Load selected track"
+      ]
+    },
+    "r-pad5": {
+      "Beat jump": [
+        "Jump 4 beats back"
+      ],
+      "Beat loop": [
+        "Loop 4 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key back to original"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 13 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 13 Load selected track"
+      ]
+    },
+    "r-pad6": {
+      "Beat jump": [
+        "Jump 4 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 8 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +1"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 14 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 14 Load selected track"
+      ]
+    },
+    "r-pad7": {
+      "Beat jump": [
+        "Jump 32 beats back"
+      ],
+      "Beat loop": [
+        "Loop 16 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +2"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 15 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 15 Load selected track"
+      ]
+    },
+    "r-pad8": {
+      "Beat jump": [
+        "Jump 32 beats forward"
+      ],
+      "Beat loop": [
+        "Loop 32 beats"
+      ],
+      "Hot cue": [
+        "press"
+      ],
+      "Hot cue + SHIFT": [
+        "press"
+      ],
+      "Key shift": [
+        "Key +3"
+      ],
+      "Key shift + SHIFT": [
+        "Reserved (no action)"
+      ],
+      "Keyboard": [
+        "Pitch Play / select initial Hotcue"
+      ],
+      "Keyboard + SHIFT": [
+        "Select Hotcue"
+      ],
+      "Pad FX 1": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 1 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2": [
+        "Not implemented in Basic"
+      ],
+      "Pad FX 2 + SHIFT": [
+        "Not implemented in Basic"
+      ],
+      "Sampler": [
+        "Sampler 16 Start/restart loaded sample"
+      ],
+      "Sampler + SHIFT": [
+        "Sampler 16 Load selected track"
+      ]
+    },
+    "r-pfl": {
+      "SHIFT": [
+        "Quantize"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "r-play": {
+      "SHIFT": [
+        "Reverse roll (censor)"
+      ],
+      "normal": [
+        "Play / pause"
+      ]
+    },
+    "r-shift": {
+      "normal": [
+        "SHIFT"
+      ]
+    },
+    "r-sync": {
+      "Long press": [
+        "Sync"
+      ],
+      "SHIFT": [
+        "Tempo range"
+      ],
+      "normal": [
+        "Sync once"
+      ]
+    },
+    "r-tempo": {
+      "normal": [
+        "Tempo",
+        "Tempo control MSB"
+      ]
+    },
+    "r-trim": {
+      "normal": [
+        "rotate"
+      ]
+    },
+    "smart-cfx": {
+      "normal": [
+        "Filter on",
+        "Next filter effect"
+      ]
+    },
+    "xfader": {
+      "normal": [
+        "Crossfader"
+      ]
+    }
+  }
+}

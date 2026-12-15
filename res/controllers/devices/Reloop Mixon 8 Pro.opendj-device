@@ -4,7 +4,7 @@
   "name": "Reloop Mixon 8 Pro",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Mixon 8 Pro.midi.xml",
+  "mapping": "Reloop Mixon 8 Pro.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "TEMPO", "midi": "E0 00"},
     "deck1.tempo.deck_3": {"kind": "fader", "midi": "E2 00", "of": "deck1.tempo", "mode": "Deck 3"},

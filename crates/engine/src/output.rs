@@ -367,22 +367,33 @@ impl Health {
         self.overload.set_bool(true);
     }
 
-    /// An output stream's error callback.
+    /// An output stream's error callback. It can run inside a system
+    /// callback (iPadOS's route-change notification when a controller is
+    /// unplugged), where a panic can't unwind and aborts the app, so it
+    /// never panics: `eprintln!` would, if stderr or the error's text
+    /// fails.
     fn stream_error(&self, err: &cpal::Error) {
         match err.kind() {
             // Counted, not logged: this can come from the audio thread.
             ErrorKind::Xrun => self.count_overload(),
             ErrorKind::DeviceNotAvailable | ErrorKind::StreamInvalidated => {
                 self.lost.store(true, Ordering::Release);
-                eprintln!("audio output lost: {err}");
+                log_quietly(format_args!("audio output lost: {err}"));
             }
             ErrorKind::RealtimeDenied => {
                 self.realtime_denied.store(true, Ordering::Relaxed);
-                eprintln!("audio output: {err}");
+                log_quietly(format_args!("audio output: {err}"));
             }
-            _ => eprintln!("audio output error: {err}"),
+            _ => log_quietly(format_args!("audio output error: {err}")),
         }
     }
+}
+
+/// Writes a line to stderr, ignoring any failure (see
+/// [`Health::stream_error`]).
+fn log_quietly(line: std::fmt::Arguments) {
+    use std::io::Write;
+    let _ = writeln!(std::io::stderr(), "{line}");
 }
 
 /// Times the clock device's callbacks for [`Health`]. Lives in the callback.
@@ -716,9 +727,25 @@ fn config_at(
         .filter(|r| r.channels() >= channels)
         .collect();
     ranges.sort_by_key(|r| (r.sample_format() != SampleFormat::F32, r.channels()));
-    ranges
-        .into_iter()
-        .find_map(|r| r.try_with_sample_rate(rate as u32))
+    let exact = ranges
+        .iter()
+        .find_map(|r| r.try_with_sample_rate(rate as u32));
+    // iPadOS lists only the route's own rate (44.1 kHz for a DDJ-FLX4), but
+    // its output unit converts from any rate: the engine keeps its own
+    // rather than going silent when a controller at another rate is
+    // plugged in after it started.
+    #[cfg(target_os = "ios")]
+    let exact = exact.or_else(|| {
+        ranges.first().map(|r| {
+            cpal::SupportedStreamConfig::new(
+                r.channels(),
+                rate as u32,
+                *r.buffer_size(),
+                r.sample_format(),
+            )
+        })
+    });
+    exact
 }
 
 /// The routes going to one device: (engine pair, device pair, route index).
@@ -1974,9 +2001,9 @@ fn input_stream(
             ErrorKind::Xrun => {}
             ErrorKind::DeviceNotAvailable | ErrorKind::StreamInvalidated => {
                 lost.store(true, Ordering::Release);
-                eprintln!("audio input lost: {err}");
+                log_quietly(format_args!("audio input lost: {err}"));
             }
-            _ => eprintln!("audio input error: {err}"),
+            _ => log_quietly(format_args!("audio input error: {err}")),
         };
         match config.sample_format() {
             SampleFormat::F32 => build_input::<f32>(device, config, size, take, error),

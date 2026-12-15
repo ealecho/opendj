@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-AERO",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-AERO.midi.xml",
+  "mapping": "Pioneer-XDJ-AERO.opendj-mapping",
   "controls": {
     "deck1.padmode.beatloop": {"kind": "encoder", "label": "BEAT LOOP", "midi": "B0 13"},
     "deck1.padmode.beatloop.press": {"kind": "button", "midi": "90 14", "of": "deck1.padmode.beatloop", "mode": "Press"},

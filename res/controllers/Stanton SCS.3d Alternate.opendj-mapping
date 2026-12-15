@@ -1,0 +1,363 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Stanton SCS.3d (alternate)",
+  "author": "sbalmer",
+  "description": "Alternate mapping for the Stanton SCS.3d controller with somewhat different controls and additional lights.",
+  "controller": {
+    "name": "Stanton SCS.3d (alternate)",
+    "ports": [
+      "SCS.3d"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Stanton-SCS3d-alternate-scripts.js",
+      "prefix": "SCS3D"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "80 01",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 01",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 01",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 02",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 03",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 03",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 03",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 04",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 07",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 07",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 07",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 08",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 0C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 0D",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 0E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 0E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 0E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 0F",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 20",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 20",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 22",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 22",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 24",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 24",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 26",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 26",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 28",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 28",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 2A",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 2A",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 2C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 2C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 2E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 2E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 30",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 30",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 32",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 32",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 48",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 48",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 4A",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 4A",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 4C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 4C",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 4E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 4E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 4F",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 4F",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 51",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 51",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 53",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 53",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 55",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 55",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 62",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 62",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 62",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "B0 63",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 6D",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 6D",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 6E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 6E",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 6F",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 6F",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "80 70",
+      "js": "SCS3D.receive",
+      "group": ""
+    },
+    {
+      "midi": "90 70",
+      "js": "SCS3D.receive",
+      "group": ""
+    }
+  ],
+  "mixxx_manual": "stanton_scs3d"
+}

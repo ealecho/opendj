@@ -4,7 +4,7 @@
   "name": "Traktor Kontrol D2",
   "generated": true,
   "category": "decks",
-  "mapping": "Traktor Kontrol D2.hid.xml",
+  "mapping": "Traktor Kontrol D2.opendj-mapping",
   "controls": {
     "fxknob1": {"kind": "knob", "label": "FX KNOB 1", "hid": {"report": 2, "byte": 17, "bits": 16}},
     "fxbtn1": {"kind": "button", "label": "FX BUTTON 1", "hid": {"report": 1, "byte": 2, "bit": 7}},

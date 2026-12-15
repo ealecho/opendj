@@ -102,7 +102,7 @@ fn a_color_fx_for_each_deck() {
     run(&mut engine, 0.01);
     assert_eq!(presets(), vec![1.0, 1.0, 3.0, 1.0]);
     // Stepping on deck 3 wraps round past the last.
-    for want in [4.0, 5.0, 6.0, 1.0] {
+    for want in [4.0, 5.0, 6.0, 7.0, 1.0] {
         c(2, "next_chain_preset").set(1.0);
         c(2, "next_chain_preset").set(0.0);
         run(&mut engine, 0.01);
@@ -111,7 +111,7 @@ fn a_color_fx_for_each_deck() {
     c(1, "prev_chain_preset").set(1.0);
     c(1, "prev_chain_preset").set(0.0);
     run(&mut engine, 0.01);
-    assert_eq!(presets(), vec![1.0, 6.0, 1.0, 1.0]);
+    assert_eq!(presets(), vec![1.0, 7.0, 1.0, 1.0]);
 }
 
 #[test]
@@ -297,6 +297,57 @@ fn separated_stems_play_the_original_less_what_is_turned_down() {
     // Not separated yet: the original plays.
     let ratio = rms(second) / rms(full_second);
     assert!((ratio - 1.0).abs() < 0.02, "the original: {ratio}");
+}
+
+#[test]
+fn muting_the_drums_stem_also_mutes_the_hi_hats_split_from_it() {
+    // Separated drums play as kick (stem 1) and hi-hats (stem 5); stem 1
+    // is Drums on the pads, the Stems bar and controllers, so muting it
+    // takes out the whole kit. Kick, hi-hats and bass are a tone each.
+    let mut t = (*short_track(120.0, 2.0)).clone();
+    // One chunk of stems (see Stems::fill), more than the 1.5 s rendered.
+    let n = crate::stems::CHUNK;
+    let tone = |hz: f64, i: usize| (std::f64::consts::TAU * hz * i as f64 / SR).sin() as f32 * 0.05;
+    let audio = Audio::from_frames(
+        SR as u32,
+        (0..n)
+            .map(|i| [tone(220.0, i) + tone(440.0, i) + tone(330.0, i); 2])
+            .collect(),
+    );
+    let mut info = crate::stems::default_info();
+    assert!(crate::stems::split_drums(&mut info));
+    let stems = Arc::new(crate::stems::Stems::separated(
+        info,
+        SR as u32,
+        n,
+        crate::stems::Quality::Fast,
+    ));
+    let frames = (0..n)
+        .map(|i| {
+            let mut f = [[0i16; 2]; MAX_STEMS];
+            f[0] = [crate::stems::to_i16(tone(220.0, i)); 2];
+            f[4] = [crate::stems::to_i16(tone(440.0, i)); 2];
+            f[1] = [crate::stems::to_i16(tone(330.0, i)); 2];
+            f
+        })
+        .collect();
+    stems.fill(0, frames);
+    assert!(audio.set_stems(stems));
+    t.audio = Some(Arc::new(audio));
+    let track = Arc::new(t);
+    let rms = |x: &[f32]| (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt();
+    let full = render(&track, |_| {});
+    let level = |configure: &dyn Fn(&ControlRegistry)| {
+        let out = render(&track, configure);
+        let q = out.len() / 4;
+        rms(&out[q..2 * q]) / rms(&full[q..2 * q])
+    };
+    // Drums muted: only the bass is left, one tone of three.
+    let drums = level(&|reg| reg.get("[Channel1_Stem1]", "mute").unwrap().set_bool(true));
+    assert!((drums - 0.577).abs() < 0.06, "only the bass left: {drums}");
+    // Hi-hats alone muted: kick and bass are left, two of three.
+    let hats = level(&|reg| reg.get("[Channel1_Stem5]", "mute").unwrap().set_bool(true));
+    assert!((hats - 0.816).abs() < 0.06, "kick and bass left: {hats}");
 }
 
 /// A track whose only sound is a 440 Hz tone in the vocal stem (stem
@@ -1154,6 +1205,48 @@ fn recording_or_on_air_limits_true_peaks_to_the_air_ceiling() {
     feed.set_active(false);
     run(&mut engine, 0.05);
     assert_eq!(engine.limiter.ceiling(), LIMIT_CEILING);
+}
+
+/// A track a streaming service lent to be heard only: the speakers get it,
+/// recording and the air get silence, the loudness meter still reads it.
+#[test]
+fn a_protected_track_never_reaches_a_recording_or_the_air() {
+    let (reg, mut engine, mut input) = setup();
+    let t = long_tone_track(440.0, "A", 2.0);
+    t.audio.as_ref().unwrap().protect(crate::Protection {
+        service: "Beatport".into(),
+    });
+    load(&mut input, 0, t);
+    run(&mut engine, 0.02);
+    let protected = reg.get("[Master]", "protected").unwrap();
+    assert!(protected.get_bool());
+    reg.get("[Channel1]", "play").unwrap().set_bool(true);
+    engine.record_feed.as_ref().unwrap().set_active(true);
+    let mut air = engine.take_broadcast_feed().unwrap();
+    air.set_active(true);
+    let mut meter = engine.meter_feed.take().unwrap();
+    meter.set_active(true);
+    let heard = run(&mut engine, 0.3);
+    assert!(heard > 0.1, "{heard}");
+    let peak = |feed: &mut Feed| {
+        let mut got = Vec::new();
+        feed.drain_into(&mut got);
+        assert!(got.len() >= (0.25 * SR) as usize * 2, "{}", got.len());
+        got.iter().fold(0.0f32, |p, v| p.max(v.abs()))
+    };
+    assert_eq!(peak(engine.record_feed.as_mut().unwrap()), 0.0);
+    assert_eq!(peak(&mut air), 0.0);
+    assert!(peak(&mut meter) > 0.1);
+
+    // Ejected, the mix goes out again.
+    load(&mut input, 0, long_tone_track(440.0, "A", 2.0));
+    run(&mut engine, 0.02);
+    assert!(!protected.get_bool());
+    reg.get("[Channel1]", "play").unwrap().set_bool(true);
+    run(&mut engine, 0.02);
+    air.drain_into(&mut Vec::new());
+    run(&mut engine, 0.3);
+    assert!(peak(&mut air) > 0.1);
 }
 
 /// The strongest frequency between 300 and 700 Hz in the left channel.
@@ -2810,18 +2903,21 @@ fn super1_moves_metas_and_selector_cycles_effects() {
     assert_eq!(slot(1, "loaded_effect").get(), 1.0);
     slot(1, "effect_selector").set(1.0);
     run(&mut engine, 0.01);
-    // The list's order: Echo Out follows Echo.
+    // The list's order, A to Z within a kind: Echo Down follows Echo.
     assert_eq!(
         crate::effect_name(slot(1, "loaded_effect").get()),
-        "Echo Out"
+        "Echo Down"
     );
     assert_eq!(slot(1, "effect_selector").get(), 0.0);
     slot(1, "effect_selector").set(-1.0);
     run(&mut engine, 0.01);
     slot(1, "effect_selector").set(-1.0);
     run(&mut engine, 0.01);
-    // Back past the first effect to the last: Roll.
-    assert_eq!(crate::effect_name(slot(1, "loaded_effect").get()), "Roll");
+    // Back past the first effect to the last: Stretch.
+    assert_eq!(
+        crate::effect_name(slot(1, "loaded_effect").get()),
+        "Stretch"
+    );
     slot(1, "next_effect").set_bool(true);
     run(&mut engine, 0.01);
     assert_eq!(crate::effect_name(slot(1, "loaded_effect").get()), "Echo");
@@ -4987,6 +5083,51 @@ fn a_looper_deck_records_its_input_and_plays_it_back() {
     assert!(!lp("enabled").get_bool());
 }
 
+/// A looper recording the main mix takes nothing from a protected track,
+/// and the same mix without one is looped as usual.
+#[test]
+fn a_looper_never_records_a_protected_track() {
+    let looped = |protect: bool| {
+        let (reg, mut engine, mut input) = setup();
+        let ch = |d: usize, k: &str| reg.get(&format!("[Channel{d}]"), k).unwrap();
+        let lp = |k: &str| reg.get("[Looper2]", k).unwrap();
+        let t = long_tone_track(500.0, "A", 8.0);
+        if protect {
+            t.audio.as_ref().unwrap().protect(crate::Protection {
+                service: "Beatport".into(),
+            });
+        }
+        load(&mut input, 0, t);
+        load(&mut input, 1, short_track(120.0, 4.0));
+        run(&mut engine, 0.05);
+        lp("enabled").set_bool(true);
+        let mut supply = engine.take_looper_supply().unwrap();
+        supply
+            .to_engine
+            .push((1, crate::looper::LooperMemory::new(SR)))
+            .ok()
+            .unwrap();
+        // Input 0: the main mix.
+        lp("input").set(0.0);
+        lp("length").set(1.0);
+        ch(1, "play").set_bool(true);
+        ch(2, "play").set_bool(true);
+        run(&mut engine, 0.05);
+        lp("layer1_tap").set_bool(true);
+        run(&mut engine, 0.05);
+        lp("layer1_tap").set_bool(false);
+        run(&mut engine, 4.2);
+        // The tone stops; whatever the deck plays now is the loop.
+        ch(1, "play").set_bool(false);
+        run(&mut engine, 0.1);
+        level_at(&record(&mut engine, 0.5), 500.0)
+    };
+    let open = looped(false);
+    assert!(open > 0.05, "{open}");
+    let protected = looped(true);
+    assert!(protected < 0.001, "{protected}");
+}
+
 #[test]
 fn an_untouched_trim_is_set_from_the_inputs_first_seconds() {
     let (reg, mut engine, _input) = setup();
@@ -5519,4 +5660,121 @@ fn a_groove_box_can_keep_its_own_tempo_or_halve_the_mixs() {
     run(&mut engine, 0.5);
     assert!(!g("following").get_bool());
     assert_eq!(g("bpm").get(), 100.0);
+}
+
+#[test]
+fn paused_hot_cues_hold_to_preview() {
+    let (reg, mut engine, mut input) = setup();
+    load(&mut input, 0, short_track(120.0, 20.0));
+    run(&mut engine, 0.01);
+    let ctl = |k: &str| reg.get("[Channel1]", k).unwrap();
+    let seconds = || ctl("playposition").get() * 20.0;
+    ctl("quantize").set_bool(false);
+    ctl("hotcue_mode").set(HOTCUE_MODE_HOLD);
+    for (n, at) in [(1, 2.0), (2, 6.0)] {
+        ctl(&format!("hotcue_{n}_position")).set(at);
+        ctl(&format!("hotcue_{n}_enabled")).set_bool(true);
+        ctl(&format!("hotcue_{n}_type")).set(HOTCUE_CUE);
+    }
+    ctl("playposition").set(0.5);
+    run(&mut engine, 0.01);
+
+    // Held on a paused deck: plays from the cue while held.
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 0.5);
+    assert!(ctl("play").get_bool());
+    assert!(seconds() > 2.3, "{}", seconds());
+    // Let go: back at the cue, stopped.
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.05);
+    assert!(!ctl("play").get_bool());
+    assert!((seconds() - 2.0).abs() < 1e-6, "{}", seconds());
+
+    // A second pad pressed during the hold takes it over: letting go of
+    // the first does nothing, letting go of the second goes back to it.
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 0.2);
+    ctl("hotcue_2_activate").set_bool(true);
+    run(&mut engine, 0.2);
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.2);
+    assert!(ctl("play").get_bool());
+    assert!(seconds() > 6.3, "{}", seconds());
+    ctl("hotcue_2_activate").set_bool(false);
+    run(&mut engine, 0.05);
+    assert!(!ctl("play").get_bool());
+    assert!((seconds() - 6.0).abs() < 1e-6, "{}", seconds());
+
+    // PLAY pressed during the hold keeps it playing, as with CUE. PLAY is
+    // a toggle, so the press arrives as a stop.
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 0.2);
+    ctl("play").set_bool(false);
+    run(&mut engine, 0.05);
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.5);
+    assert!(ctl("play").get_bool());
+    assert!(seconds() > 2.6, "{}", seconds());
+
+    // A playing deck jumps and keeps playing, whatever the setting.
+    press(&reg, "[Channel1]", "hotcue_2_activate");
+    run(&mut engine, 0.5);
+    assert!(ctl("play").get_bool());
+    assert!(seconds() > 6.3, "{}", seconds());
+
+    // CUE during the hold stops at the cue point and ends the hold.
+    ctl("play").set_bool(false);
+    ctl("cue_point").set(1.0);
+    run(&mut engine, 0.05);
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 0.2);
+    press(&reg, "[Channel1]", "cue_default");
+    run(&mut engine, 0.05);
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.2);
+    assert!(!ctl("play").get_bool());
+    assert!((seconds() - 1.0).abs() < 1e-6, "{}", seconds());
+}
+
+#[test]
+fn paused_hot_cue_loop_held_previews_the_loop() {
+    let (reg, mut engine, mut input) = setup();
+    load(&mut input, 0, short_track(120.0, 20.0));
+    run(&mut engine, 0.01);
+    let ctl = |k: &str| reg.get("[Channel1]", k).unwrap();
+    let seconds = || ctl("playposition").get() * 20.0;
+    ctl("quantize").set_bool(false);
+    ctl("hotcue_mode").set(HOTCUE_MODE_HOLD);
+    ctl("hotcue_1_position").set(4.0);
+    ctl("hotcue_1_endposition").set(5.0);
+    ctl("hotcue_1_enabled").set_bool(true);
+    ctl("hotcue_1_type").set(HOTCUE_LOOP);
+    run(&mut engine, 0.01);
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 1.5);
+    assert!(ctl("loop_enabled").get_bool());
+    assert!((4.0..5.0).contains(&seconds()), "{}", seconds());
+    // Let go: the loop is off again and the deck waits at its start.
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.05);
+    assert!(!ctl("play").get_bool());
+    assert!(!ctl("loop_enabled").get_bool());
+    assert!((seconds() - 4.0).abs() < 1e-6, "{}", seconds());
+}
+
+#[test]
+fn paused_hot_cues_tap_to_play_by_default() {
+    let (reg, mut engine, mut input) = setup();
+    load(&mut input, 0, short_track(120.0, 20.0));
+    run(&mut engine, 0.01);
+    let ctl = |k: &str| reg.get("[Channel1]", k).unwrap();
+    assert_eq!(ctl("hotcue_mode").get(), 0.0);
+    ctl("hotcue_1_position").set(2.0);
+    ctl("hotcue_1_enabled").set_bool(true);
+    ctl("hotcue_1_type").set(HOTCUE_CUE);
+    ctl("hotcue_1_activate").set_bool(true);
+    run(&mut engine, 0.1);
+    ctl("hotcue_1_activate").set_bool(false);
+    run(&mut engine, 0.5);
+    assert!(ctl("play").get_bool());
 }

@@ -2,6 +2,7 @@
 // color when there is one, and + opening a picker under the row. Every
 // lilac shade in the app follows the accent (Theme.tint).
 import { Theme } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 
 export global AccentUi {
     // The swatches, lilac first; set by appearance.rs (SWATCHES).
@@ -213,20 +214,20 @@ export component AccentPicker inherits Rectangle {
                 HorizontalLayout {
                     spacing: 8px;
                     Rectangle {
+                        clip: true;
                         height: 26px;
                         horizontal-stretch: 1;
                         border-radius: Theme.radius;
                         background: Theme.well;
                         border-width: 1px;
                         border-color: field.has-focus ? Theme.lilac-text : Theme.separator;
-                        field := TextInput {
-                            x: 8px;
-                            width: parent.width - 16px;
+                        field := FieldInput {
+                            inset: 8px;
+                            room: parent.width - 16px;
                             text: AccentUi.hex;
                             color: Theme.text;
                             font-size: 12px;
                             vertical-alignment: center;
-                            single-line: true;
                             accepted => {
                                 AccentUi.hex-typed(self.text);
                                 root.load();

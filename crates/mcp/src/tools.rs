@@ -38,12 +38,9 @@ pub struct Ctx {
 }
 
 impl Ctx {
-    /// Makes searches know the DJ's tag groups and grouping by name.
-    pub fn new(lib: Library, marker: Option<PathBuf>, grouping: &str) -> Self {
+    /// Makes searches know the DJ's tag groups by name.
+    pub fn new(lib: Library, marker: Option<PathBuf>) -> Self {
         let mut names = FieldNames::default();
-        if !grouping.trim().is_empty() {
-            names.grouping = grouping.to_string();
-        }
         if let Ok(groups) = lib.tag_groups() {
             names.tags = groups;
         }

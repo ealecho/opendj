@@ -34,7 +34,7 @@ use std::sync::Arc;
 pub const ISOLATE_EFFECTS: [&str; 6] =
     ["Tape Echo", "Reverb", "Drive", "Filter", "Ducker", "Rhythm"];
 /// The Lever effects, by `lever_effect`.
-pub const LEVER_EFFECTS: [&str; 5] = ["Echo", "Reverb", "Repeat", "Reverse", "Solo"];
+pub const LEVER_EFFECTS: [&str; 6] = ["Echo", "Reverb", "Repeat", "Reverse", "Solo", "Stretch"];
 
 /// The band names in control keys, low to high.
 pub const BANDS: [&str; 3] = ["low", "mid", "high"];
@@ -267,6 +267,7 @@ fn lever_kind(v: f64) -> Option<Kind> {
         2 => Some(Kind::Roll),
         3 => Some(Kind::RevRoll),
         4 => None,
+        5 => Some(Kind::Stretch),
         _ => Some(Kind::Echo),
     }
 }
@@ -348,7 +349,12 @@ impl Slot {
         }
         if on && (!self.on || !self.awake) {
             // Repeats start from what plays when the lever goes down.
-            if !self.awake || matches!(kind, Kind::Roll | Kind::RevRoll | Kind::Rhythm) {
+            if !self.awake
+                || matches!(
+                    kind,
+                    Kind::Roll | Kind::RevRoll | Kind::Rhythm | Kind::Stretch
+                )
+            {
                 self.inst.reset();
             }
             if !self.awake {
@@ -771,6 +777,23 @@ mod tests {
         let tail = &y[24_000..];
         assert!(level_at(tail, 80.0) < 0.01, "the bass is muted");
         assert!((level_at(tail, 6000.0) - 0.5).abs() < 0.02);
+    }
+
+    #[test]
+    fn a_stretch_lever_slows_its_band_and_keeps_the_rest() {
+        let (_reg, c, mut deck) = setup();
+        c.mode.set(INSERT);
+        c.lever_effect.set(5.0);
+        assert_eq!(c.lever_effect.get(), 5.0);
+        c.lever_on[2].set_bool(true);
+        let x = music(48_000);
+        let y = run(&mut deck, &c, &x);
+        let tail = &y[24_000..];
+        // The pitch is kept, so the highs are as loud as before; the bass
+        // goes on untouched.
+        assert!((level_at(tail, 6000.0) - 0.5).abs() < 0.1);
+        assert!((level_at(tail, 80.0) - level_at(&x[24_000..], 80.0)).abs() < 0.02);
+        assert!(tail.iter().all(|v| v[0].is_finite()));
     }
 
     #[test]

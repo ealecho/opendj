@@ -4,7 +4,7 @@
   "name": "Reloop Beatpad2",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Beatpad 2.midi.xml",
+  "mapping": "Reloop Beatpad 2.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "PITCH", "midi": "E0 00"},
     "deck1.bend.down": {"kind": "button", "label": "PITCH BEND −", "midi": "90 41"},

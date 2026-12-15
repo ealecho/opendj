@@ -444,6 +444,19 @@ fn turning_any_knob_all_the_way_does_not_click() {
         Kind::Hall,
         Kind::FilterEcho,
         Kind::TapeEcho,
+        Kind::Resonator,
+        Kind::Shepard,
+        Kind::ReverseEcho,
+        Kind::MultiTap,
+        Kind::ReverbUp,
+        Kind::ReverbDown,
+        Kind::SpiralUp,
+        Kind::SpiralDown,
+        Kind::EchoUp,
+        Kind::EchoDown,
+        Kind::Pan,
+        Kind::PitchEcho,
+        Kind::Robot,
     ] {
         for k in 0..MAX_PARAMETERS {
             // Leave the beat lengths alone: those are switches, and their
@@ -455,6 +468,10 @@ fn turning_any_knob_all_the_way_does_not_click() {
             if kind == Kind::Ladder && k == 0 {
                 // A resonant sweep peaks as it passes the tone, on purpose;
                 // without resonance it must sweep cleanly.
+                p[1] = 0.0;
+            }
+            if kind == Kind::Robot && k == 0 {
+                // Likewise its comb rings as its pitch passes the tone's.
                 p[1] = 0.0;
             }
             p[k] = 0.0;
@@ -654,5 +671,177 @@ fn the_flanger_keeps_the_level_when_switched_on() {
                 "depth {depth} feedback {feedback}: {db:+.2} dB"
             );
         }
+    }
+}
+
+/// Renders every built-in effect as the Beat FX (LEVEL/DEPTH at half and
+/// full, default beats) and every Color FX (knob at both ends and a quarter
+/// in) over a piece of music, for comparing with other DJ software: 4 s dry,
+/// 12 s with the effect on, then 4 s after it is switched off (the tail).
+/// `OPENDJ_FX_IN` is raw stereo 32-bit float at 48 kHz, `OPENDJ_FX_BPM` its
+/// tempo; renders go to `OPENDJ_FX_OUT` in the same raw format.
+#[test]
+#[ignore]
+fn render_for_comparison() {
+    let (Ok(input), Ok(out)) = (
+        std::env::var("OPENDJ_FX_IN"),
+        std::env::var("OPENDJ_FX_OUT"),
+    ) else {
+        return;
+    };
+    let bpm: f64 = std::env::var("OPENDJ_FX_BPM").map_or(120.0, |b| b.parse().unwrap());
+    let beat = 60.0 / bpm;
+    let bytes = std::fs::read(input).unwrap();
+    let x: Vec<[f32; 2]> = bytes
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .map(|c| {
+            let f = |b: &[u8]| f32::from_le_bytes(b.try_into().unwrap());
+            [f(&c[..4]), f(&c[4..])]
+        })
+        .collect();
+    let sr = SR as usize;
+    let (on, off, total) = (4 * sr, 16 * sr, (20 * sr).min(x.len()));
+    let write = |name: &str, y: &[[f32; 2]]| {
+        let mut b = Vec::with_capacity(8 * y.len());
+        for v in y {
+            b.extend(v[0].to_le_bytes());
+            b.extend(v[1].to_le_bytes());
+        }
+        std::fs::write(format!("{out}/{name}.f32"), b).unwrap();
+    };
+    write("00-dry", &x[..total]);
+    for (i, name) in AVAILABLE_EFFECTS.iter().enumerate() {
+        for level in [0.5, 1.0] {
+            let reg = ControlRegistry::new();
+            let mut rack = EffectRack::new(&reg, SR as f64);
+            let unit = effect_unit_group(BEAT_FX_UNIT);
+            let slot = effect_group(BEAT_FX_UNIT, 1);
+            reg.get(&unit, "route").unwrap().set(1.0);
+            reg.get(&slot, "loaded_effect").unwrap().set((i + 1) as f64);
+            reg.get(&slot, "meta").unwrap().set(level);
+            let mut y = Vec::with_capacity(total);
+            let mut clock = 0.0;
+            while y.len() + BUFFER <= total {
+                let n = y.len();
+                if n <= on && on < n + BUFFER {
+                    reg.get(&slot, "enabled").unwrap().set_bool(true);
+                }
+                if n <= off && off < n + BUFFER {
+                    reg.get(&slot, "enabled").unwrap().set_bool(false);
+                }
+                rack.prepare([beat; TARGETS], clock);
+                clock += BUFFER as f64 / SR as f64;
+                for f in 0..BUFFER {
+                    y.push(rack.process(0, x[n + f], f, BUFFER));
+                }
+                rack.finish(BUFFER);
+            }
+            let file = name.to_lowercase().replace(' ', "-");
+            write(&format!("beat-{file}-{}", (level * 100.0) as u32), &y);
+        }
+    }
+    for (p, name) in COLOR_FX.iter().enumerate() {
+        for knob in [0.0, 0.25, 0.75, 1.0] {
+            let mut cfx = ColorFx::new(SR as f64);
+            let y: Vec<_> = x[..total]
+                .chunks(BUFFER)
+                .flat_map(|chunk| {
+                    cfx.prepare((p + 1) as f64, knob, beat);
+                    chunk.iter().map(|&v| cfx.process(v)).collect::<Vec<_>>()
+                })
+                .collect();
+            let file = name.to_lowercase().replace(' ', "-");
+            write(&format!("color-{file}-{}", (knob * 100.0) as u32), &y);
+        }
+    }
+}
+
+/// One effect as the Beat FX on `OPENDJ_FX_IN` (raw stereo f32, 48 kHz) at
+/// `OPENDJ_FX_BPM`, switched on at `OPENDJ_FX_ON` s and off at
+/// `OPENDJ_FX_OFF` s, for each LEVEL/DEPTH in `OPENDJ_FX_LEVELS` (comma
+/// separated, 0..1): `OPENDJ_FX_NAME` is the effect's name, `OPENDJ_FX_BEATS`
+/// its beats. Renders `<name>-<level%>.f32` into `OPENDJ_FX_OUT`.
+#[test]
+#[ignore]
+fn render_take() {
+    let (Ok(input), Ok(out), Ok(name)) = (
+        std::env::var("OPENDJ_FX_IN"),
+        std::env::var("OPENDJ_FX_OUT"),
+        std::env::var("OPENDJ_FX_NAME"),
+    ) else {
+        return;
+    };
+    let var = |k: &str, d: f64| std::env::var(k).map_or(d, |v| v.parse().unwrap());
+    let beat = 60.0 / var("OPENDJ_FX_BPM", 120.0);
+    let (on, off) = (
+        (var("OPENDJ_FX_ON", 1.0) * SR as f64) as usize,
+        (var("OPENDJ_FX_OFF", 48.0) * SR as f64) as usize,
+    );
+    let beats = std::env::var("OPENDJ_FX_BEATS")
+        .ok()
+        .map(|b| b.parse::<f64>().unwrap());
+    let levels: Vec<f64> = std::env::var("OPENDJ_FX_LEVELS")
+        .unwrap_or("0.5,1".into())
+        .split(',')
+        .map(|v| v.parse().unwrap())
+        .collect();
+    let index = AVAILABLE_EFFECTS
+        .iter()
+        .position(|n| n.eq_ignore_ascii_case(&name))
+        .unwrap();
+    let x: Vec<[f32; 2]> = std::fs::read(input)
+        .unwrap()
+        .as_chunks::<8>()
+        .0
+        .iter()
+        .map(|c| {
+            let f = |b: &[u8]| f32::from_le_bytes(b.try_into().unwrap());
+            [f(&c[..4]), f(&c[4..])]
+        })
+        .collect();
+    for level in levels {
+        let reg = ControlRegistry::new();
+        let mut rack = EffectRack::new(&reg, SR as f64);
+        let unit = effect_unit_group(BEAT_FX_UNIT);
+        let slot = effect_group(BEAT_FX_UNIT, 1);
+        reg.get(&unit, "route").unwrap().set(1.0);
+        reg.get(&slot, "loaded_effect")
+            .unwrap()
+            .set((index + 1) as f64);
+        reg.get(&slot, "meta").unwrap().set(level);
+        rack.prepare([beat; TARGETS], 0.0);
+        if let Some(b) = beats {
+            reg.get(&slot, "beats").unwrap().set(b);
+        }
+        let mut y = Vec::with_capacity(x.len());
+        let mut clock = 0.0;
+        while y.len() + BUFFER <= x.len() {
+            let n = y.len();
+            if n <= on && on < n + BUFFER {
+                reg.get(&slot, "enabled").unwrap().set_bool(true);
+            }
+            if n <= off && off < n + BUFFER {
+                reg.get(&slot, "enabled").unwrap().set_bool(false);
+            }
+            rack.prepare([beat; TARGETS], clock);
+            clock += BUFFER as f64 / SR as f64;
+            for f in 0..BUFFER {
+                y.push(rack.process(0, x[n + f], f, BUFFER));
+            }
+            rack.finish(BUFFER);
+        }
+        let mut b = Vec::with_capacity(8 * y.len());
+        for v in &y {
+            b.extend(v[0].to_le_bytes());
+            b.extend(v[1].to_le_bytes());
+        }
+        let file = name.to_lowercase().replace(' ', "-");
+        std::fs::write(
+            format!("{out}/{file}-{}.f32", (level * 100.0).round() as u32),
+            b,
+        )
+        .unwrap();
     }
 }

@@ -1,0 +1,5756 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer XDJ-AZ",
+  "author": "openDJ (from its XDJ-RX3 mapping)",
+  "description": "openDJ mapping for the Pioneer XDJ-AZ in PC control (MIDI) mode: four decks, the mixer, Beat FX and Color FX, pads that follow the screen, jog displays. Beta: written from AlphaTheta's MIDI message list, not yet tried on the hardware.",
+  "device": "Pioneer XDJ-AZ",
+  "controller": {
+    "name": "Pioneer XDJ-AZ",
+    "ports": [
+      "XDJ-AZ"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-XDJ-AZ-script.js",
+      "prefix": "PioneerXDJAZ"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "ROTARY SELECTOR - rotate - move through the list"
+    },
+    {
+      "control": "browse.shift",
+      "js": "PioneerXDJAZ.waveformZoom",
+      "group": "[Library]",
+      "description": "ROTARY SELECTOR +SHIFT - rotate - zoom the waveforms (openDJ)"
+    },
+    {
+      "control": "browse.press",
+      "bind": "[Library],GoToItem",
+      "description": "ROTARY SELECTOR - press - open the folder or load the track"
+    },
+    {
+      "control": "browse.shift_press",
+      "bind": "[Library],MoveFocusForward",
+      "description": "ROTARY SELECTOR +SHIFT - press - move between the list and the sidebar"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "BACK - press - move between the list and the sidebar"
+    },
+    {
+      "control": "tag",
+      "bind": "[Library],AutoDjAddBottom",
+      "description": "TAG TRACK - press - add the track to the end of Automix"
+    },
+    {
+      "control": "tag.shift",
+      "bind": "[Library],AutoDjAddTop",
+      "description": "TAG TRACK +SHIFT - press - add the track to the top of Automix"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK1) - press - play or pause"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE (DECK1) - press - cue"
+    },
+    {
+      "control": "deck1.search_fwd",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel1]",
+      "description": "SEARCH FWD (DECK1) - hold - jump ahead a beat at a time"
+    },
+    {
+      "control": "deck1.search_rev",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel1]",
+      "description": "SEARCH REV (DECK1) - hold - jump back a beat at a time"
+    },
+    {
+      "control": "deck1.track_fwd",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH FWD (DECK1) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck1.track_rev",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH REV (DECK1) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "load_1",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (DECK1) - press - load the selected track"
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_in",
+      "description": "LOOP IN (DECK1) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.in.long_press",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel1]",
+      "description": "LOOP IN (DECK1) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_out",
+      "description": "LOOP OUT (DECK1) - press - set the loop end"
+    },
+    {
+      "control": "deck1.exit",
+      "bind": "[Channel1],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK1) - press - loop on or off"
+    },
+    {
+      "control": "deck1.call_r",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL NEXT (DECK1) - press - double the loop (openDJ)"
+    },
+    {
+      "control": "deck1.call_l",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL PREV (DECK1) - press - halve the loop (openDJ)"
+    },
+    {
+      "control": "deck1.quantize",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK1) - press - quantize on or off"
+    },
+    {
+      "control": "deck1.tempo_range",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel1]",
+      "description": "TEMPO RANGE (DECK1) - press - next tempo range"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK1) - press - key lock on or off"
+    },
+    {
+      "control": "deck1.jog_mode",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel1]",
+      "description": "JOG MODE (DECK1) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "mixer.master",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel1]",
+      "description": "MASTER (DECK1) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "BEAT SYNC (DECK1) - press - sync on or off"
+    },
+    {
+      "control": "deck1.reverse",
+      "bind": "[Channel1],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "REVERSE (DECK1) - press - play backwards"
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP (DECK1) - press - slip on or off"
+    },
+    {
+      "midi": "B0 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (MSB)"
+    },
+    {
+      "midi": "B0 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (LSB)"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) (DECK1) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck1.jog.shift_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK1) - touch"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) (DECK1) - rotate - scratch or bend"
+    },
+    {
+      "control": "deck1.jog.shift_top",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK1) - rotate - search through the track"
+    },
+    {
+      "control": "deck1.jog.side",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (SIDE) (DECK1) - rotate - bend"
+    },
+    {
+      "control": "deck1.jog.shift_side",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK1) - rotate - search through the track"
+    },
+    {
+      "control": "screen",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel1]",
+      "description": "NEEDLE POSITION (DECK1) - touch - jump there while paused"
+    },
+    {
+      "control": "deck1.m_hot_cue",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "HOT CUE (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_loop",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "BEAT LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_slip_loop",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SLIP LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_jump",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_hot_cue.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + HOT CUE (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_loop.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + BEAT LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_slip_loop.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + SLIP LOOP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_jump.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel1]",
+      "description": "SHIFT + BEAT JUMP (DECK1) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD 1 (DECK1) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.slip_loop_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "PAD 1 (DECK1) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.key_shift_shift",
+      "bind": "[Channel1],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK1) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "control": "deck1.pad2.pad_fx_page_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.beat_loop_2",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK1) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "control": "deck1.pad3.beat_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.beat_jump_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad3.beat_jump_2_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.key_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad1.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad1.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad1.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 1 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD 2 (DECK1) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck1.pad1.beat_jump",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "PAD 2 (DECK1) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "control": "deck1.pad1.beat_jump_2",
+      "bind": "[Channel1],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK1) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "control": "deck1.pad2.slip_loop",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.beat_loop_2_shift",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK1) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "control": "deck1.pad3.beat_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.gate_cue",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.slip_loop_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.key_shift_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad2.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad2.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 2 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.beat_loop",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD 3 (DECK1) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck1.pad1.beat_jump_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "PAD 3 (DECK1) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "control": "deck1.pad1.beat_jump_2_shift",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "description": "PAD 3 (DECK1) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "control": "deck1.pad2.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.key_shift",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK1) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "control": "deck1.pad3.pad_fx",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.gate_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.beat_jump",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.beat_jump_2",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad3.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad3.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 3 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.beat_loop_shift",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD 4 (DECK1) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck1.pad1.gate_cue",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "PAD 4 (DECK1) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "description": "PAD 4 (DECK1) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "control": "deck1.pad2.slip_loop_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.key_shift_shift",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK1) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "control": "deck1.pad3.pad_fx_page_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.beat_loop_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.beat_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.beat_jump_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.beat_jump_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad4.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad4.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad4.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 4 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.pad_fx",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "PAD 5 (DECK1) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.gate_cue_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "PAD 5 (DECK1) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "PAD 5 (DECK1) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "control": "deck1.pad6.beat_jump",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.beat_jump_2",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK1) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "control": "deck1.pad7.slip_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.beat_loop_2_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.beat_loop_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.gate_cue",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad5.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad5.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad5.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad5.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 5 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.pad_fx_page_2",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "PAD 6 (DECK1) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck1.pad5.beat_loop_2",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "PAD 6 (DECK1) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.beat_loop",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "PAD 6 (DECK1) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "control": "deck1.pad6.beat_jump_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.beat_jump_2_shift",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK1) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "control": "deck1.pad7.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.key_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.pad_fx",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.gate_cue_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad6.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad6.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad6.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 6 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.slip_loop",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "PAD 7 (DECK1) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck1.pad5.beat_loop_2_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "PAD 7 (DECK1) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "control": "deck1.pad6.beat_loop_shift",
+      "bind": "[Channel1],beatloop_16_toggle",
+      "description": "PAD 7 (DECK1) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "control": "deck1.pad6.gate_cue",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK1) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "control": "deck1.pad7.slip_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.key_shift_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.pad_fx_page_2",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.beat_loop_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad7.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad7.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad7.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 7 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.slip_loop_bank_2",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "PAD 8 (DECK1) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck1.pad5.key_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "PAD 8 (DECK1) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "control": "deck1.pad6.pad_fx",
+      "bind": "[Channel1],beatloop_32_toggle",
+      "description": "PAD 8 (DECK1) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "control": "deck1.pad6.gate_cue_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK1) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "control": "deck1.pad7.beat_jump",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.beat_jump_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK1) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.slip_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK1) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.beat_loop_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad8.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad8.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad8.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad8.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel1]",
+      "description": "PAD 8 (DECK1) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK2) - press - play or pause"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE (DECK2) - press - cue"
+    },
+    {
+      "control": "deck2.search_fwd",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel2]",
+      "description": "SEARCH FWD (DECK2) - hold - jump ahead a beat at a time"
+    },
+    {
+      "control": "deck2.search_rev",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel2]",
+      "description": "SEARCH REV (DECK2) - hold - jump back a beat at a time"
+    },
+    {
+      "control": "deck2.track_fwd",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH FWD (DECK2) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck2.track_rev",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH REV (DECK2) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "load_2",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (DECK2) - press - load the selected track"
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_in",
+      "description": "LOOP IN (DECK2) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.in.long_press",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel2]",
+      "description": "LOOP IN (DECK2) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_out",
+      "description": "LOOP OUT (DECK2) - press - set the loop end"
+    },
+    {
+      "control": "deck2.exit",
+      "bind": "[Channel2],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK2) - press - loop on or off"
+    },
+    {
+      "control": "deck2.call_r",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL NEXT (DECK2) - press - double the loop (openDJ)"
+    },
+    {
+      "control": "deck2.call_l",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL PREV (DECK2) - press - halve the loop (openDJ)"
+    },
+    {
+      "control": "deck2.quantize",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK2) - press - quantize on or off"
+    },
+    {
+      "control": "deck2.tempo_range",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel2]",
+      "description": "TEMPO RANGE (DECK2) - press - next tempo range"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK2) - press - key lock on or off"
+    },
+    {
+      "control": "deck2.jog_mode",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel2]",
+      "description": "JOG MODE (DECK2) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "mixer.master_2",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel2]",
+      "description": "MASTER (DECK2) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "BEAT SYNC (DECK2) - press - sync on or off"
+    },
+    {
+      "control": "deck2.reverse",
+      "bind": "[Channel2],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "REVERSE (DECK2) - press - play backwards"
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP (DECK2) - press - slip on or off"
+    },
+    {
+      "midi": "B1 00",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (MSB)"
+    },
+    {
+      "midi": "B1 20",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (LSB)"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) (DECK2) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck2.jog.shift_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK2) - touch"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) (DECK2) - rotate - scratch or bend"
+    },
+    {
+      "control": "deck2.jog.shift_top",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK2) - rotate - search through the track"
+    },
+    {
+      "control": "deck2.jog.side",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (SIDE) (DECK2) - rotate - bend"
+    },
+    {
+      "control": "deck2.jog.shift_side",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK2) - rotate - search through the track"
+    },
+    {
+      "control": "screen.deck_2_needle",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel2]",
+      "description": "NEEDLE POSITION (DECK2) - touch - jump there while paused"
+    },
+    {
+      "control": "deck2.m_hot_cue",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "HOT CUE (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_loop",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "BEAT LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_slip_loop",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SLIP LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_jump",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_hot_cue.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + HOT CUE (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_loop.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + BEAT LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_slip_loop.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + SLIP LOOP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_jump.shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel2]",
+      "description": "SHIFT + BEAT JUMP (DECK2) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD 1 (DECK2) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.slip_loop_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "PAD 1 (DECK2) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.key_shift_shift",
+      "bind": "[Channel2],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK2) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "control": "deck2.pad2.pad_fx_page_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.beat_loop_2",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK2) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "control": "deck2.pad3.beat_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.beat_jump_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad3.beat_jump_2_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.key_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad1.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad1.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad1.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 1 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD 2 (DECK2) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck2.pad1.beat_jump",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "PAD 2 (DECK2) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "control": "deck2.pad1.beat_jump_2",
+      "bind": "[Channel2],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK2) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "control": "deck2.pad2.slip_loop",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.beat_loop_2_shift",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK2) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "control": "deck2.pad3.beat_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.gate_cue",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.slip_loop_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.key_shift_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad2.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad2.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 2 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.beat_loop",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD 3 (DECK2) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck2.pad1.beat_jump_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "PAD 3 (DECK2) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "control": "deck2.pad1.beat_jump_2_shift",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "description": "PAD 3 (DECK2) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "control": "deck2.pad2.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.key_shift",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK2) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "control": "deck2.pad3.pad_fx",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.gate_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.beat_jump",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.beat_jump_2",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad3.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad3.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 3 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.beat_loop_shift",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD 4 (DECK2) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck2.pad1.gate_cue",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "PAD 4 (DECK2) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "description": "PAD 4 (DECK2) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "control": "deck2.pad2.slip_loop_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.key_shift_shift",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK2) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "control": "deck2.pad3.pad_fx_page_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.beat_loop_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.beat_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.beat_jump_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.beat_jump_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad4.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad4.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad4.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 4 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.pad_fx",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "PAD 5 (DECK2) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.gate_cue_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "PAD 5 (DECK2) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "PAD 5 (DECK2) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "control": "deck2.pad6.beat_jump",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.beat_jump_2",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK2) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "control": "deck2.pad7.slip_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.beat_loop_2_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.beat_loop_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.gate_cue",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad5.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad5.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad5.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad5.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 5 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.pad_fx_page_2",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "PAD 6 (DECK2) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck2.pad5.beat_loop_2",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "PAD 6 (DECK2) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.beat_loop",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "PAD 6 (DECK2) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "control": "deck2.pad6.beat_jump_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.beat_jump_2_shift",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK2) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "control": "deck2.pad7.slip_loop_bank_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.key_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.pad_fx",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.gate_cue_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad6.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad6.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad6.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 6 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.slip_loop",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "PAD 7 (DECK2) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck2.pad5.beat_loop_2_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "PAD 7 (DECK2) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "control": "deck2.pad6.beat_loop_shift",
+      "bind": "[Channel2],beatloop_16_toggle",
+      "description": "PAD 7 (DECK2) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "control": "deck2.pad6.gate_cue",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK2) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "control": "deck2.pad7.slip_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.key_shift_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.pad_fx_page_2",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.beat_loop_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad7.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad7.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad7.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 7 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.slip_loop_bank_2",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "PAD 8 (DECK2) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck2.pad5.key_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "PAD 8 (DECK2) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "control": "deck2.pad6.pad_fx",
+      "bind": "[Channel2],beatloop_32_toggle",
+      "description": "PAD 8 (DECK2) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "control": "deck2.pad6.gate_cue_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK2) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "control": "deck2.pad7.beat_jump",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.beat_jump_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK2) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.slip_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK2) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.beat_loop_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad8.opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad8.opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad8.opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad8.opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel2]",
+      "description": "PAD 8 (DECK2) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK3) - press - play or pause"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE (DECK3) - press - cue"
+    },
+    {
+      "control": "deck1.search_fwd.deck_3",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel3]",
+      "description": "SEARCH FWD (DECK3) - hold - jump ahead a beat at a time"
+    },
+    {
+      "control": "deck1.search_rev.deck_3",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel3]",
+      "description": "SEARCH REV (DECK3) - hold - jump back a beat at a time"
+    },
+    {
+      "control": "deck1.track_fwd.deck_3",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH FWD (DECK3) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck1.track_rev.deck_3",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH REV (DECK3) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "load_1.deck_3",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD (DECK3) - press - load the selected track"
+    },
+    {
+      "control": "deck1.loop.in.deck_3",
+      "bind": "[Channel3],loop_in",
+      "description": "LOOP IN (DECK3) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.in.deck_3_long_press",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel3]",
+      "description": "LOOP IN (DECK3) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck1.loop.out.deck_3",
+      "bind": "[Channel3],loop_out",
+      "description": "LOOP OUT (DECK3) - press - set the loop end"
+    },
+    {
+      "control": "deck1.exit.deck_3",
+      "bind": "[Channel3],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK3) - press - loop on or off"
+    },
+    {
+      "control": "deck1.call_r.deck_3",
+      "bind": "[Channel3],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL NEXT (DECK3) - press - double the loop (openDJ)"
+    },
+    {
+      "control": "deck1.call_l.deck_3",
+      "bind": "[Channel3],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL PREV (DECK3) - press - halve the loop (openDJ)"
+    },
+    {
+      "control": "deck1.quantize.deck_3",
+      "bind": "[Channel3],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK3) - press - quantize on or off"
+    },
+    {
+      "control": "deck1.tempo_range.deck_3",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel3]",
+      "description": "TEMPO RANGE (DECK3) - press - next tempo range"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK3) - press - key lock on or off"
+    },
+    {
+      "control": "deck1.jog_mode.deck_3",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel3]",
+      "description": "JOG MODE (DECK3) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "mixer.master.deck_3",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel3]",
+      "description": "MASTER (DECK3) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "BEAT SYNC (DECK3) - press - sync on or off"
+    },
+    {
+      "control": "deck1.reverse.deck_3",
+      "bind": "[Channel3],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "REVERSE (DECK3) - press - play backwards"
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP (DECK3) - press - slip on or off"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (MSB)"
+    },
+    {
+      "control": "deck1.tempo.deck_3_2",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (LSB)"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) (DECK3) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK3) - touch"
+    },
+    {
+      "control": "deck1.jog.deck_3_top",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) (DECK3) - rotate - scratch or bend"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_top",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK3) - rotate - search through the track"
+    },
+    {
+      "control": "deck1.jog.deck_3_side",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (SIDE) (DECK3) - rotate - bend"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_side",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK3) - rotate - search through the track"
+    },
+    {
+      "control": "screen.deck_3_needle",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel3]",
+      "description": "NEEDLE POSITION (DECK3) - touch - jump there while paused"
+    },
+    {
+      "control": "deck1.m_hot_cue.deck_3",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "HOT CUE (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_loop.deck_3",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "BEAT LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_slip_loop.deck_3",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SLIP LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_jump.deck_3",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_hot_cue.deck_3_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + HOT CUE (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_loop.deck_3_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + BEAT LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_slip_loop.deck_3_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + SLIP LOOP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.m_beat_jump.deck_3_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel3]",
+      "description": "SHIFT + BEAT JUMP (DECK3) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "PAD 1 (DECK3) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_slip_loop_shift",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "PAD 1 (DECK3) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_key_shift_shift",
+      "bind": "[Channel3],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK3) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_pad_fx_page_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_loop_2",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK3) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_jump_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_jump_2_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_key_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad1.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad1.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad1.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 1 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "PAD 2 (DECK3) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "PAD 2 (DECK3) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_2",
+      "bind": "[Channel3],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK3) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slip_loop",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_loop_2_shift",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK3) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_gate_cue",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slip_loop_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_key_shift_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad2.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad2.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 2 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_loop",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "PAD 3 (DECK3) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_shift",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "PAD 3 (DECK3) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_2_shift",
+      "bind": "[Channel3],beatloop_1_toggle",
+      "description": "PAD 3 (DECK3) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_key_shift",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK3) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pad_fx",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_gate_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_hot_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump_2",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad3.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad3.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 3 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_loop_shift",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "PAD 4 (DECK3) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck1.pad1.deck_3_gate_cue",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "PAD 4 (DECK3) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],beatloop_2_toggle",
+      "description": "PAD 4 (DECK3) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slip_loop_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad2.deck_3_key_shift_shift",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK3) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pad_fx_page_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad3.deck_3_beat_loop_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_beat_jump_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad4.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad4.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad4.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 4 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx",
+      "bind": "[Channel3],hotcue_5_activate",
+      "description": "PAD 5 (DECK3) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_gate_cue_shift",
+      "bind": "[Channel3],hotcue_5_clear",
+      "description": "PAD 5 (DECK3) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue_shift",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "PAD 5 (DECK3) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_2",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK3) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slip_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_beat_loop_2_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_beat_loop_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_gate_cue",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad5.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad5.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad5.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 5 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx_page_2",
+      "bind": "[Channel3],hotcue_6_activate",
+      "description": "PAD 6 (DECK3) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_loop_2",
+      "bind": "[Channel3],hotcue_6_clear",
+      "description": "PAD 6 (DECK3) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_loop",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "description": "PAD 6 (DECK3) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_2_shift",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK3) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_key_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pad_fx",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_gate_cue_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad6.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad6.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad6.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 6 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slip_loop",
+      "bind": "[Channel3],hotcue_7_activate",
+      "description": "PAD 7 (DECK3) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_loop_2_shift",
+      "bind": "[Channel3],hotcue_7_clear",
+      "description": "PAD 7 (DECK3) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_loop_shift",
+      "bind": "[Channel3],beatloop_16_toggle",
+      "description": "PAD 7 (DECK3) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_gate_cue",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK3) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slip_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_key_shift_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pad_fx_page_2",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_beat_loop_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad7.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad7.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 7 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slip_loop_bank_2",
+      "bind": "[Channel3],hotcue_8_activate",
+      "description": "PAD 8 (DECK3) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck1.pad5.deck_3_key_shift",
+      "bind": "[Channel3],hotcue_8_clear",
+      "description": "PAD 8 (DECK3) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "control": "deck1.pad6.deck_3_pad_fx",
+      "bind": "[Channel3],beatloop_32_toggle",
+      "description": "PAD 8 (DECK3) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_gate_cue_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue_shift",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK3) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "control": "deck1.pad7.deck_3_beat_jump",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck1.pad7.deck_3_beat_jump_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK3) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_slip_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK3) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck1.pad8.deck_3_beat_loop_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck1.pad8.deck_3_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck1.pad8.deck_3_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck1.pad8.deck_3_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel3]",
+      "description": "PAD 8 (DECK3) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK4) - press - play or pause"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE (DECK4) - press - cue"
+    },
+    {
+      "control": "deck2.search_fwd.deck_4",
+      "js": "PioneerXDJAZ.searchForward",
+      "group": "[Channel4]",
+      "description": "SEARCH FWD (DECK4) - hold - jump ahead a beat at a time"
+    },
+    {
+      "control": "deck2.search_rev.deck_4",
+      "js": "PioneerXDJAZ.searchBack",
+      "group": "[Channel4]",
+      "description": "SEARCH REV (DECK4) - hold - jump back a beat at a time"
+    },
+    {
+      "control": "deck2.track_fwd.deck_4",
+      "js": "PioneerXDJAZ.quickJumpForward",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH FWD (DECK4) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck2.track_rev.deck_4",
+      "js": "PioneerXDJAZ.quickJumpBack",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH REV (DECK4) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "load_2.deck_4",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD (DECK4) - press - load the selected track"
+    },
+    {
+      "control": "deck2.loop.in.deck_4",
+      "bind": "[Channel4],loop_in",
+      "description": "LOOP IN (DECK4) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.in.deck_4_long_press",
+      "js": "PioneerXDJAZ.toggleLoopAdjustIn",
+      "group": "[Channel4]",
+      "description": "LOOP IN (DECK4) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck2.loop.out.deck_4",
+      "bind": "[Channel4],loop_out",
+      "description": "LOOP OUT (DECK4) - press - set the loop end"
+    },
+    {
+      "control": "deck2.exit.deck_4",
+      "bind": "[Channel4],reloop_toggle",
+      "description": "RELOOP/EXIT (DECK4) - press - loop on or off"
+    },
+    {
+      "control": "deck2.call_r.deck_4",
+      "bind": "[Channel4],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL NEXT (DECK4) - press - double the loop (openDJ)"
+    },
+    {
+      "control": "deck2.call_l.deck_4",
+      "bind": "[Channel4],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "CUE/LOOP CALL PREV (DECK4) - press - halve the loop (openDJ)"
+    },
+    {
+      "control": "deck2.quantize.deck_4",
+      "bind": "[Channel4],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK4) - press - quantize on or off"
+    },
+    {
+      "control": "deck2.tempo_range.deck_4",
+      "js": "PioneerXDJAZ.cycleTempoRange",
+      "group": "[Channel4]",
+      "description": "TEMPO RANGE (DECK4) - press - next tempo range"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK4) - press - key lock on or off"
+    },
+    {
+      "control": "deck2.jog_mode.deck_4",
+      "js": "PioneerXDJAZ.jogModePressed",
+      "group": "[Channel4]",
+      "description": "JOG MODE (DECK4) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "mixer.master_2.deck_4",
+      "js": "PioneerXDJAZ.masterPressed",
+      "group": "[Channel4]",
+      "description": "MASTER (DECK4) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "BEAT SYNC (DECK4) - press - sync on or off"
+    },
+    {
+      "control": "deck2.reverse.deck_4",
+      "bind": "[Channel4],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "REVERSE (DECK4) - press - play backwards"
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP (DECK4) - press - slip on or off"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "PioneerXDJAZ.tempoSliderMSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (MSB)"
+    },
+    {
+      "control": "deck2.tempo.deck_4_2",
+      "js": "PioneerXDJAZ.tempoSliderLSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (LSB)"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) (DECK4) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_touch",
+      "js": "PioneerXDJAZ.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK4) - touch"
+    },
+    {
+      "control": "deck2.jog.deck_4_top",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) (DECK4) - rotate - scratch or bend"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_top",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (PLATTER) +SHIFT (DECK4) - rotate - search through the track"
+    },
+    {
+      "control": "deck2.jog.deck_4_side",
+      "js": "PioneerXDJAZ.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (SIDE) (DECK4) - rotate - bend"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_side",
+      "js": "PioneerXDJAZ.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG DIAL (SIDE) +SHIFT (DECK4) - rotate - search through the track"
+    },
+    {
+      "control": "screen.deck_4_needle",
+      "js": "PioneerXDJAZ.needleSearch",
+      "group": "[Channel4]",
+      "description": "NEEDLE POSITION (DECK4) - touch - jump there while paused"
+    },
+    {
+      "control": "deck2.m_hot_cue.deck_4",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "HOT CUE (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_loop.deck_4",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "BEAT LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_slip_loop.deck_4",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SLIP LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_jump.deck_4",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_hot_cue.deck_4_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + HOT CUE (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_loop.deck_4_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + BEAT LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_slip_loop.deck_4_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + SLIP LOOP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.m_beat_jump.deck_4_shift",
+      "js": "PioneerXDJAZ.padModeKeyPressed",
+      "group": "[Channel4]",
+      "description": "SHIFT + BEAT JUMP (DECK4) - press - pad page (openDJ)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "PAD 1 (DECK4) HOT CUE - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_slip_loop_shift",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "PAD 1 (DECK4) HOT CUE +SHIFT - press - delete hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_key_shift_shift",
+      "bind": "[Channel4],beatloop_0.25_toggle",
+      "description": "PAD 1 (DECK4) BEAT LOOP - press - 0.25 beat loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_pad_fx_page_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_loop_2",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "description": "PAD 1 (DECK4) LOOP ROLL - hold - 0.0625 beat roll"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_jump_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_jump_2_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler1]",
+      "description": "PAD 1 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_key_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad1.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad1.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad1.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 1 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "PAD 2 (DECK4) HOT CUE - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "PAD 2 (DECK4) HOT CUE +SHIFT - press - delete hot cue 2"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_2",
+      "bind": "[Channel4],beatloop_0.5_toggle",
+      "description": "PAD 2 (DECK4) BEAT LOOP - press - 0.5 beat loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slip_loop",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_loop_2_shift",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "description": "PAD 2 (DECK4) LOOP ROLL - hold - 0.125 beat roll"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_gate_cue",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler2]",
+      "description": "PAD 2 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slip_loop_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_key_shift_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad2.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad2.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 2 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_loop",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "PAD 3 (DECK4) HOT CUE - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_shift",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "PAD 3 (DECK4) HOT CUE +SHIFT - press - delete hot cue 3"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_2_shift",
+      "bind": "[Channel4],beatloop_1_toggle",
+      "description": "PAD 3 (DECK4) BEAT LOOP - press - 1 beat loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_key_shift",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "description": "PAD 3 (DECK4) LOOP ROLL - hold - 0.25 beat roll"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pad_fx",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_gate_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_hot_cue_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler3]",
+      "description": "PAD 3 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump_2",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad3.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad3.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 3 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_loop_shift",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "PAD 4 (DECK4) HOT CUE - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck2.pad1.deck_4_gate_cue",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "PAD 4 (DECK4) HOT CUE +SHIFT - press - delete hot cue 4"
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],beatloop_2_toggle",
+      "description": "PAD 4 (DECK4) BEAT LOOP - press - 2 beat loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slip_loop_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad2.deck_4_key_shift_shift",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "description": "PAD 4 (DECK4) LOOP ROLL - hold - 0.5 beat roll"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pad_fx_page_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad3.deck_4_beat_loop_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler4]",
+      "description": "PAD 4 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_beat_jump_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad4.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad4.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad4.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 4 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx",
+      "bind": "[Channel4],hotcue_5_activate",
+      "description": "PAD 5 (DECK4) HOT CUE - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_gate_cue_shift",
+      "bind": "[Channel4],hotcue_5_clear",
+      "description": "PAD 5 (DECK4) HOT CUE +SHIFT - press - delete hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue_shift",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "PAD 5 (DECK4) BEAT LOOP - press - 4 beat loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_2",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "description": "PAD 5 (DECK4) LOOP ROLL - hold - 1 beat roll"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slip_loop",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_beat_loop_2_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_beat_loop_shift",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler9]",
+      "description": "PAD 5 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_gate_cue",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad5.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad5.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad5.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 5 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx_page_2",
+      "bind": "[Channel4],hotcue_6_activate",
+      "description": "PAD 6 (DECK4) HOT CUE - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_loop_2",
+      "bind": "[Channel4],hotcue_6_clear",
+      "description": "PAD 6 (DECK4) HOT CUE +SHIFT - press - delete hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_loop",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "description": "PAD 6 (DECK4) BEAT LOOP - press - 8 beat loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_2_shift",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "description": "PAD 6 (DECK4) LOOP ROLL - hold - 2 beat roll"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slip_loop_bank_2",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_key_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pad_fx",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler10]",
+      "description": "PAD 6 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_gate_cue_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad6.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad6.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad6.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 6 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slip_loop",
+      "bind": "[Channel4],hotcue_7_activate",
+      "description": "PAD 7 (DECK4) HOT CUE - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_loop_2_shift",
+      "bind": "[Channel4],hotcue_7_clear",
+      "description": "PAD 7 (DECK4) HOT CUE +SHIFT - press - delete hot cue 7"
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_loop_shift",
+      "bind": "[Channel4],beatloop_16_toggle",
+      "description": "PAD 7 (DECK4) BEAT LOOP - press - 16 beat loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_gate_cue",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "description": "PAD 7 (DECK4) LOOP ROLL - hold - 4 beat roll"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slip_loop_shift",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_key_shift_shift",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pad_fx_page_2",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler11]",
+      "description": "PAD 7 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_beat_loop_2",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad7.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad7.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 7 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slip_loop_bank_2",
+      "bind": "[Channel4],hotcue_8_activate",
+      "description": "PAD 8 (DECK4) HOT CUE - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck2.pad5.deck_4_key_shift",
+      "bind": "[Channel4],hotcue_8_clear",
+      "description": "PAD 8 (DECK4) HOT CUE +SHIFT - press - delete hot cue 8"
+    },
+    {
+      "control": "deck2.pad6.deck_4_pad_fx",
+      "bind": "[Channel4],beatloop_32_toggle",
+      "description": "PAD 8 (DECK4) BEAT LOOP - press - 32 beat loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_gate_cue_shift",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) PAD FX 2 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue_shift",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "description": "PAD 8 (DECK4) LOOP ROLL - hold - 8 beat roll"
+    },
+    {
+      "control": "deck2.pad7.deck_4_beat_jump",
+      "js": "PioneerXDJAZ.beatjumpPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) BEAT JUMP - press - jump (openDJ)"
+    },
+    {
+      "control": "deck2.pad7.deck_4_beat_jump_2",
+      "js": "PioneerXDJAZ.samplerPadPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK4) SAMPLER - press - play the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_slip_loop",
+      "js": "PioneerXDJAZ.samplerPadShiftPressed",
+      "group": "[Sampler12]",
+      "description": "PAD 8 (DECK4) SAMPLER +SHIFT - press - stop or eject the sampler slot"
+    },
+    {
+      "control": "deck2.pad8.deck_4_beat_loop_2_shift",
+      "js": "PioneerXDJAZ.keyboardPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEYBOARD - press - play at this key (or stems)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_opendj_keyboard_shift",
+      "js": "PioneerXDJAZ.keyboardPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEYBOARD +SHIFT - press"
+    },
+    {
+      "control": "deck2.pad8.deck_4_opendj_pad_fx_1",
+      "js": "PioneerXDJAZ.padFxPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) PAD FX 1 - hold - the pad's effect (openDJ)"
+    },
+    {
+      "control": "deck2.pad8.deck_4_opendj_key_shift",
+      "js": "PioneerXDJAZ.pitchPadPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEY SHIFT - press - shift the key"
+    },
+    {
+      "control": "deck2.pad8.deck_4_opendj_key_shift_shift",
+      "js": "PioneerXDJAZ.pitchPadShiftPressed",
+      "group": "[Channel4]",
+      "description": "PAD 8 (DECK4) KEY SHIFT +SHIFT - press - shift the key further"
+    },
+    {
+      "control": "mixer.ch1.trim",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK1) - rotate - gain"
+    },
+    {
+      "control": "mixer.ch1.hi",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK1) - rotate"
+    },
+    {
+      "control": "mixer.ch1.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK1) - rotate"
+    },
+    {
+      "control": "mixer.ch1.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK1) - rotate"
+    },
+    {
+      "control": "mixer.ch1.color",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK1) - rotate - the Color FX"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK1) - slide - volume"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "CH CUE (DECK1) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch2.trim",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK2) - rotate - gain"
+    },
+    {
+      "control": "mixer.ch2.hi",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK2) - rotate"
+    },
+    {
+      "control": "mixer.ch2.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK2) - rotate"
+    },
+    {
+      "control": "mixer.ch2.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK2) - rotate"
+    },
+    {
+      "control": "mixer.ch2.color",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK2) - rotate - the Color FX"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK2) - slide - volume"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "CH CUE (DECK2) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch3.trim",
+      "bind": "[Channel3],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK3) - rotate - gain"
+    },
+    {
+      "control": "mixer.ch3.hi",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK3) - rotate"
+    },
+    {
+      "control": "mixer.ch3.mid",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK3) - rotate"
+    },
+    {
+      "control": "mixer.ch3.low",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK3) - rotate"
+    },
+    {
+      "control": "mixer.ch3.color",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK3) - rotate - the Color FX"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK3) - slide - volume"
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "description": "CH CUE (DECK3) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch4.trim",
+      "bind": "[Channel4],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK4) - rotate - gain"
+    },
+    {
+      "control": "mixer.ch4.hi",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK4) - rotate"
+    },
+    {
+      "control": "mixer.ch4.mid",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK4) - rotate"
+    },
+    {
+      "control": "mixer.ch4.low",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK4) - rotate"
+    },
+    {
+      "control": "mixer.ch4.color",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK4) - rotate - the Color FX"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK4) - slide - volume"
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "description": "CH CUE (DECK4) - press - headphone cue"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CROSSFADER - slide"
+    },
+    {
+      "control": "phones_mix",
+      "bind": "[Master],head_mix",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES MIXING - rotate - cue or master in the headphones"
+    },
+    {
+      "control": "mixer.phones.level",
+      "bind": "[Master],headGain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES LEVEL - rotate - headphone volume"
+    },
+    {
+      "control": "mixer.master_3",
+      "bind": "[Master],gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MASTER LEVEL - rotate - master volume"
+    },
+    {
+      "control": "booth",
+      "bind": "[Master],booth_gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "BOOTH MONITOR LEVEL - rotate - booth volume"
+    },
+    {
+      "control": "cfx_space",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "SPACE - press - the COLOR knobs play space (openDJ)"
+    },
+    {
+      "control": "cfx_dub",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "DUB ECHO - press - the COLOR knobs play dub echo (openDJ)"
+    },
+    {
+      "control": "cfx_sweep",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "SWEEP - press - the COLOR knobs play sweep (openDJ)"
+    },
+    {
+      "control": "cfx_noise",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "NOISE - press - the COLOR knobs play noise (openDJ)"
+    },
+    {
+      "control": "cfx_crush",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "CRUSH - press - the COLOR knobs play crush (openDJ)"
+    },
+    {
+      "control": "cfx_filter",
+      "js": "PioneerXDJAZ.colorFxPressed",
+      "group": "[Master]",
+      "description": "FILTER - press - the COLOR knobs play filter (openDJ)"
+    },
+    {
+      "control": "beat_l",
+      "js": "PioneerXDJAZ.beatFxLeftPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT LEFT - press - halve the Beat FX length"
+    },
+    {
+      "control": "beat_r",
+      "js": "PioneerXDJAZ.beatFxRightPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT RIGHT - press - double the Beat FX length"
+    },
+    {
+      "control": "tap",
+      "js": "PioneerXDJAZ.beatFxTapPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "TAP - press - tap the Beat FX tempo"
+    },
+    {
+      "control": "auto_tap",
+      "js": "PioneerXDJAZ.beatFxTapPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "AUTO/TAP - press - back to the track's tempo"
+    },
+    {
+      "control": "fx_level",
+      "js": "PioneerXDJAZ.beatFxLevelDepthRotate",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "LEVEL/DEPTH - rotate - the Beat FX depth"
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "description": "BEAT EFFECT ON/OFF - press - Beat FX on or off"
+    },
+    {
+      "control": "deck1.tempo_reset",
+      "bind": "[Channel1],rate_set_zero",
+      "description": "TEMPO RESET (DECK1) - press - tempo back to 0"
+    },
+    {
+      "control": "deck1.key_sync",
+      "bind": "[Channel1],sync_key",
+      "description": "KEY SYNC (DECK1) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck1.beatjump_fwd",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ▶ (DECK1) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_fwd.shift",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK1) - press - double the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ◀ (DECK1) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.shift",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK1) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck1.c4_beat",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "4 BEAT (DECK1) - press - 4 beat loop"
+    },
+    {
+      "control": "deck1.c8_beat",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "8 BEAT (DECK1) - press - 8 beat loop"
+    },
+    {
+      "control": "mixer.ch1.xfader_assign",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "CROSSFADER ASSIGN CH1 - press - A, THRU or B"
+    },
+    {
+      "control": "deck2.tempo_reset",
+      "bind": "[Channel2],rate_set_zero",
+      "description": "TEMPO RESET (DECK2) - press - tempo back to 0"
+    },
+    {
+      "control": "deck2.key_sync",
+      "bind": "[Channel2],sync_key",
+      "description": "KEY SYNC (DECK2) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck2.beatjump_fwd",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ▶ (DECK2) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_fwd.shift",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK2) - press - double the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ◀ (DECK2) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.shift",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK2) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck2.c4_beat",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "4 BEAT (DECK2) - press - 4 beat loop"
+    },
+    {
+      "control": "deck2.c8_beat",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "8 BEAT (DECK2) - press - 8 beat loop"
+    },
+    {
+      "control": "mixer.ch2.xfader_assign",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "CROSSFADER ASSIGN CH2 - press - A, THRU or B"
+    },
+    {
+      "control": "deck1.tempo_reset.deck_3",
+      "bind": "[Channel3],rate_set_zero",
+      "description": "TEMPO RESET (DECK3) - press - tempo back to 0"
+    },
+    {
+      "control": "deck1.key_sync.deck_3",
+      "bind": "[Channel3],sync_key",
+      "description": "KEY SYNC (DECK3) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck1.beatjump_fwd.deck_3",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ▶ (DECK3) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_fwd.deck_3_shift",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK3) - press - double the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.deck_3",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ◀ (DECK3) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.deck_3_shift",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK3) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck1.c4_beat.deck_3",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "4 BEAT (DECK3) - press - 4 beat loop"
+    },
+    {
+      "control": "deck1.c8_beat.deck_3",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "description": "8 BEAT (DECK3) - press - 8 beat loop"
+    },
+    {
+      "control": "mixer.ch3.xfader_assign",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "CROSSFADER ASSIGN CH3 - press - A, THRU or B"
+    },
+    {
+      "control": "deck2.tempo_reset.deck_4",
+      "bind": "[Channel4],rate_set_zero",
+      "description": "TEMPO RESET (DECK4) - press - tempo back to 0"
+    },
+    {
+      "control": "deck2.key_sync.deck_4",
+      "bind": "[Channel4],sync_key",
+      "description": "KEY SYNC (DECK4) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck2.beatjump_fwd.deck_4",
+      "js": "PioneerXDJAZ.beatJumpForward",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ▶ (DECK4) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_fwd.deck_4_shift",
+      "js": "PioneerXDJAZ.beatJumpSizeUp",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ▶ +SHIFT (DECK4) - press - double the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.deck_4",
+      "js": "PioneerXDJAZ.beatJumpBack",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ◀ (DECK4) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.deck_4_shift",
+      "js": "PioneerXDJAZ.beatJumpSizeDown",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP ◀ +SHIFT (DECK4) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck2.c4_beat.deck_4",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "4 BEAT (DECK4) - press - 4 beat loop"
+    },
+    {
+      "control": "deck2.c8_beat.deck_4",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "description": "8 BEAT (DECK4) - press - 8 beat loop"
+    },
+    {
+      "control": "mixer.ch4.xfader_assign",
+      "js": "PioneerXDJAZ.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "CROSSFADER ASSIGN CH4 - press - A, THRU or B"
+    },
+    {
+      "control": "fx_select",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT DELAY - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.echo",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ECHO - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.ping_pong",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PING PONG - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.spiral",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT SPIRAL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.helix",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT HELIX - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.reverb",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT REVERB - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.flanger",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FLANGER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.phaser",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PHASER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.filter",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FILTER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.triplet_filter",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRIPLET FILTER - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.trans",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRANS - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.roll",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ROLL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.triplet_roll",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRIPLET ROLL - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.mobius",
+      "js": "PioneerXDJAZ.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT MOBIUS - rotate - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_ch",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH3 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.ch1",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH1 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.ch2",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH2 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.ch4",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CH4 - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.mic",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT MIC - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.cf_a",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CF.A - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.cf_b",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT CF.B - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "fx_ch.master",
+      "js": "PioneerXDJAZ.beatFxChannelSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "CH SELECT MASTER - rotate - where the Beat FX goes (openDJ)"
+    },
+    {
+      "control": "deck1.pad1.slicer",
+      "bind": "[Channel1],slicer_1_activate",
+      "description": "PAD 1 (DECK1) SLICER - hold - play slice 1"
+    },
+    {
+      "control": "deck2.pad1.slicer",
+      "bind": "[Channel2],slicer_1_activate",
+      "description": "PAD 1 (DECK2) SLICER - hold - play slice 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_slicer",
+      "bind": "[Channel3],slicer_1_activate",
+      "description": "PAD 1 (DECK3) SLICER - hold - play slice 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_slicer",
+      "bind": "[Channel4],slicer_1_activate",
+      "description": "PAD 1 (DECK4) SLICER - hold - play slice 1"
+    },
+    {
+      "control": "deck1.pad2.slicer",
+      "bind": "[Channel1],slicer_2_activate",
+      "description": "PAD 2 (DECK1) SLICER - hold - play slice 2"
+    },
+    {
+      "control": "deck2.pad2.slicer",
+      "bind": "[Channel2],slicer_2_activate",
+      "description": "PAD 2 (DECK2) SLICER - hold - play slice 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slicer",
+      "bind": "[Channel3],slicer_2_activate",
+      "description": "PAD 2 (DECK3) SLICER - hold - play slice 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slicer",
+      "bind": "[Channel4],slicer_2_activate",
+      "description": "PAD 2 (DECK4) SLICER - hold - play slice 2"
+    },
+    {
+      "control": "deck1.pad3.slicer",
+      "bind": "[Channel1],slicer_3_activate",
+      "description": "PAD 3 (DECK1) SLICER - hold - play slice 3"
+    },
+    {
+      "control": "deck2.pad3.slicer",
+      "bind": "[Channel2],slicer_3_activate",
+      "description": "PAD 3 (DECK2) SLICER - hold - play slice 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_slicer",
+      "bind": "[Channel3],slicer_3_activate",
+      "description": "PAD 3 (DECK3) SLICER - hold - play slice 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_slicer",
+      "bind": "[Channel4],slicer_3_activate",
+      "description": "PAD 3 (DECK4) SLICER - hold - play slice 3"
+    },
+    {
+      "control": "deck1.pad4.slicer",
+      "bind": "[Channel1],slicer_4_activate",
+      "description": "PAD 4 (DECK1) SLICER - hold - play slice 4"
+    },
+    {
+      "control": "deck2.pad4.slicer",
+      "bind": "[Channel2],slicer_4_activate",
+      "description": "PAD 4 (DECK2) SLICER - hold - play slice 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slicer",
+      "bind": "[Channel3],slicer_4_activate",
+      "description": "PAD 4 (DECK3) SLICER - hold - play slice 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slicer",
+      "bind": "[Channel4],slicer_4_activate",
+      "description": "PAD 4 (DECK4) SLICER - hold - play slice 4"
+    },
+    {
+      "control": "deck1.pad5.slicer",
+      "bind": "[Channel1],slicer_5_activate",
+      "description": "PAD 5 (DECK1) SLICER - hold - play slice 5"
+    },
+    {
+      "control": "deck2.pad5.slicer",
+      "bind": "[Channel2],slicer_5_activate",
+      "description": "PAD 5 (DECK2) SLICER - hold - play slice 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slicer",
+      "bind": "[Channel3],slicer_5_activate",
+      "description": "PAD 5 (DECK3) SLICER - hold - play slice 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slicer",
+      "bind": "[Channel4],slicer_5_activate",
+      "description": "PAD 5 (DECK4) SLICER - hold - play slice 5"
+    },
+    {
+      "control": "deck1.pad6.slicer",
+      "bind": "[Channel1],slicer_6_activate",
+      "description": "PAD 6 (DECK1) SLICER - hold - play slice 6"
+    },
+    {
+      "control": "deck2.pad6.slicer",
+      "bind": "[Channel2],slicer_6_activate",
+      "description": "PAD 6 (DECK2) SLICER - hold - play slice 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_slicer",
+      "bind": "[Channel3],slicer_6_activate",
+      "description": "PAD 6 (DECK3) SLICER - hold - play slice 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_slicer",
+      "bind": "[Channel4],slicer_6_activate",
+      "description": "PAD 6 (DECK4) SLICER - hold - play slice 6"
+    },
+    {
+      "control": "deck1.pad7.slicer",
+      "bind": "[Channel1],slicer_7_activate",
+      "description": "PAD 7 (DECK1) SLICER - hold - play slice 7"
+    },
+    {
+      "control": "deck2.pad7.slicer",
+      "bind": "[Channel2],slicer_7_activate",
+      "description": "PAD 7 (DECK2) SLICER - hold - play slice 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slicer",
+      "bind": "[Channel3],slicer_7_activate",
+      "description": "PAD 7 (DECK3) SLICER - hold - play slice 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slicer",
+      "bind": "[Channel4],slicer_7_activate",
+      "description": "PAD 7 (DECK4) SLICER - hold - play slice 7"
+    },
+    {
+      "control": "deck1.pad8.slicer",
+      "bind": "[Channel1],slicer_8_activate",
+      "description": "PAD 8 (DECK1) SLICER - hold - play slice 8"
+    },
+    {
+      "control": "deck2.pad8.slicer",
+      "bind": "[Channel2],slicer_8_activate",
+      "description": "PAD 8 (DECK2) SLICER - hold - play slice 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_slicer",
+      "bind": "[Channel3],slicer_8_activate",
+      "description": "PAD 8 (DECK3) SLICER - hold - play slice 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_slicer",
+      "bind": "[Channel4],slicer_8_activate",
+      "description": "PAD 8 (DECK4) SLICER - hold - play slice 8"
+    },
+    {
+      "control": "deck1.pad1.freeze",
+      "bind": "[Channel1],freeze_1_activate",
+      "description": "PAD 1 (DECK1) FREEZE - hold - repeat slice 1/8 of the beat"
+    },
+    {
+      "control": "deck2.pad1.freeze",
+      "bind": "[Channel2],freeze_1_activate",
+      "description": "PAD 1 (DECK2) FREEZE - hold - repeat slice 1/8 of the beat"
+    },
+    {
+      "control": "deck1.pad1.deck_3_freeze",
+      "bind": "[Channel3],freeze_1_activate",
+      "description": "PAD 1 (DECK3) FREEZE - hold - repeat slice 1/8 of the beat"
+    },
+    {
+      "control": "deck2.pad1.deck_4_freeze",
+      "bind": "[Channel4],freeze_1_activate",
+      "description": "PAD 1 (DECK4) FREEZE - hold - repeat slice 1/8 of the beat"
+    },
+    {
+      "control": "deck1.pad2.freeze",
+      "bind": "[Channel1],freeze_2_activate",
+      "description": "PAD 2 (DECK1) FREEZE - hold - repeat slice 2/8 of the beat"
+    },
+    {
+      "control": "deck2.pad2.freeze",
+      "bind": "[Channel2],freeze_2_activate",
+      "description": "PAD 2 (DECK2) FREEZE - hold - repeat slice 2/8 of the beat"
+    },
+    {
+      "control": "deck1.pad2.deck_3_freeze",
+      "bind": "[Channel3],freeze_2_activate",
+      "description": "PAD 2 (DECK3) FREEZE - hold - repeat slice 2/8 of the beat"
+    },
+    {
+      "control": "deck2.pad2.deck_4_freeze",
+      "bind": "[Channel4],freeze_2_activate",
+      "description": "PAD 2 (DECK4) FREEZE - hold - repeat slice 2/8 of the beat"
+    },
+    {
+      "control": "deck1.pad3.freeze",
+      "bind": "[Channel1],freeze_3_activate",
+      "description": "PAD 3 (DECK1) FREEZE - hold - repeat slice 3/8 of the beat"
+    },
+    {
+      "control": "deck2.pad3.freeze",
+      "bind": "[Channel2],freeze_3_activate",
+      "description": "PAD 3 (DECK2) FREEZE - hold - repeat slice 3/8 of the beat"
+    },
+    {
+      "control": "deck1.pad3.deck_3_freeze",
+      "bind": "[Channel3],freeze_3_activate",
+      "description": "PAD 3 (DECK3) FREEZE - hold - repeat slice 3/8 of the beat"
+    },
+    {
+      "control": "deck2.pad3.deck_4_freeze",
+      "bind": "[Channel4],freeze_3_activate",
+      "description": "PAD 3 (DECK4) FREEZE - hold - repeat slice 3/8 of the beat"
+    },
+    {
+      "control": "deck1.pad4.freeze",
+      "bind": "[Channel1],freeze_4_activate",
+      "description": "PAD 4 (DECK1) FREEZE - hold - repeat slice 4/8 of the beat"
+    },
+    {
+      "control": "deck2.pad4.freeze",
+      "bind": "[Channel2],freeze_4_activate",
+      "description": "PAD 4 (DECK2) FREEZE - hold - repeat slice 4/8 of the beat"
+    },
+    {
+      "control": "deck1.pad4.deck_3_freeze",
+      "bind": "[Channel3],freeze_4_activate",
+      "description": "PAD 4 (DECK3) FREEZE - hold - repeat slice 4/8 of the beat"
+    },
+    {
+      "control": "deck2.pad4.deck_4_freeze",
+      "bind": "[Channel4],freeze_4_activate",
+      "description": "PAD 4 (DECK4) FREEZE - hold - repeat slice 4/8 of the beat"
+    },
+    {
+      "control": "deck1.pad5.freeze",
+      "bind": "[Channel1],freeze_5_activate",
+      "description": "PAD 5 (DECK1) FREEZE - hold - repeat slice 5/8 of the beat"
+    },
+    {
+      "control": "deck2.pad5.freeze",
+      "bind": "[Channel2],freeze_5_activate",
+      "description": "PAD 5 (DECK2) FREEZE - hold - repeat slice 5/8 of the beat"
+    },
+    {
+      "control": "deck1.pad5.deck_3_freeze",
+      "bind": "[Channel3],freeze_5_activate",
+      "description": "PAD 5 (DECK3) FREEZE - hold - repeat slice 5/8 of the beat"
+    },
+    {
+      "control": "deck2.pad5.deck_4_freeze",
+      "bind": "[Channel4],freeze_5_activate",
+      "description": "PAD 5 (DECK4) FREEZE - hold - repeat slice 5/8 of the beat"
+    },
+    {
+      "control": "deck1.pad6.freeze",
+      "bind": "[Channel1],freeze_6_activate",
+      "description": "PAD 6 (DECK1) FREEZE - hold - repeat slice 6/8 of the beat"
+    },
+    {
+      "control": "deck2.pad6.freeze",
+      "bind": "[Channel2],freeze_6_activate",
+      "description": "PAD 6 (DECK2) FREEZE - hold - repeat slice 6/8 of the beat"
+    },
+    {
+      "control": "deck1.pad6.deck_3_freeze",
+      "bind": "[Channel3],freeze_6_activate",
+      "description": "PAD 6 (DECK3) FREEZE - hold - repeat slice 6/8 of the beat"
+    },
+    {
+      "control": "deck2.pad6.deck_4_freeze",
+      "bind": "[Channel4],freeze_6_activate",
+      "description": "PAD 6 (DECK4) FREEZE - hold - repeat slice 6/8 of the beat"
+    },
+    {
+      "control": "deck1.pad7.freeze",
+      "bind": "[Channel1],freeze_7_activate",
+      "description": "PAD 7 (DECK1) FREEZE - hold - repeat slice 7/8 of the beat"
+    },
+    {
+      "control": "deck2.pad7.freeze",
+      "bind": "[Channel2],freeze_7_activate",
+      "description": "PAD 7 (DECK2) FREEZE - hold - repeat slice 7/8 of the beat"
+    },
+    {
+      "control": "deck1.pad7.deck_3_freeze",
+      "bind": "[Channel3],freeze_7_activate",
+      "description": "PAD 7 (DECK3) FREEZE - hold - repeat slice 7/8 of the beat"
+    },
+    {
+      "control": "deck2.pad7.deck_4_freeze",
+      "bind": "[Channel4],freeze_7_activate",
+      "description": "PAD 7 (DECK4) FREEZE - hold - repeat slice 7/8 of the beat"
+    },
+    {
+      "control": "deck1.pad8.freeze",
+      "bind": "[Channel1],freeze_8_activate",
+      "description": "PAD 8 (DECK1) FREEZE - hold - repeat slice 8/8 of the beat"
+    },
+    {
+      "control": "deck2.pad8.freeze",
+      "bind": "[Channel2],freeze_8_activate",
+      "description": "PAD 8 (DECK2) FREEZE - hold - repeat slice 8/8 of the beat"
+    },
+    {
+      "control": "deck1.pad8.deck_3_freeze",
+      "bind": "[Channel3],freeze_8_activate",
+      "description": "PAD 8 (DECK3) FREEZE - hold - repeat slice 8/8 of the beat"
+    },
+    {
+      "control": "deck2.pad8.deck_4_freeze",
+      "bind": "[Channel4],freeze_8_activate",
+      "description": "PAD 8 (DECK4) FREEZE - hold - repeat slice 8/8 of the beat"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.quantize",
+      "bind": "[Channel1],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.reverse",
+      "bind": "[Channel1],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.slip",
+      "bind": "[Channel1],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.slip_loop_shift",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.key_shift_shift",
+      "bind": "[Channel1],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.beat_loop_2",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_jump",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_jump_2",
+      "bind": "[Channel1],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.beat_loop_2_shift",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_loop",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_jump_shift",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_jump_2_shift",
+      "bind": "[Channel1],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.key_shift",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.beat_loop_shift",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.gate_cue",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.key_shift_shift",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.pad_fx",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.gate_cue_shift",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.hot_cue_shift",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.beat_jump_2",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.pad_fx_page_2",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.beat_loop_2",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.beat_loop",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.beat_jump_2_shift",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.slip_loop",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.beat_loop_2_shift",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.beat_loop_shift",
+      "bind": "[Channel1],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.slip_loop_bank_2",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.key_shift",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.pad_fx",
+      "bind": "[Channel1],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.hot_cue_shift",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.quantize",
+      "bind": "[Channel2],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.reverse",
+      "bind": "[Channel2],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.slip",
+      "bind": "[Channel2],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.slip_loop_shift",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.key_shift_shift",
+      "bind": "[Channel2],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.beat_loop_2",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_jump",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_jump_2",
+      "bind": "[Channel2],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.beat_loop_2_shift",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_loop",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_jump_shift",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_jump_2_shift",
+      "bind": "[Channel2],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.key_shift",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.beat_loop_shift",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.gate_cue",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.key_shift_shift",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.pad_fx",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.gate_cue_shift",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.hot_cue_shift",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.beat_jump_2",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.pad_fx_page_2",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.beat_loop_2",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.beat_loop",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.beat_jump_2_shift",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.slip_loop",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.beat_loop_2_shift",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.beat_loop_shift",
+      "bind": "[Channel2],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.slip_loop_bank_2",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.key_shift",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.pad_fx",
+      "bind": "[Channel2],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.hot_cue_shift",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.quantize.deck_3",
+      "bind": "[Channel3],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.reverse.deck_3",
+      "bind": "[Channel3],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "bind": "[Channel3],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_slip_loop_shift",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_key_shift_shift",
+      "bind": "[Channel3],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_loop_2",
+      "bind": "[Channel3],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_hot_cue_shift",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_2",
+      "bind": "[Channel3],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_beat_loop_2_shift",
+      "bind": "[Channel3],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_loop",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_shift",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_jump_2_shift",
+      "bind": "[Channel3],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_key_shift",
+      "bind": "[Channel3],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_beat_loop_shift",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_gate_cue",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_hot_cue",
+      "bind": "[Channel3],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_key_shift_shift",
+      "bind": "[Channel3],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_gate_cue_shift",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_hot_cue_shift",
+      "bind": "[Channel3],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_2",
+      "bind": "[Channel3],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_pad_fx_page_2",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_loop_2",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_loop",
+      "bind": "[Channel3],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_jump_2_shift",
+      "bind": "[Channel3],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_slip_loop",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_beat_loop_2_shift",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_beat_loop_shift",
+      "bind": "[Channel3],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue",
+      "bind": "[Channel3],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_slip_loop_bank_2",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_key_shift",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_pad_fx",
+      "bind": "[Channel3],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3_hot_cue_shift",
+      "bind": "[Channel3],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.quantize.deck_4",
+      "bind": "[Channel4],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.reverse.deck_4",
+      "bind": "[Channel4],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "bind": "[Channel4],slip_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_slip_loop_shift",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_key_shift_shift",
+      "bind": "[Channel4],beatloop_0.25_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_loop_2",
+      "bind": "[Channel4],beatlooproll_0.0625_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_hot_cue_shift",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_2",
+      "bind": "[Channel4],beatloop_0.5_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_beat_loop_2_shift",
+      "bind": "[Channel4],beatlooproll_0.125_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_loop",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_shift",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_jump_2_shift",
+      "bind": "[Channel4],beatloop_1_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_key_shift",
+      "bind": "[Channel4],beatlooproll_0.25_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_beat_loop_shift",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_gate_cue",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_hot_cue",
+      "bind": "[Channel4],beatloop_2_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_key_shift_shift",
+      "bind": "[Channel4],beatlooproll_0.5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_gate_cue_shift",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_hot_cue_shift",
+      "bind": "[Channel4],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_2",
+      "bind": "[Channel4],beatlooproll_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_pad_fx_page_2",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_loop_2",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_loop",
+      "bind": "[Channel4],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_jump_2_shift",
+      "bind": "[Channel4],beatlooproll_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_slip_loop",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_beat_loop_2_shift",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_beat_loop_shift",
+      "bind": "[Channel4],beatloop_16_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue",
+      "bind": "[Channel4],beatlooproll_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_slip_loop_bank_2",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_key_shift",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_pad_fx",
+      "bind": "[Channel4],beatloop_32_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4_hot_cue_shift",
+      "bind": "[Channel4],beatlooproll_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.c4_beat",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.c8_beat",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.c4_beat",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.c8_beat",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.c4_beat.deck_3",
+      "bind": "[Channel3],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.c8_beat.deck_3",
+      "bind": "[Channel3],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.c4_beat.deck_4",
+      "bind": "[Channel4],beatloop_4_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.c8_beat.deck_4",
+      "bind": "[Channel4],beatloop_8_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.slicer",
+      "bind": "[Channel1],slicer_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.slicer",
+      "bind": "[Channel2],slicer_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_slicer",
+      "bind": "[Channel3],slicer_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_slicer",
+      "bind": "[Channel4],slicer_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.slicer",
+      "bind": "[Channel1],slicer_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.slicer",
+      "bind": "[Channel2],slicer_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_slicer",
+      "bind": "[Channel3],slicer_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_slicer",
+      "bind": "[Channel4],slicer_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.slicer",
+      "bind": "[Channel1],slicer_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.slicer",
+      "bind": "[Channel2],slicer_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.deck_3_slicer",
+      "bind": "[Channel3],slicer_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.deck_4_slicer",
+      "bind": "[Channel4],slicer_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.slicer",
+      "bind": "[Channel1],slicer_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.slicer",
+      "bind": "[Channel2],slicer_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.deck_3_slicer",
+      "bind": "[Channel3],slicer_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.deck_4_slicer",
+      "bind": "[Channel4],slicer_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.slicer",
+      "bind": "[Channel1],slicer_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.slicer",
+      "bind": "[Channel2],slicer_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_slicer",
+      "bind": "[Channel3],slicer_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_slicer",
+      "bind": "[Channel4],slicer_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.slicer",
+      "bind": "[Channel1],slicer_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.slicer",
+      "bind": "[Channel2],slicer_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_slicer",
+      "bind": "[Channel3],slicer_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_slicer",
+      "bind": "[Channel4],slicer_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.slicer",
+      "bind": "[Channel1],slicer_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.slicer",
+      "bind": "[Channel2],slicer_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3_slicer",
+      "bind": "[Channel3],slicer_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4_slicer",
+      "bind": "[Channel4],slicer_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.slicer",
+      "bind": "[Channel1],slicer_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.slicer",
+      "bind": "[Channel2],slicer_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.deck_3_slicer",
+      "bind": "[Channel3],slicer_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.deck_4_slicer",
+      "bind": "[Channel4],slicer_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.freeze",
+      "bind": "[Channel1],freeze_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.freeze",
+      "bind": "[Channel2],freeze_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3_freeze",
+      "bind": "[Channel3],freeze_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4_freeze",
+      "bind": "[Channel4],freeze_1_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.freeze",
+      "bind": "[Channel1],freeze_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.freeze",
+      "bind": "[Channel2],freeze_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3_freeze",
+      "bind": "[Channel3],freeze_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4_freeze",
+      "bind": "[Channel4],freeze_2_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.freeze",
+      "bind": "[Channel1],freeze_3_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.freeze",
+      "bind": "[Channel2],freeze_3_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.deck_3_freeze",
+      "bind": "[Channel3],freeze_3_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.deck_4_freeze",
+      "bind": "[Channel4],freeze_3_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.freeze",
+      "bind": "[Channel1],freeze_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.freeze",
+      "bind": "[Channel2],freeze_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.deck_3_freeze",
+      "bind": "[Channel3],freeze_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.deck_4_freeze",
+      "bind": "[Channel4],freeze_4_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.freeze",
+      "bind": "[Channel1],freeze_5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.freeze",
+      "bind": "[Channel2],freeze_5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3_freeze",
+      "bind": "[Channel3],freeze_5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4_freeze",
+      "bind": "[Channel4],freeze_5_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.freeze",
+      "bind": "[Channel1],freeze_6_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.freeze",
+      "bind": "[Channel2],freeze_6_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3_freeze",
+      "bind": "[Channel3],freeze_6_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4_freeze",
+      "bind": "[Channel4],freeze_6_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.freeze",
+      "bind": "[Channel1],freeze_7_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.freeze",
+      "bind": "[Channel2],freeze_7_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3_freeze",
+      "bind": "[Channel3],freeze_7_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4_freeze",
+      "bind": "[Channel4],freeze_7_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.freeze",
+      "bind": "[Channel1],freeze_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.freeze",
+      "bind": "[Channel2],freeze_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.deck_3_freeze",
+      "bind": "[Channel3],freeze_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.deck_4_freeze",
+      "bind": "[Channel4],freeze_8_activate",
+      "min": 0.5,
+      "on_value": 127
+    }
+  ],
+  "mixxx_manual": "pioneer_xdj_az"
+}

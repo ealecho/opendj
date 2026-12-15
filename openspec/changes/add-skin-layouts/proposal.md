@@ -1,6 +1,6 @@
 # Proposal
 
-Planned for: **v1.x · after 1.0**. A user request, issue #1531, 2026-12-09 (bring a whole Mixxx skin's look over, not only its colours and art). Layer 4 of the skin format in add-skin-format's design; builds on add-skin-assets and grows out of add-layout-customization.
+Planned for: **v0.9.8** (moved from later releases 2026-12-12, as it shipped on main). A user request, issue #1531, 2026-12-09 (bring a whole Mixxx skin's look over, not only its colours and art). Layer 4 of the skin format in add-skin-format's design; builds on add-skin-assets and grows out of add-layout-customization.
 
 ## Why
 
@@ -8,7 +8,7 @@ Skins can change colours, corners, icons, control faces, fonts and waveform colo
 
 ## What Changes
 
-- **Layout files in skins.** A skin can hold `layouts/<name>.toml`. Each one starts from a built-in layout (`base = "2-deck"`, `"4-deck"`, `"lite"`, `"player"`) and changes only what it names. It shows up beside the built-in layouts in the layout menu, named by the skin.
+- **Layout files in skins.** A skin can hold `layouts/<name>.toml`. Each one starts from a built-in layout (`base = "2-deck"`, `"4-deck"`, `"lite"`, `"player"`) and changes only what it names. The layout menu keeps the built-in names: while the skin is in use, the built-in layout opens the skin's version (a Skin / Standard switch at the menu's foot shows openDJ's own instead).
 - **Bands.** The window is a stack of bands, top to bottom: `top-bar`, `fx-bar`, `waveforms`, `decks`, `tools` (grid editor or Stems bar), `sampler`, `mic`, `library`. A layout sets their order, which ones show, and their height (steps or a share of the window). An FX bar or sampler strip can also be shown and hidden from the top bar.
 - **Deck arrangement.** Inside the `decks` band, a layout picks where the deck's parts go and which built-in style each part uses: header buttons (for example labelled Key sync, Beat sync and Master), pads (tiles, or solid colour bars without times), transport (buttons, or rings beside the jog), the jog (BPM inside it or not), the tempo fader (at the edge, or thin beside the jog), and the mixer's knob rows. Only openDJ's own parts and their listed styles can be used.
 - **Options.** A layout can declare a few typed options (switch, choice) that show in Settings › Appearance, such as "Show sampler strip".

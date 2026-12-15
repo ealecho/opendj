@@ -4,7 +4,7 @@
   "name": "Numark Mixtrack Platinum FX",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark Mixtrack Platinum FX.midi.xml",
+  "mapping": "Numark Mixtrack Platinum FX.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "button", "label": "HPF", "midi": "98 00"},
     "deck1.fx2": {"kind": "button", "label": "LPF", "midi": "98 01"},

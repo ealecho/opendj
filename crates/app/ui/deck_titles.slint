@@ -88,26 +88,26 @@ component DeckMenuButton inherits Rectangle {
         GrooveMenuBackground { }
         VerticalLayout {
             padding: 4px;
-            if kind == 0 && preset != "": GrooveMenuItem {
+            if kind == 0 && root.inst < 4 && preset != "": GrooveMenuItem {
                 text: "Save preset";
                 detail: "Over “" + preset + "”";
                 clicked => { PresetUi.save(deck); }
             }
-            if kind == 0: GrooveMenuItem { text: "Save preset as…"; clicked => { root.save-as(); } }
-            if kind == 0 && preset != "": GrooveMenuItem { text: "Rename…"; clicked => { root.rename(); } }
-            if kind == 0 && preset != "": GrooveMenuItem { text: "Tags…"; clicked => { root.tags(); } }
-            if kind == 0: Rectangle { height: 9px; Rectangle { height: 1px; background: Theme.border; } }
-            if kind == 0: GrooveMenuItem {
+            if kind == 0 && root.inst < 4: GrooveMenuItem { text: "Save preset as…"; clicked => { root.save-as(); } }
+            if kind == 0 && root.inst < 4 && preset != "": GrooveMenuItem { text: "Rename…"; clicked => { root.rename(); } }
+            if kind == 0 && root.inst < 4 && preset != "": GrooveMenuItem { text: "Tags…"; clicked => { root.tags(); } }
+            if kind == 0 && root.inst < 4: Rectangle { height: 9px; Rectangle { height: 1px; background: Theme.border; } }
+            if kind == 0 && root.inst < 4: GrooveMenuItem {
                 text: "Keys on pads";
                 checked: Controls.value(keys-index, Controls.tick) > 0;
                 clicked => { Controls.toggle(keys-index); }
             }
-            if kind == 0: GrooveMenuItem {
+            if kind == 0 && root.inst < 4: GrooveMenuItem {
                 text: "Show keyboard";
                 checked: InstrumentsUi.keys-shown;
                 clicked => { InstrumentsUi.keys-shown = !InstrumentsUi.keys-shown; }
             }
-            if kind == 0: VerticalLayout {
+            if kind == 0 && root.inst < 4: VerticalLayout {
                 padding-left: 22px;
                 padding-right: 8px;
                 padding-top: 4px;
@@ -128,7 +128,7 @@ component DeckMenuButton inherits Rectangle {
                     }
                 }
             }
-            if kind == 0 && InstrumentsUi.format(inst) != "": GrooveMenuItem {
+            if kind == 0 && root.inst < 4 && InstrumentsUi.format(inst) != "": GrooveMenuItem {
                 text: "Map Macros";
                 checked: InstrumentsUi.panel-shown && InstrumentsUi.panel-slot == root.inst && (InstrumentsUi.panel-controls || !InstrumentsUi.has-display);
                 clicked => {
@@ -139,7 +139,7 @@ component DeckMenuButton inherits Rectangle {
                     }
                 }
             }
-            if kind == 0: Rectangle { height: 9px; Rectangle { height: 1px; background: Theme.border; } }
+            if kind == 0 && root.inst < 4: Rectangle { height: 9px; Rectangle { height: 1px; background: Theme.border; } }
             GrooveMenuItem { text: "Unload deck"; clicked => { DeckActions.eject(root.deck); } }
         }
     }
@@ -457,7 +457,7 @@ export component InstrumentTitle inherits Rectangle {
     // the first slot takes one.
     property <bool> guitar: inst == 0 && GuitarUi.playing();
     property <float> latency: Controls.value(Controls.resolve(InstrumentsUi.group-of(inst), "guitar_latency"), Controls.tick);
-    property <string> name: guitar ? "Guitar" : hardware ? HardwareUi.name : instrument > 0 && instrument <= EffectList.instruments.length ? EffectList.instruments[instrument - 1] : "Instrument";
+    property <string> name: guitar ? "Guitar" : hardware ? HardwareUi.name : InstrumentsUi.name-of(inst);
     property <string> preset: PresetUi.name(deck);
     // Its knobs moved since it was loaded or saved.
     property <bool> changed: PresetUi.is-changed(deck);
@@ -545,7 +545,8 @@ export component InstrumentTitle inherits Rectangle {
                 }
             }
         }
-        if root.ready && !root.hardware && !root.guitar: VerticalLayout {
+        // A Session track's built-in instrument has no panel of its own here.
+        if root.ready && !root.hardware && !root.guitar && (root.inst < 4 || InstrumentsUi.has-window(root.inst)): VerticalLayout {
             alignment: center;
             // A CLAP, VST3 or AU plugin: opens its own window, lit while
             // open. A Pd patch or openDJ's own synth: shows its display in
@@ -937,7 +938,8 @@ export component InstrumentTitle inherits Rectangle {
         height: 196px;
         GuitarSetup { }
     }
-    if root.ready && !root.hardware && !root.guitar: HorizontalLayout {
+    // Not yet for a Session track's instrument (its presets come later).
+    if root.ready && !root.hardware && !root.guitar && root.inst < 4: HorizontalLayout {
         // The name box centred, the heart beside it.
         x: (root.width - root.box) / 2;
         height: root.height;

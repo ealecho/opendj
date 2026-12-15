@@ -35,8 +35,6 @@ pub struct Config {
     pub library: PathBuf,
     /// Touched after every write, for a running app to notice.
     pub marker: Option<PathBuf>,
-    /// What the DJ calls the grouping field (Settings), for searches.
-    pub grouping: String,
 }
 
 /// The file a running app watches, in its config folder.
@@ -62,9 +60,5 @@ pub fn open(config: &Config) -> Result<tools::Ctx, String> {
     }
     let lib =
         Library::open(&config.library).map_err(|e| format!("Couldn't open the library: {e}"))?;
-    Ok(tools::Ctx::new(
-        lib,
-        config.marker.clone(),
-        &config.grouping,
-    ))
+    Ok(tools::Ctx::new(lib, config.marker.clone()))
 }

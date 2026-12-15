@@ -641,6 +641,25 @@ impl Browser {
         }
     }
 
+    /// Plays a track a protected source streams (see
+    /// [`crate::sources::Sources::protected_source`]) on `deck`, or the first
+    /// deck not playing: straight onto the deck, never into the library or
+    /// a file.
+    pub fn load_stream(
+        &self,
+        service: &str,
+        link: &str,
+        artist: &str,
+        title: &str,
+        deck: Option<usize>,
+    ) {
+        let deck = deck.or_else(|| (0..self.decks_shown).find(|&d| !self.play[d].get_bool()));
+        if let Some(deck) = deck {
+            let track = Track::streamed(service, link, artist, title);
+            self.engine.load_track(deck, Arc::new(track));
+        }
+    }
+
     pub fn set_decks_shown(&mut self, decks: usize) {
         self.decks_shown = decks.clamp(2, NUM_DECKS);
         if let Some(app) = self.app.upgrade() {
@@ -755,7 +774,9 @@ impl Browser {
                 && t.grid != entry.grid
                 && !t.grid.is_empty();
             let key_changed = entry.key != t.key || entry.info.key_detected != t.info.key_detected;
-            let lock_changed = entry.info.grid_locked != t.info.grid_locked;
+            // "Use openDJ's grid": the analysed grid comes in locked.
+            let locked = t.info.grid_locked || (analysed && self.lock_when_analysed.remove(&t.id));
+            let lock_changed = entry.info.grid_locked != locked;
             let mode_changed = entry.info.grid_mode != t.info.grid_mode;
             if !(analysed
                 || edited
@@ -773,7 +794,7 @@ impl Browser {
             e.bpm = t.bpm;
             e.key = t.key.clone();
             e.info.key_detected = t.info.key_detected;
-            e.info.grid_locked = t.info.grid_locked;
+            e.info.grid_locked = locked;
             e.info.grid_mode = t.info.grid_mode;
             if analysed || edited {
                 e.set_grid(t.grid.clone());
@@ -784,7 +805,7 @@ impl Browser {
             }
             if let (true, Some(db)) = (saved, &self.db) {
                 let mut result = if lock_changed {
-                    db.set_grid_locked(t.id, t.info.grid_locked)
+                    db.set_grid_locked(t.id, locked)
                 } else {
                     Ok(())
                 };
@@ -871,6 +892,7 @@ impl Browser {
             };
             r.key = show_key(&t.key, self.camelot).into();
             r.key_match = self.mixes_with_deck(&t.key);
+            r.key_wheel = key_wheel(&t.key);
             r.key_shift = self.key_shift_to_deck(&t.key);
             r.length = short_time(t.duration);
             let old = r.cells.clone();

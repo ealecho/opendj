@@ -4,7 +4,7 @@
   "name": "Numark NS4FX",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark NS4FX.midi.xml",
+  "mapping": "Numark NS4FX.opendj-mapping",
   "controls": {
     "deck1.layer": {"kind": "button", "label": "LAYER", "midi": "90 08"},
     "deck1.layer.deck_3": {"kind": "button", "midi": "92 08", "of": "deck1.layer", "mode": "Deck 3"},

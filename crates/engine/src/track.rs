@@ -153,6 +153,15 @@ pub enum Source {
         seed: u64,
     },
     File(PathBuf),
+    /// Lent by a streaming service through a protected add-on source: the
+    /// audio comes in memory from [`crate::streams::open`] and is
+    /// [`Protection`]-marked; nothing of it is written to disk.
+    Stream {
+        /// The service's name, as its add-on source calls itself: "Beatport".
+        service: String,
+        /// The service's id or link for the track.
+        id: String,
+    },
 }
 
 /// Frames per chunk of [`Audio`] (about 1.5 s at 44.1 kHz).
@@ -181,6 +190,19 @@ pub struct Audio {
     stems: OnceLock<Arc<Stems>>,
     /// How loud the track is, once analysed; auto gain levels it.
     loudness: OnceLock<Loudness>,
+    /// Set when the audio comes from a service that forbids keeping or
+    /// capturing it (see [`Protection`]).
+    protection: OnceLock<Protection>,
+}
+
+/// Audio a streaming service lends to be heard and nothing else: while it
+/// is on a deck, nothing may record, broadcast, sample, export or store it
+/// (see [`crate::protected_loaded`]). Data about the track (tempo, key,
+/// grid, cues, the waveform's shape) may still be kept.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Protection {
+    /// The service's name, for messages: "Beatport".
+    pub service: String,
 }
 
 impl Audio {
@@ -206,6 +228,7 @@ impl Audio {
             complete: AtomicBool::new(false),
             stems: OnceLock::new(),
             loudness: OnceLock::new(),
+            protection: OnceLock::new(),
         });
         let writer = AudioWriter {
             audio: audio.clone(),
@@ -265,6 +288,20 @@ impl Audio {
     /// Sets how loud the track is; the first measurement stays.
     pub fn set_loudness(&self, loudness: Loudness) {
         let _ = self.loudness.set(loudness);
+    }
+
+    /// Marks the audio as lent by a streaming service. Once set it stays.
+    pub fn protect(&self, protection: Protection) {
+        let _ = self.protection.set(protection);
+    }
+
+    /// The service that lent this audio, when it is protected.
+    pub fn protection(&self) -> Option<&Protection> {
+        self.protection.get()
+    }
+
+    pub fn is_protected(&self) -> bool {
+        self.protection.get().is_some()
     }
 
     /// Gives the audio its stems, which must be at its sample rate. False if
@@ -395,6 +432,9 @@ pub struct LibraryInfo {
     pub grid_from: String,
     /// The DJ locked the grid: edits and analysis leave it alone.
     pub grid_locked: bool,
+    /// An import's grid that the DJ left unlocked in the other app: it
+    /// comes in unlocked, where imported grids otherwise come in locked.
+    pub grid_open: bool,
     /// The analysed grid fits the beats poorly: worth checking by ear.
     pub grid_unsure: bool,
     /// How the DJ wants the track's grid to follow its tempo; None for the
@@ -626,6 +666,37 @@ impl MarkerKind {
 }
 
 impl Track {
+    /// A track streamed from `service` (see [`Source::Stream`]), known so
+    /// far by what the service lists; the rest comes once it loads.
+    pub fn streamed(service: &str, id: &str, artist: &str, title: &str) -> Track {
+        Track {
+            id: 0,
+            artist: artist.into(),
+            title: title.into(),
+            album: String::new(),
+            genre: String::new(),
+            rating: 0,
+            bpm: 0.0,
+            key: String::new(),
+            duration: 0.0,
+            first_beat: 0.0,
+            grid: BeatGrid::default(),
+            source: Source::Stream {
+                service: service.into(),
+                id: id.into(),
+            },
+            waveform: Default::default(),
+            audio: None,
+            cover: None,
+            info: LibraryInfo::default(),
+        }
+    }
+
+    /// The service that lent the loaded audio, when it is protected.
+    pub fn protection(&self) -> Option<&Protection> {
+        self.audio.as_deref().and_then(Audio::protection)
+    }
+
     /// The length of a beat at the main tempo.
     pub fn beat_length(&self) -> f64 {
         if self.bpm > 0.0 {

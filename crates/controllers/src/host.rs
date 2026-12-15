@@ -657,6 +657,13 @@ impl Host {
             "[Main]" => "[Master]",
             g => g,
         };
+        if let Some(k) = crate::macros::key(&self.registry, group, key) {
+            return Target::Control(
+                self.registry
+                    .get(group, &k)
+                    .unwrap_or_else(|| self.registry.free(group, &k)),
+            );
+        }
         if let Some((g, k)) = self.mixer_knob(group, key) {
             if let Some(h) = self.registry.get(&g, k) {
                 return Target::Control(h);
@@ -849,6 +856,22 @@ impl Host {
                 None => trace.push((k, value)),
             }
         }
+    }
+
+    /// While the knob or fader on `group`,`key` hasn't caught its control:
+    /// "Raise to 64%" or "Lower to 12%".
+    pub(crate) fn pickup_hint(&self, group: &str, key: &str) -> Option<String> {
+        let st = self.soft.get(&(group.to_string(), key.to_string()))?;
+        let hardware = st.hardware()?;
+        let current = self.resolve(group, key).parameter();
+        if (hardware - current).abs() <= 0.02 {
+            return None;
+        }
+        let to = crate::screen::value_of(group, key, current);
+        Some(match hardware < current {
+            true => format!("Raise to {to}"),
+            false => format!("Lower to {to}"),
+        })
     }
 
     pub(crate) fn soft_has(&self, group: &str, key: &str) -> bool {

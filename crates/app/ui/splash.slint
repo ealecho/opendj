@@ -1,0 +1,150 @@
+// The splash screen: shown while openDJ starts, on by default and turned
+// off in Settings › Appearance › Theme. The logo sits large in the middle
+// of a wave-contour background; under it, the step openDJ is on (left),
+// the version with a Nightly, Dev or Lite badge (right) and a thin line
+// along the bottom edge that fills as the steps go by.
+//
+// About openDJ opens the same card (`about`): credits instead of a step,
+// no progress line, and a click, Esc or its close cross closes it.
+//
+// It is its own window, opened before the main one exists, so it shares
+// no globals with it: splash.rs sets its properties.
+
+export component SplashWindow inherits Window {
+    // What openDJ is doing now ("Opening the library") and, in grey after
+    // it, what that step found or is working on ("12,431 tracks").
+    in property <string> status;
+    in property <string> detail;
+    // "0.9.8", and the badge beside it ("" for none).
+    in property <string> version;
+    in property <string> badge;
+    // How far startup has got, 0 to 1.
+    in property <float> progress;
+    // Shown as About openDJ rather than at start.
+    in property <bool> about;
+    callback dismiss();
+
+    title: "openDJ";
+    icon: @image-url("icons/opendj.svg");
+    no-frame: true;
+    // Above the main window, which opens over it before the splash goes.
+    always-on-top: true;
+    width: 640px;
+    height: 330px;
+    background: #05070f;
+
+    forward-focus: keys;
+    keys := FocusScope {
+        key-pressed(event) => {
+            if root.about && event.text == Key.Escape {
+                root.dismiss();
+                return accept;
+            }
+            reject
+        }
+    }
+
+    Image {
+        width: parent.width;
+        height: parent.height;
+        source: @image-url("icons/splash-background.jpg");
+        image-fit: cover;
+    }
+
+    // The full logo (mark and wordmark), as on the social card.
+    Image {
+        x: (parent.width - self.width) / 2;
+        y: 115px;
+        width: 420px;
+        source: @image-url("icons/opendj-logo.svg");
+    }
+
+    HorizontalLayout {
+        x: 32px;
+        y: parent.height - 30px - 20px;
+        width: parent.width - 64px;
+        height: 20px;
+        spacing: 8px;
+        HorizontalLayout {
+            spacing: 4px;
+            Text {
+                text: root.status;
+                color: #e4def6;
+                font-size: 13px;
+                font-weight: 500;
+                vertical-alignment: center;
+            }
+            if root.detail != "": Text {
+                text: "· " + root.detail;
+                color: #9c97b3;
+                font-size: 13px;
+                font-weight: 500;
+                vertical-alignment: center;
+            }
+        }
+
+        Rectangle { horizontal-stretch: 1; }
+        Text {
+            text: root.version;
+            color: #cfc6ea;
+            font-size: 13px;
+            font-weight: 600;
+            vertical-alignment: center;
+        }
+        if root.badge != "": Rectangle {
+            width: badge-text.preferred-width + 18px;
+            height: 20px;
+            y: 0;
+            border-radius: 10px;
+            background: #b69cff2e;
+            badge-text := Text {
+                text: root.badge;
+                color: #cdbbff;
+                font-size: 11px;
+                font-weight: 600;
+            }
+        }
+    }
+
+    // The progress line along the bottom edge.
+    if !root.about: Rectangle {
+        x: 0;
+        y: parent.height - 3px;
+        width: parent.width;
+        height: 3px;
+        background: #ffffff0f;
+        Rectangle {
+            x: 0;
+            width: parent.width * clamp(root.progress, 0, 1);
+            height: parent.height;
+            background: @linear-gradient(90deg, #9972F3 0%, #E1D5FF 100%);
+            animate width { duration: 180ms; easing: ease-out; }
+        }
+    }
+
+    // About: a click anywhere closes it; a close cross shows under the pointer.
+    if root.about: close-area := TouchArea {
+        clicked => { root.dismiss(); }
+        // Drawn, not a ✕ character: this window has no font with that
+        // glyph on macOS, where it showed as an empty box.
+        if close-area.has-hover: Path {
+            x: parent.width - 30px;
+            y: 18px;
+            width: 12px;
+            height: 12px;
+            viewbox-width: 12;
+            viewbox-height: 12;
+            commands: "M 1 1 L 11 11 M 11 1 L 1 11";
+            stroke: #ffffffb0;
+            stroke-width: 1.5px;
+        }
+    }
+
+    // A hairline edge, so the window stands apart on a dark desktop.
+    Rectangle {
+        width: parent.width;
+        height: parent.height;
+        border-width: 1px;
+        border-color: #ffffff17;
+    }
+}

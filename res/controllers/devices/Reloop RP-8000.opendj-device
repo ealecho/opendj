@@ -4,7 +4,7 @@
   "name": "Reloop RP-8000",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop RP-8000.midi.xml",
+  "mapping": "Reloop RP-8000.opendj-mapping",
   "controls": {
     "pad1": {"kind": "pad", "label": "PAD 1", "midi": "90 00"},
     "pad1.shift": {"kind": "pad", "midi": "90 20", "of": "pad1", "mode": "SHIFT"},

@@ -1,0 +1,311 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Icon iControls",
+  "author": "Sam Whited",
+  "description": "MIDI mapping for the iControls by Icon Pro Audio.",
+  "controller": {
+    "name": "Icon iControls",
+    "ports": [
+      "icon-icontrols"
+    ],
+    "category": "surfaces"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Icon-iControls-scripts.js",
+      "prefix": "iControls"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 08",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f1."
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f2."
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f3."
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f4."
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[QuickEffectRack1_[Channel3]],next_chain_preset",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f5."
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[QuickEffectRack1_[Channel1]],next_chain_preset",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f6."
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[QuickEffectRack1_[Channel2]],next_chain_preset",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f7."
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[QuickEffectRack1_[Channel4]],next_chain_preset",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f8."
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel3],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f1."
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f2."
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f3."
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel4],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f4."
+    },
+    {
+      "midi": "90 14",
+      "bind": "[QuickEffectRack1_[Channel3]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f5."
+    },
+    {
+      "midi": "90 15",
+      "bind": "[QuickEffectRack1_[Channel1]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f6."
+    },
+    {
+      "midi": "90 16",
+      "bind": "[QuickEffectRack1_[Channel2]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Top button for f7."
+    },
+    {
+      "midi": "90 17",
+      "bind": "[QuickEffectRack1_[Channel4]],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Bottom button for f8."
+    },
+    {
+      "midi": "90 30",
+      "js": "iControls.controller.activeDeck.leftDeckBtn.input",
+      "group": "[Channel1]",
+      "description": "Top button for F9."
+    },
+    {
+      "midi": "90 31",
+      "js": "iControls.controller.activeDeck.rightDeckBtn.input",
+      "group": "[Channel1]",
+      "description": "Bottom button for F9."
+    },
+    {
+      "midi": "B0 0C",
+      "js": "iControls.controller.knobs[8].input",
+      "group": "[Master]",
+      "description": "Knob e9"
+    },
+    {
+      "midi": "E0",
+      "js": "iControls.controller.faders[0].input",
+      "group": "[Channel3]",
+      "description": "Fader f1."
+    },
+    {
+      "midi": "E1",
+      "js": "iControls.controller.faders[1].input",
+      "group": "[Channel1]",
+      "description": "Fader f2."
+    },
+    {
+      "midi": "E2",
+      "js": "iControls.controller.faders[2].input",
+      "group": "[Channel2]",
+      "description": "Fader f3."
+    },
+    {
+      "midi": "E3",
+      "js": "iControls.controller.faders[3].input",
+      "group": "[Channel4]",
+      "description": "Fader f4."
+    },
+    {
+      "midi": "E4",
+      "js": "iControls.controller.faders[4].input",
+      "group": "[Channel3]",
+      "description": "Fader f5."
+    },
+    {
+      "midi": "E5",
+      "js": "iControls.controller.faders[5].input",
+      "group": "[Channel1]",
+      "description": "Fader f6."
+    },
+    {
+      "midi": "E6",
+      "js": "iControls.controller.faders[6].input",
+      "group": "[Channel2]",
+      "description": "Fader f7."
+    },
+    {
+      "midi": "E7",
+      "js": "iControls.controller.faders[7].input",
+      "group": "[Channel4]",
+      "description": "Fader f8."
+    },
+    {
+      "midi": "E8",
+      "js": "iControls.controller.faders[8].input",
+      "group": "[Master]",
+      "description": "Fader f9."
+    },
+    {
+      "midi": "B0 10",
+      "js": "iControls.controller.knobs[0].input",
+      "group": "[Channel3]",
+      "description": "Knob e1"
+    },
+    {
+      "midi": "B0 11",
+      "js": "iControls.controller.knobs[1].input",
+      "group": "[Channel1]",
+      "description": "Knob e2"
+    },
+    {
+      "midi": "B0 12",
+      "js": "iControls.controller.knobs[2].input",
+      "group": "[Channel2]",
+      "description": "Knob e3"
+    },
+    {
+      "midi": "B0 13",
+      "js": "iControls.controller.knobs[3].input",
+      "group": "[Channel4]",
+      "description": "Knob e4"
+    },
+    {
+      "midi": "B0 14",
+      "js": "iControls.controller.knobs[4].input",
+      "group": "[Channel3]",
+      "description": "Knob e5"
+    },
+    {
+      "midi": "B0 15",
+      "js": "iControls.controller.knobs[5].input",
+      "group": "[Channel1]",
+      "description": "Knob e6"
+    },
+    {
+      "midi": "B0 16",
+      "js": "iControls.controller.knobs[6].input",
+      "group": "[Channel2]",
+      "description": "Knob e7"
+    },
+    {
+      "midi": "B0 17",
+      "js": "iControls.controller.knobs[7].input",
+      "group": "[Channel4]",
+      "description": "Knob e8"
+    },
+    {
+      "midi": "90 56",
+      "js": "iControls.controller.activeDeck.loopButton.input",
+      "group": "[Channel1]",
+      "description": "Repeat button."
+    },
+    {
+      "midi": "90 5B",
+      "js": "iControls.controller.activeDeck.backButton.input",
+      "group": "[Channel1]",
+      "description": "Rewind button."
+    },
+    {
+      "midi": "90 5C",
+      "js": "iControls.controller.activeDeck.forwardButton.input",
+      "group": "[Channel1]",
+      "description": "Fast forward button."
+    },
+    {
+      "midi": "90 5D",
+      "js": "iControls.controller.activeDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Stop/cue button."
+    },
+    {
+      "midi": "90 5E",
+      "js": "iControls.controller.activeDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Play button."
+    },
+    {
+      "midi": "90 5F",
+      "js": "iControls.controller.recordButton.input",
+      "group": "[Recording]",
+      "description": "Record button."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/icon-pro-audio-icontrols/31593",
+  "mixxx_manual": "icon_icontrols"
+}

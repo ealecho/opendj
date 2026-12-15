@@ -4,7 +4,7 @@
   "name": "Denon SC Live 4",
   "generated": true,
   "category": "standalone",
-  "mapping": "Denon-SC-Live-4.midi.xml",
+  "mapping": "Denon-SC-Live-4.opendj-mapping",
   "controls": {
     "browse.view": {"kind": "button", "label": "VIEW", "midi": "9F 0E"},
     "menu": {"kind": "button", "label": "MENU", "midi": "9F 0D"},

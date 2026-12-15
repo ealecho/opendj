@@ -4,7 +4,7 @@
   "name": "Numark V7",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark V7.midi.xml",
+  "mapping": "Numark V7.opendj-mapping",
   "controls": {
     "fx_on": {"kind": "button", "label": "FX ON/OFF", "midi": "90 52"},
     "fx_on.deck_b": {"kind": "button", "midi": "90 59", "of": "fx_on", "mode": "Deck B"},

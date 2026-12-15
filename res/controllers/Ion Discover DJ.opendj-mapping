@@ -1,0 +1,242 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Ion Discover DJ",
+  "author": "Rick Prokup",
+  "description": "This preset provides functionality for the Ion Discover DJ controller for Mixxx",
+  "controller": {
+    "name": "Ion Discover DJ",
+    "ports": [
+      "Ion"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Ion-Discover-DJ-scripts.js",
+      "prefix": "IonDiscoverDJ"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 4F",
+      "bind": "[Skin],show_maximized_library",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "80 48",
+      "js": "IonDiscoverDJ.toggle_scratch_mode_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],reverse",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "80 42",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "80 4D",
+      "js": "IonDiscoverDJ.jog_touch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],rate_perm_down",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "B0 19",
+      "js": "IonDiscoverDJ.jog_wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel2],reverse",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 4E",
+      "js": "IonDiscoverDJ.jog_touch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "80 47",
+      "bind": "[Channel2],sync_enabled",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 48",
+      "js": "IonDiscoverDJ.toggle_scratch_mode_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "B0 18",
+      "js": "IonDiscoverDJ.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3B",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 4D",
+      "js": "IonDiscoverDJ.jog_touch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel2],rate_perm_up",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],reverse",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],sync_enabled",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "80 40",
+      "bind": "[Channel1],sync_enabled",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 45",
+      "bind": "[Channel2],rate_perm_down",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],rate_perm_up",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "80 4A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],sync_enabled",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 4B",
+      "js": "IonDiscoverDJ.LoadSelectedTrackCh1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 44",
+      "bind": "[Channel1],rate_perm_up",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "80 4F",
+      "bind": "[Skin],show_maximized_library",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "80 33",
+      "bind": "[Channel1],reverse",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],rate_perm_down",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 34",
+      "js": "IonDiscoverDJ.LoadSelectedTrackCh2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 43",
+      "bind": "[Channel1],rate_perm_down",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "80 4E",
+      "js": "IonDiscoverDJ.jog_touch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],rate_perm_up",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "selectknob"
+      ]
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=939",
+  "mixxx_manual": "ion_discover_dj"
+}

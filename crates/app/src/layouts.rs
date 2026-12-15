@@ -191,6 +191,8 @@ fn entry(l: i32, on: bool, locked: bool) -> LayoutEntry {
         detail: detail.into(),
         on,
         locked,
+        target: l,
+        sub: false,
     }
 }
 
@@ -206,6 +208,64 @@ const SKIN_KEY: &str = "skin_layout";
 
 /// Where the DJ's layout options are kept: {"<skin>/<file>": {id: value}}.
 const OPTIONS_KEY: &str = "skin_layout_options";
+
+/// Set while the layout menu's switch is on Standard: the built-in layouts
+/// show as openDJ draws them, with the skin's look kept.
+const STANDARD_KEY: &str = "skin_layouts_standard";
+
+/// The layout menu's switch is on Standard.
+fn standard() -> bool {
+    settings::load()[STANDARD_KEY].as_bool().unwrap_or(false)
+}
+
+/// The layout menu's rows for the layouts `shown`, given the skin
+/// layouts in use as (base, name) and whether the switch is on Standard.
+/// On Skin, a layout the skin has its own version of picks that version
+/// (its name beside it); with two or more, each follows as a row of its own.
+fn menu_rows(shown: &[i32], skins: &[(i32, String)], standard: bool) -> Vec<LayoutEntry> {
+    let mut rows = Vec::new();
+    for &l in shown {
+        let mut e = entry(l, true, false);
+        let own: Vec<(i32, &str)> = if standard {
+            Vec::new()
+        } else {
+            skins
+                .iter()
+                .enumerate()
+                .filter(|(_, (base, _))| *base == l)
+                .map(|(i, (_, name))| (SKIN_FIRST + i as i32, name.as_str()))
+                .collect()
+        };
+        match own.as_slice() {
+            [] => {
+                e.detail = Default::default();
+                rows.push(e);
+            }
+            [(n, name)] => {
+                e.layout = *n;
+                e.target = *n;
+                e.detail = (*name).into();
+                rows.push(e);
+            }
+            [(first, _), ..] => {
+                e.target = *first;
+                e.detail = "▾".into();
+                rows.push(e);
+                rows.extend(own.iter().map(|&(n, name)| LayoutEntry {
+                    layout: n,
+                    base: l,
+                    name: name.into(),
+                    detail: Default::default(),
+                    on: true,
+                    locked: false,
+                    target: n,
+                    sub: true,
+                }));
+            }
+        }
+    }
+    rows
+}
 
 /// The DJ's value for option `id` of layout `file` in skin `skin`.
 fn saved_option(skin: &str, file: &str, id: &str) -> Option<String> {
@@ -400,6 +460,10 @@ thread_local! {
 /// use if it has one, else its first. A skin without layouts leaves the
 /// layout as it is.
 pub fn skin_loaded(app: &AppWindow) {
+    if standard() {
+        refresh(app);
+        return;
+    }
     let (_, list) = skin_layouts(app);
     let Some(i) = pick_for(&list, app.get_layout()) else {
         refresh(app);
@@ -474,21 +538,20 @@ pub fn refresh(app: &AppWindow) {
             .map_or(String::new(), |(_, l)| l.name.clone())
             .into(),
     );
-    ui.set_skin_menu(model(skins.iter().enumerate().map(|(i, l)| LayoutEntry {
-        layout: SKIN_FIRST + i as i32,
-        base: l.base_layout(),
-        name: l.name.as_str().into(),
-        detail: Default::default(),
-        on: true,
-        locked: false,
-    })));
+    ui.set_has_skin_layouts(!skins.is_empty());
+    let standard = standard();
+    ui.set_standard(standard);
     // The menu also shows the layout in use when it isn't one of the DJ's
     // (the tour, or a mapping that sets a layout by number), at the end.
     let mut shown = on_of(&list);
     if !shown.contains(&current) && offered(current) {
         shown.push(current);
     }
-    ui.set_menu(model(shown.into_iter().map(|l| entry(l, true, false))));
+    let skins: Vec<(i32, String)> = skins
+        .iter()
+        .map(|l| (l.base_layout(), l.name.clone()))
+        .collect();
+    ui.set_menu(model(menu_rows(&shown, &skins, standard)));
     ui.set_all(model(
         list.iter()
             .map(|&(l, on)| entry(l, on, locked(&list, l, current))),
@@ -508,6 +571,27 @@ pub fn install(app: &AppWindow, switch: impl Fn(i32) + 'static) {
             pick_skin(&app, n, &*sw);
             refresh(&app);
         }
+    });
+    let weak = app.as_weak();
+    let sw = switch.clone();
+    ui.on_standard_picked(move |on| {
+        let Some(app) = weak.upgrade() else {
+            return;
+        };
+        settings::set(STANDARD_KEY, on.into());
+        if on {
+            // The built-in layout the skin's one was built on, drawn plain.
+            built_in_picked();
+        } else {
+            let (_, list) = skin_layouts(&app);
+            if let Some(i) = list
+                .iter()
+                .position(|l| l.base_layout() == app.get_layout())
+            {
+                pick_skin(&app, SKIN_FIRST + i as i32, &*sw);
+            }
+        }
+        refresh(&app);
     });
     let weak = app.as_weak();
     ui.on_pick(move |l| {
@@ -690,5 +774,41 @@ mod tests {
             assert!(reset(0).contains(&(0, true)));
             assert!(!reset(1).iter().any(|t| t.0 == 4));
         }
+    }
+
+    #[test]
+    fn the_menu_keeps_built_in_names_and_opens_the_skins_version() {
+        let skins = vec![
+            (0, "Flight Deck".to_string()),
+            (2, "Formation".to_string()),
+            (2, "Wide".to_string()),
+        ];
+        let rows = menu_rows(&[1, 0, 2], &skins, false);
+        let names: Vec<(String, String, i32, bool)> = rows
+            .iter()
+            .map(|e| (e.name.to_string(), e.detail.to_string(), e.target, e.sub))
+            .collect();
+        assert_eq!(
+            names,
+            vec![
+                ("Player".into(), "".into(), 1, false),
+                ("2-Deck".into(), "Flight Deck".into(), SKIN_FIRST, false),
+                ("4-Deck".into(), "▾".into(), SKIN_FIRST + 1, false),
+                ("Formation".into(), "".into(), SKIN_FIRST + 1, true),
+                ("Wide".into(), "".into(), SKIN_FIRST + 2, true),
+            ]
+        );
+        // The one row for 2-Deck is ticked while its skin version shows.
+        assert_eq!(rows[1].layout, SKIN_FIRST);
+    }
+
+    #[test]
+    fn standard_lists_the_built_in_layouts_only() {
+        let skins = vec![(0, "Flight Deck".to_string())];
+        let rows = menu_rows(&[1, 0], &skins, true);
+        assert!(rows
+            .iter()
+            .all(|e| e.target == e.layout && e.target < SKIN_FIRST && !e.sub));
+        assert_eq!(rows.len(), 2);
     }
 }

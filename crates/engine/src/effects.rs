@@ -28,7 +28,7 @@ use crate::inputs::{input_group, MICROPHONE, NUM_INPUTS};
 use crate::tap_tempo::{tap_time, TapTempo};
 
 /// Mixxx's built-in effects that this engine implements, in `loaded_effect` order.
-pub const AVAILABLE_EFFECTS: [&str; 23] = [
+pub const AVAILABLE_EFFECTS: [&str; 38] = [
     "Echo",
     "Reverb",
     "Filter",
@@ -52,6 +52,21 @@ pub const AVAILABLE_EFFECTS: [&str; 23] = [
     "Rhythm",
     "Solo",
     "Resonator",
+    "Stretch",
+    "Shepard",
+    "Reverse Echo",
+    "Multi Tap",
+    "Reverb Up",
+    "Reverb Down",
+    "Spiral Up",
+    "Spiral Down",
+    "Echo Up",
+    "Echo Down",
+    "Pan",
+    "Helix",
+    "Slip Roll",
+    "Pitch Echo",
+    "Robot",
 ];
 
 /// The built-in effects' `loaded_effect` numbers in the order the effect
@@ -59,8 +74,9 @@ pub const AVAILABLE_EFFECTS: [&str; 23] = [
 /// distortion, rhythm), then A to Z. `next_effect`, `prev_effect` and
 /// `effect_selector` step through them in this order, then through the
 /// plugins; the numbers themselves never change.
-pub const EFFECT_MENU_ORDER: [usize; 23] = [
-    1, 9, 18, 12, 19, 16, 23, 17, 2, 3, 15, 22, 14, 4, 6, 5, 13, 11, 20, 10, 7, 21, 8,
+pub const EFFECT_MENU_ORDER: [usize; 38] = [
+    1, 33, 9, 32, 18, 27, 37, 26, 12, 31, 30, 19, 16, 23, 17, 2, 29, 28, 3, 15, 25, 22, 14, 4, 34,
+    6, 38, 5, 13, 11, 20, 10, 7, 35, 21, 8, 36, 24,
 ];
 
 /// The effect `step` places from `current` in list order, over the built-in
@@ -84,9 +100,14 @@ pub fn step_effect(current: usize, step: i32, plugins: usize) -> usize {
     }
 }
 
+/// The echoes' Low Cut and Hi Cut: a high-pass and a low-pass on the
+/// repeats, as on club mixers' echoes.
+const ECHO_LOW_CUT_HZ: f32 = 500.0;
+const ECHO_HI_CUT_HZ: f32 = 2_500.0;
+
 /// Parameter knobs (`parameterK`) and buttons (`button_parameterK`) per slot.
 pub const MAX_PARAMETERS: usize = 4;
-pub const MAX_BUTTON_PARAMETERS: usize = 2;
+pub const MAX_BUTTON_PARAMETERS: usize = 3;
 
 /// The effects each slot starts with, as `loaded_effect` values.
 /// Each deck's own unit starts with Reverb, Echo and Gate (a beat-synced cut).
@@ -105,6 +126,9 @@ pub const DEFAULT_EFFECTS: [[usize; EFFECTS_PER_UNIT]; NUM_EFFECT_UNITS] = [
 
 /// How long a released effect's tail rings on, in beats (see `release`).
 const RELEASE_BEATS: f32 = 8.0;
+/// How long a Beat FX echo or reverb rings on once switched off, in beats,
+/// as Pioneer's trails do (see [`Kind::trails`]).
+const TRAIL_BEATS: f32 = 20.0;
 
 /// `loaded_effect` values from here on are plugins: `PLUGIN_BASE + i` is
 /// plugin `i` of the list the app hands the plugin host (see
@@ -352,9 +376,24 @@ enum Kind {
     Rhythm,
     Solo,
     Resonator,
+    Stretch,
+    Shepard,
+    ReverseEcho,
+    MultiTap,
+    ReverbUp,
+    ReverbDown,
+    SpiralUp,
+    SpiralDown,
+    EchoUp,
+    EchoDown,
+    Pan,
+    Helix,
+    SlipRoll,
+    PitchEcho,
+    Robot,
 }
 
-const KINDS: [Kind; 23] = [
+const KINDS: [Kind; 38] = [
     Kind::Echo,
     Kind::Reverb,
     Kind::Filter,
@@ -378,12 +417,70 @@ const KINDS: [Kind; 23] = [
     Kind::Rhythm,
     Kind::Solo,
     Kind::Resonator,
+    Kind::Stretch,
+    Kind::Shepard,
+    Kind::ReverseEcho,
+    Kind::MultiTap,
+    Kind::ReverbUp,
+    Kind::ReverbDown,
+    Kind::SpiralUp,
+    Kind::SpiralDown,
+    Kind::EchoUp,
+    Kind::EchoDown,
+    Kind::Pan,
+    Kind::Helix,
+    Kind::SlipRoll,
+    Kind::PitchEcho,
+    Kind::Robot,
 ];
 
 impl Kind {
     fn from_loaded(v: f64) -> Option<Kind> {
         let i = v.round();
         (i >= 1.0 && i <= KINDS.len() as f64).then(|| KINDS[i as usize - 1])
+    }
+
+    /// Whether it has the echoes' Low Cut, Hi Cut and Freeze switches.
+    /// Effects whose beat switch takes a sign, from −64 to +64 beats: the
+    /// sign sets the direction of the sweep (Flanger and Phaser sweep
+    /// downwards first, Shepard falls).
+    fn signed_beats(self) -> bool {
+        matches!(self, Kind::Flanger | Kind::Phaser | Kind::Shepard)
+    }
+
+    fn has_switches(self) -> bool {
+        matches!(
+            self,
+            Kind::Echo
+                | Kind::TapeEcho
+                | Kind::FilterEcho
+                | Kind::MultiTap
+                | Kind::ReverseEcho
+                | Kind::PitchEcho
+        )
+    }
+
+    /// Whether the Beat FX lets this effect ring out when switched off, as
+    /// rekordbox and Pioneer mixers do with echoes, reverbs and Spiral.
+    fn trails(self) -> bool {
+        matches!(
+            self,
+            Kind::Echo
+                | Kind::TapeEcho
+                | Kind::FilterEcho
+                | Kind::Spiral
+                | Kind::Reverb
+                | Kind::Hall
+                | Kind::ReverseEcho
+                | Kind::MultiTap
+                | Kind::ReverbUp
+                | Kind::ReverbDown
+                | Kind::SpiralUp
+                | Kind::SpiralDown
+                | Kind::EchoUp
+                | Kind::EchoDown
+                | Kind::PitchEcho
+        )
     }
 
     /// The delay memory the effect needs from the pool.
@@ -398,8 +495,20 @@ impl Kind {
             | Kind::RevRoll
             | Kind::FilterEcho
             | Kind::TapeEcho
-            | Kind::Rhythm => Memory::Long,
-            Kind::Reverb | Kind::Flanger | Kind::Chorus => Memory::Short,
+            | Kind::Rhythm
+            | Kind::Stretch
+            | Kind::ReverseEcho
+            | Kind::MultiTap
+            | Kind::SpiralUp
+            | Kind::SpiralDown
+            | Kind::EchoUp
+            | Kind::EchoDown
+            | Kind::Helix
+            | Kind::SlipRoll
+            | Kind::PitchEcho => Memory::Long,
+            Kind::Reverb | Kind::Flanger | Kind::Chorus | Kind::ReverbUp | Kind::ReverbDown => {
+                Memory::Short
+            }
             Kind::Filter
             | Kind::Bitcrusher
             | Kind::Phaser
@@ -409,7 +518,10 @@ impl Kind {
             | Kind::Ladder
             | Kind::Ducker
             | Kind::Solo
-            | Kind::Resonator => Memory::None,
+            | Kind::Resonator
+            | Kind::Shepard
+            | Kind::Pan
+            | Kind::Robot => Memory::None,
         }
     }
 }
@@ -420,7 +532,7 @@ struct Manifest {
     defaults: &'static [f64],
 }
 
-const MANIFESTS: [Manifest; 23] = [
+const MANIFESTS: [Manifest; 38] = [
     Manifest {
         names: &["Time", "Feedback", "Ping Pong", "Send"],
         // Time: 1/2 beat.
@@ -520,6 +632,78 @@ const MANIFESTS: [Manifest; 23] = [
         names: &["Structure", "Brightness", "Decay", "Send"],
         defaults: &[0.25, 0.6, 0.5, 1.0],
     },
+    Manifest {
+        names: &["Time", "Stretch", "Repitch"],
+        // Time: a 1 beat cycle; Stretch: half speed.
+        defaults: &[2.0 / 3.0, 0.5, 0.0],
+    },
+    Manifest {
+        names: &["Rate", "Direction", "Resonance"],
+        // Rate: an octave every 2 beats; Direction: up.
+        defaults: &[0.5, 0.0, 0.3],
+    },
+    Manifest {
+        names: &["Time", "Feedback", "Send"],
+        // Time: 1 beat.
+        defaults: &[2.0 / 3.0, 0.4, 1.0],
+    },
+    Manifest {
+        names: &["Time", "Feedback", "Spread", "Send"],
+        // Time: 1 beat for the whole pattern.
+        defaults: &[0.5, 0.4, 0.7, 1.0],
+    },
+    // The Build family: the meta knob is Build.
+    Manifest {
+        names: &["Build"],
+        defaults: &[0.0],
+    },
+    Manifest {
+        names: &["Build"],
+        defaults: &[0.0],
+    },
+    Manifest {
+        names: &["Time", "Build"],
+        // Time: 1/2 beat to start from.
+        defaults: &[0.5, 0.0],
+    },
+    Manifest {
+        names: &["Time", "Build"],
+        defaults: &[0.5, 0.0],
+    },
+    Manifest {
+        names: &["Time", "Build"],
+        // Time: 1/2 beat.
+        defaults: &[1.0 / 3.0, 0.0],
+    },
+    Manifest {
+        names: &["Time", "Build"],
+        defaults: &[1.0 / 3.0, 0.0],
+    },
+    Manifest {
+        names: &["Time", "Depth"],
+        // Time: a swing there and back every beat.
+        defaults: &[1.0 / 3.0, 0.5],
+    },
+    Manifest {
+        names: &["Time", "Speed"],
+        // Time: a 1/2 beat slice; Speed: rising a semitone a pass.
+        defaults: &[2.0 / 3.0, 0.75],
+    },
+    Manifest {
+        names: &["Length"],
+        // Length: 1/4 beat.
+        defaults: &[0.4],
+    },
+    Manifest {
+        names: &["Time", "Pitch", "Feedback", "Send"],
+        // Time: 1/2 beat; Pitch: a fifth up.
+        defaults: &[1.0 / 3.0, 0.5 + 7.0 / 24.0, 0.5, 1.0],
+    },
+    Manifest {
+        names: &["Pitch", "Mod"],
+        // Pitch: 120 Hz.
+        defaults: &[0.25, 0.5],
+    },
 ];
 
 /// The beat switch's range: 1/16 to 64 beats, as powers of two. Each effect
@@ -543,6 +727,13 @@ fn time_parameter(kind: Kind) -> Option<(usize, i32, i32, bool)> {
         Kind::EchoOut | Kind::Spiral => Some((0, -2, 0, false)),
         Kind::Brake => Some((0, 0, 3, false)),
         Kind::Chorus => Some((0, 0, 2, false)),
+        Kind::Stretch | Kind::ReverseEcho => Some((0, -2, 1, false)),
+        Kind::Shepard => Some((0, -1, 3, false)),
+        Kind::MultiTap => Some((0, -2, 2, false)),
+        Kind::SpiralUp | Kind::SpiralDown => Some((0, -2, 0, false)),
+        Kind::EchoUp | Kind::EchoDown | Kind::PitchEcho => Some((0, -2, 1, false)),
+        Kind::Pan => Some((0, -2, 4, false)),
+        Kind::Helix => Some((0, -3, 0, false)),
         Kind::Reverb
         | Kind::Filter
         | Kind::Bitcrusher
@@ -551,7 +742,11 @@ fn time_parameter(kind: Kind) -> Option<(usize, i32, i32, bool)> {
         | Kind::Ladder
         | Kind::Hall
         | Kind::Solo
-        | Kind::Resonator => None,
+        | Kind::Resonator
+        | Kind::ReverbUp
+        | Kind::ReverbDown
+        | Kind::SlipRoll
+        | Kind::Robot => None,
     }
 }
 
@@ -572,9 +767,27 @@ fn beat_limit(kind: Option<Kind>, hi: i32, beat_fx: bool) -> i32 {
 /// at 0 and turning up sweeps its high-pass.
 fn link(kind: Kind, meta: f64) -> [Option<f64>; MAX_PARAMETERS] {
     match kind {
-        Kind::Echo | Kind::Reverb | Kind::Hall | Kind::TapeEcho | Kind::Resonator => {
-            [None, None, None, Some(meta)]
+        Kind::Echo
+        | Kind::Reverb
+        | Kind::Hall
+        | Kind::TapeEcho
+        | Kind::Resonator
+        | Kind::MultiTap => [None, None, None, Some(meta)],
+        // Turning up slows it further; Repitch is the FX bar's slider.
+        Kind::Stretch => [None, Some(meta), None, None],
+        // Turning up narrows the bands; Direction is the FX bar's slider.
+        Kind::Shepard => [None, None, Some(meta), None],
+        Kind::ReverseEcho => [None, None, Some(meta), None],
+        // The Build family: the knob is the build.
+        Kind::ReverbUp | Kind::ReverbDown => [Some(meta), None, None, None],
+        Kind::SpiralUp | Kind::SpiralDown | Kind::EchoUp | Kind::EchoDown => {
+            [None, Some(meta), None, None]
         }
+        // Pan's depth, Helix's speed (the middle holds the pitch), Robot's
+        // comb; Slip Roll's length follows the knob as it plays.
+        Kind::Pan | Kind::Helix | Kind::Robot => [None, Some(meta), None, None],
+        Kind::SlipRoll => [Some(meta), None, None, None],
+        Kind::PitchEcho => [None, None, None, Some(meta)],
         Kind::Ducker => [Some(meta), None, None, None],
         // Its pattern is the FX bar's slider; Solo has nothing to turn.
         Kind::Rhythm | Kind::Solo => [None; MAX_PARAMETERS],
@@ -606,10 +819,17 @@ fn link_beat_fx(kind: Kind, meta: f64) -> [Option<f64>; MAX_PARAMETERS] {
     let wet = (2.0 * meta).min(1.0);
     let more = (meta - 0.5).max(0.0);
     match kind {
-        // Time, Feedback, Ping Pong, Send.
-        Kind::Echo | Kind::TapeEcho => [None, Some(0.5 + 0.7 * more), None, Some(wet)],
+        // Time, Feedback, Ping Pong, Send. Measured against rekordbox's
+        // Echo: repeats fall about 3 dB each, a feedback of 0.7.
+        Kind::Echo => [None, Some(0.78 + 0.4 * more), None, Some(wet)],
+        Kind::TapeEcho => [None, Some(0.5 + 0.7 * more), None, Some(wet)],
         // Time, Feedback, Send.
         Kind::Spiral => [None, Some(0.6 + 0.5 * more), Some(wet), None],
+        Kind::ReverseEcho => [None, Some(0.4 + 0.6 * more), Some(wet), None],
+        // Time, Pitch, Feedback, Send.
+        Kind::PitchEcho => [None, None, Some(0.6 + 0.6 * more), Some(wet)],
+        // Time, Feedback, Spread, Send.
+        Kind::MultiTap => [None, Some(0.4 + 0.6 * more), None, Some(wet)],
         // Time, Feedback, Filter, Send.
         Kind::FilterEcho => [
             None,
@@ -675,6 +895,10 @@ struct SlotControls {
     /// `[Master],num_plugins`: how many plugins the selector steps through.
     num_plugins: ControlHandle,
     meta_seen: f64,
+    /// `button_parameterK`: the echoes' Low Cut, Hi Cut and Freeze; and
+    /// `num_button_parameters`, how many the loaded effect has.
+    buttons: [ControlHandle; MAX_BUTTON_PARAMETERS],
+    num_buttons: ControlHandle,
 }
 
 impl SlotControls {
@@ -682,11 +906,12 @@ impl SlotControls {
         let g = effect_group(unit, slot);
         let g = g.as_str();
         let n = (KINDS.len() + MAX_PLUGINS) as f64;
-        for k in 1..=MAX_BUTTON_PARAMETERS {
-            reg.toggle(g, &format!("button_parameter{k}"));
-        }
-        reg.indicator(g, "num_button_parameters", MAX_BUTTON_PARAMETERS as f64);
+        let buttons = std::array::from_fn(|k| reg.toggle(g, &format!("button_parameter{}", k + 1)));
+        let num_buttons = reg.indicator(g, "num_button_parameters", MAX_BUTTON_PARAMETERS as f64);
+        num_buttons.set(0.0);
         let mut s = Self {
+            buttons,
+            num_buttons,
             beat_fx: unit == BEAT_FX_UNIT,
             enabled: reg.toggle(g, "enabled"),
             // The Beat FX and the mic's effects start half way, so turning
@@ -704,7 +929,7 @@ impl SlotControls {
                 Behavior::Linear,
             ),
             band: reg.create(g, "band", 0.0, 0.0, 7.0, Behavior::Linear),
-            beats: reg.create(g, "beats", 1.0, 0.0, 64.0, Behavior::Linear),
+            beats: reg.create(g, "beats", 1.0, -64.0, 64.0, Behavior::Linear),
             halve: reg.push(g, "beats_halve"),
             double: reg.push(g, "beats_double"),
             beats_seen: f64::NAN,
@@ -790,7 +1015,8 @@ impl SlotControls {
         if kind != self.kind || (kind.is_none() && plugin.is_none() && self.loaded.get_bool()) {
             // Switching between effects that both have a length keeps it, as
             // near as the new effect allows.
-            let had_length = self.kind.and_then(time_parameter).is_some() && self.beats.get() > 0.0;
+            let had_length =
+                self.kind.and_then(time_parameter).is_some() && self.beats.get() != 0.0;
             self.kind = kind;
             // A newly loaded effect starts from its defaults, then follows meta.
             let defaults = kind.map_or(&[][..], |k| MANIFESTS[k as usize].defaults);
@@ -798,6 +1024,16 @@ impl SlotControls {
                 p.set(defaults.get(k).copied().unwrap_or(0.5));
             }
             self.loaded.set_bool(kind.is_some() || plugin.is_some());
+            // A new effect starts with its switches off.
+            for b in &self.buttons {
+                b.set_bool(false);
+            }
+            let switches = kind.is_some_and(Kind::has_switches);
+            self.num_buttons.set(if switches {
+                MAX_BUTTON_PARAMETERS as f64
+            } else {
+                0.0
+            });
             if plugin.is_none() {
                 self.num_parameters.set(defaults.len() as f64);
                 // The beat switch starts at 1/4 beat (or keeps the last
@@ -832,13 +1068,17 @@ impl SlotControls {
         let halve = self.edges[3].pressed(&self.halve);
         let double = self.edges[4].pressed(&self.double);
         let now = self.beats.get();
-        if now > 0.0 && halve != double {
+        if now != 0.0 && halve != double {
             self.beats.set(if double { now * 2.0 } else { now / 2.0 });
         }
         let wanted = self.beats.get();
         if wanted != self.beats_seen {
             match kind.and_then(time_parameter) {
                 Some((i, lo, hi, inverted)) => {
+                    // A sign only for the sweeps; the others take its size.
+                    let signed = kind.is_some_and(Kind::signed_beats);
+                    let sign = if signed && wanted < 0.0 { -1.0 } else { 1.0 };
+                    let wanted = wanted.abs();
                     // The nearest power of two the effect and the switch both allow.
                     let power = if wanted > 0.0 {
                         wanted.log2().round() as i32
@@ -851,11 +1091,24 @@ impl SlotControls {
                     );
                     let p = (power - lo) as f64 / (hi - lo) as f64;
                     self.params[i].set(if inverted { 1.0 - p } else { p });
-                    self.beats.set(2f64.powi(power));
+                    self.beats.set(sign * 2f64.powi(power));
+                    if kind == Some(Kind::Shepard) {
+                        // Shepard's Direction: down at 1.
+                        self.params[1].set(if sign < 0.0 { 1.0 } else { 0.0 });
+                    }
                 }
                 None => self.beats.set(0.0),
             }
             self.beats_seen = self.beats.get();
+        }
+        if kind == Some(Kind::Shepard) {
+            // Its Direction slider turns the beat switch's sign with it.
+            let down = self.params[1].get() >= 0.5;
+            let now = self.beats.get();
+            if now != 0.0 && (now < 0.0) != down {
+                self.beats.set(-now);
+                self.beats_seen = -now;
+            }
         }
         kind
     }
@@ -1105,13 +1358,26 @@ struct Instance {
     ducker: remix_fx::Ducker,
     rhythm: remix_fx::Rhythm,
     resonator: resonator::Resonator,
+    /// Stretch, Shepard, Reverse Echo and Multi Tap, boxed: decks hold
+    /// instances inline, and debug builds keep them on the stack.
+    more: Box<more_fx::MoreFx>,
+    /// The Build family, boxed for the same reason.
+    build: Box<build_fx::BuildFx>,
+    /// Pan, Helix, Slip Roll, Pitch Echo and Robot, boxed too.
+    missing: Box<missing_fx::MissingFx>,
+    /// The echoes' Low Cut, Hi Cut and Freeze switches (the slot's
+    /// `button_parameter1..3`), and the cuts on the repeats: a high-pass and
+    /// a low-pass, each faded in and out (see [`Instance::set_switches`]).
+    switches: [bool; MAX_BUTTON_PARAMETERS],
+    cuts: [Svf; 2],
+    cut_mix: [f32; 2],
 }
 
 impl Instance {
     /// An instance without delay memory: the rack lends it some from its
     /// [`Pool`] when it starts sounding.
     fn new(sample_rate: f32) -> Self {
-        let echo = Echo::new(sample_rate);
+        let echo = Echo::new(sample_rate).bright(sample_rate);
         let echo_len = echo.len;
         Self {
             kind: None,
@@ -1145,6 +1411,18 @@ impl Instance {
             ducker: remix_fx::Ducker::default(),
             rhythm: remix_fx::Rhythm::new(sample_rate),
             resonator: resonator::Resonator::new(sample_rate),
+            more: Box::new(more_fx::MoreFx::new(sample_rate)),
+            build: Box::new(build_fx::BuildFx::new(sample_rate)),
+            missing: Box::new(missing_fx::MissingFx::new(sample_rate, echo_len)),
+            switches: [false; MAX_BUTTON_PARAMETERS],
+            cuts: {
+                let mut low_cut = Svf::default();
+                low_cut.set(sample_rate, ECHO_LOW_CUT_HZ, 0.7);
+                let mut hi_cut = Svf::default();
+                hi_cut.set(sample_rate, ECHO_HI_CUT_HZ, 0.7);
+                [low_cut, hi_cut]
+            },
+            cut_mix: [0.0; 2],
         }
     }
 
@@ -1246,6 +1524,18 @@ impl Instance {
             Some(Kind::Ducker) => self.ducker = remix_fx::Ducker::default(),
             Some(Kind::Rhythm) => self.rhythm.reset(&mut self.mem),
             Some(Kind::Resonator) => self.resonator.reset(),
+            Some(Kind::Stretch) => self.more.stretch.reset(&mut self.mem),
+            Some(Kind::Shepard) => self.more.shepard.reset(),
+            Some(Kind::ReverseEcho) => self.more.reverse_echo.reset(&mut self.mem),
+            Some(Kind::MultiTap) => self.more.multi_tap.reset(&mut self.mem),
+            Some(Kind::ReverbUp | Kind::ReverbDown) => self.build.reverb.reset(&mut self.mem),
+            Some(Kind::SpiralUp | Kind::SpiralDown) => self.build.spiral.reset(&mut self.mem),
+            Some(Kind::EchoUp | Kind::EchoDown) => self.build.echo.reset(&mut self.mem),
+            Some(Kind::Pan) => self.missing.pan.reset(),
+            Some(Kind::Helix) => self.missing.helix.reset(),
+            Some(Kind::SlipRoll) => self.missing.slip_roll.reset(),
+            Some(Kind::PitchEcho) => self.missing.pitch_echo.reset(&mut self.mem),
+            Some(Kind::Robot) => self.missing.robot.reset(),
             Some(Kind::Solo) => {}
             None => {}
         }
@@ -1281,13 +1571,82 @@ impl Instance {
             Some(Kind::Ducker) => self.ducker.prepare(p, ctx),
             Some(Kind::Rhythm) => self.rhythm.prepare(p, ctx),
             Some(Kind::Resonator) => self.resonator.prepare(p, ctx),
+            Some(Kind::Stretch) => self.more.stretch.prepare(p, ctx),
+            Some(Kind::Shepard) => self.more.shepard.prepare(p, ctx),
+            Some(Kind::ReverseEcho) => self.more.reverse_echo.prepare(p, ctx),
+            Some(Kind::MultiTap) => self.more.multi_tap.prepare(p, ctx),
+            Some(k @ (Kind::ReverbUp | Kind::ReverbDown)) => {
+                self.build.reverb.prepare(k == Kind::ReverbUp, p)
+            }
+            Some(k @ (Kind::SpiralUp | Kind::SpiralDown)) => {
+                self.build.spiral.prepare(k == Kind::SpiralUp, p, ctx)
+            }
+            Some(k @ (Kind::EchoUp | Kind::EchoDown)) => {
+                self.build.echo.prepare(k == Kind::EchoUp, p, ctx)
+            }
+            Some(Kind::Pan) => self.missing.pan.prepare(p, ctx),
+            Some(Kind::Helix) => self.missing.helix.prepare(p, ctx),
+            Some(Kind::SlipRoll) => self.missing.slip_roll.prepare(p, ctx),
+            Some(Kind::PitchEcho) => self.missing.pitch_echo.prepare(p, ctx),
+            Some(Kind::Robot) => self.missing.robot.prepare(p),
             Some(Kind::Solo) => {}
             None => {}
         }
     }
 
+    /// Negative beats, before `prepare`: Flanger and Phaser sweep the other
+    /// way. (Shepard's direction is its Direction parameter.)
+    fn set_reverse(&mut self, reverse: bool) {
+        self.flanger.reverse = reverse;
+        self.phaser.reverse = reverse;
+    }
+
+    /// The echoes' switches, before `prepare`: Low Cut and Hi Cut filter
+    /// the repeats, Freeze stops taking in the track and loops what the
+    /// echo holds. Effects without them ignore them.
+    fn set_switches(&mut self, switches: [bool; MAX_BUTTON_PARAMETERS]) {
+        let has = self.kind.is_some_and(Kind::has_switches);
+        self.switches = if has {
+            switches
+        } else {
+            [false; MAX_BUTTON_PARAMETERS]
+        };
+        let freeze = self.switches[2];
+        match self.kind {
+            Some(Kind::Echo) => self.echo.freeze = freeze,
+            Some(Kind::FilterEcho) => self.filter_echo.echo.freeze = freeze,
+            Some(Kind::TapeEcho) => self.tape_echo.echo.freeze = freeze,
+            Some(Kind::MultiTap) => self.more.multi_tap.freeze = freeze,
+            Some(Kind::ReverseEcho) => self.more.reverse_echo.freeze = freeze,
+            Some(Kind::PitchEcho) => self.missing.pitch_echo.echo.freeze = freeze,
+            _ => {}
+        }
+    }
+
+    /// The effect, with the echoes' cuts on its repeats.
     #[inline]
     fn process(&mut self, x: [f32; 2]) -> [f32; 2] {
+        let y = self.process_kind(x);
+        let on = [self.switches[0], self.switches[1]];
+        if !on[0] && !on[1] && self.cut_mix == [0.0; 2] {
+            return y;
+        }
+        let mut wet = [y[0] - x[0], y[1] - x[1]];
+        for (k, on) in on.into_iter().enumerate() {
+            glide(&mut self.cut_mix[k], if on { 1.0 } else { 0.0 });
+            let bands = self.cuts[k].process(wet);
+            // The low cut keeps the high-pass, the hi cut the low-pass.
+            let cut = if k == 0 { bands[2] } else { bands[0] };
+            let m = self.cut_mix[k];
+            for c in 0..2 {
+                wet[c] += (cut[c] - wet[c]) * m;
+            }
+        }
+        [x[0] + wet[0], x[1] + wet[1]]
+    }
+
+    #[inline]
+    fn process_kind(&mut self, x: [f32; 2]) -> [f32; 2] {
         match self.kind {
             Some(Kind::Echo) => self.echo.process(&mut self.mem, x),
             Some(Kind::Reverb) => self.reverb.process(&mut self.mem, x),
@@ -1310,6 +1669,18 @@ impl Instance {
             Some(Kind::Ducker) => self.ducker.process(x),
             Some(Kind::Rhythm) => self.rhythm.process(&mut self.mem, x),
             Some(Kind::Resonator) => self.resonator.process(x),
+            Some(Kind::Stretch) => self.more.stretch.process(&mut self.mem, x),
+            Some(Kind::Shepard) => self.more.shepard.process(x),
+            Some(Kind::ReverseEcho) => self.more.reverse_echo.process(&mut self.mem, x),
+            Some(Kind::MultiTap) => self.more.multi_tap.process(&mut self.mem, x),
+            Some(Kind::ReverbUp | Kind::ReverbDown) => self.build.reverb.process(&mut self.mem, x),
+            Some(Kind::SpiralUp | Kind::SpiralDown) => self.build.spiral.process(&mut self.mem, x),
+            Some(Kind::EchoUp | Kind::EchoDown) => self.build.echo.process(&mut self.mem, x),
+            Some(Kind::Pan) => self.missing.pan.process(x),
+            Some(Kind::Helix) => self.missing.helix.process(&mut self.mem, x),
+            Some(Kind::SlipRoll) => self.missing.slip_roll.process(&mut self.mem, x),
+            Some(Kind::PitchEcho) => self.missing.pitch_echo.process(&mut self.mem, x),
+            Some(Kind::Robot) => self.missing.robot.process(x),
             // Solo keeps its bands and drops the rest (see `process_bands`).
             Some(Kind::Solo) => x,
             None => x,
@@ -1365,6 +1736,8 @@ pub(crate) struct EffectRack {
     legacy: LegacyFlanger,
     /// Each instrument's own state, `[Instrument1]` first.
     instruments: Vec<InstrumentSlot>,
+    /// Each deck's scope while it plays a Session track.
+    session_scopes: [SessionScope; crate::NUM_DECKS],
     /// Host time (µs) the buffer being worked out is heard.
     heard_at: i64,
 }
@@ -1480,26 +1853,90 @@ impl InstrumentSlot {
 
     /// Adds `buf` to the scope.
     fn scope_from(&mut self, buf: &[[f32; 2]], rate: f32) {
-        self.view.rate.store(rate.to_bits(), Ordering::Relaxed);
-        for s in buf {
-            self.scope_ring[self.scope_pos] = 0.5 * (s[0] + s[1]);
-            self.scope_pos = (self.scope_pos + 1) % WAVE_SAMPLES;
+        fill_scope(
+            &self.view,
+            &mut self.scope_ring,
+            &mut self.scope_pos,
+            buf,
+            rate,
+        );
+    }
+}
+
+/// Adds `buf` to `view`'s scope, through the ring of its last samples.
+fn fill_scope(
+    view: &InstrumentView,
+    ring: &mut [f32],
+    pos: &mut usize,
+    buf: &[[f32; 2]],
+    rate: f32,
+) {
+    view.rate.store(rate.to_bits(), Ordering::Relaxed);
+    for s in buf {
+        ring[*pos] = 0.5 * (s[0] + s[1]);
+        *pos = (*pos + 1) % WAVE_SAMPLES;
+    }
+    let per = SCOPE_SAMPLES / SCOPE_BINS;
+    for b in 0..SCOPE_BINS {
+        let (mut lo, mut hi) = (f32::MAX, f32::MIN);
+        for k in 0..per {
+            let at = *pos + WAVE_SAMPLES - SCOPE_SAMPLES + b * per + k;
+            let v = ring[at % WAVE_SAMPLES];
+            lo = lo.min(v);
+            hi = hi.max(v);
         }
-        let per = SCOPE_SAMPLES / SCOPE_BINS;
-        for b in 0..SCOPE_BINS {
-            let (mut lo, mut hi) = (f32::MAX, f32::MIN);
-            for k in 0..per {
-                let at = self.scope_pos + WAVE_SAMPLES - SCOPE_SAMPLES + b * per + k;
-                let v = self.scope_ring[at % WAVE_SAMPLES];
-                lo = lo.min(v);
-                hi = hi.max(v);
+        view.scope[2 * b].store(lo.to_bits(), Ordering::Relaxed);
+        view.scope[2 * b + 1].store(hi.to_bits(), Ordering::Relaxed);
+    }
+    for (i, v) in view.wave.iter().enumerate() {
+        let x = ring[(*pos + i) % WAVE_SAMPLES];
+        v.store(x.to_bits(), Ordering::Relaxed);
+    }
+}
+
+/// What a deck playing one Session track shows in its instrument face's
+/// scope: the track's sound as it comes in (PRE) or after the deck's
+/// effects (POST), as an instrument slot's.
+pub(crate) struct SessionScope {
+    view: Arc<InstrumentView>,
+    ring: Vec<f32>,
+    pos: usize,
+    clear: bool,
+}
+
+impl Default for SessionScope {
+    fn default() -> Self {
+        Self {
+            view: Arc::default(),
+            ring: vec![0.0; WAVE_SAMPLES],
+            pos: 0,
+            clear: true,
+        }
+    }
+}
+
+impl SessionScope {
+    pub(crate) fn view(&self) -> Arc<InstrumentView> {
+        self.view.clone()
+    }
+
+    /// The deck's sound before (`after_fx` false) or after its effects:
+    /// taken when that is what the scope follows.
+    pub(crate) fn feed(&mut self, buf: &[[f32; 2]], rate: f32, after_fx: bool) {
+        if self.view.post() == after_fx {
+            self.clear = false;
+            fill_scope(&self.view, &mut self.ring, &mut self.pos, buf, rate);
+        }
+    }
+
+    /// The deck plays no Session track: the scope goes flat.
+    pub(crate) fn clear(&mut self) {
+        if !self.clear {
+            self.clear = true;
+            self.ring.fill(0.0);
+            for v in self.view.scope.iter().chain(self.view.wave.iter()) {
+                v.store(0, Ordering::Relaxed);
             }
-            self.view.scope[2 * b].store(lo.to_bits(), Ordering::Relaxed);
-            self.view.scope[2 * b + 1].store(hi.to_bits(), Ordering::Relaxed);
-        }
-        for (i, v) in self.view.wave.iter().enumerate() {
-            let x = self.scope_ring[(self.scope_pos + i) % WAVE_SAMPLES];
-            v.store(x.to_bits(), Ordering::Relaxed);
         }
     }
 }
@@ -1878,6 +2315,7 @@ impl EffectRack {
             instruments: (0..crate::inputs::NUM_INSTRUMENTS)
                 .map(|n| InstrumentSlot::new(reg, n))
                 .collect(),
+            session_scopes: Default::default(),
             heard_at: 0,
         }
     }
@@ -1885,6 +2323,21 @@ impl EffectRack {
     /// What instrument `n` plays, for its deck to show.
     pub(crate) fn instrument_view(&self, n: usize) -> Arc<InstrumentView> {
         self.instruments[n].view.clone()
+    }
+
+    /// What deck `d` shows in its scope while it plays a Session track.
+    pub(crate) fn session_view(&self, d: usize) -> Arc<InstrumentView> {
+        self.session_scopes[d].view()
+    }
+
+    /// Deck `d`'s sound, before (`after_fx` false) or after its effects,
+    /// for its scope while it plays a Session track; `None`: it plays none.
+    pub(crate) fn show_session_deck(&mut self, d: usize, buf: Option<&[[f32; 2]]>, after_fx: bool) {
+        let rate = self.sample_rate;
+        match buf {
+            Some(buf) => self.session_scopes[d].feed(buf, rate, after_fx),
+            None => self.session_scopes[d].clear(),
+        }
     }
 
     /// Shows the deck playing instrument `n` after its effects in its
@@ -2291,15 +2744,28 @@ impl EffectRack {
                 let enabled = on && slot.enabled.get_bool();
                 let band = band_mask(slot.band.get());
                 let params = slot.params.each_ref().map(|p| p.get() as f32);
+                let switches = slot.buttons.each_ref().map(ControlHandle::get_bool);
+                let reverse = slot.beats.get() < 0.0;
                 for (t, &routed) in routed.iter().enumerate() {
                     let Some(i) = self.index[u][s][t] else {
                         continue;
                     };
                     let inst = &mut self.instances[i as usize];
+                    // Switched off in the Beat FX: echoes and reverbs trail.
+                    let trail = u == BEAT_FX_UNIT
+                        && !releasing
+                        && !slot.enabled.get_bool()
+                        && inst.target > 0.0
+                        && inst.kind == kind
+                        && kind.is_some_and(Kind::trails);
                     // A plugin's tail isn't ours to play: it just fades out.
-                    if releasing && with_tails && inst.gain > 0.0 && inst.plugin.is_none() {
+                    if ((releasing && with_tails) || trail)
+                        && inst.gain > 0.0
+                        && inst.plugin.is_none()
+                    {
                         // The tail takes over from the effect at once.
-                        inst.release = RELEASE_BEATS * (beat_seconds[t] as f32) * self.sample_rate;
+                        let beats = if trail { TRAIL_BEATS } else { RELEASE_BEATS };
+                        inst.release = beats * (beat_seconds[t] as f32) * self.sample_rate;
                         inst.release_len = inst.release;
                         inst.gain = 0.0;
                     }
@@ -2352,6 +2818,8 @@ impl EffectRack {
                                 beat: if bpm > 0.0 { None } else { self.beats[t] },
                                 tonic: self.tonics[t],
                             };
+                            inst.set_switches(switches);
+                            inst.set_reverse(reverse);
                             inst.prepare(&params, ctx);
                             if let Some(a) = self.attached[i as usize].as_deref_mut() {
                                 a.send_params(&params);
@@ -2748,6 +3216,9 @@ struct Echo {
     tone_coef: f32,
     /// Reset since the last `prepare`: the glides start at their targets.
     fresh: bool,
+    /// Freeze: takes in nothing and loops what the line holds, one delay
+    /// long (see [`Instance::set_switches`]).
+    freeze: bool,
 }
 
 impl Echo {
@@ -2766,7 +3237,15 @@ impl Echo {
             tone: [0.0; 2],
             tone_coef: 1.0 - (-TAU * 6_000.0 / sample_rate).exp(),
             fresh: true,
+            freeze: false,
         }
+    }
+
+    /// Repeats that darken only slightly (about 16 kHz), as rekordbox's
+    /// Echo keeps its repeats nearly as bright as the original.
+    fn bright(mut self, sample_rate: f32) -> Self {
+        self.tone_coef = 1.0 - (-TAU * 16_000.0 / sample_rate).exp();
+        self
     }
 
     fn reset(&mut self, mem: &mut [f32]) {
@@ -2838,8 +3317,15 @@ impl Echo {
             *t += (f - *t) * self.tone_coef;
         }
         let back = filter(self.tone);
-        l[self.write] = x[0] * self.send + soft(back[0] * self.feedback);
-        r[self.write] = x[1] * self.send + soft(back[1] * self.feedback);
+        if self.freeze {
+            // Whole frames, so the loop doesn't dull a little each time round.
+            let d = self.delay.round().max(1.0);
+            l[self.write] = tap(l, self.write, d);
+            r[self.write] = tap(r, self.write, d);
+        } else {
+            l[self.write] = x[0] * self.send + soft(back[0] * self.feedback);
+            r[self.write] = x[1] * self.send + soft(back[1] * self.feedback);
+        }
         self.write += 1;
         if self.write == self.len {
             self.write = 0;
@@ -3123,6 +3609,8 @@ struct Flanger {
     fresh: bool,
     /// The LFO hasn't locked to the beat since the reset.
     unlocked: bool,
+    /// Sweeps the other way (negative beats).
+    reverse: bool,
 }
 
 impl Flanger {
@@ -3139,6 +3627,7 @@ impl Flanger {
             targets: [1.0, 0.0, 0.0, 1.0],
             fresh: true,
             unlocked: true,
+            reverse: false,
         }
     }
 
@@ -3186,7 +3675,7 @@ impl Flanger {
         glide(&mut self.depth, depth);
         glide(&mut self.feedback, feedback);
         glide(&mut self.makeup, makeup);
-        let lfo = (self.phase * TAU).sin_cos();
+        let lfo = (sweep_phase(self.phase, self.reverse) * TAU).sin_cos();
         let (l, r) = mem[..2 * self.len].split_at_mut(self.len);
         let mut y = [0.0; 2];
         for (c, (buf, sweep)) in [(l, lfo.0), (r, lfo.1)].into_iter().enumerate() {
@@ -3199,6 +3688,16 @@ impl Flanger {
             self.write = 0;
         }
         y
+    }
+}
+
+/// Where a sweep is in its cycle: run backwards, it goes down where it went
+/// up, still landing on the same beats.
+fn sweep_phase(phase: f32, reverse: bool) -> f32 {
+    if reverse {
+        1.0 - phase
+    } else {
+        phase
     }
 }
 
@@ -3279,6 +3778,8 @@ struct Phaser {
     /// The sweep has locked to the beat since the reset.
     locked: bool,
     sample_rate: f32,
+    /// Sweeps the other way (negative beats).
+    reverse: bool,
     coef: [f32; 2],
     state: [[f32; PHASER_MAX_STAGES]; 2],
     last: [f32; 2],
@@ -3334,7 +3835,7 @@ impl Phaser {
         }
         if self.countdown == 0 {
             self.countdown = PHASER_UPDATE;
-            let (s, c) = (self.phase * TAU).sin_cos();
+            let (s, c) = (sweep_phase(self.phase, self.reverse) * TAU).sin_cos();
             for (coef, lfo) in self.coef.iter_mut().zip([s, c]) {
                 // Notches sweep 200 Hz..3 kHz.
                 let f = 200.0 * 15f32.powf((1.0 + lfo) * 0.5);
@@ -3729,7 +4230,9 @@ impl Spiral {
 /// `[QuickEffectRack1_[ChannelN]],loaded_chain_preset` values 1 and up (0 is
 /// none: the knob does nothing). Each deck picks its own from the menu
 /// beside its filter knob; the DDJ-FLX4's SHIFT + SMART CFX steps both decks.
-pub const COLOR_FX: [&str; 6] = ["Filter", "Space", "Dub Echo", "Noise", "Crush", "Pitch"];
+pub const COLOR_FX: [&str; 7] = [
+    "Filter", "Space", "Dub Echo", "Noise", "Crush", "Pitch", "Jet",
+];
 
 /// The `loaded_chain_preset` value of the Pitch Color FX.
 const COLOR_PITCH: usize = 6;
@@ -3826,7 +4329,8 @@ impl SoloEffect {
 /// tempo-synced echo, more the further the knob turns; Noise adds filtered
 /// white noise; Crush lowers the bit depth and sample rate; Pitch shifts
 /// the sound down to the left and up to the right, up to an octave, keeping
-/// its tempo.
+/// its tempo; Jet is a flanger with strong feedback that the knob sweeps by
+/// hand, falling to the left and rising to the right.
 pub(crate) struct ColorFx {
     preset: usize,
     sweep: crate::dsp::SweepFilter,
@@ -3865,6 +4369,7 @@ impl ColorFx {
             3 => Some(Kind::Echo),
             4 => Some(Kind::Noise),
             5 => Some(Kind::Bitcrusher),
+            7 => Some(Kind::Flanger),
             _ => None,
         };
         self.inst.reset();
@@ -3892,8 +4397,8 @@ impl ColorFx {
         };
         self.sweep.set(filter_knob);
         if a > 0.005 {
-            // Pitch has nothing to ring on: long enough to fade out.
-            let seconds = if preset == COLOR_PITCH {
+            // Pitch and Jet have nothing to ring on: long enough to fade out.
+            let seconds = if preset == COLOR_PITCH || preset == 7 {
                 0.25
             } else {
                 COLOR_TAIL_SECONDS
@@ -3919,6 +4424,17 @@ impl ColorFx {
             4 => [a, (0.5 + side as f32).clamp(0.0, 1.0), 0.3, 0.0],
             // Bit depth, downsampling.
             5 => [1.0 - 0.75 * a, 1.0 - 0.92 * a, 0.0, 0.0],
+            // Jet: the slowest sweep, a full mix; the knob moves the delay
+            // itself (longer to the left, so the jet falls; shorter to the
+            // right, so it rises) and the feedback grows with it.
+            7 => {
+                let manual = if side < 0.0 {
+                    0.1 + 0.85 * a
+                } else {
+                    0.95 - 0.85 * a
+                };
+                [0.0, 1.0, manual, 0.45 + 0.5 * a]
+            }
             _ => [0.0; MAX_PARAMETERS],
         };
         if self.inst.kind.is_some() {
@@ -3943,7 +4459,7 @@ impl ColorFx {
         // Crush fades in over the first stretch of the knob, so a knob a hair
         // off the middle doesn't quantize; the others scale themselves.
         let goal = match kind {
-            Kind::Bitcrusher => (self.amount / 0.05).min(1.0),
+            Kind::Bitcrusher | Kind::Flanger => (self.amount / 0.05).min(1.0),
             _ => 1.0,
         };
         self.wet += (goal - self.wet) * 0.002;
@@ -4434,7 +4950,10 @@ impl ReleaseStage {
     }
 }
 
+mod build_fx;
 mod extra;
+mod missing_fx;
+mod more_fx;
 pub(crate) mod remix;
 mod remix_fx;
 mod remix_pads;
@@ -4443,6 +4962,8 @@ mod scenes;
 
 #[cfg(test)]
 mod bench;
+#[cfg(test)]
+mod quality;
 
 #[cfg(test)]
 mod tests {
@@ -4608,6 +5129,8 @@ mod tests {
         assert_eq!(at(0.0)[3], Some(0.0));
         assert_eq!(at(0.5)[3], Some(1.0));
         assert_eq!(at(1.0)[3], Some(1.0));
+        // Repeats fall about 3 dB each by the centre, as rekordbox's do.
+        assert!((at(0.5)[1].unwrap() * 0.9 - 0.7).abs() < 0.01);
         assert!(at(1.0)[1].unwrap() > at(0.5)[1].unwrap());
         // Deck FX stay linear.
         assert_eq!(link(Kind::Echo, 0.5)[3], Some(0.5));
@@ -4774,16 +5297,176 @@ mod tests {
         assert!(jump < 0.1, "a jump of {jump}");
     }
 
+    /// An instance of `kind` at 120 BPM with its default parameters.
+    fn echo_instance(kind: Kind, switches: [bool; MAX_BUTTON_PARAMETERS]) -> Instance {
+        let mut inst = Instance::with_memory(SR);
+        inst.kind = Some(kind);
+        inst.reset();
+        let mut p = [0.0; MAX_PARAMETERS];
+        for (v, d) in p.iter_mut().zip(MANIFESTS[kind as usize].defaults) {
+            *v = *d as f32;
+        }
+        inst.set_switches(switches);
+        let ctx = Ctx {
+            sample_rate: SR,
+            beat_seconds: 0.5,
+            beat: None,
+            tonic: None,
+        };
+        inst.prepare(&p, ctx);
+        inst
+    }
+
+    #[test]
+    fn freeze_keeps_the_echoes_going_without_taking_in_the_track() {
+        for kind in [
+            Kind::Echo,
+            Kind::TapeEcho,
+            Kind::MultiTap,
+            Kind::ReverseEcho,
+        ] {
+            let mut inst = echo_instance(kind, [false; 3]);
+            // A second of tone, then freeze and silence.
+            for i in 0..SR as usize {
+                inst.process([tone(i), tone(i)]);
+            }
+            inst.set_switches([false, false, true]);
+            let (mut early, mut later) = (Vec::new(), Vec::new());
+            for i in 0..(3 * SR as usize) {
+                let y = inst.process([0.0; 2])[0];
+                if i < SR as usize {
+                    early.push(y);
+                } else if i >= 2 * SR as usize {
+                    later.push(y);
+                }
+            }
+            // Two seconds on, the loop is as loud as in its first second.
+            let (early, later) = (rms(&early), rms(&later));
+            assert!(early > 0.01, "{kind:?}: {early}");
+            assert!(later > 0.7 * early, "{kind:?}: {early} -> {later}");
+            // And without freeze it has died away.
+            let mut inst = echo_instance(kind, [false; 3]);
+            for i in 0..SR as usize {
+                inst.process([tone(i), tone(i)]);
+            }
+            let mut later = Vec::new();
+            for i in 0..(6 * SR as usize) {
+                let y = inst.process([0.0; 2])[0];
+                if i >= 5 * SR as usize {
+                    later.push(y);
+                }
+            }
+            assert!(rms(&later) < 0.01, "{kind:?} unfrozen: {}", rms(&later));
+        }
+    }
+
+    #[test]
+    fn low_and_hi_cut_thin_the_repeats_only() {
+        let wet = |switches: [bool; 3], hz: f32| {
+            let mut inst = echo_instance(Kind::Echo, switches);
+            let x = |i: usize| 0.5 * (TAU * hz * i as f32 / SR).sin();
+            let mut wet = Vec::new();
+            for i in 0..SR as usize {
+                let y = inst.process([x(i), x(i)])[0];
+                if i > SR as usize / 2 {
+                    wet.push(y - x(i));
+                }
+            }
+            rms(&wet)
+        };
+        // Low Cut: little of a 100 Hz tone is echoed; Hi Cut: little of 8 kHz.
+        assert!(wet([true, false, false], 100.0) < 0.15 * wet([false; 3], 100.0));
+        assert!(wet([false, true, false], 8_000.0) < 0.15 * wet([false; 3], 8_000.0));
+        // Each leaves the other end alone.
+        assert!(wet([true, false, false], 5_000.0) > 0.7 * wet([false; 3], 5_000.0));
+        assert!(wet([false, true, false], 300.0) > 0.7 * wet([false; 3], 300.0));
+        // Effects without switches ignore them.
+        let mut gate = echo_instance(Kind::Gate, [true, true, true]);
+        assert_eq!(gate.switches, [false; 3]);
+        gate.process([0.1, 0.1]);
+    }
+
     #[test]
     fn color_fx_names() {
         assert_eq!(color_fx_name(1.0), "Filter");
         assert_eq!(color_fx_name(3.0), "Dub Echo");
         assert_eq!(color_fx_name(6.0), "Pitch");
+        assert_eq!(color_fx_name(7.0), "Jet");
         assert_eq!(color_fx_name(0.0), "");
     }
 
     fn rms(x: &[f32]) -> f32 {
         (x.iter().map(|v| v * v).sum::<f32>() / x.len() as f32).sqrt()
+    }
+
+    #[test]
+    fn negative_beats_turn_the_sweeps_around() {
+        let reg = ControlRegistry::new();
+        let mut slot = SlotControls::create(&reg, 0, 0);
+        let c = |k: &str| reg.get("[EffectRack1_EffectUnit1_Effect1]", k).unwrap();
+        // Flanger keeps the sign, and its size sets the speed as before.
+        c("loaded_effect").set(4.0);
+        slot.update();
+        c("beats").set(-8.0);
+        slot.update();
+        assert_eq!(c("beats").get(), -8.0);
+        assert_eq!(beats(1.0 - c("parameter1").get() as f32, -1, 6), 8.0);
+        // Halving keeps the direction.
+        c("beats_halve").set_bool(true);
+        slot.update();
+        c("beats_halve").set_bool(false);
+        slot.update();
+        assert_eq!(c("beats").get(), -4.0);
+        // Echo has no direction: it takes the size.
+        c("loaded_effect").set(1.0);
+        slot.update();
+        assert_eq!(c("beats").get(), 4.0);
+        // Shepard: the sign is its Direction, both ways.
+        c("loaded_effect").set(25.0);
+        slot.update();
+        assert_eq!(c("parameter2").get(), 0.0);
+        c("beats").set(-2.0);
+        slot.update();
+        assert_eq!(c("parameter2").get(), 1.0);
+        c("parameter2").set(0.0);
+        slot.update();
+        assert_eq!(c("beats").get(), 2.0);
+    }
+
+    #[test]
+    fn a_reversed_sweep_mirrors_the_forward_one() {
+        // The same flanger, one sweeping each way: the delays are mirror
+        // images in time, so the outputs differ, and each reversed frame
+        // matches the forward sweep at the mirrored phase.
+        assert_eq!(sweep_phase(0.25, true), 0.75);
+        assert_eq!(sweep_phase(0.25, false), 0.25);
+        let run = |reverse: bool| {
+            let mut inst = Instance::with_memory(SR);
+            inst.kind = Some(Kind::Flanger);
+            inst.reset();
+            let mut p = [0.0; MAX_PARAMETERS];
+            for (v, d) in p.iter_mut().zip(MANIFESTS[Kind::Flanger as usize].defaults) {
+                *v = *d as f32;
+            }
+            inst.set_reverse(reverse);
+            let ctx = Ctx {
+                sample_rate: SR,
+                beat_seconds: 0.5,
+                beat: Some(0.0),
+                tonic: None,
+            };
+            inst.prepare(&p, ctx);
+            (0..SR as usize / 2)
+                .map(|i| inst.process_kind([tone(i), tone(i)])[0])
+                .collect::<Vec<_>>()
+        };
+        let (fwd, rev) = (run(false), run(true));
+        let diff: Vec<f32> = fwd.iter().zip(&rev).map(|(a, b)| a - b).collect();
+        assert!(
+            rms(&diff) > 0.01,
+            "the same sweep both ways: {}",
+            rms(&diff)
+        );
     }
 
     #[test]
@@ -4958,6 +5641,94 @@ mod tests {
             end = buffer(&mut rack, 0.0, 6.0 + i as f64 * 0.01);
         }
         assert!(rms(&end) < 1e-6, "the tail ends: {}", rms(&end));
+    }
+
+    #[test]
+    fn the_newer_echoes_and_the_build_effects_trail_too() {
+        for kind in [
+            Kind::ReverseEcho,
+            Kind::MultiTap,
+            Kind::ReverbUp,
+            Kind::ReverbDown,
+            Kind::SpiralUp,
+            Kind::SpiralDown,
+            Kind::EchoUp,
+            Kind::EchoDown,
+            Kind::PitchEcho,
+        ] {
+            let reg = ControlRegistry::new();
+            let mut rack = EffectRack::new(&reg, SR as f64);
+            let slot = |k: &str| reg.get("[EffectRack1_EffectUnit5_Effect1]", k).unwrap();
+            slot("loaded_effect").set(kind as usize as f64 + 1.0);
+            let buffer = |rack: &mut EffectRack, input: f32, now: f64| {
+                rack.prepare([0.5; TARGETS], now);
+                let out: Vec<f32> = (0..480)
+                    .map(|i| {
+                        let v = input * tone(i);
+                        rack.process(0, [v, v], i, 480)[0]
+                    })
+                    .collect();
+                rack.finish(480);
+                out
+            };
+            slot("meta").set(0.7);
+            slot("enabled").set_bool(true);
+            let mut on = Vec::new();
+            for i in 0..200 {
+                on = buffer(&mut rack, 1.0, i as f64 * 0.01);
+            }
+            slot("enabled").set_bool(false);
+            let mut later = Vec::new();
+            for i in 0..30 {
+                later = buffer(&mut rack, 0.0, 2.0 + i as f64 * 0.01);
+            }
+            let (on, later) = (rms(&on), rms(&later));
+            assert!(later > 0.02 * on, "{kind:?} trails: {later} after {on}");
+        }
+    }
+
+    #[test]
+    fn beat_fx_echo_trails_when_switched_off() {
+        // As in rekordbox: switching the Beat FX Echo off leaves its repeats
+        // ringing on over the dry deck, where a deck unit's echo stops.
+        let reg = ControlRegistry::new();
+        let mut rack = EffectRack::new(&reg, SR as f64);
+        let slot = |k: &str| reg.get("[EffectRack1_EffectUnit5_Effect1]", k).unwrap();
+        let beats = [0.5; TARGETS];
+        assert_eq!(slot("loaded_effect").get(), 1.0);
+        let buffer = |rack: &mut EffectRack, input: f32, now: f64| {
+            rack.prepare(beats, now);
+            let out: Vec<f32> = (0..480)
+                .map(|i| {
+                    let v = input * tone(i);
+                    rack.process(0, [v, v], i, 480)[0]
+                })
+                .collect();
+            rack.finish(480);
+            out
+        };
+        slot("meta").set(0.5);
+        slot("enabled").set_bool(true);
+        let mut on = Vec::new();
+        for i in 0..100 {
+            on = buffer(&mut rack, 1.0, i as f64 * 0.01);
+        }
+        slot("enabled").set_bool(false);
+        // Half a second later the echoes are still there.
+        let mut later = Vec::new();
+        for i in 0..50 {
+            later = buffer(&mut rack, 0.0, 1.0 + i as f64 * 0.01);
+        }
+        let (on, later_rms) = (rms(&on), rms(&later));
+        assert!(
+            later_rms > 0.05 * on,
+            "the echoes trail: {later_rms} after {on}"
+        );
+        // Twenty beats at 120 BPM is 10 s: well after that, silence.
+        for i in 0..1100 {
+            later = buffer(&mut rack, 0.0, 1.5 + i as f64 * 0.01);
+        }
+        assert!(rms(&later) < 1e-6, "the trail ends: {}", rms(&later));
     }
 
     #[test]

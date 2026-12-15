@@ -1,0 +1,1917 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Keith McMillen Instruments QuNeo",
+  "author": "Daniel Leja",
+  "description": "This is a fully customized DJ mapping for the QuNeo, complete with beat-jumping and pulsing LED sequencers.",
+  "controller": {
+    "name": "Keith McMillen Instruments QuNeo",
+    "ports": [
+      "QUNEO"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "KANE_QuNeo_scripts.js",
+      "prefix": "KANE_QuNeo"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 00",
+      "js": "KANE_QuNeo.deck1Cue1Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 01",
+      "js": "KANE_QuNeo.deck1Cue2Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 02",
+      "js": "KANE_QuNeo.deck1Cue3Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 03",
+      "js": "KANE_QuNeo.deck1Cue4Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 04",
+      "js": "KANE_QuNeo.deck2Cue1Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 05",
+      "js": "KANE_QuNeo.deck2Cue2Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 06",
+      "js": "KANE_QuNeo.deck2Cue3Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 07",
+      "js": "KANE_QuNeo.deck2Cue4Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 00",
+      "js": "KANE_QuNeo.deck1Cue1Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 01",
+      "js": "KANE_QuNeo.deck1Cue2Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 02",
+      "js": "KANE_QuNeo.deck1Cue3Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 03",
+      "js": "KANE_QuNeo.deck1Cue4Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 04",
+      "js": "KANE_QuNeo.deck2Cue1Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 05",
+      "js": "KANE_QuNeo.deck2Cue2Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 06",
+      "js": "KANE_QuNeo.deck2Cue3Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 07",
+      "js": "KANE_QuNeo.deck2Cue4Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 08",
+      "js": "KANE_QuNeo.deck1Cue5Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 09",
+      "js": "KANE_QuNeo.deck1Cue6Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0A",
+      "js": "KANE_QuNeo.deck1Cue7Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0B",
+      "js": "KANE_QuNeo.deck1Cue8Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "KANE_QuNeo.deck2Cue5Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0D",
+      "js": "KANE_QuNeo.deck2Cue6Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0E",
+      "js": "KANE_QuNeo.deck2Cue7Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 0F",
+      "js": "KANE_QuNeo.deck2Cue8Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 08",
+      "js": "KANE_QuNeo.deck1Cue5Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 09",
+      "js": "KANE_QuNeo.deck1Cue6Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0A",
+      "js": "KANE_QuNeo.deck1Cue7Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "KANE_QuNeo.deck1Cue8Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "KANE_QuNeo.deck2Cue5Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "KANE_QuNeo.deck2Cue6Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "KANE_QuNeo.deck2Cue7Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0F",
+      "js": "KANE_QuNeo.deck2Cue8Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 10",
+      "js": "KANE_QuNeo.deck1Cue9Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 11",
+      "js": "KANE_QuNeo.deck1Cue10Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 12",
+      "js": "KANE_QuNeo.deck1Cue11Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 13",
+      "js": "KANE_QuNeo.deck1Cue12Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 14",
+      "js": "KANE_QuNeo.deck2Cue9Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 15",
+      "js": "KANE_QuNeo.deck2Cue10Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 16",
+      "js": "KANE_QuNeo.deck2Cue11Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 17",
+      "js": "KANE_QuNeo.deck2Cue12Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 10",
+      "js": "KANE_QuNeo.deck1Cue9Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 11",
+      "js": "KANE_QuNeo.deck1Cue10Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 12",
+      "js": "KANE_QuNeo.deck1Cue11Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 13",
+      "js": "KANE_QuNeo.deck1Cue12Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 14",
+      "js": "KANE_QuNeo.deck2Cue9Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 15",
+      "js": "KANE_QuNeo.deck2Cue10Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 16",
+      "js": "KANE_QuNeo.deck2Cue11Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 17",
+      "js": "KANE_QuNeo.deck2Cue12Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 18",
+      "js": "KANE_QuNeo.deck1Cue13Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 19",
+      "js": "KANE_QuNeo.deck1Cue14Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 1A",
+      "js": "KANE_QuNeo.deck1Cue15Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 1B",
+      "js": "KANE_QuNeo.deck1Cue16Deactivate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 1C",
+      "js": "KANE_QuNeo.deck2Cue13Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1D",
+      "js": "KANE_QuNeo.deck2Cue14Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1E",
+      "js": "KANE_QuNeo.deck2Cue15Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1F",
+      "js": "KANE_QuNeo.deck2Cue16Deactivate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 18",
+      "js": "KANE_QuNeo.deck1Cue13Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 19",
+      "js": "KANE_QuNeo.deck1Cue14Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1A",
+      "js": "KANE_QuNeo.deck1Cue15Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1B",
+      "js": "KANE_QuNeo.deck1Cue16Activate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1C",
+      "js": "KANE_QuNeo.deck2Cue13Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1D",
+      "js": "KANE_QuNeo.deck2Cue14Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1E",
+      "js": "KANE_QuNeo.deck2Cue15Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1F",
+      "js": "KANE_QuNeo.deck2Cue16Activate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 20",
+      "js": "KANE_QuNeo.deck1Cue1Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 21",
+      "js": "KANE_QuNeo.deck1Cue2Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 22",
+      "js": "KANE_QuNeo.deck1Cue3Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 23",
+      "js": "KANE_QuNeo.deck1Cue4Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 24",
+      "js": "KANE_QuNeo.deck2Cue1Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 25",
+      "js": "KANE_QuNeo.deck2Cue2Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 26",
+      "js": "KANE_QuNeo.deck2Cue3Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 27",
+      "js": "KANE_QuNeo.deck2Cue4Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 20",
+      "js": "KANE_QuNeo.deck1Cue1Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 21",
+      "js": "KANE_QuNeo.deck1Cue2Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 22",
+      "js": "KANE_QuNeo.deck1Cue3Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 23",
+      "js": "KANE_QuNeo.deck1Cue4Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 24",
+      "js": "KANE_QuNeo.deck2Cue1Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 25",
+      "js": "KANE_QuNeo.deck2Cue2Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 26",
+      "js": "KANE_QuNeo.deck2Cue3Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 27",
+      "js": "KANE_QuNeo.deck2Cue4Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 28",
+      "js": "KANE_QuNeo.deck1Cue5Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 29",
+      "js": "KANE_QuNeo.deck1Cue6Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "KANE_QuNeo.deck1Cue7Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "KANE_QuNeo.deck1Cue8Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "KANE_QuNeo.deck2Cue5Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "KANE_QuNeo.deck2Cue6Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "KANE_QuNeo.deck2Cue7Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "KANE_QuNeo.deck2Cue8Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 28",
+      "js": "KANE_QuNeo.deck1Cue5Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 29",
+      "js": "KANE_QuNeo.deck1Cue6Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2A",
+      "js": "KANE_QuNeo.deck1Cue7Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2B",
+      "js": "KANE_QuNeo.deck1Cue8Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2C",
+      "js": "KANE_QuNeo.deck2Cue5Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2D",
+      "js": "KANE_QuNeo.deck2Cue6Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2E",
+      "js": "KANE_QuNeo.deck2Cue7Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2F",
+      "js": "KANE_QuNeo.deck2Cue8Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 30",
+      "js": "KANE_QuNeo.deck1Cue9Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 31",
+      "js": "KANE_QuNeo.deck1Cue10Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 32",
+      "js": "KANE_QuNeo.deck1Cue11Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 33",
+      "js": "KANE_QuNeo.deck1Cue12Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "js": "KANE_QuNeo.deck2Cue9Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 35",
+      "js": "KANE_QuNeo.deck2Cue10Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 36",
+      "js": "KANE_QuNeo.deck2Cue11Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 37",
+      "js": "KANE_QuNeo.deck2Cue12Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 30",
+      "js": "KANE_QuNeo.deck1Cue9Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 31",
+      "js": "KANE_QuNeo.deck1Cue10Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 32",
+      "js": "KANE_QuNeo.deck1Cue11Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 33",
+      "js": "KANE_QuNeo.deck1Cue12Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 34",
+      "js": "KANE_QuNeo.deck2Cue9Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 35",
+      "js": "KANE_QuNeo.deck2Cue10Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 36",
+      "js": "KANE_QuNeo.deck2Cue11Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 37",
+      "js": "KANE_QuNeo.deck2Cue12Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 38",
+      "js": "KANE_QuNeo.deck1Cue13Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 39",
+      "js": "KANE_QuNeo.deck1Cue14Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "KANE_QuNeo.deck1Cue15Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "KANE_QuNeo.deck1Cue16Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "KANE_QuNeo.deck2Cue13Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3D",
+      "js": "KANE_QuNeo.deck2Cue14Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3E",
+      "js": "KANE_QuNeo.deck2Cue15Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3F",
+      "js": "KANE_QuNeo.deck2Cue16Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 38",
+      "js": "KANE_QuNeo.deck1Cue13Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 39",
+      "js": "KANE_QuNeo.deck1Cue14Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3A",
+      "js": "KANE_QuNeo.deck1Cue15Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3B",
+      "js": "KANE_QuNeo.deck1Cue16Clear",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 3C",
+      "js": "KANE_QuNeo.deck2Cue13Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3D",
+      "js": "KANE_QuNeo.deck2Cue14Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3E",
+      "js": "KANE_QuNeo.deck2Cue15Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 3F",
+      "js": "KANE_QuNeo.deck2Cue16Clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 00",
+      "js": "KANE_QuNeo.deck1JumpLoop1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 01",
+      "js": "KANE_QuNeo.deck1JumpLoop2",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 02",
+      "js": "KANE_QuNeo.deck1JumpLoop4",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 03",
+      "js": "KANE_QuNeo.deck1JumpLoop8",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 00",
+      "js": "KANE_QuNeo.deck1JumpOff1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 01",
+      "js": "KANE_QuNeo.deck1JumpOff2",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 02",
+      "js": "KANE_QuNeo.deck1JumpOff4",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 03",
+      "js": "KANE_QuNeo.deck1JumpOff8",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 04",
+      "js": "KANE_QuNeo.jump1Backward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 05",
+      "js": "KANE_QuNeo.jump1Forward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 06",
+      "js": "KANE_QuNeo.deck1reloop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 07",
+      "js": "KANE_QuNeo.toggle1JumpSync",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 08",
+      "js": "KANE_QuNeo.deck1loop_double",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 08",
+      "bind": "[Channel1],loop_double"
+    },
+    {
+      "midi": "91 09",
+      "js": "KANE_QuNeo.deck1loop_halve",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "81 09",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "91 18",
+      "js": "KANE_QuNeo.deck2JumpLoop1",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 19",
+      "js": "KANE_QuNeo.deck2JumpLoop2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1A",
+      "js": "KANE_QuNeo.deck2JumpLoop4",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1B",
+      "js": "KANE_QuNeo.deck2JumpLoop8",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 18",
+      "js": "KANE_QuNeo.deck2JumpOff1",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 19",
+      "js": "KANE_QuNeo.deck2JumpOff2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 1A",
+      "js": "KANE_QuNeo.deck2JumpOff4",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 1B",
+      "js": "KANE_QuNeo.deck2JumpOff8",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1C",
+      "js": "KANE_QuNeo.jump2Backward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1D",
+      "js": "KANE_QuNeo.jump2Forward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1E",
+      "js": "KANE_QuNeo.toggle2JumpSync",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 1F",
+      "js": "KANE_QuNeo.deck2reloop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 14",
+      "js": "KANE_QuNeo.deck2loop_double",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 14",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "91 15",
+      "js": "KANE_QuNeo.deck2loop_halve",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 15",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "91 0A",
+      "js": "KANE_QuNeo.toggle1Looping",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 16",
+      "js": "KANE_QuNeo.toggle2Looping",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 0B",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "81 0B",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "91 0F",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "81 0F",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "91 17",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "81 17",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "91 13",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "81 13",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "91 0E",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "91 11",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "91 12",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "B5 00",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B5 01",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B5 02",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "B5 03",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "96 00",
+      "js": "KANE_QuNeo.deck1keylock",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "96 01",
+      "js": "KANE_QuNeo.deck2keylock",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 02",
+      "js": "KANE_QuNeo.deck1pfl",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "96 03",
+      "js": "KANE_QuNeo.deck2pfl",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 04",
+      "js": "KANE_QuNeo.deck1slip_enabled",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "96 05",
+      "js": "KANE_QuNeo.deck2slip_enabled",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 06",
+      "js": "KANE_QuNeo.deck1flanger",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "96 07",
+      "js": "KANE_QuNeo.deck2flanger",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 08",
+      "js": "KANE_QuNeo.quantize1Cues",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "86 08",
+      "js": "KANE_QuNeo.quantize1CuesOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "96 09",
+      "js": "KANE_QuNeo.quantize2Cues",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "86 09",
+      "js": "KANE_QuNeo.quantize2CuesOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "96 0A",
+      "bind": "[Channel1],beats_translate_curpos"
+    },
+    {
+      "midi": "96 0B",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "86 0A",
+      "bind": "[Channel1],beats_translate_curpos"
+    },
+    {
+      "midi": "86 0B",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "B3 00",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "93 00",
+      "js": "KANE_QuNeo.rateNudge1Forward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 01",
+      "js": "KANE_QuNeo.rateNudge1Backward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 02",
+      "js": "KANE_QuNeo.rateNudge2Forward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 03",
+      "js": "KANE_QuNeo.rateNudge2Backward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 00",
+      "js": "KANE_QuNeo.rateNudge1ForwardOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "83 01",
+      "js": "KANE_QuNeo.rateNudge1BackwardOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "83 02",
+      "js": "KANE_QuNeo.rateNudge2ForwardOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 03",
+      "js": "KANE_QuNeo.rateNudge2BackwardOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 04",
+      "js": "KANE_QuNeo.visualNudge1Forward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 05",
+      "js": "KANE_QuNeo.visualNudge1Backward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "93 06",
+      "js": "KANE_QuNeo.visualNudge2Forward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "93 07",
+      "js": "KANE_QuNeo.visualNudge2Backward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 04",
+      "js": "KANE_QuNeo.visualNudge1ForwardOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "83 05",
+      "js": "KANE_QuNeo.visualNudge1BackwardOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "83 06",
+      "js": "KANE_QuNeo.visualNudge2ForwardOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "83 07",
+      "js": "KANE_QuNeo.visualNudge2BackwardOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "94 00",
+      "js": "KANE_QuNeo.sliderCycle",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B4 00",
+      "js": "KANE_QuNeo.verticalSlider1Move",
+      "group": "[Master]"
+    },
+    {
+      "midi": "84 01",
+      "js": "KANE_QuNeo.verticalSlider1Touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B4 01",
+      "js": "KANE_QuNeo.verticalSlider2Move",
+      "group": "[Master]"
+    },
+    {
+      "midi": "84 02",
+      "js": "KANE_QuNeo.verticalSlider2Touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B4 02",
+      "js": "KANE_QuNeo.verticalSlider3Move",
+      "group": "[Master]"
+    },
+    {
+      "midi": "84 03",
+      "js": "KANE_QuNeo.verticalSlider3Touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B4 03",
+      "js": "KANE_QuNeo.verticalSlider4Move",
+      "group": "[Master]"
+    },
+    {
+      "midi": "84 04",
+      "js": "KANE_QuNeo.verticalSlider4Touch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "92 00",
+      "js": "KANE_QuNeo.rotary1Touch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 00",
+      "js": "KANE_QuNeo.rotary1Touch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 01",
+      "js": "KANE_QuNeo.rotary2Touch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 01",
+      "js": "KANE_QuNeo.rotary2Touch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 02",
+      "js": "KANE_QuNeo.rotary3Touch",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "82 02",
+      "js": "KANE_QuNeo.rotary3Touch",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "92 03",
+      "js": "KANE_QuNeo.rotary4Touch",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "82 03",
+      "js": "KANE_QuNeo.rotary4Touch",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "92 04",
+      "js": "KANE_QuNeo.rotary5Touch",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "82 04",
+      "js": "KANE_QuNeo.rotary5Touch",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "92 05",
+      "js": "KANE_QuNeo.rotary6Touch",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "82 05",
+      "js": "KANE_QuNeo.rotary6Touch",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "B2 00",
+      "js": "KANE_QuNeo.wheel1Turn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 01",
+      "js": "KANE_QuNeo.wheel2Turn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "97 13",
+      "js": "KANE_QuNeo.touchPlaylist",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "97 14",
+      "js": "KANE_QuNeo.touchTracklist",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B7 00",
+      "js": "KANE_QuNeo.scrollPlaylist",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B7 01",
+      "js": "KANE_QuNeo.scrollTracklist",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "97 03",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 04",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 05",
+      "bind": "[Sampler1],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 06",
+      "bind": "[Sampler2],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 07",
+      "bind": "[Sampler3],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 08",
+      "bind": "[Sampler4],LoadSelectedTrack"
+    },
+    {
+      "midi": "97 09",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "97 0A",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "97 0B",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "97 0C",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "97 00",
+      "js": "KANE_QuNeo.toggleRecord",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 01",
+      "js": "KANE_QuNeo.assert13LEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "87 01",
+      "js": "KANE_QuNeo.assertLEDOn",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 02",
+      "js": "KANE_QuNeo.togglePlayScratch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 0D",
+      "js": "KANE_QuNeo.assert5LEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 0E",
+      "js": "KANE_QuNeo.assert14LEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 0F",
+      "js": "KANE_QuNeo.assert15LEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 10",
+      "js": "KANE_QuNeo.assert16LEDs",
+      "group": "[Master]"
+    },
+    {
+      "midi": "87 0D",
+      "js": "KANE_QuNeo.assertLEDOn",
+      "group": "[Master]"
+    },
+    {
+      "midi": "87 0E",
+      "js": "KANE_QuNeo.assertLEDOn",
+      "group": "[Master]"
+    },
+    {
+      "midi": "87 0F",
+      "js": "KANE_QuNeo.assertLEDOn",
+      "group": "[Master]"
+    },
+    {
+      "midi": "87 10",
+      "js": "KANE_QuNeo.assertLEDOn",
+      "group": "[Master]"
+    },
+    {
+      "midi": "97 11",
+      "js": "KANE_QuNeo.reset1Beat",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "97 12",
+      "js": "KANE_QuNeo.reset2Beat",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "99 00",
+      "js": "KANE_QuNeo.deck3JumpLoop1",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 01",
+      "js": "KANE_QuNeo.deck3JumpLoop2",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 02",
+      "js": "KANE_QuNeo.deck3JumpLoop4",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 03",
+      "js": "KANE_QuNeo.deck3JumpLoop8",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "89 00",
+      "js": "KANE_QuNeo.deck3JumpOff1",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "89 01",
+      "js": "KANE_QuNeo.deck3JumpOff2",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "89 02",
+      "js": "KANE_QuNeo.deck3JumpOff4",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "89 03",
+      "js": "KANE_QuNeo.deck3JumpOff8",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 04",
+      "js": "KANE_QuNeo.jump3Backward",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 05",
+      "js": "KANE_QuNeo.jump3Forward",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 06",
+      "bind": "[Sampler1],reloop_exit"
+    },
+    {
+      "midi": "89 06",
+      "bind": "[Sampler1],reloop_exit"
+    },
+    {
+      "midi": "99 07",
+      "js": "KANE_QuNeo.toggle3JumpSync",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 08",
+      "bind": "[Sampler1],loop_double"
+    },
+    {
+      "midi": "89 08",
+      "bind": "[Sampler1],loop_double"
+    },
+    {
+      "midi": "99 09",
+      "bind": "[Sampler1],loop_halve"
+    },
+    {
+      "midi": "89 09",
+      "bind": "[Sampler1],loop_halve"
+    },
+    {
+      "midi": "99 0A",
+      "js": "KANE_QuNeo.toggle3Looping",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "99 18",
+      "js": "KANE_QuNeo.deck4JumpLoop1",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 19",
+      "js": "KANE_QuNeo.deck4JumpLoop2",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1A",
+      "js": "KANE_QuNeo.deck4JumpLoop4",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1B",
+      "js": "KANE_QuNeo.deck4JumpLoop8",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "89 18",
+      "js": "KANE_QuNeo.deck4JumpOff1",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "89 19",
+      "js": "KANE_QuNeo.deck4JumpOff2",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "89 1A",
+      "js": "KANE_QuNeo.deck4JumpOff4",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "89 1B",
+      "js": "KANE_QuNeo.deck4JumpOff8",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1C",
+      "js": "KANE_QuNeo.jump4Backward",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1D",
+      "js": "KANE_QuNeo.jump4Forward",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1E",
+      "js": "KANE_QuNeo.toggle4JumpSync",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "99 1F",
+      "bind": "[Sampler2],reloop_exit"
+    },
+    {
+      "midi": "89 1F",
+      "bind": "[Sampler2],reloop_exit"
+    },
+    {
+      "midi": "99 14",
+      "bind": "[Sampler2],loop_double"
+    },
+    {
+      "midi": "89 14",
+      "bind": "[Sampler2],loop_double"
+    },
+    {
+      "midi": "99 15",
+      "bind": "[Sampler2],loop_halve"
+    },
+    {
+      "midi": "89 15",
+      "bind": "[Sampler2],loop_halve"
+    },
+    {
+      "midi": "99 16",
+      "js": "KANE_QuNeo.toggle4Looping",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "9B 00",
+      "js": "KANE_QuNeo.deck5JumpLoop1",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 01",
+      "js": "KANE_QuNeo.deck5JumpLoop2",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 02",
+      "js": "KANE_QuNeo.deck5JumpLoop4",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 03",
+      "js": "KANE_QuNeo.deck5JumpLoop8",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "8B 00",
+      "js": "KANE_QuNeo.deck5JumpOff1",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "8B 01",
+      "js": "KANE_QuNeo.deck5JumpOff2",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "8B 02",
+      "js": "KANE_QuNeo.deck5JumpOff4",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "8B 03",
+      "js": "KANE_QuNeo.deck5JumpOff8",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 04",
+      "js": "KANE_QuNeo.jump5Backward",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 05",
+      "js": "KANE_QuNeo.jump5Forward",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 06",
+      "bind": "[Sampler3],reloop_exit"
+    },
+    {
+      "midi": "8B 06",
+      "bind": "[Sampler3],reloop_exit"
+    },
+    {
+      "midi": "9B 07",
+      "js": "KANE_QuNeo.toggle5JumpSync",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 08",
+      "bind": "[Sampler3],loop_double"
+    },
+    {
+      "midi": "8B 08",
+      "bind": "[Sampler3],loop_double"
+    },
+    {
+      "midi": "9B 09",
+      "bind": "[Sampler3],loop_halve"
+    },
+    {
+      "midi": "8B 09",
+      "bind": "[Sampler3],loop_halve"
+    },
+    {
+      "midi": "9B 0A",
+      "js": "KANE_QuNeo.toggle5Looping",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "9B 18",
+      "js": "KANE_QuNeo.deck6JumpLoop1",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 19",
+      "js": "KANE_QuNeo.deck6JumpLoop2",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1A",
+      "js": "KANE_QuNeo.deck6JumpLoop4",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1B",
+      "js": "KANE_QuNeo.deck6JumpLoop8",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "8B 18",
+      "js": "KANE_QuNeo.deck6JumpOff1",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "8B 19",
+      "js": "KANE_QuNeo.deck6JumpOff2",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "8B 1A",
+      "js": "KANE_QuNeo.deck6JumpOff4",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "8B 1B",
+      "js": "KANE_QuNeo.deck6JumpOff8",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1C",
+      "js": "KANE_QuNeo.jump6Backward",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1D",
+      "js": "KANE_QuNeo.jump6Forward",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1E",
+      "js": "KANE_QuNeo.toggle6JumpSync",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "9B 1F",
+      "bind": "[Sampler4],reloop_exit"
+    },
+    {
+      "midi": "8B 1F",
+      "bind": "[Sampler4],reloop_exit"
+    },
+    {
+      "midi": "9B 14",
+      "bind": "[Sampler4],loop_double"
+    },
+    {
+      "midi": "8B 14",
+      "bind": "[Sampler4],loop_double"
+    },
+    {
+      "midi": "9B 15",
+      "bind": "[Sampler4],loop_halve"
+    },
+    {
+      "midi": "8B 15",
+      "bind": "[Sampler4],loop_halve"
+    },
+    {
+      "midi": "9B 16",
+      "js": "KANE_QuNeo.toggle6Looping",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "99 0B",
+      "bind": "[Sampler1],beatsync"
+    },
+    {
+      "midi": "89 0B",
+      "bind": "[Sampler1],beatsync"
+    },
+    {
+      "midi": "99 0F",
+      "bind": "[Sampler1],cue_default"
+    },
+    {
+      "midi": "89 0F",
+      "bind": "[Sampler1],cue_default"
+    },
+    {
+      "midi": "99 17",
+      "bind": "[Sampler2],beatsync"
+    },
+    {
+      "midi": "89 17",
+      "bind": "[Sampler2],beatsync"
+    },
+    {
+      "midi": "99 13",
+      "bind": "[Sampler2],cue_default"
+    },
+    {
+      "midi": "89 13",
+      "bind": "[Sampler2],cue_default"
+    },
+    {
+      "midi": "9B 0B",
+      "bind": "[Sampler3],beatsync"
+    },
+    {
+      "midi": "8B 0B",
+      "bind": "[Sampler3],beatsync"
+    },
+    {
+      "midi": "9B 0F",
+      "bind": "[Sampler3],cue_default"
+    },
+    {
+      "midi": "8B 0F",
+      "bind": "[Sampler3],cue_default"
+    },
+    {
+      "midi": "9B 17",
+      "bind": "[Sampler4],beatsync"
+    },
+    {
+      "midi": "8B 17",
+      "bind": "[Sampler4],beatsync"
+    },
+    {
+      "midi": "9B 13",
+      "bind": "[Sampler4],cue_default"
+    },
+    {
+      "midi": "8B 13",
+      "bind": "[Sampler4],cue_default"
+    },
+    {
+      "midi": "99 0C",
+      "bind": "[Sampler1],filterHighKill"
+    },
+    {
+      "midi": "99 0D",
+      "bind": "[Sampler1],filterMidKill"
+    },
+    {
+      "midi": "99 0E",
+      "bind": "[Sampler1],filterLowKill"
+    },
+    {
+      "midi": "99 10",
+      "bind": "[Sampler2],filterHighKill"
+    },
+    {
+      "midi": "99 11",
+      "bind": "[Sampler2],filterMidKill"
+    },
+    {
+      "midi": "99 12",
+      "bind": "[Sampler2],filterLowKill"
+    },
+    {
+      "midi": "9B 0C",
+      "bind": "[Sampler3],filterHighKill"
+    },
+    {
+      "midi": "9B 0D",
+      "bind": "[Sampler3],filterMidKill"
+    },
+    {
+      "midi": "9B 0E",
+      "bind": "[Sampler3],filterLowKill"
+    },
+    {
+      "midi": "9B 10",
+      "bind": "[Sampler4],filterHighKill"
+    },
+    {
+      "midi": "9B 11",
+      "bind": "[Sampler4],filterMidKill"
+    },
+    {
+      "midi": "9B 12",
+      "bind": "[Sampler4],filterLowKill"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "91 37",
+      "bind": "[Channel1],filterHighKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 27",
+      "bind": "[Channel1],filterMidKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 17",
+      "bind": "[Channel1],filterLowKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 39",
+      "bind": "[Channel2],filterHighKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 29",
+      "bind": "[Channel2],filterMidKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 19",
+      "bind": "[Channel2],filterLowKill",
+      "min": 1.0,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 34",
+      "bind": "[Channel1],loop_double",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 35",
+      "bind": "[Channel1],loop_double",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 24",
+      "bind": "[Channel1],loop_halve",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 25",
+      "bind": "[Channel1],loop_halve",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 3A",
+      "bind": "[Channel2],loop_double",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 3B",
+      "bind": "[Channel2],loop_double",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 2A",
+      "bind": "[Channel2],loop_halve",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 2B",
+      "bind": "[Channel2],loop_halve",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel1],beatsync",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel1],cue_default",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 0A",
+      "bind": "[Channel2],beatsync",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "91 09",
+      "bind": "[Channel2],cue_default",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel1],beats_translate_curpos",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel2],beats_translate_curpos",
+      "min": 1.0,
+      "max": 127.0,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/viewtopic.php?f=7&amp;t=4130&amp;sid=bc90140a4dc6e650e06dae0df8562604",
+  "mixxx_manual": "keith_mcmillen_quneo"
+}

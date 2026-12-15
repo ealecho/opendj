@@ -12,7 +12,7 @@ ogg = "0.9"
 opendj-control = { path = "../control" }
 opus = "0.4"
 percent-encoding = "2"
-rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 webpki-roots = "1"

@@ -3,6 +3,7 @@
 // faders in the middle with the main meter between them, crossfader below.
 // Dark knobs with white pointers, ticked faders.
 import { LayoutStyle } from "layout_bands.slint";
+import { FieldInput } from "line_edit.slint";
 import { Theme, EdgeLine, CloseIcon } from "theme.slint";
 import { TourMark } from "tourmark.slint";
 import { Caption, Controls, ControlButton, ControlFader, ControlKnob, Crossfader, CueHeadphones, PillMeter, StereoMeter, VuMeter } from "controls.slint";
@@ -443,33 +444,31 @@ component RowLine inherits Rectangle {
     background: Theme.separator;
 }
 
-// A row's × that takes it away, shown while the row is hovered.
+// A row's × that takes it away, at the row's right end: shown while the
+// row is pointed at, its room kept either way so nothing moves.
 component RowRemove inherits Rectangle {
     in property <bool> shown;
     callback clicked();
     width: 20px;
     height: 20px;
     if shown: CloseIcon { size: 9px; color: xta.has-hover ? Theme.text : Theme.text-dim; }
-    xta := TouchArea { enabled: root.shown; mouse-cursor: pointer; clicked => { root.clicked(); } }
+    xta := TouchArea { enabled: root.shown; mouse-cursor: root.shown ? pointer : default; clicked => { root.clicked(); } }
 }
 
 // Settings › Audio's outputs: a row for each with its icon and role, then
-// its device and channels as plain menus; a warning beside the role when
-// the device can't play it.
+// its device and channels as plain menus and a × to take it away while
+// pointed at; a warning beside the role when a connected device can't play
+// it (a missing one already says "(not connected)" in its menu).
 export component OutputList inherits VerticalLayout {
     for row[r] in AudioSettings.rows: VerticalLayout {
         if r > 0: RowLine { }
-        Rectangle {
+        // The row's controls sit inside the hover area, so pointing at a
+        // menu or the × keeps the row hovered and the × steady.
+        hover := TouchArea {
             height: 44px;
-            hover := TouchArea { }
             HorizontalLayout {
                 spacing: 8px;
-                Rectangle {
-                    width: 20px;
-                    // The × takes the icon's place while the row is hovered.
-                    if !hover.has-hover: DeviceIcon { kind: row.role; }
-                    RowRemove { shown: hover.has-hover; clicked => { AudioSettings.remove(r); } }
-                }
+                Rectangle { width: 20px; DeviceIcon { kind: row.role; } }
                 VerticalLayout {
                     alignment: center;
                     MenuField {
@@ -485,7 +484,7 @@ export component OutputList inherits VerticalLayout {
                     }
                 }
                 Text {
-                    text: row.ok ? "" : row.status;
+                    text: row.ok || row.device < 0 ? "" : row.status;
                     color: Theme.c-ff9f0a;
                     font-size: 11px;
                     vertical-alignment: center;
@@ -519,6 +518,10 @@ export component OutputList inherits VerticalLayout {
                         picked(i) => { AudioSettings.set-pair(r, i); }
                     }
                 }
+                VerticalLayout {
+                    alignment: center;
+                    RowRemove { shown: hover.has-hover; clicked => { AudioSettings.remove(r); } }
+                }
             }
         }
     }
@@ -535,7 +538,7 @@ export component ExternalOutputList inherits VerticalLayout {
             Rectangle { width: 20px; DeviceIcon { kind: row.role; } }
             Text { text: row.name; width: 130px; color: Theme.text; font-size: 13px; vertical-alignment: center; }
             Text {
-                text: row.device != 0 && !row.ok ? row.status : "";
+                text: row.device > 0 && !row.ok ? row.status : "";
                 color: Theme.c-ff9f0a;
                 font-size: 11px;
                 vertical-alignment: center;
@@ -579,30 +582,27 @@ export component ExternalOutputList inherits VerticalLayout {
 export component InputList inherits VerticalLayout {
     for row[r] in InputSettings.rows: VerticalLayout {
         if r > 0: RowLine { }
-        Rectangle {
+        // The row's controls sit inside the hover area, so pointing at a
+        // menu or the × keeps the row hovered and the × steady.
+        hover := TouchArea {
             height: 44px;
-            hover := TouchArea { }
             HorizontalLayout {
                 spacing: 8px;
-                Rectangle {
-                    width: 20px;
-                    if !(row.removable && hover.has-hover): DeviceIcon { kind: r == 0 ? 10 : 11; }
-                    RowRemove { shown: row.removable && hover.has-hover; clicked => { InputSettings.remove(r); } }
-                }
+                Rectangle { width: 20px; DeviceIcon { kind: r == 0 ? 10 : 11; } }
                 if r == 0: Rectangle {
                     width: 130px;
                     Text { x: 8px; text: row.name; color: Theme.text; font-size: 13px; vertical-alignment: center; }
                 }
                 if r > 0: Rectangle {
+                    clip: true;
                     width: 130px;
-                    name := TextInput {
-                        x: 8px;
-                        width: parent.width - 16px;
+                    name := FieldInput {
+                        inset: 8px;
+                        room: parent.width - 16px;
                         text: row.name;
                         color: Theme.text;
                         font-size: 13px;
                         vertical-alignment: center;
-                        single-line: true;
                         edited => { InputSettings.rename(r, self.text); }
                     }
                     // A dashed line under the name says it can be typed over.
@@ -648,6 +648,12 @@ export component InputList inherits VerticalLayout {
                         menu-width: 140px;
                         picked(i) => { InputSettings.set-channel(r, i); }
                     }
+                }
+                // The microphone and first auxiliary input stay; their
+                // × room keeps every row's menus lined up.
+                VerticalLayout {
+                    alignment: center;
+                    RowRemove { shown: row.removable && hover.has-hover; clicked => { InputSettings.remove(r); } }
                 }
             }
         }
@@ -940,46 +946,47 @@ component Channel inherits VerticalLayout {
     }
 }
 
-// The four knobs down one side, spread over the mixer's height.
+// The four knobs down one side, spread over the mixer's height: they run
+// from the top down beside the crossfader, ending level with the
+// headphone cues, with the same gap above, between and below them.
 component SideColumn inherits VerticalLayout {
     in property <int> deck;
     width: 48px;
-    alignment: space-around;
-    for place in LayoutStyle.mixer-knobs: SideKnob { deck: deck; place: place; caps: true; }
+    alignment: space-evenly;
+    // The crossfader row (28 px) and the gap above it (4 px), less the
+    // 12 px the column reaches into it.
+    padding-bottom: 20px;
+    for place in LayoutStyle.mixer-knobs: SideKnob { deck: deck; place: place; caps: true; size: 34px; }
 }
 
-// The channels: four knobs down the outsides (EQ, stems or sculpt; see
-// MixerMode); between them the gain knobs either side of the mode switch,
+// The middle of the mixer: the gain knobs either side of the mode switch,
 // then each channel fader with its meter beside it, and headphone cue.
-component ChannelGrid inherits HorizontalLayout {
-    SideColumn { deck: 0; }
-    VerticalLayout {
-        horizontal-stretch: 1;
-        padding-left: 4px;
-        padding-right: 4px;
-        spacing: 6px;
-        HorizontalLayout {
-            alignment: space-between;
-            VerticalLayout {
-                width: 36px;
-                alignment: start;
-                if LayoutStyle.mixer-gain: Knob { group: "[Channel1]"; key: "pregain"; label: "Gain"; size: 28px; look: 4; readout: 1; caps: true; arc-color: Theme.accent; }
-            }
-            VerticalLayout { alignment: start; padding-top: 2px; ModeStack { } }
-            VerticalLayout {
-                width: 36px;
-                alignment: start;
-                if LayoutStyle.mixer-gain: Knob { group: "[Channel2]"; key: "pregain"; label: "Gain"; size: 28px; look: 4; readout: 1; caps: true; arc-color: Theme.accent; }
-            }
+// The knobs down the outsides (EQ, stems or sculpt; see MixerMode) are
+// SideColumns in Mixer, so they can spread down beside the crossfader.
+component ChannelGrid inherits VerticalLayout {
+    padding-left: 4px;
+    padding-right: 4px;
+    spacing: 6px;
+    HorizontalLayout {
+        alignment: space-between;
+        VerticalLayout {
+            width: 36px;
+            alignment: start;
+            if LayoutStyle.mixer-gain: Knob { group: "[Channel1]"; key: "pregain"; label: "Gain"; size: 30px; look: 4; readout: 1; caps: true; arc-color: Theme.accent; }
         }
-        HorizontalLayout {
-            vertical-stretch: 1;
-            alignment: space-between;
-            Channel { group: "[Channel1]"; tint: Theme.deck1; }
-            Channel { group: "[Channel2]"; tint: Theme.deck2; meter-left: true; }
+        VerticalLayout { alignment: start; padding-top: 2px; ModeStack { } }
+        VerticalLayout {
+            width: 36px;
+            alignment: start;
+            if LayoutStyle.mixer-gain: Knob { group: "[Channel2]"; key: "pregain"; label: "Gain"; size: 30px; look: 4; readout: 1; caps: true; arc-color: Theme.accent; }
         }
     }
-    SideColumn { deck: 1; }
+    HorizontalLayout {
+        vertical-stretch: 1;
+        alignment: space-between;
+        Channel { group: "[Channel1]"; tint: Theme.deck1; }
+        Channel { group: "[Channel2]"; tint: Theme.deck2; meter-left: true; }
+    }
 }
 
 // Where Mixer goes while a hardware mixer does the mixing
@@ -1025,20 +1032,20 @@ export component Mixer inherits Rectangle {
     background: Theme.panel;
     // The Beat FX under it in the FX bar matches this width.
     width: 254px;
-    VerticalLayout {
+    HorizontalLayout {
         padding: 8px;
-        spacing: 4px;
-        ChannelGrid { vertical-stretch: 1; }
-        // Along the bottom edge, as on a hardware mixer: the crossfader.
-        // The levels are in the top bar's MASTER panel.
-        HorizontalLayout {
-            padding-left: 48px;
-            padding-right: 48px;
+        SideColumn { deck: 0; }
+        VerticalLayout {
+            horizontal-stretch: 1;
+            spacing: 4px;
+            ChannelGrid { vertical-stretch: 1; }
+            // Along the bottom edge, as on a hardware mixer: the crossfader.
+            // The levels are in the top bar's MASTER panel.
             Rectangle {
-                horizontal-stretch: 1;
                 height: 28px;
                 Crossfader { x: 8px; width: parent.width - 16px; tour-id: "[Master],crossfader"; }
             }
         }
+        SideColumn { deck: 1; }
     }
 }

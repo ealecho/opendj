@@ -1,0 +1,1260 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DDJ-SB",
+  "author": "Joan Ardiaca Jové",
+  "description": "Pioneer DDJ-SB configuration for 4 decks. Use the tempo range buttons to switch decks.",
+  "device": "Pioneer DDJ-SB",
+  "controller": {
+    "name": "Pioneer DDJ-SB",
+    "ports": [
+      "PIONEER"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DDJ-SB-scripts.js",
+      "prefix": "PioneerDDJSB"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.pad4.bank_shift",
+      "bind": "[Sampler4],eject"
+    },
+    {
+      "control": "deck2.pad4.bank_shift",
+      "bind": "[Sampler4],eject"
+    },
+    {
+      "control": "deck1.pad3.bank_shift",
+      "bind": "[Sampler3],eject"
+    },
+    {
+      "control": "deck2.pad3.bank_shift",
+      "bind": "[Sampler3],eject"
+    },
+    {
+      "control": "deck1.pad2.bank_shift",
+      "bind": "[Sampler2],eject"
+    },
+    {
+      "control": "deck2.pad2.bank_shift",
+      "bind": "[Sampler2],eject"
+    },
+    {
+      "control": "deck1.pad1.bank_shift",
+      "bind": "[Sampler1],eject"
+    },
+    {
+      "control": "deck2.pad1.bank_shift",
+      "bind": "[Sampler1],eject"
+    },
+    {
+      "control": "deck1.pad4.bank",
+      "bind": "[Sampler4],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.pad4.bank",
+      "bind": "[Sampler4],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.pad3.bank",
+      "bind": "[Sampler3],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.pad3.bank",
+      "bind": "[Sampler3],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.pad2.bank",
+      "bind": "[Sampler2],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.pad1.bank",
+      "bind": "[Sampler1],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.pad2.bank",
+      "bind": "[Sampler2],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.pad1.bank",
+      "bind": "[Sampler1],LoadSelectedTrack"
+    },
+    {
+      "control": "deck1.cue_2.shift",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.cue_2.shift",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.jog.shift_touch",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.shift_touch",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad2.cue_loop_shift",
+      "bind": "[EffectRack1_EffectUnit1],next_chain"
+    },
+    {
+      "control": "deck2.pad2.cue_loop_shift",
+      "bind": "[EffectRack1_EffectUnit2],next_chain"
+    },
+    {
+      "control": "deck1.pad1.cue_loop_shift",
+      "bind": "[EffectRack1_EffectUnit1],prev_chain"
+    },
+    {
+      "control": "deck1.fx3.shift",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.cue_loop_shift",
+      "bind": "[EffectRack1_EffectUnit2],prev_chain"
+    },
+    {
+      "control": "back_2",
+      "bind": "[PreviewDeck1],play"
+    },
+    {
+      "control": "deck2.fx3.shift",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.fx2.shift",
+      "bind": "[EffectRack1_EffectUnit1],group_[Headphone]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.keylock.shift",
+      "js": "PioneerDDJSB.deckToggleButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "back",
+      "bind": "[Skin],show_maximized_library"
+    },
+    {
+      "control": "deck2.fx2.shift",
+      "bind": "[EffectRack1_EffectUnit2],group_[Headphone]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.fx1.shift",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.keylock.shift",
+      "js": "PioneerDDJSB.deckToggleButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.fx1.shift",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad4.cue_loop",
+      "bind": "[Channel1],mute",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.sync.shift",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.cue_loop",
+      "bind": "[Channel2],mute",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad3.cue_loop",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad3.cue_loop",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "control": "deck1.pad2.cue_loop",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "control": "deck2.pad2.cue_loop",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "control": "deck1.pad1.cue_loop",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.cue_loop",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.cue_2",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad4.roll_shift",
+      "bind": "[Channel1],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad3.roll_shift",
+      "bind": "[Channel1],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.load.shift",
+      "bind": "[Samplers],show_samplers"
+    },
+    {
+      "control": "deck2.cue_2",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.roll_shift",
+      "bind": "[Channel2],beatlooproll_8_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad3.roll_shift",
+      "bind": "[Channel2],beatlooproll_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad2.roll_shift",
+      "bind": "[Channel1],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.load.shift",
+      "bind": "[EffectRack1],show"
+    },
+    {
+      "control": "deck2.pad2.roll_shift",
+      "bind": "[Channel2],beatlooproll_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1.roll_shift",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.roll_shift",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.vinyl_2",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.vinyl_2",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad4.roll",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.roll",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad3.roll",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad3.roll",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad2.roll",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad2.roll",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1.roll",
+      "bind": "[Channel1],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.roll",
+      "bind": "[Channel2],beatlooproll_0.0625_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "PioneerDDJSB.brakeButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "PioneerDDJSB.brakeButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.play.shift",
+      "bind": "[Channel1],reverseroll",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.play.shift",
+      "bind": "[Channel2],reverseroll",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.fx3",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_5_8_shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.fx3",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck1.fx2",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_5_8_shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad3.hot_cue_5_8_shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.fx2",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck1.fx1",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_5_8_shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad2.hot_cue_5_8_shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.fx1",
+      "js": "PioneerDDJSB.fxButton",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_5_8_shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad1.hot_cue_5_8_shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.load",
+      "js": "PioneerDDJSB.loadButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_5_8_shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.load",
+      "js": "PioneerDDJSB.loadButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "PioneerDDJSB.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "browse.knob.shift",
+      "js": "PioneerDDJSB.shiftedRotarySelector",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_5_8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "browse.knob.shift_2",
+      "js": "PioneerDDJSB.rotarySelectorShiftedClick",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "deck2.pad4.hot_cue_5_8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad3.hot_cue_5_8",
+      "bind": "[Channel1],hotcue_7_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "browse.knob_2",
+      "bind": "[PreviewDeck1],LoadSelectedTrackAndPlay"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_5_8",
+      "bind": "[Channel2],hotcue_7_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad2.hot_cue_5_8",
+      "bind": "[Channel1],hotcue_6_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad2.hot_cue_5_8",
+      "bind": "[Channel2],hotcue_6_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1.hot_cue_5_8",
+      "bind": "[Channel1],hotcue_5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.hot_cue_5_8",
+      "bind": "[Channel2],hotcue_5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.touch_2",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad4.sampler_shift",
+      "bind": "[Sampler4],stop"
+    },
+    {
+      "control": "deck2.jog.touch_2",
+      "js": "PioneerDDJSB.jogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad4.sampler_shift",
+      "bind": "[Sampler4],stop"
+    },
+    {
+      "control": "deck1.pad3.sampler_shift",
+      "bind": "[Sampler3],stop"
+    },
+    {
+      "control": "deck2.pad3.sampler_shift",
+      "bind": "[Sampler3],stop"
+    },
+    {
+      "control": "deck1.pad2.sampler_shift",
+      "bind": "[Sampler2],stop"
+    },
+    {
+      "control": "deck2.pad2.sampler_shift",
+      "bind": "[Sampler2],stop"
+    },
+    {
+      "control": "deck1.pad1.sampler_shift",
+      "bind": "[Sampler1],stop"
+    },
+    {
+      "control": "deck2.pad1.sampler_shift",
+      "bind": "[Sampler1],stop"
+    },
+    {
+      "control": "deck1.pad4.sampler",
+      "bind": "[Sampler4],start_play"
+    },
+    {
+      "control": "deck2.pad4.sampler",
+      "bind": "[Sampler4],start_play"
+    },
+    {
+      "control": "deck1.pad3.sampler",
+      "bind": "[Sampler3],start_play"
+    },
+    {
+      "control": "deck2.pad3.sampler",
+      "bind": "[Sampler3],start_play"
+    },
+    {
+      "control": "deck1.pad2.sampler",
+      "bind": "[Sampler2],start_play"
+    },
+    {
+      "control": "deck2.pad2.sampler",
+      "bind": "[Sampler2],start_play"
+    },
+    {
+      "control": "deck1.pad1.sampler",
+      "bind": "[Sampler1],start_play"
+    },
+    {
+      "control": "deck2.pad1.sampler",
+      "bind": "[Sampler1],start_play"
+    },
+    {
+      "control": "deck1.pad4.manual_loop_shift",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.manual_loop_shift",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad2.manual_loop_shift",
+      "bind": "[Channel1],loop_move",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad2.manual_loop_shift",
+      "bind": "[Channel2],loop_move",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1.manual_loop_shift",
+      "js": "PioneerDDJSB.loopMoveBackButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1.manual_loop_shift",
+      "js": "PioneerDDJSB.loopMoveBackButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.manual_loop",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.manual_loop",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad3.manual_loop",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "browse.knob",
+      "js": "PioneerDDJSB.rotarySelector",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "deck2.pad3.manual_loop",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad2.manual_loop",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "deck2.pad2.manual_loop",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1.manual_loop",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1.manual_loop",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "PioneerDDJSB.vinylButton",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "PioneerDDJSB.vinylButton",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad3.auto_loop_shift",
+      "bind": "[Channel1],beatloop_64_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 33",
+      "js": "PioneerDDJSB.deckFaderLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad2.auto_loop_shift",
+      "bind": "[Channel1],beatloop_32_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.pad3.auto_loop_shift",
+      "bind": "[Channel2],beatloop_64_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B1 33",
+      "js": "PioneerDDJSB.deckFaderLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B6 38",
+      "js": "PioneerDDJSB.filterKnobLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.auto_loop_shift",
+      "bind": "[Channel2],beatloop_32_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad1.auto_loop_shift",
+      "bind": "[Channel1],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B6 37",
+      "js": "PioneerDDJSB.filterKnobLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad1.auto_loop_shift",
+      "bind": "[Channel2],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 2F",
+      "js": "PioneerDDJSB.filterLowKnobLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 2F",
+      "js": "PioneerDDJSB.filterLowKnobLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.auto_loop",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad4.auto_loop",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad3.auto_loop",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 2B",
+      "js": "PioneerDDJSB.filterMidKnobLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3.auto_loop",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad2.auto_loop",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B1 2B",
+      "js": "PioneerDDJSB.filterMidKnobLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad2.auto_loop",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad1.auto_loop",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.pad1.auto_loop",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "B0 27",
+      "js": "PioneerDDJSB.filterHighKnobLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.side_search",
+      "js": "PioneerDDJSB.jogRingTickShift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 27",
+      "js": "PioneerDDJSB.filterHighKnobLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.side_search",
+      "js": "PioneerDDJSB.jogRingTickShift",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4.hot_cue_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.pad4.hot_cue_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad3.hot_cue_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.jog.top_vinyl_off",
+      "js": "PioneerDDJSB.jogPlatterTick",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad3.hot_cue_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad2.hot_cue_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.jog.top_vinyl_off",
+      "js": "PioneerDDJSB.jogPlatterTick",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.top",
+      "js": "PioneerDDJSB.jogPlatterTick",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.fxlevel_4",
+      "js": "PioneerDDJSB.fxKnobLSB",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.pad2.hot_cue_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.pad1.hot_cue_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.jog.top",
+      "js": "PioneerDDJSB.jogPlatterTick",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "PioneerDDJSB.jogRingTick",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.fxlevel_4",
+      "js": "PioneerDDJSB.fxKnobLSB",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "control": "deck2.pad1.hot_cue_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.jog",
+      "js": "PioneerDDJSB.jogRingTick",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 20",
+      "js": "PioneerDDJSB.tempoSliderLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.search",
+      "js": "PioneerDDJSB.jogPlatterTickShift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 20",
+      "js": "PioneerDDJSB.tempoSliderLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "deck2.jog.search",
+      "js": "PioneerDDJSB.jogPlatterTickShift",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.fxlevel_3",
+      "js": "PioneerDDJSB.fxKnobShiftedLSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.fxlevel_3",
+      "js": "PioneerDDJSB.fxKnobShiftedLSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 13",
+      "js": "PioneerDDJSB.deckFaderMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B6 18",
+      "js": "PioneerDDJSB.filterKnobMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 13",
+      "js": "PioneerDDJSB.deckFaderMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B6 17",
+      "js": "PioneerDDJSB.filterKnobMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "PioneerDDJSB.filterLowKnobMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 0F",
+      "js": "PioneerDDJSB.filterLowKnobMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "PioneerDDJSB.filterMidKnobMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 0B",
+      "js": "PioneerDDJSB.filterMidKnobMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 07",
+      "js": "PioneerDDJSB.filterHighKnobMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 07",
+      "js": "PioneerDDJSB.filterHighKnobMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.fxlevel_2",
+      "js": "PioneerDDJSB.fxKnobMSB",
+      "group": "[EffectRack1_EffectUnit1]"
+    },
+    {
+      "control": "deck2.fxlevel_2",
+      "js": "PioneerDDJSB.fxKnobMSB",
+      "group": "[EffectRack1_EffectUnit2]"
+    },
+    {
+      "midi": "B0 00",
+      "js": "PioneerDDJSB.tempoSliderMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 00",
+      "js": "PioneerDDJSB.tempoSliderMSB",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.fxlevel",
+      "js": "PioneerDDJSB.fxKnobShiftedMSB",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.fxlevel",
+      "js": "PioneerDDJSB.fxKnobShiftedMSB",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_manual": "pioneer_ddj_sb"
+}

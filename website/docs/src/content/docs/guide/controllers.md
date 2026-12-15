@@ -6,6 +6,13 @@ openDJ uses [Mixxx](https://mixxx.org)'s controller mappings, so most MIDI
 controllers that Mixxx supports load their mapping as soon as they're plugged
 in. There's nothing to set up.
 
+A controller with its own sound card, such as the DDJ-FLX4 or the XDJ-RX3,
+brings a question the first time it's plugged in: **Play through the
+XDJ-RX3?** **Use It** plays the master on its channels 1 & 2 and the
+headphones on 3 & 4; **Not Now** leaves **Settings › Audio** as it is. It
+asks once per controller, never while a deck plays, and not when the
+master already plays through it.
+
 **Settings › Controllers** lists the controllers plugged in that openDJ has a
 mapping for, each with **Configure**. Configure shows its settings under it:
 **On**, its **Mapping**, the **Deck** it plays and the mapping editor. To add another MIDI

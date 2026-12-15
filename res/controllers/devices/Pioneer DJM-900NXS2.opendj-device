@@ -4,7 +4,7 @@
   "name": "Pioneer DJM-900NXS2",
   "generated": true,
   "category": "mixers",
-  "mapping": "Pioneer-DJM-900NXS2.midi.xml",
+  "mapping": "Pioneer-DJM-900NXS2.opendj-mapping",
   "controls": {
     "mixer.ch1.input": {"kind": "switch", "label": "INPUT SELECT 1", "midi": "90 35", "mode": "USB A"},
     "mixer.ch1.input.usb_b": {"kind": "switch", "midi": "90 42", "of": "mixer.ch1.input", "mode": "USB B"},

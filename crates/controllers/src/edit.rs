@@ -682,7 +682,7 @@ mod tests {
 
     fn flx4() -> (Mapping, std::path::PathBuf) {
         let dir = crate::default_mappings_dir().expect("bundled mappings");
-        let m = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.midi.xml")).unwrap();
+        let m = Mapping::load(&dir.join("Pioneer-DDJ-FLX4.opendj-mapping")).unwrap();
         (m, dir)
     }
 
@@ -736,7 +736,7 @@ mod tests {
         let key = (0x90, 0x0B);
         let row = view_row(&base, key);
         let mut own = OpenDjMapping::new("Mine");
-        own.based_on = Some("Pioneer-DDJ-FLX4.midi.xml".into());
+        own.based_on = Some("Pioneer-DDJ-FLX4.opendj-mapping".into());
         let mut b = Binding::of(&row);
         b.control = Some("[Channel1],sync_enabled".into());
         b.buttons = Buttons::Hold;

@@ -4,7 +4,7 @@
   "name": "Denon HS5500",
   "generated": true,
   "category": "decks",
-  "mapping": "Denon DN HS5500.midi.xml",
+  "mapping": "Denon DN HS5500.opendj-mapping",
   "controls": {
     "a1": {"kind": "button", "label": "A1", "midi": "90 17", "mode": "Hot cue 1"},
     "a1.loop_in": {"kind": "button", "midi": "90 37", "of": "a1", "mode": "Loop in"},

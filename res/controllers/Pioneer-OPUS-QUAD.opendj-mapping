@@ -1,0 +1,1998 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer OPUS-QUAD",
+  "author": "openDJ (from its XDJ-AZ mapping)",
+  "description": "openDJ mapping for the Pioneer OPUS-QUAD in PC control (MIDI) mode: four decks, the mixer, Beat FX and Sound Color FX, hot cue pads, jog ring lights. Beta: written from AlphaTheta's MIDI message list, not yet tried on the hardware.",
+  "device": "Pioneer OPUS-QUAD",
+  "controller": {
+    "name": "Pioneer OPUS-QUAD",
+    "ports": [
+      "OPUS-QUAD"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-OPUS-QUAD-script.js",
+      "prefix": "PioneerOPUSQUAD"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "SMART ROTARY SELECTOR - rotate - move through the list"
+    },
+    {
+      "control": "browse.shift",
+      "js": "PioneerOPUSQUAD.waveformZoom",
+      "group": "[Library]",
+      "description": "SMART ROTARY SELECTOR +SHIFT - rotate - zoom the waveforms (openDJ)"
+    },
+    {
+      "control": "browse.press",
+      "bind": "[Library],GoToItem",
+      "description": "SMART ROTARY SELECTOR - press - open the folder or load the track"
+    },
+    {
+      "control": "browse.shift_press",
+      "bind": "[Library],MoveFocusForward",
+      "description": "SMART ROTARY SELECTOR +SHIFT - press - move between the list and the sidebar"
+    },
+    {
+      "control": "browse.tilt_up",
+      "bind": "[Library],MoveUp",
+      "description": "SMART ROTARY SELECTOR - tilt up - move up the list"
+    },
+    {
+      "control": "browse.tilt_down",
+      "bind": "[Library],MoveDown",
+      "description": "SMART ROTARY SELECTOR - tilt down - move down the list"
+    },
+    {
+      "control": "browse.tilt_left",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "SMART ROTARY SELECTOR - tilt left - move to the sidebar"
+    },
+    {
+      "control": "browse.tilt_right",
+      "bind": "[Library],MoveFocusForward",
+      "description": "SMART ROTARY SELECTOR - tilt right - move to the list"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "BACK - press - move between the list and the sidebar"
+    },
+    {
+      "control": "tag",
+      "bind": "[Library],AutoDjAddBottom",
+      "description": "TAG TRACK - press - add the track to the end of Automix"
+    },
+    {
+      "control": "tag.shift",
+      "bind": "[Library],AutoDjAddTop",
+      "description": "TAG TRACK +SHIFT - press - add the track to the top of Automix"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK1) - press - play or pause"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE (DECK1) - press - cue"
+    },
+    {
+      "control": "deck1.key_sync",
+      "bind": "[Channel1],sync_key",
+      "description": "KEY SYNC (DECK1) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck1.track_fwd",
+      "js": "PioneerOPUSQUAD.quickJumpForward",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH FWD (DECK1) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck1.track_rev",
+      "js": "PioneerOPUSQUAD.quickJumpBack",
+      "group": "[Channel1]",
+      "description": "TRACK SEARCH REV (DECK1) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "deck1.loop.in",
+      "bind": "[Channel1],loop_in",
+      "description": "LOOP IN (DECK1) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.in.long_press",
+      "js": "PioneerOPUSQUAD.toggleLoopAdjustIn",
+      "group": "[Channel1]",
+      "description": "LOOP IN (DECK1) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck1.loop.out",
+      "bind": "[Channel1],loop_out",
+      "description": "LOOP OUT (DECK1) - press - set the loop end"
+    },
+    {
+      "control": "deck1.quantize",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK1) - press - quantize on or off"
+    },
+    {
+      "control": "deck1.tempo_range",
+      "js": "PioneerOPUSQUAD.cycleTempoRange",
+      "group": "[Channel1]",
+      "description": "TEMPO RANGE (DECK1) - press - next tempo range"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK1) - press - key lock on or off"
+    },
+    {
+      "control": "deck1.jog_mode",
+      "js": "PioneerOPUSQUAD.jogModePressed",
+      "group": "[Channel1]",
+      "description": "JOG MODE (DECK1) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "deck1.tempo_reset",
+      "bind": "[Channel1],rate_set_zero",
+      "description": "TEMPO RESET (DECK1) - press - tempo back to 0"
+    },
+    {
+      "control": "mixer.master",
+      "js": "PioneerOPUSQUAD.masterPressed",
+      "group": "[Channel1]",
+      "description": "MASTER (DECK1) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SYNC (DECK1) - press - sync on or off"
+    },
+    {
+      "control": "deck1.reverse",
+      "bind": "[Channel1],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP REVERSE (DECK1) - press - play backwards"
+    },
+    {
+      "control": "deck1.beatjump_fwd",
+      "js": "PioneerOPUSQUAD.beatJumpForward",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP FWD (DECK1) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_fwd.shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeUp",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP FWD +SHIFT (DECK1) - press - double the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev",
+      "js": "PioneerOPUSQUAD.beatJumpBack",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP REV (DECK1) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeDown",
+      "group": "[Channel1]",
+      "description": "BEAT JUMP REV +SHIFT (DECK1) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck1.padmode.beatloop",
+      "js": "PioneerOPUSQUAD.beatLoopTurn",
+      "group": "[Channel1]",
+      "description": "BEAT LOOP (DECK1) - turn - halve or double the loop"
+    },
+    {
+      "control": "deck1.padmode.beatloop.press",
+      "js": "PioneerOPUSQUAD.beatLoopPressed",
+      "group": "[Channel1]",
+      "description": "BEAT LOOP (DECK1) - press - loop of that size, or out of the loop"
+    },
+    {
+      "control": "deck1.padmode.beatloop.shift_press",
+      "js": "PioneerOPUSQUAD.beatLoopShiftPressed",
+      "group": "[Channel1]",
+      "description": "BEAT LOOP +SHIFT (DECK1) - press - back into the last loop, or out of it"
+    },
+    {
+      "control": "load_1",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD (DECK1) - press - load the selected track"
+    },
+    {
+      "midi": "B0 00",
+      "js": "PioneerOPUSQUAD.tempoSliderMSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (MSB)"
+    },
+    {
+      "midi": "B0 20",
+      "js": "PioneerOPUSQUAD.tempoSliderLSB",
+      "group": "[Channel1]",
+      "description": "TEMPO (DECK1) - slide (LSB)"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (TOP) (DECK1) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck1.jog.shift_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK1) - touch"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (TOP) (DECK1) - turn - scratch or bend"
+    },
+    {
+      "control": "deck1.jog.shift_top",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK1) - turn - search through the track"
+    },
+    {
+      "control": "deck1.jog.side",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (SIDE) (DECK1) - turn - bend"
+    },
+    {
+      "control": "deck1.jog.shift_side",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel1]",
+      "description": "JOG WHEEL (SIDE) +SHIFT (DECK1) - turn - search through the track"
+    },
+    {
+      "control": "screen",
+      "js": "PioneerOPUSQUAD.needleSearch",
+      "group": "[Channel1]",
+      "description": "NEEDLE POSITION (DECK1) - touch - jump there while paused"
+    },
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "HOT CUE A (DECK1) - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "HOT CUE A +SHIFT (DECK1) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "HOT CUE B (DECK1) - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "HOT CUE B +SHIFT (DECK1) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "HOT CUE C (DECK1) - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "HOT CUE C +SHIFT (DECK1) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "HOT CUE D (DECK1) - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "HOT CUE D +SHIFT (DECK1) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_activate",
+      "description": "HOT CUE E (DECK1) - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "bind": "[Channel1],hotcue_5_clear",
+      "description": "HOT CUE E +SHIFT (DECK1) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_activate",
+      "description": "HOT CUE F (DECK1) - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "bind": "[Channel1],hotcue_6_clear",
+      "description": "HOT CUE F +SHIFT (DECK1) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_activate",
+      "description": "HOT CUE G (DECK1) - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "bind": "[Channel1],hotcue_7_clear",
+      "description": "HOT CUE G +SHIFT (DECK1) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_activate",
+      "description": "HOT CUE H (DECK1) - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "bind": "[Channel1],hotcue_8_clear",
+      "description": "HOT CUE H +SHIFT (DECK1) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK2) - press - play or pause"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE (DECK2) - press - cue"
+    },
+    {
+      "control": "deck2.key_sync",
+      "bind": "[Channel2],sync_key",
+      "description": "KEY SYNC (DECK2) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck2.track_fwd",
+      "js": "PioneerOPUSQUAD.quickJumpForward",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH FWD (DECK2) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck2.track_rev",
+      "js": "PioneerOPUSQUAD.quickJumpBack",
+      "group": "[Channel2]",
+      "description": "TRACK SEARCH REV (DECK2) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "deck2.loop.in",
+      "bind": "[Channel2],loop_in",
+      "description": "LOOP IN (DECK2) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.in.long_press",
+      "js": "PioneerOPUSQUAD.toggleLoopAdjustIn",
+      "group": "[Channel2]",
+      "description": "LOOP IN (DECK2) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck2.loop.out",
+      "bind": "[Channel2],loop_out",
+      "description": "LOOP OUT (DECK2) - press - set the loop end"
+    },
+    {
+      "control": "deck2.quantize",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK2) - press - quantize on or off"
+    },
+    {
+      "control": "deck2.tempo_range",
+      "js": "PioneerOPUSQUAD.cycleTempoRange",
+      "group": "[Channel2]",
+      "description": "TEMPO RANGE (DECK2) - press - next tempo range"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK2) - press - key lock on or off"
+    },
+    {
+      "control": "deck2.jog_mode",
+      "js": "PioneerOPUSQUAD.jogModePressed",
+      "group": "[Channel2]",
+      "description": "JOG MODE (DECK2) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "deck2.tempo_reset",
+      "bind": "[Channel2],rate_set_zero",
+      "description": "TEMPO RESET (DECK2) - press - tempo back to 0"
+    },
+    {
+      "control": "mixer.master_2",
+      "js": "PioneerOPUSQUAD.masterPressed",
+      "group": "[Channel2]",
+      "description": "MASTER (DECK2) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SYNC (DECK2) - press - sync on or off"
+    },
+    {
+      "control": "deck2.reverse",
+      "bind": "[Channel2],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP REVERSE (DECK2) - press - play backwards"
+    },
+    {
+      "control": "deck2.beatjump_fwd",
+      "js": "PioneerOPUSQUAD.beatJumpForward",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP FWD (DECK2) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_fwd.shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeUp",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP FWD +SHIFT (DECK2) - press - double the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev",
+      "js": "PioneerOPUSQUAD.beatJumpBack",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP REV (DECK2) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeDown",
+      "group": "[Channel2]",
+      "description": "BEAT JUMP REV +SHIFT (DECK2) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck2.padmode.beatloop",
+      "js": "PioneerOPUSQUAD.beatLoopTurn",
+      "group": "[Channel2]",
+      "description": "BEAT LOOP (DECK2) - turn - halve or double the loop"
+    },
+    {
+      "control": "deck2.padmode.beatloop.press",
+      "js": "PioneerOPUSQUAD.beatLoopPressed",
+      "group": "[Channel2]",
+      "description": "BEAT LOOP (DECK2) - press - loop of that size, or out of the loop"
+    },
+    {
+      "control": "deck2.padmode.beatloop.shift_press",
+      "js": "PioneerOPUSQUAD.beatLoopShiftPressed",
+      "group": "[Channel2]",
+      "description": "BEAT LOOP +SHIFT (DECK2) - press - back into the last loop, or out of it"
+    },
+    {
+      "control": "load_2",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD (DECK2) - press - load the selected track"
+    },
+    {
+      "midi": "B1 00",
+      "js": "PioneerOPUSQUAD.tempoSliderMSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (MSB)"
+    },
+    {
+      "midi": "B1 20",
+      "js": "PioneerOPUSQUAD.tempoSliderLSB",
+      "group": "[Channel2]",
+      "description": "TEMPO (DECK2) - slide (LSB)"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (TOP) (DECK2) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck2.jog.shift_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK2) - touch"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (TOP) (DECK2) - turn - scratch or bend"
+    },
+    {
+      "control": "deck2.jog.shift_top",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK2) - turn - search through the track"
+    },
+    {
+      "control": "deck2.jog.side",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (SIDE) (DECK2) - turn - bend"
+    },
+    {
+      "control": "deck2.jog.shift_side",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel2]",
+      "description": "JOG WHEEL (SIDE) +SHIFT (DECK2) - turn - search through the track"
+    },
+    {
+      "control": "screen.deck_2_needle",
+      "js": "PioneerOPUSQUAD.needleSearch",
+      "group": "[Channel2]",
+      "description": "NEEDLE POSITION (DECK2) - touch - jump there while paused"
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "HOT CUE A (DECK2) - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "HOT CUE A +SHIFT (DECK2) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "HOT CUE B (DECK2) - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "HOT CUE B +SHIFT (DECK2) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "HOT CUE C (DECK2) - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "HOT CUE C +SHIFT (DECK2) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "HOT CUE D (DECK2) - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "HOT CUE D +SHIFT (DECK2) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_activate",
+      "description": "HOT CUE E (DECK2) - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "bind": "[Channel2],hotcue_5_clear",
+      "description": "HOT CUE E +SHIFT (DECK2) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_activate",
+      "description": "HOT CUE F (DECK2) - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "bind": "[Channel2],hotcue_6_clear",
+      "description": "HOT CUE F +SHIFT (DECK2) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_activate",
+      "description": "HOT CUE G (DECK2) - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "bind": "[Channel2],hotcue_7_clear",
+      "description": "HOT CUE G +SHIFT (DECK2) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_activate",
+      "description": "HOT CUE H (DECK2) - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "bind": "[Channel2],hotcue_8_clear",
+      "description": "HOT CUE H +SHIFT (DECK2) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK3) - press - play or pause"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE (DECK3) - press - cue"
+    },
+    {
+      "control": "deck1.key_sync.deck_3",
+      "bind": "[Channel3],sync_key",
+      "description": "KEY SYNC (DECK3) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck1.track_fwd.deck_3",
+      "js": "PioneerOPUSQUAD.quickJumpForward",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH FWD (DECK3) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck1.track_rev.deck_3",
+      "js": "PioneerOPUSQUAD.quickJumpBack",
+      "group": "[Channel3]",
+      "description": "TRACK SEARCH REV (DECK3) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "deck1.loop.in.deck_3",
+      "bind": "[Channel3],loop_in",
+      "description": "LOOP IN (DECK3) - press - set the loop start"
+    },
+    {
+      "control": "deck1.loop.in.deck_3_long_press",
+      "js": "PioneerOPUSQUAD.toggleLoopAdjustIn",
+      "group": "[Channel3]",
+      "description": "LOOP IN (DECK3) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck1.loop.out.deck_3",
+      "bind": "[Channel3],loop_out",
+      "description": "LOOP OUT (DECK3) - press - set the loop end"
+    },
+    {
+      "control": "deck1.quantize.deck_3",
+      "bind": "[Channel3],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK3) - press - quantize on or off"
+    },
+    {
+      "control": "deck1.tempo_range.deck_3",
+      "js": "PioneerOPUSQUAD.cycleTempoRange",
+      "group": "[Channel3]",
+      "description": "TEMPO RANGE (DECK3) - press - next tempo range"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK3) - press - key lock on or off"
+    },
+    {
+      "control": "deck1.jog_mode.deck_3",
+      "js": "PioneerOPUSQUAD.jogModePressed",
+      "group": "[Channel3]",
+      "description": "JOG MODE (DECK3) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "deck1.tempo_reset.deck_3",
+      "bind": "[Channel3],rate_set_zero",
+      "description": "TEMPO RESET (DECK3) - press - tempo back to 0"
+    },
+    {
+      "control": "mixer.master.deck_3",
+      "js": "PioneerOPUSQUAD.masterPressed",
+      "group": "[Channel3]",
+      "description": "MASTER (DECK3) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SYNC (DECK3) - press - sync on or off"
+    },
+    {
+      "control": "deck1.reverse.deck_3",
+      "bind": "[Channel3],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP REVERSE (DECK3) - press - play backwards"
+    },
+    {
+      "control": "deck1.beatjump_fwd.deck_3",
+      "js": "PioneerOPUSQUAD.beatJumpForward",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP FWD (DECK3) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_fwd.deck_3_shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeUp",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP FWD +SHIFT (DECK3) - press - double the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.deck_3",
+      "js": "PioneerOPUSQUAD.beatJumpBack",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP REV (DECK3) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck1.beatjump_rev.deck_3_shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeDown",
+      "group": "[Channel3]",
+      "description": "BEAT JUMP REV +SHIFT (DECK3) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3",
+      "js": "PioneerOPUSQUAD.beatLoopTurn",
+      "group": "[Channel3]",
+      "description": "BEAT LOOP (DECK3) - turn - halve or double the loop"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3_press",
+      "js": "PioneerOPUSQUAD.beatLoopPressed",
+      "group": "[Channel3]",
+      "description": "BEAT LOOP (DECK3) - press - loop of that size, or out of the loop"
+    },
+    {
+      "control": "deck1.padmode.beatloop.deck_3_shift_press",
+      "js": "PioneerOPUSQUAD.beatLoopShiftPressed",
+      "group": "[Channel3]",
+      "description": "BEAT LOOP +SHIFT (DECK3) - press - back into the last loop, or out of it"
+    },
+    {
+      "control": "load_1.deck_3",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "description": "LOAD (DECK3) - press - load the selected track"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "PioneerOPUSQUAD.tempoSliderMSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (MSB)"
+    },
+    {
+      "control": "deck1.tempo.deck_3_2",
+      "js": "PioneerOPUSQUAD.tempoSliderLSB",
+      "group": "[Channel3]",
+      "description": "TEMPO (DECK3) - slide (LSB)"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (TOP) (DECK3) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK3) - touch"
+    },
+    {
+      "control": "deck1.jog.deck_3_top",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (TOP) (DECK3) - turn - scratch or bend"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_top",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK3) - turn - search through the track"
+    },
+    {
+      "control": "deck1.jog.deck_3_side",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (SIDE) (DECK3) - turn - bend"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift_side",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel3]",
+      "description": "JOG WHEEL (SIDE) +SHIFT (DECK3) - turn - search through the track"
+    },
+    {
+      "control": "screen.deck_3_needle",
+      "js": "PioneerOPUSQUAD.needleSearch",
+      "group": "[Channel3]",
+      "description": "NEEDLE POSITION (DECK3) - touch - jump there while paused"
+    },
+    {
+      "control": "deck1.pad1.deck_3",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "HOT CUE A (DECK3) - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck1.pad1.deck_3_shift",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "HOT CUE A +SHIFT (DECK3) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "HOT CUE B (DECK3) - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck1.pad2.deck_3_shift",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "HOT CUE B +SHIFT (DECK3) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "HOT CUE C (DECK3) - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck1.pad3.deck_3_shift",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "HOT CUE C +SHIFT (DECK3) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "HOT CUE D (DECK3) - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck1.pad4.deck_3_shift",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "HOT CUE D +SHIFT (DECK3) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3",
+      "bind": "[Channel3],hotcue_5_activate",
+      "description": "HOT CUE E (DECK3) - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck1.pad5.deck_3_shift",
+      "bind": "[Channel3],hotcue_5_clear",
+      "description": "HOT CUE E +SHIFT (DECK3) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3",
+      "bind": "[Channel3],hotcue_6_activate",
+      "description": "HOT CUE F (DECK3) - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck1.pad6.deck_3_shift",
+      "bind": "[Channel3],hotcue_6_clear",
+      "description": "HOT CUE F +SHIFT (DECK3) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3",
+      "bind": "[Channel3],hotcue_7_activate",
+      "description": "HOT CUE G (DECK3) - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck1.pad7.deck_3_shift",
+      "bind": "[Channel3],hotcue_7_clear",
+      "description": "HOT CUE G +SHIFT (DECK3) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3",
+      "bind": "[Channel3],hotcue_8_activate",
+      "description": "HOT CUE H (DECK3) - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck1.pad8.deck_3_shift",
+      "bind": "[Channel3],hotcue_8_clear",
+      "description": "HOT CUE H +SHIFT (DECK3) - press - clear hot cue 8"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play",
+      "options": [
+        "button"
+      ],
+      "description": "PLAY/PAUSE (DECK4) - press - play or pause"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE (DECK4) - press - cue"
+    },
+    {
+      "control": "deck2.key_sync.deck_4",
+      "bind": "[Channel4],sync_key",
+      "description": "KEY SYNC (DECK4) - press - match the key of the other deck"
+    },
+    {
+      "control": "deck2.track_fwd.deck_4",
+      "js": "PioneerOPUSQUAD.quickJumpForward",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH FWD (DECK4) - press - jump 32 beats forward (openDJ)"
+    },
+    {
+      "control": "deck2.track_rev.deck_4",
+      "js": "PioneerOPUSQUAD.quickJumpBack",
+      "group": "[Channel4]",
+      "description": "TRACK SEARCH REV (DECK4) - press - jump 32 beats back (openDJ)"
+    },
+    {
+      "control": "deck2.loop.in.deck_4",
+      "bind": "[Channel4],loop_in",
+      "description": "LOOP IN (DECK4) - press - set the loop start"
+    },
+    {
+      "control": "deck2.loop.in.deck_4_long_press",
+      "js": "PioneerOPUSQUAD.toggleLoopAdjustIn",
+      "group": "[Channel4]",
+      "description": "LOOP IN (DECK4) - long press - adjust the loop start with the jog"
+    },
+    {
+      "control": "deck2.loop.out.deck_4",
+      "bind": "[Channel4],loop_out",
+      "description": "LOOP OUT (DECK4) - press - set the loop end"
+    },
+    {
+      "control": "deck2.quantize.deck_4",
+      "bind": "[Channel4],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK QUANTIZE (DECK4) - press - quantize on or off"
+    },
+    {
+      "control": "deck2.tempo_range.deck_4",
+      "js": "PioneerOPUSQUAD.cycleTempoRange",
+      "group": "[Channel4]",
+      "description": "TEMPO RANGE (DECK4) - press - next tempo range"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "MASTER TEMPO (DECK4) - press - key lock on or off"
+    },
+    {
+      "control": "deck2.jog_mode.deck_4",
+      "js": "PioneerOPUSQUAD.jogModePressed",
+      "group": "[Channel4]",
+      "description": "JOG MODE (DECK4) - press - VINYL (scratch) or CDJ (bend)"
+    },
+    {
+      "control": "deck2.tempo_reset.deck_4",
+      "bind": "[Channel4],rate_set_zero",
+      "description": "TEMPO RESET (DECK4) - press - tempo back to 0"
+    },
+    {
+      "control": "mixer.master_2.deck_4",
+      "js": "PioneerOPUSQUAD.masterPressed",
+      "group": "[Channel4]",
+      "description": "MASTER (DECK4) - press - make this deck the sync leader, again to let the app choose (openDJ)"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SYNC (DECK4) - press - sync on or off"
+    },
+    {
+      "control": "deck2.reverse.deck_4",
+      "bind": "[Channel4],reverse",
+      "options": [
+        "button"
+      ],
+      "description": "SLIP REVERSE (DECK4) - press - play backwards"
+    },
+    {
+      "control": "deck2.beatjump_fwd.deck_4",
+      "js": "PioneerOPUSQUAD.beatJumpForward",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP FWD (DECK4) - press - jump ahead by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_fwd.deck_4_shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeUp",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP FWD +SHIFT (DECK4) - press - double the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.deck_4",
+      "js": "PioneerOPUSQUAD.beatJumpBack",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP REV (DECK4) - press - jump back by the beat jump size"
+    },
+    {
+      "control": "deck2.beatjump_rev.deck_4_shift",
+      "js": "PioneerOPUSQUAD.beatJumpSizeDown",
+      "group": "[Channel4]",
+      "description": "BEAT JUMP REV +SHIFT (DECK4) - press - halve the beat jump size"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4",
+      "js": "PioneerOPUSQUAD.beatLoopTurn",
+      "group": "[Channel4]",
+      "description": "BEAT LOOP (DECK4) - turn - halve or double the loop"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4_press",
+      "js": "PioneerOPUSQUAD.beatLoopPressed",
+      "group": "[Channel4]",
+      "description": "BEAT LOOP (DECK4) - press - loop of that size, or out of the loop"
+    },
+    {
+      "control": "deck2.padmode.beatloop.deck_4_shift_press",
+      "js": "PioneerOPUSQUAD.beatLoopShiftPressed",
+      "group": "[Channel4]",
+      "description": "BEAT LOOP +SHIFT (DECK4) - press - back into the last loop, or out of it"
+    },
+    {
+      "control": "load_2.deck_4",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "description": "LOAD (DECK4) - press - load the selected track"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "PioneerOPUSQUAD.tempoSliderMSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (MSB)"
+    },
+    {
+      "control": "deck2.tempo.deck_4_2",
+      "js": "PioneerOPUSQUAD.tempoSliderLSB",
+      "group": "[Channel4]",
+      "description": "TEMPO (DECK4) - slide (LSB)"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (TOP) (DECK4) - touch - scratch in VINYL mode"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_touch",
+      "js": "PioneerOPUSQUAD.jogTouch",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK4) - touch"
+    },
+    {
+      "control": "deck2.jog.deck_4_top",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (TOP) (DECK4) - turn - scratch or bend"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_top",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (TOP) +SHIFT (DECK4) - turn - search through the track"
+    },
+    {
+      "control": "deck2.jog.deck_4_side",
+      "js": "PioneerOPUSQUAD.jogTurn",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (SIDE) (DECK4) - turn - bend"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift_side",
+      "js": "PioneerOPUSQUAD.jogSearch",
+      "group": "[Channel4]",
+      "description": "JOG WHEEL (SIDE) +SHIFT (DECK4) - turn - search through the track"
+    },
+    {
+      "control": "screen.deck_4_needle",
+      "js": "PioneerOPUSQUAD.needleSearch",
+      "group": "[Channel4]",
+      "description": "NEEDLE POSITION (DECK4) - touch - jump there while paused"
+    },
+    {
+      "control": "deck2.pad1.deck_4",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "HOT CUE A (DECK4) - press - set or play hot cue 1"
+    },
+    {
+      "control": "deck2.pad1.deck_4_shift",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "HOT CUE A +SHIFT (DECK4) - press - clear hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "HOT CUE B (DECK4) - press - set or play hot cue 2"
+    },
+    {
+      "control": "deck2.pad2.deck_4_shift",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "HOT CUE B +SHIFT (DECK4) - press - clear hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "HOT CUE C (DECK4) - press - set or play hot cue 3"
+    },
+    {
+      "control": "deck2.pad3.deck_4_shift",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "HOT CUE C +SHIFT (DECK4) - press - clear hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "HOT CUE D (DECK4) - press - set or play hot cue 4"
+    },
+    {
+      "control": "deck2.pad4.deck_4_shift",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "HOT CUE D +SHIFT (DECK4) - press - clear hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4",
+      "bind": "[Channel4],hotcue_5_activate",
+      "description": "HOT CUE E (DECK4) - press - set or play hot cue 5"
+    },
+    {
+      "control": "deck2.pad5.deck_4_shift",
+      "bind": "[Channel4],hotcue_5_clear",
+      "description": "HOT CUE E +SHIFT (DECK4) - press - clear hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4",
+      "bind": "[Channel4],hotcue_6_activate",
+      "description": "HOT CUE F (DECK4) - press - set or play hot cue 6"
+    },
+    {
+      "control": "deck2.pad6.deck_4_shift",
+      "bind": "[Channel4],hotcue_6_clear",
+      "description": "HOT CUE F +SHIFT (DECK4) - press - clear hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4",
+      "bind": "[Channel4],hotcue_7_activate",
+      "description": "HOT CUE G (DECK4) - press - set or play hot cue 7"
+    },
+    {
+      "control": "deck2.pad7.deck_4_shift",
+      "bind": "[Channel4],hotcue_7_clear",
+      "description": "HOT CUE G +SHIFT (DECK4) - press - clear hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4",
+      "bind": "[Channel4],hotcue_8_activate",
+      "description": "HOT CUE H (DECK4) - press - set or play hot cue 8"
+    },
+    {
+      "control": "deck2.pad8.deck_4_shift",
+      "bind": "[Channel4],hotcue_8_clear",
+      "description": "HOT CUE H +SHIFT (DECK4) - press - clear hot cue 8"
+    },
+    {
+      "control": "mixer.ch1.trim",
+      "bind": "[Channel1],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK1) - turn - gain"
+    },
+    {
+      "control": "mixer.ch1.hi",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK1) - turn"
+    },
+    {
+      "control": "mixer.ch1.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK1) - turn"
+    },
+    {
+      "control": "mixer.ch1.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK1) - turn"
+    },
+    {
+      "control": "mixer.ch1.color",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK1) - turn - the Color FX"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "bind": "[Channel1],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK1) - slide - volume"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "CH CUE (DECK1) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch1.xfader_assign",
+      "js": "PioneerOPUSQUAD.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "CROSSFADER ASSIGN CH1 - touch - A, THRU or B"
+    },
+    {
+      "control": "mixer.ch2.trim",
+      "bind": "[Channel2],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK2) - turn - gain"
+    },
+    {
+      "control": "mixer.ch2.hi",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK2) - turn"
+    },
+    {
+      "control": "mixer.ch2.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK2) - turn"
+    },
+    {
+      "control": "mixer.ch2.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK2) - turn"
+    },
+    {
+      "control": "mixer.ch2.color",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK2) - turn - the Color FX"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "bind": "[Channel2],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK2) - slide - volume"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "CH CUE (DECK2) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch2.xfader_assign",
+      "js": "PioneerOPUSQUAD.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "CROSSFADER ASSIGN CH2 - touch - A, THRU or B"
+    },
+    {
+      "control": "mixer.ch3.trim",
+      "bind": "[Channel3],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK3) - turn - gain"
+    },
+    {
+      "control": "mixer.ch3.hi",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK3) - turn"
+    },
+    {
+      "control": "mixer.ch3.mid",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK3) - turn"
+    },
+    {
+      "control": "mixer.ch3.low",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK3) - turn"
+    },
+    {
+      "control": "mixer.ch3.color",
+      "bind": "[QuickEffectRack1_[Channel3]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK3) - turn - the Color FX"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "bind": "[Channel3],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK3) - slide - volume"
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "description": "CH CUE (DECK3) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch3.xfader_assign",
+      "js": "PioneerOPUSQUAD.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "CROSSFADER ASSIGN CH3 - touch - A, THRU or B"
+    },
+    {
+      "control": "mixer.ch4.trim",
+      "bind": "[Channel4],pregain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "TRIM (DECK4) - turn - gain"
+    },
+    {
+      "control": "mixer.ch4.hi",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ HI (DECK4) - turn"
+    },
+    {
+      "control": "mixer.ch4.mid",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ MID (DECK4) - turn"
+    },
+    {
+      "control": "mixer.ch4.low",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "EQ LOW (DECK4) - turn"
+    },
+    {
+      "control": "mixer.ch4.color",
+      "bind": "[QuickEffectRack1_[Channel4]],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "COLOR (DECK4) - turn - the Color FX"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "bind": "[Channel4],volume",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CH FADER (DECK4) - slide - volume"
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "description": "CH CUE (DECK4) - press - headphone cue"
+    },
+    {
+      "control": "mixer.ch4.xfader_assign",
+      "js": "PioneerOPUSQUAD.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "CROSSFADER ASSIGN CH4 - touch - A, THRU or B"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "CROSSFADER - slide"
+    },
+    {
+      "control": "phones_mix",
+      "bind": "[Master],head_mix",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES MIXING - turn - cue or master in the headphones"
+    },
+    {
+      "control": "mixer.phones.level",
+      "bind": "[Master],headGain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "HEADPHONES LEVEL - turn - headphone volume"
+    },
+    {
+      "control": "mixer.master_3",
+      "bind": "[Master],gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "MASTER LEVEL - turn - master volume"
+    },
+    {
+      "control": "booth",
+      "bind": "[Master],booth_gain",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "BOOTH MONITOR LEVEL - turn - booth volume"
+    },
+    {
+      "control": "cfx_space",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "SPACE - press - the COLOR knobs play space (openDJ)"
+    },
+    {
+      "control": "cfx_dub_echo",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "DUB ECHO - press - the COLOR knobs play dub echo (openDJ)"
+    },
+    {
+      "control": "cfx_sweep",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "SWEEP - press - the COLOR knobs play sweep (openDJ)"
+    },
+    {
+      "control": "cfx_noise",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "NOISE - press - the COLOR knobs play noise (openDJ)"
+    },
+    {
+      "control": "cfx_crush",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "CRUSH - press - the COLOR knobs play crush (openDJ)"
+    },
+    {
+      "control": "cfx_filter",
+      "js": "PioneerOPUSQUAD.colorFxPressed",
+      "group": "[Master]",
+      "description": "FILTER - press - the COLOR knobs play filter (openDJ)"
+    },
+    {
+      "control": "beat_l",
+      "js": "PioneerOPUSQUAD.beatFxLeftPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT LEFT - press - halve the Beat FX length"
+    },
+    {
+      "control": "beat_r",
+      "js": "PioneerOPUSQUAD.beatFxRightPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "BEAT RIGHT - press - double the Beat FX length"
+    },
+    {
+      "control": "tap",
+      "js": "PioneerOPUSQUAD.beatFxTapPressed",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "TAP - press - tap the Beat FX tempo"
+    },
+    {
+      "control": "fx_level",
+      "js": "PioneerOPUSQUAD.beatFxLevelDepthRotate",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "LEVEL/DEPTH - turn - the Beat FX depth"
+    },
+    {
+      "control": "fx_on",
+      "bind": "[EffectRack1_EffectUnit5_Effect1],enabled",
+      "description": "BEAT FX ON/OFF - press - Beat FX on or off"
+    },
+    {
+      "control": "fx_select",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT DELAY - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.echo",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ECHO - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.ping_pong",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PING PONG - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.spiral",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT SPIRAL - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.reverb",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT REVERB - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.trans",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT TRANS - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.filter",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FILTER - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.flanger",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT FLANGER - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.phaser",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PHASER - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.pitch",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT PITCH - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.spiral_roll",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT SPIRAL ROLL - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.roll",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT ROLL - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.vinyl_brake",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT VINYL BRAKE - turn - pick the Beat FX (openDJ)"
+    },
+    {
+      "control": "fx_select.helix",
+      "js": "PioneerOPUSQUAD.beatFxSelect",
+      "group": "[EffectRack1_EffectUnit5]",
+      "description": "EFFECT SELECT HELIX - turn - pick the Beat FX (openDJ)"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.pad1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5",
+      "bind": "[Channel1],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6",
+      "bind": "[Channel1],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7",
+      "bind": "[Channel1],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8",
+      "bind": "[Channel1],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.quantize",
+      "bind": "[Channel1],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.reverse",
+      "bind": "[Channel1],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5",
+      "bind": "[Channel2],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6",
+      "bind": "[Channel2],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7",
+      "bind": "[Channel2],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8",
+      "bind": "[Channel2],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.quantize",
+      "bind": "[Channel2],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.reverse",
+      "bind": "[Channel2],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad1.deck_3",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad2.deck_3",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad3.deck_3",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad4.deck_3",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad5.deck_3",
+      "bind": "[Channel3],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad6.deck_3",
+      "bind": "[Channel3],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad7.deck_3",
+      "bind": "[Channel3],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad8.deck_3",
+      "bind": "[Channel3],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.quantize.deck_3",
+      "bind": "[Channel3],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "bind": "[Channel3],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.reverse.deck_3",
+      "bind": "[Channel3],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad1.deck_4",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad2.deck_4",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad3.deck_4",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad4.deck_4",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad5.deck_4",
+      "bind": "[Channel4],hotcue_5_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad6.deck_4",
+      "bind": "[Channel4],hotcue_6_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad7.deck_4",
+      "bind": "[Channel4],hotcue_7_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad8.deck_4",
+      "bind": "[Channel4],hotcue_8_status",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.quantize.deck_4",
+      "bind": "[Channel4],quantize",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "bind": "[Channel4],keylock",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.reverse.deck_4",
+      "bind": "[Channel4],reverse",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch3.cue",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch4.cue",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "on_value": 127
+    }
+  ],
+  "mixxx_manual": "pioneer_opus_quad"
+}

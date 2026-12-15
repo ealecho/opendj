@@ -1,0 +1,20 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Mono"
+
+[base-colors]
+background = "#0b0b0c"
+panel = "#151516"
+raised = "#1f1f21"
+line = "#333336"
+text = "#f2f2f2"
+muted-text = "#a6a6aa"
+accent = "#f2f2f2"
+selection = "#4a4a4f"
+deck-1 = "#d9d9d9"
+deck-2 = "#a0a0a6"
+deck-3 = "#c4c4c8"
+deck-4 = "#8a8a90"
+waveform-bg = "#08080a"
+
+[style]
+roundness = 0.2

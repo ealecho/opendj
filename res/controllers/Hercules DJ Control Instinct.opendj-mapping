@@ -1,0 +1,650 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Control Instinct",
+  "author": "Mich Wyser",
+  "controller": {
+    "name": "Hercules DJ Control Instinct",
+    "ports": [
+      "Hercules DJControl Instinct MID"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules-DJ-Control-Instinct-scripts.js",
+      "prefix": "HCInstinct"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable"
+    },
+    {
+      "midi": "80 05",
+      "bind": "[Sampler1],play"
+    },
+    {
+      "midi": "80 06",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "midi": "80 07",
+      "bind": "[Sampler3],play"
+    },
+    {
+      "midi": "80 08",
+      "bind": "[Sampler4],play"
+    },
+    {
+      "midi": "80 09",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "80 0A",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "80 0B",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "80 0C",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "80 0D",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "80 0E",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "80 10",
+      "bind": "[Channel1],hotcue_2_clear"
+    },
+    {
+      "midi": "80 14",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 15",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 16",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "B0 32",
+      "js": "HCInstinct.wheelTurn0",
+      "group": "[Channel1]",
+      "description": "Left Jog Wheel pressed and turning"
+    },
+    {
+      "midi": "80 18",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 33",
+      "js": "HCInstinct.wheelTurn1",
+      "group": "[Channel2]",
+      "description": "Right JogWheel pressed and turning"
+    },
+    {
+      "midi": "80 19",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 34",
+      "js": "HCInstinct.tempPitch",
+      "group": "[Channel1]",
+      "description": "A Pitch Click up/down"
+    },
+    {
+      "midi": "B0 35",
+      "js": "HCInstinct.tempPitch",
+      "group": "[Channel2]",
+      "description": "B Pitch Click up/down"
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable"
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable"
+    },
+    {
+      "midi": "B0 36",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 37",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 38",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 39",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "80 1F",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "midi": "B0 3A",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 3B",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 3C",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 3D",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "80 23",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "B0 3E",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "80 25",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "80 26",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "80 27",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Sampler1],play"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel2],hotcue_1_clear"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Sampler3],play"
+    },
+    {
+      "midi": "80 2A",
+      "bind": "[Channel2],hotcue_2_clear"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Sampler4],play"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "80 2D",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "80 2E",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "80 2F",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "80 31",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "80 32",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],hotcue_2_clear"
+    },
+    {
+      "midi": "80 33",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],rate_temp_down_small",
+      "options": [
+        "button"
+      ],
+      "description": "A Pitch -"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],rate_temp_up_small",
+      "options": [
+        "button"
+      ],
+      "description": "A Pitch +"
+    },
+    {
+      "midi": "80 35",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 36",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 37",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 38",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 39",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 1A",
+      "js": "HCInstinct.wheelTouch0",
+      "group": "[Channel1]",
+      "description": "Left JogWheel switch"
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel2],hotcue_1_clear"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel2],hotcue_2_clear"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel2],rate_temp_down_small",
+      "options": [
+        "button"
+      ],
+      "description": "B Pitch -"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel2],rate_temp_up_small",
+      "options": [
+        "button"
+      ],
+      "description": "B Pitch -"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 34",
+      "js": "HCInstinct.wheelTouch1",
+      "group": "[Channel2]",
+      "description": "Right JogWheel switch"
+    },
+    {
+      "midi": "90 35",
+      "js": "HCInstinct.vinylButtonHandler",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 1C",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 01",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 02",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 03",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 04",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],loop_start_position",
+      "min": 0.0,
+      "max": 10000000.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],play",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],play",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3907",
+  "mixxx_manual": "hercules_djcontrol_instinct"
+}

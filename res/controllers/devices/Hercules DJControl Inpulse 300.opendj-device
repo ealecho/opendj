@@ -4,7 +4,7 @@
   "name": "Hercules DJControl Inpulse 300",
   "generated": true,
   "category": "decks",
-  "mapping": "Hercules_DJControl_Inpulse_300.midi.xml",
+  "mapping": "Hercules_DJControl_Inpulse_300.opendj-mapping",
   "controls": {
     "deck1.fxon": {"kind": "button", "label": "FX ON", "midi": "91 00", "light": {"midi": "91 00"}},
     "deck1.fxon.shift": {"kind": "button", "midi": "94 00", "of": "deck1.fxon", "mode": "SHIFT"},

@@ -26,7 +26,7 @@ version 1 file reads as version 2.
   "name": "DDJ-FLX4 Nahuel 2026",
   "author": "Your Name",
   "controller": { "name": "Pioneer DDJ-FLX4", "ports": ["DDJ-FLX4"], "layout": "flx4" },
-  "based_on": "Pioneer-DDJ-FLX4.midi.xml",
+  "based_on": "Pioneer-DDJ-FLX4.opendj-mapping",
   "imported": { "app": "VirtualDJ", "file": "Pioneer DDJ-FLX4 - DDJ-FLX4 Nahuel 2026.xml", "date": "2026-10-29" },
   "rows": [
     { "midi": "97 04", "name": "HOTCUE_PAD5", "script": "deck 1 play_pause" },
@@ -108,7 +108,7 @@ encoder (`options: ["rot64"]` or `["diff"]`), as steps.
 | `midi` | required | The message sent: `"90 0B"`. |
 | `bind` + `min`, `max`, `on_value`, `off_value` | one of | Mixxx's `<output>`: send `on_value` (127 unless given) while the control is between `min` and `max`, else `off_value` (0). |
 | `js` | one of | Lights driven by the scripts (nothing to do here; listed so the editor can show them). |
-| `script` | one of | An openDJscript line asked several times a second; it ends in `on`, `off`, `blink` (with a time and a color: `blink 500 'green'`), `color 'red'` or a number 0 to 127. A condition picks between them: `get_vu_meter > 75% ? off : color 'orange'`. A line that is only a level (`vu_meter`, `adjust 'rate'`, `value`) sends that level, 0 to 127, for LED rings and meters. | |
+| `script` | one of | An openDJscript line asked several times a second; it ends in `on`, `off`, `blink` (with a time and a color: `blink 500 'green'`, or in time with the deck: `blink 1 beat 'green'`), `color 'red'` or a number 0 to 127. A condition picks between them: `get_vu_meter > 75% ? off : color 'orange'`. A line that is only a level (`vu_meter`, `adjust 'rate'`, `value`) sends that level, 0 to 127, for LED rings and meters. | |
 | `colors` | optional | What `color` sends on this controller: `{ "red": 15, "orange": 51, "green": 60 }`. |
 | `color_notes` | optional | `true` when the controller picks a color by note, not velocity (the Xone K2: red is the button's note, amber 36 above it, green 72 above). `color` then sends the note plus the color's number at full velocity. |
 | `layer`, `by_position` | optional | As for rows; a `script` light on a layer is off while the layer doesn't hold. |

@@ -1,0 +1,1412 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Console 4-Mx",
+  "author": "josepma",
+  "description": "Hercules DJ Console 4-Mx 2017-12-16",
+  "controller": {
+    "name": "Hercules DJ Console 4-Mx",
+    "ports": [
+      "DJ"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules-DJ-Console-4-Mx-scripts.js",
+      "prefix": "Hercules4Mx"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 4B",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "options": [
+        "button"
+      ],
+      "description": "Button Load on Right Deck"
+    },
+    {
+      "midi": "91 4B",
+      "bind": "[Channel4],LoadSelectedTrack",
+      "options": [
+        "button"
+      ],
+      "description": "Button Load on Right Deck"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "options": [
+        "button"
+      ],
+      "description": "Button Load on Left Deck"
+    },
+    {
+      "midi": "91 4A",
+      "bind": "[Channel3],LoadSelectedTrack",
+      "options": [
+        "button"
+      ],
+      "description": "Button Load on Left Deck"
+    },
+    {
+      "midi": "90 49",
+      "js": "Hercules4Mx.deckDStateChange",
+      "group": "[Master]",
+      "description": "Button Deck D (State)"
+    },
+    {
+      "midi": "90 48",
+      "js": "Hercules4Mx.deckCStateChange",
+      "group": "[Master]",
+      "description": "Button Deck C (State)"
+    },
+    {
+      "midi": "90 46",
+      "js": "Hercules4Mx.forwardButton",
+      "group": "[Channel2]",
+      "description": "Right Forward"
+    },
+    {
+      "midi": "91 46",
+      "js": "Hercules4Mx.forwardButton",
+      "group": "[Channel4]",
+      "description": "Right Forward"
+    },
+    {
+      "midi": "90 45",
+      "js": "Hercules4Mx.rewindButton",
+      "group": "[Channel2]",
+      "description": "Right Rewind"
+    },
+    {
+      "midi": "91 45",
+      "js": "Hercules4Mx.rewindButton",
+      "group": "[Channel4]",
+      "description": "Right Rewind"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Right P. Bend +"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Right P. Bend -"
+    },
+    {
+      "midi": "91 44",
+      "bind": "[Channel4],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Right P. Bend +"
+    },
+    {
+      "midi": "91 43",
+      "bind": "[Channel4],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Right P. Bend -"
+    },
+    {
+      "midi": "90 42",
+      "js": "Hercules4Mx.pressEffectShift",
+      "group": "[Channel2]",
+      "description": "Right button shift pressed"
+    },
+    {
+      "midi": "91 42",
+      "js": "Hercules4Mx.pressEffectShift",
+      "group": "[Channel4]",
+      "description": "Right button shift pressed"
+    },
+    {
+      "midi": "90 41",
+      "js": "Hercules4Mx.navigation",
+      "group": "[Playlist]",
+      "description": "Button Nav Down"
+    },
+    {
+      "midi": "90 40",
+      "js": "Hercules4Mx.navigation",
+      "group": "[Playlist]",
+      "description": "Button Nav Up"
+    },
+    {
+      "midi": "90 3F",
+      "js": "Hercules4Mx.navigationFolders",
+      "group": "[Playlist]",
+      "description": "Button Nav Folder"
+    },
+    {
+      "midi": "90 3E",
+      "js": "Hercules4Mx.navigationFiles",
+      "group": "[Playlist]",
+      "description": "Button Nav Files"
+    },
+    {
+      "midi": "90 3D",
+      "js": "Hercules4Mx.scratchButton",
+      "group": "[Master]",
+      "description": "Button Scratch"
+    },
+    {
+      "midi": "90 3C",
+      "js": "Hercules4Mx.autoDJButton",
+      "group": "[AutoDJ]",
+      "description": "Button Auto (DJ)"
+    },
+    {
+      "midi": "90 3B",
+      "js": "Hercules4Mx.stateEffectShift",
+      "group": "[Channel2]",
+      "description": "Right button shift State"
+    },
+    {
+      "midi": "91 3B",
+      "js": "Hercules4Mx.stateEffectShift",
+      "group": "[Channel4]",
+      "description": "Right button shift State"
+    },
+    {
+      "midi": "90 3A",
+      "js": "Hercules4Mx.wheelTouch",
+      "group": "[Channel2]",
+      "description": "Right Jog wheel pressed"
+    },
+    {
+      "midi": "91 3A",
+      "js": "Hercules4Mx.wheelTouch",
+      "group": "[Channel4]",
+      "description": "Right Jog wheel pressed"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "description": "Right Kill bass"
+    },
+    {
+      "midi": "91 39",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter1",
+      "description": "Right Kill bass"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "description": "Right Kill mid"
+    },
+    {
+      "midi": "91 38",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter2",
+      "description": "Right Kill mid"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3",
+      "description": "Right Kill treble"
+    },
+    {
+      "midi": "91 37",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter3",
+      "description": "Right Kill treble"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],passthrough",
+      "description": "Button Source 2"
+    },
+    {
+      "midi": "91 36",
+      "bind": "[Channel4],passthrough",
+      "description": "Button Source 2"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel2],reset_key",
+      "description": "Right Pitch reset (press both pitch scale to send)"
+    },
+    {
+      "midi": "91 35",
+      "bind": "[Channel4],reset_key",
+      "description": "Right Pitch reset (press both pitch scale to send)"
+    },
+    {
+      "midi": "90 34",
+      "js": "Hercules4Mx.pScaleDownButton",
+      "group": "[Channel2]",
+      "description": "Right Pitch scale-"
+    },
+    {
+      "midi": "91 34",
+      "js": "Hercules4Mx.pScaleDownButton",
+      "group": "[Channel4]",
+      "description": "Right Pitch scale-"
+    },
+    {
+      "midi": "90 33",
+      "js": "Hercules4Mx.pScaleUpButton",
+      "group": "[Channel2]",
+      "description": "Right Pitch scale+"
+    },
+    {
+      "midi": "91 33",
+      "js": "Hercules4Mx.pScaleUpButton",
+      "group": "[Channel4]",
+      "description": "Right Pitch scale+"
+    },
+    {
+      "midi": "90 31",
+      "js": "Hercules4Mx.syncButton",
+      "group": "[Channel2]",
+      "description": "Right Sync button"
+    },
+    {
+      "midi": "91 31",
+      "js": "Hercules4Mx.syncButton",
+      "group": "[Channel4]",
+      "description": "Right Sync button"
+    },
+    {
+      "midi": "90 30",
+      "js": "Hercules4Mx.stopButton",
+      "group": "[Channel2]",
+      "description": "Right Stop"
+    },
+    {
+      "midi": "91 30",
+      "js": "Hercules4Mx.stopButton",
+      "group": "[Channel4]",
+      "description": "Right Stop"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Right Cue Select Deck (PFL headphones)"
+    },
+    {
+      "midi": "91 2F",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Right Cue Select Deck (PFL headphones)"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ],
+      "description": "Right Play"
+    },
+    {
+      "midi": "91 2E",
+      "bind": "[Channel4],play",
+      "options": [
+        "button"
+      ],
+      "description": "Right Play"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ],
+      "description": "Right Cue"
+    },
+    {
+      "midi": "91 2D",
+      "bind": "[Channel4],cue_default",
+      "options": [
+        "button"
+      ],
+      "description": "Right Cue"
+    },
+    {
+      "midi": "90 2C",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel2]",
+      "description": "Right Effect button 12"
+    },
+    {
+      "midi": "91 2C",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel4]",
+      "description": "Right Effect button 12"
+    },
+    {
+      "midi": "90 2B",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel2]",
+      "description": "Right Effect button 11"
+    },
+    {
+      "midi": "91 2B",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel4]",
+      "description": "Right Effect button 11"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 10"
+    },
+    {
+      "midi": "91 2A",
+      "bind": "[Channel4],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 10"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 9"
+    },
+    {
+      "midi": "91 29",
+      "bind": "[Channel4],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 9"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 8"
+    },
+    {
+      "midi": "91 28",
+      "bind": "[Channel4],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 8"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 7"
+    },
+    {
+      "midi": "B0 46",
+      "js": "Hercules4Mx.onSensitivityChange",
+      "group": "[Master]",
+      "description": "Receives information about the sensitivity setting"
+    },
+    {
+      "midi": "91 27",
+      "bind": "[Channel4],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Right Effect button 7"
+    },
+    {
+      "midi": "90 26",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel2]",
+      "description": "Right Effect button 6"
+    },
+    {
+      "midi": "91 26",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel4]",
+      "description": "Right Effect button 6"
+    },
+    {
+      "midi": "90 25",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel2]",
+      "description": "Right Effect button 5"
+    },
+    {
+      "midi": "91 25",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel4]",
+      "description": "Right Effect button 5"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 4"
+    },
+    {
+      "midi": "91 24",
+      "bind": "[Channel4],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 4"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 3"
+    },
+    {
+      "midi": "91 23",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 3"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 2"
+    },
+    {
+      "midi": "91 22",
+      "bind": "[Channel4],reloop_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Right Effect button 2"
+    },
+    {
+      "midi": "90 21",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel2]",
+      "description": "Right Effect button 1"
+    },
+    {
+      "midi": "91 21",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel4]",
+      "description": "Right Effect button 1"
+    },
+    {
+      "midi": "90 20",
+      "js": "Hercules4Mx.forwardButton",
+      "group": "[Channel1]",
+      "description": "Left Forward"
+    },
+    {
+      "midi": "91 20",
+      "js": "Hercules4Mx.forwardButton",
+      "group": "[Channel3]",
+      "description": "Left Forward"
+    },
+    {
+      "midi": "90 1F",
+      "js": "Hercules4Mx.rewindButton",
+      "group": "[Channel1]",
+      "description": "Left Rewind"
+    },
+    {
+      "midi": "91 1F",
+      "js": "Hercules4Mx.rewindButton",
+      "group": "[Channel3]",
+      "description": "Left Rewind"
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Left P.Bend +"
+    },
+    {
+      "midi": "91 1E",
+      "bind": "[Channel3],rate_temp_up",
+      "options": [
+        "button"
+      ],
+      "description": "Left P.Bend +"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Left P.Bend -"
+    },
+    {
+      "midi": "91 1D",
+      "bind": "[Channel3],rate_temp_down",
+      "options": [
+        "button"
+      ],
+      "description": "Left P.Bend -"
+    },
+    {
+      "midi": "90 1C",
+      "js": "Hercules4Mx.pressEffectShift",
+      "group": "[Channel1]",
+      "description": "Left button shift pressed"
+    },
+    {
+      "midi": "91 1C",
+      "js": "Hercules4Mx.pressEffectShift",
+      "group": "[Channel3]",
+      "description": "Left button shift pressed"
+    },
+    {
+      "midi": "90 1B",
+      "js": "Hercules4Mx.stateEffectShift",
+      "group": "[Channel1]",
+      "description": "Left button shift State"
+    },
+    {
+      "midi": "91 1B",
+      "js": "Hercules4Mx.stateEffectShift",
+      "group": "[Channel3]",
+      "description": "Left button shift State"
+    },
+    {
+      "midi": "90 1A",
+      "js": "Hercules4Mx.wheelTouch",
+      "group": "[Channel1]",
+      "description": "Left Jog wheel pressed"
+    },
+    {
+      "midi": "91 1A",
+      "js": "Hercules4Mx.wheelTouch",
+      "group": "[Channel3]",
+      "description": "Left Jog wheel pressed"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "description": "Left Kill bass"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "description": "Left Kill mid"
+    },
+    {
+      "midi": "91 19",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter1",
+      "description": "Left Kill bass"
+    },
+    {
+      "midi": "91 18",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter2",
+      "description": "Left Kill mid"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3",
+      "description": "Left Kill treble"
+    },
+    {
+      "midi": "91 17",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter3",
+      "description": "Left Kill treble"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],passthrough",
+      "description": "Button Source 1"
+    },
+    {
+      "midi": "91 16",
+      "bind": "[Channel3],passthrough",
+      "description": "Button Source 1"
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],reset_key",
+      "description": "Left Pitch reset (press both pitch scale to send)"
+    },
+    {
+      "midi": "91 15",
+      "bind": "[Channel3],reset_key",
+      "description": "Left Pitch reset (press both pitch scale to send)"
+    },
+    {
+      "midi": "90 14",
+      "js": "Hercules4Mx.pScaleDownButton",
+      "group": "[Channel1]",
+      "description": "Left Pitch scale-"
+    },
+    {
+      "midi": "91 14",
+      "js": "Hercules4Mx.pScaleDownButton",
+      "group": "[Channel3]",
+      "description": "Left Pitch scale-"
+    },
+    {
+      "midi": "90 13",
+      "js": "Hercules4Mx.pScaleUpButton",
+      "group": "[Channel1]",
+      "description": "Left Pitch scale+"
+    },
+    {
+      "midi": "91 13",
+      "js": "Hercules4Mx.pScaleUpButton",
+      "group": "[Channel3]",
+      "description": "Left Pitch scale+"
+    },
+    {
+      "midi": "90 11",
+      "js": "Hercules4Mx.syncButton",
+      "group": "[Channel1]",
+      "description": "Left Sync button"
+    },
+    {
+      "midi": "91 11",
+      "js": "Hercules4Mx.syncButton",
+      "group": "[Channel3]",
+      "description": "Left Sync button"
+    },
+    {
+      "midi": "90 10",
+      "js": "Hercules4Mx.stopButton",
+      "group": "[Channel1]",
+      "description": "Left Stop"
+    },
+    {
+      "midi": "91 10",
+      "js": "Hercules4Mx.stopButton",
+      "group": "[Channel3]",
+      "description": "Left Stop"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Left Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "91 0F",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Left Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ],
+      "description": "Left Play"
+    },
+    {
+      "midi": "91 0E",
+      "bind": "[Channel3],play",
+      "options": [
+        "button"
+      ],
+      "description": "Left Play"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ],
+      "description": "Left Cue"
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel3],cue_default",
+      "options": [
+        "button"
+      ],
+      "description": "Left Cue"
+    },
+    {
+      "midi": "90 0C",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel1]",
+      "description": "Left Effect button 12"
+    },
+    {
+      "midi": "B0 2B",
+      "js": "Hercules4Mx.deckRateLsb",
+      "group": "[Channel4]",
+      "description": "Right Pitch (14bits LSB)."
+    },
+    {
+      "midi": "91 0C",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel3]",
+      "description": "Left Effect button 12"
+    },
+    {
+      "midi": "90 0B",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel1]",
+      "description": "Left Effect button 11"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "Hercules4Mx.deckRateLsb",
+      "group": "[Channel3]",
+      "description": "Left Pitch (14bits LSB)."
+    },
+    {
+      "midi": "91 0B",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel3]",
+      "description": "Left Effect button 11"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 10"
+    },
+    {
+      "midi": "B0 29",
+      "js": "Hercules4Mx.deckRateLsb",
+      "group": "[Channel2]",
+      "description": "Right Pitch (14bits LSB)."
+    },
+    {
+      "midi": "91 0A",
+      "bind": "[Channel3],hotcue_4_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 10"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 9"
+    },
+    {
+      "midi": "B0 28",
+      "js": "Hercules4Mx.deckRateLsb",
+      "group": "[Channel1]",
+      "description": "Right Pitch (14bits LSB)."
+    },
+    {
+      "midi": "91 09",
+      "bind": "[Channel3],hotcue_3_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 9"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 8"
+    },
+    {
+      "midi": "B0 27",
+      "bind": "[Channel4],jog",
+      "options": [
+        "diff"
+      ],
+      "description": "Right Jog wheel moved with pressure"
+    },
+    {
+      "midi": "91 08",
+      "bind": "[Channel3],hotcue_2_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 8"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 7"
+    },
+    {
+      "midi": "B0 26",
+      "bind": "[Channel3],jog",
+      "options": [
+        "diff"
+      ],
+      "description": "Left Jog wheel moved with pressure"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel3],hotcue_1_activate",
+      "options": [
+        "button"
+      ],
+      "description": "Left Effect button 7"
+    },
+    {
+      "midi": "90 06",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel1]",
+      "description": "Left Effect button 6"
+    },
+    {
+      "midi": "B0 25",
+      "bind": "[Channel2],jog",
+      "options": [
+        "diff"
+      ],
+      "description": "Right Jog wheel moved with pressure"
+    },
+    {
+      "midi": "91 06",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel3]",
+      "description": "Left Effect button 6"
+    },
+    {
+      "midi": "90 05",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel1]",
+      "description": "Left Effect button 5"
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel1],jog",
+      "options": [
+        "diff"
+      ],
+      "description": "Left Jog wheel moved with pressure"
+    },
+    {
+      "midi": "91 05",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel3]",
+      "description": "Left Effect button 5"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 4"
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Channel3],beatloop_16_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 4"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 3"
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Master],headMix",
+      "description": "Heaphone Cue/Mix"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 2"
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 3"
+    },
+    {
+      "midi": "B0 22",
+      "js": "Hercules4Mx.crossfader",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel3],reloop_toggle",
+      "options": [
+        "switch"
+      ],
+      "description": "Left Effect button 2"
+    },
+    {
+      "midi": "90 01",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel1]",
+      "description": "Left Effect button 1"
+    },
+    {
+      "midi": "B0 21",
+      "bind": "[Master],gain",
+      "description": "Vol Main"
+    },
+    {
+      "midi": "91 01",
+      "js": "Hercules4Mx.FXButton",
+      "group": "[Channel3]",
+      "description": "Left Effect button 1"
+    },
+    {
+      "midi": "B0 20",
+      "js": "Hercules4Mx.deckBass",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Right Bass"
+    },
+    {
+      "midi": "B0 1F",
+      "js": "Hercules4Mx.deckMids",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Right Mid"
+    },
+    {
+      "midi": "B0 1E",
+      "js": "Hercules4Mx.deckTreble",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Right Treble"
+    },
+    {
+      "midi": "B0 1D",
+      "js": "Hercules4Mx.deckRateMsb",
+      "group": "[Channel4]",
+      "description": "Right Pitch (MSB)"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "Hercules4Mx.deckGain",
+      "group": "[Channel4]",
+      "description": "Right Gain"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "Hercules4Mx.deckVolume",
+      "group": "[Channel4]",
+      "description": "Right Volume Fader"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "Hercules4Mx.effectKnob",
+      "group": "[QuickEffectRack1_[Channel4]]",
+      "description": "Right effect knob"
+    },
+    {
+      "midi": "B0 19",
+      "js": "Hercules4Mx.jogWheel",
+      "group": "[Channel4]",
+      "description": "Right Jog wheel moved without pressure"
+    },
+    {
+      "midi": "B0 18",
+      "js": "Hercules4Mx.deckBass",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Left Bass"
+    },
+    {
+      "midi": "B0 17",
+      "js": "Hercules4Mx.deckMids",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Left Mid"
+    },
+    {
+      "midi": "B0 16",
+      "js": "Hercules4Mx.deckTreble",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "Left Treble"
+    },
+    {
+      "midi": "B0 15",
+      "js": "Hercules4Mx.deckRateMsb",
+      "group": "[Channel3]",
+      "description": "Left Pitch (MSB)"
+    },
+    {
+      "midi": "B0 14",
+      "js": "Hercules4Mx.deckGain",
+      "group": "[Channel3]",
+      "description": "Left Gain"
+    },
+    {
+      "midi": "B0 13",
+      "js": "Hercules4Mx.deckVolume",
+      "group": "[Channel3]",
+      "description": "Left Volume Fader"
+    },
+    {
+      "midi": "B0 12",
+      "js": "Hercules4Mx.effectKnob",
+      "group": "[QuickEffectRack1_[Channel3]]",
+      "description": "Left effect knob"
+    },
+    {
+      "midi": "B0 11",
+      "js": "Hercules4Mx.jogWheel",
+      "group": "[Channel3]",
+      "description": "Left Jog wheel moved without pressure"
+    },
+    {
+      "midi": "B0 10",
+      "js": "Hercules4Mx.deckBass",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Right Bass"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "Hercules4Mx.deckMids",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Right Mid"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "Hercules4Mx.deckTreble",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Right Treble"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "Hercules4Mx.deckRateMsb",
+      "group": "[Channel2]",
+      "description": "Right Pitch (MSB)"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "Hercules4Mx.deckGain",
+      "group": "[Channel2]",
+      "description": "Right Gain"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "Hercules4Mx.deckVolume",
+      "group": "[Channel2]",
+      "description": "Right Volume Fader"
+    },
+    {
+      "midi": "B0 0A",
+      "js": "Hercules4Mx.effectKnob",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Right effect knob"
+    },
+    {
+      "midi": "B0 09",
+      "js": "Hercules4Mx.jogWheel",
+      "group": "[Channel2]",
+      "description": "Right Jog wheel moved without pressure"
+    },
+    {
+      "midi": "B0 08",
+      "js": "Hercules4Mx.deckBass",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Left Bass"
+    },
+    {
+      "midi": "B0 07",
+      "js": "Hercules4Mx.deckMids",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Left Mid"
+    },
+    {
+      "midi": "B0 06",
+      "js": "Hercules4Mx.deckTreble",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Left Treble"
+    },
+    {
+      "midi": "B0 05",
+      "js": "Hercules4Mx.deckRateMsb",
+      "group": "[Channel1]",
+      "description": "Left Pitch (MSB)"
+    },
+    {
+      "midi": "B0 04",
+      "js": "Hercules4Mx.deckGain",
+      "group": "[Channel1]",
+      "description": "Left Gain"
+    },
+    {
+      "midi": "B0 03",
+      "js": "Hercules4Mx.deckVolume",
+      "group": "[Channel1]",
+      "description": "Left Volume Fader"
+    },
+    {
+      "midi": "B0 02",
+      "js": "Hercules4Mx.effectKnob",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Left effect knob"
+    },
+    {
+      "midi": "B0 01",
+      "js": "Hercules4Mx.jogWheel",
+      "group": "[Channel1]",
+      "description": "Left Jog wheel moved without pressure"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "note": "Right Play button"
+    },
+    {
+      "midi": "91 0F",
+      "bind": "[Channel3],pfl",
+      "min": 0.5,
+      "note": "Left Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "91 36",
+      "bind": "[Channel4],passthrough",
+      "min": 0.5,
+      "note": "Right Source 2 Button"
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel3],stop",
+      "min": 0.5,
+      "note": "Left Stop button"
+    },
+    {
+      "midi": "91 2E",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.5,
+      "note": "Right Play button"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],passthrough",
+      "min": 0.5,
+      "note": "Left Source 1 Button"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "note": "Left Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "note": "Left pitch reset led"
+    },
+    {
+      "midi": "91 19",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter1",
+      "min": 0.5,
+      "note": "Left Kill Bass"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "min": 0.5,
+      "note": "Left Kill Bass"
+    },
+    {
+      "midi": "91 17",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter3",
+      "min": 0.5,
+      "note": "Left Kill Treble"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],stop",
+      "min": 0.5,
+      "note": "Left Stop button"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter3",
+      "min": 0.5,
+      "note": "Left Kill Treble"
+    },
+    {
+      "midi": "91 18",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],button_parameter2",
+      "min": 0.5,
+      "note": "Left Kill Mid"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "min": 0.5,
+      "note": "Left Kill Mid"
+    },
+    {
+      "midi": "91 0D",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.5,
+      "note": "Left Cue button"
+    },
+    {
+      "midi": "91 35",
+      "bind": "[Channel4],keylock",
+      "min": 0.5,
+      "note": "Right pitch reset led"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "note": "Left Cue button"
+    },
+    {
+      "midi": "91 30",
+      "bind": "[Channel4],stop",
+      "min": 0.5,
+      "note": "Right Stop button"
+    },
+    {
+      "midi": "91 2F",
+      "bind": "[Channel4],pfl",
+      "min": 0.5,
+      "note": "Right Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "91 16",
+      "bind": "[Channel3],passthrough",
+      "min": 0.5,
+      "note": "Left Source 1 Button"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "note": "Left Play button"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "note": "Right Deck Cue Select (PFL headphones)"
+    },
+    {
+      "midi": "91 0E",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.5,
+      "note": "Left Play button"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],passthrough",
+      "min": 0.5,
+      "note": "Right Source 2 Button"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "note": "Right pitch reset led"
+    },
+    {
+      "midi": "91 39",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter1",
+      "min": 0.5,
+      "note": "Right Kill Bass"
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel2],stop",
+      "min": 0.5,
+      "note": "Right Stop button"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "min": 0.5,
+      "note": "Right Kill Bass"
+    },
+    {
+      "midi": "91 2D",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.5,
+      "note": "Right Cue button"
+    },
+    {
+      "midi": "91 15",
+      "bind": "[Channel3],keylock",
+      "min": 0.5,
+      "note": "Left pitch reset led"
+    },
+    {
+      "midi": "91 37",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter3",
+      "min": 0.5,
+      "note": "Right Kill Treble"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "note": "Right Cue button"
+    },
+    {
+      "midi": "91 38",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],button_parameter2",
+      "min": 0.5,
+      "note": "Right Kill Mid"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter3",
+      "min": 0.5,
+      "note": "Right Kill Treble"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "min": 0.5,
+      "note": "Right Kill Mid"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3023",
+  "mixxx_manual": "hercules_dj_console_4_mx"
+}

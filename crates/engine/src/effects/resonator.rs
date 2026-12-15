@@ -21,6 +21,9 @@ const C3_HZ: f32 = 130.812_78;
 /// Brings the modes' summed level back to about the input's.
 const MAKEUP: f32 = 0.35;
 
+/// How fast the ringing's level follows the music, in seconds.
+const LEVEL_SECONDS: f32 = 0.3;
+
 pub(super) struct Resonator {
     sample_rate: f32,
     /// Left and right banks, struck at different points so they ring with
@@ -43,6 +46,14 @@ pub(super) struct Resonator {
     /// Input high-pass state: the lowest bass would only boom.
     hp: [f32; 2],
     hp_coef: f32,
+    /// Mean square of what strikes the modes and of their ringing, over
+    /// about [`LEVEL_SECONDS`], and the gain that keeps the ringing no
+    /// louder than the music: music in the key the modes are tuned to
+    /// (their whole point) would otherwise ring 12 dB over the track.
+    level_in: f32,
+    level_out: f32,
+    level_coef: f32,
+    gain: f32,
     fresh: bool,
 }
 
@@ -72,6 +83,10 @@ impl Resonator {
             hp: [0.0; 2],
             // About 80 Hz.
             hp_coef: (-std::f32::consts::TAU * 80.0 / sample_rate).exp(),
+            level_in: 0.0,
+            level_out: 0.0,
+            level_coef: 1.0 - (-(BLOCK as f32) / (LEVEL_SECONDS * sample_rate)).exp(),
+            gain: 1.0,
             fresh: true,
         };
         s.reset();
@@ -85,6 +100,9 @@ impl Resonator {
         self.output = [[0.0; BLOCK]; 2];
         self.at = 0;
         self.hp = [0.0; 2];
+        self.level_in = 0.0;
+        self.level_out = 0.0;
+        self.gain = 1.0;
         self.fresh = true;
     }
 
@@ -133,7 +151,10 @@ impl Resonator {
             glide(&mut self.brightness, self.brightness_target);
             glide(&mut self.decay, self.decay_target);
         }
+        let mut energy_in = 0.0;
+        let mut energy_out = 0.0;
         for c in 0..2 {
+            energy_in += self.input[c].iter().map(|v| v * v).sum::<f32>();
             let out = &mut self.output[c];
             *out = [0.0; BLOCK];
             self.modes[c].process(
@@ -146,6 +167,24 @@ impl Resonator {
             );
             for v in out.iter_mut() {
                 *v *= MAKEUP;
+            }
+            energy_out += out.iter().map(|v| v * v).sum::<f32>();
+        }
+        // The ringing never louder than the (high-passed) music striking
+        // it; quieter ringing is left as it is.
+        let n = (2 * BLOCK) as f32;
+        self.level_in += (energy_in / n - self.level_in) * self.level_coef;
+        self.level_out += (energy_out / n - self.level_out) * self.level_coef;
+        let want = if self.level_out > self.level_in && self.level_out > 1e-12 {
+            (self.level_in / self.level_out).sqrt()
+        } else {
+            1.0
+        };
+        for c in 0..2 {
+            for v in self.output[c].iter_mut() {
+                // A smooth step from the last block's gain to this one's.
+                self.gain += (want - self.gain) * (1.0 / 64.0);
+                *v *= self.gain;
             }
         }
     }

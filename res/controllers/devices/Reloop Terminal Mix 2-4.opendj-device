@@ -4,7 +4,7 @@
   "name": "Reloop Terminal Mix 2/4",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Terminal Mix 2-4.midi.xml",
+  "mapping": "Reloop Terminal Mix 2-4.opendj-mapping",
   "controls": {
     "deck1.knob_1": {"kind": "knob", "label": "INPUT", "midi": "B0 03"},
     "deck1.knob_2": {"kind": "knob", "label": "INPUT", "midi": "B0 04"},

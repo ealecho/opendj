@@ -115,3 +115,19 @@ To try the sandboxed app without the secrets, build with
 `cargo build --release -p opendj --features lite` and run
 `scripts/bundle-macos-appstore.sh target/release/opendj 0.0.0 1`: it makes
 an ad-hoc signed `dist/openDJ Lite.app` with the sandbox on.
+
+## Test builds and local builds
+
+macOS remembers privacy permissions (Downloads, external drives, Apple Music,
+other apps' data) by the app's code signature. A Developer ID signature names
+the bundle id and team, the same in every build, so a permission given once
+carries over to the next build and to releases. An ad-hoc signature is a hash
+of one exact build, so each new ad-hoc build counts as a new app and asks for
+every permission again.
+
+- CI's `macos-app` test build (`opendj-macos` artifact) is signed with the
+  same `MACOS_CERTIFICATE` secret, without notarization. Pull requests from
+  forks don't get the secret and stay ad-hoc.
+- `scripts/bundle-macos.sh` on a Mac with a *Developer ID Application* (else
+  *Apple Development*) certificate in the keychain signs with it. Set
+  `MACOS_SIGN_IDENTITY=-` for an ad-hoc signature.

@@ -4,7 +4,7 @@
   "name": "AlphaTheta OMNIS-DUO",
   "generated": true,
   "category": "standalone",
-  "mapping": "AlphaTheta-OMNIS-DUO.midi.xml",
+  "mapping": "AlphaTheta-OMNIS-DUO.opendj-mapping",
   "controls": {
     "deck1.quantize": {"kind": "button", "label": "QUANTIZE", "midi": "90 09"},
     "deck1.quantize.deck_3": {"kind": "button", "midi": "92 09", "of": "deck1.quantize", "mode": "Deck 3"},

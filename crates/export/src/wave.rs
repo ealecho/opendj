@@ -283,12 +283,14 @@ pub fn waveforms(waveform: &Waveform, duration: f64, lead: f64) -> Waveforms {
                 b[1] = (203.0 - 0.49 * b[0] as f64).round().clamp(0.0, 255.0) as u8;
             }
             WaveformColorPreviewColumn {
-                u1: b[0],
-                u2: b[1],
-                energy_bottom_half_freq: b[2],
-                energy_bottom_third_freq: b[3],
-                energy_mid_third_freq: b[4],
-                energy_top_third_freq: b[5],
+                // Same bytes as before rbox-anlz 0.3.2 named these fields;
+                // `as i8` keeps the bit pattern.
+                mono_max: b[0] as i8,
+                mono_min: b[1] as i8,
+                energy_low_wide: b[2],
+                energy_low: b[3],
+                energy_mid: b[4],
+                energy_high: b[5],
             }
         })
         .collect();

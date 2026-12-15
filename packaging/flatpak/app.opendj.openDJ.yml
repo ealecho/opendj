@@ -60,7 +60,7 @@ modules:
     sources:
       - type: git
         url: https://github.com/openwave-studio/opendj.git
-        tag: v0.9.7
+        tag: v0.9.8
         # Filled in on submission; Flathub's bot updates tag and commit for
         # each new GitHub release.
         commit: 0000000000000000000000000000000000000000

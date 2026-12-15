@@ -5,7 +5,7 @@
   "generated": true,
   "category": "keys",
   "match": {"midi_ports": ["APC Key 25 mk2 Control", "APC Key 25 mk2 C", "MIDIIN2 (APC Key 25 mk2)"]},
-  "mapping": "Akai APC Key 25 mk2.midi.xml",
+  "mapping": "Akai APC Key 25 mk2.opendj-mapping",
   "controls": {
     "knob1": {"kind": "encoder", "label": "KNOB 1", "midi": "B0 30"},
     "knob2": {"kind": "encoder", "label": "KNOB 2", "midi": "B0 31"},

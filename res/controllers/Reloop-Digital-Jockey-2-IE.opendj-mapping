@@ -1,0 +1,707 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Digital Jockey 2 Interface Edition",
+  "author": "DJ aK",
+  "description": "Controller mapping for Reloop Digital Jockey 2 Interface Edition",
+  "device": "Reloop Digital Jockey 2 Interface Edition",
+  "controller": {
+    "name": "Reloop Digital Jockey 2 Interface Edition",
+    "ports": [
+      "DIGITALJOCKEY2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Reloop-Digital-Jockey-2-IE.scripts.js",
+      "prefix": "RDJ2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.master",
+      "bind": "[Master],gain"
+    },
+    {
+      "control": "c_knob_2",
+      "bind": "[Master],headGain"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "deck1.button_21",
+      "js": "RDJ2.leftDeck.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_35",
+      "js": "RDJ2.leftDeck.playButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_20",
+      "js": "RDJ2.leftDeck.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_34",
+      "js": "RDJ2.leftDeck.cueButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_19",
+      "bind": "[Channel1],cue_play"
+    },
+    {
+      "control": "deck1.button_33",
+      "bind": "[Channel1],cue_gotoandplay"
+    },
+    {
+      "control": "deck1.button_1",
+      "js": "RDJ2.leftDeck.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_22",
+      "js": "RDJ2.leftDeck.syncButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_4",
+      "js": "RDJ2.leftDeck.bendPlusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "c_button_3",
+      "bind": "[Library],GoToItem"
+    },
+    {
+      "control": "deck1.button_3",
+      "js": "RDJ2.leftDeck.bendMinusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "c_button_2",
+      "bind": "[Library],GoToItem"
+    },
+    {
+      "control": "deck1.jog.on_jog_touch",
+      "js": "RDJ2.leftDeck.onJogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.on_jog_spin",
+      "js": "RDJ2.leftDeck.onJogSpin",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.on_jog_spin_2",
+      "js": "RDJ2.leftDeck.onJogSpin",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.input_3",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.input",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.input_4",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.input_2",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.input_5",
+      "js": "RDJ2.leftDeck.jogModeSelector.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "control": "deck1.button_18",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "control": "deck1.button_17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "control": "deck1.button_16",
+      "js": "RDJ2.leftDeck.highKillQuickEffectButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "deck1.button_32",
+      "js": "RDJ2.leftDeck.highKillQuickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel1]_Effect1]"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "control": "deck1.button_8",
+      "js": "RDJ2.leftShiftButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_15",
+      "js": "RDJ2.leftDeck.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_31",
+      "js": "RDJ2.leftDeck.loadButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.button_21",
+      "js": "RDJ2.rightDeck.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_35",
+      "js": "RDJ2.rightDeck.playButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_20",
+      "js": "RDJ2.rightDeck.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_34",
+      "js": "RDJ2.rightDeck.cueButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_19",
+      "bind": "[Channel2],cue_play"
+    },
+    {
+      "control": "deck2.button_33",
+      "bind": "[Channel2],cue_gotoandplay"
+    },
+    {
+      "control": "deck2.button_1",
+      "js": "RDJ2.rightDeck.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_22",
+      "js": "RDJ2.rightDeck.syncButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_4",
+      "js": "RDJ2.rightDeck.bendPlusButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "c_button_6",
+      "bind": "[Library],GoToItem"
+    },
+    {
+      "control": "deck2.button_3",
+      "js": "RDJ2.rightDeck.bendMinusButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "c_button_5",
+      "bind": "[Library],GoToItem"
+    },
+    {
+      "control": "deck2.jog.on_jog_touch",
+      "js": "RDJ2.rightDeck.onJogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.on_jog_spin",
+      "js": "RDJ2.rightDeck.onJogSpin",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.on_jog_spin_2",
+      "js": "RDJ2.rightDeck.onJogSpin",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.input_3",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.input",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.input_4",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.input_2",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.input_5",
+      "js": "RDJ2.rightDeck.jogModeSelector.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "control": "deck2.button_18",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "control": "deck2.button_17",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "control": "deck2.button_16",
+      "js": "RDJ2.rightDeck.highKillQuickEffectButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "deck2.button_32",
+      "js": "RDJ2.rightDeck.highKillQuickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel2]_Effect1]"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "control": "deck2.button_8",
+      "js": "RDJ2.rightShiftButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_15",
+      "js": "RDJ2.rightDeck.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_31",
+      "js": "RDJ2.rightDeck.loadButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.button_6",
+      "js": "RDJ2.fx1.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_23",
+      "js": "RDJ2.fx1.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_9",
+      "js": "RDJ2.fx1.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_25",
+      "js": "RDJ2.fx1.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_7",
+      "js": "RDJ2.fx1.enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_24",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.knob_5",
+      "js": "RDJ2.fx1.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_10",
+      "js": "RDJ2.fx1.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_6",
+      "js": "RDJ2.fx1.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_11",
+      "js": "RDJ2.fx1.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_7",
+      "js": "RDJ2.fx1.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_12",
+      "js": "RDJ2.fx1.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_8",
+      "js": "RDJ2.fx1.dryWetKnob.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "RDJ2.leftDeck.loopsizeKnob.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_10",
+      "js": "RDJ2.fx1.effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_26",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.button_9",
+      "js": "RDJ2.fx2.enableButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_25",
+      "js": "RDJ2.fx2.enableButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_6",
+      "js": "RDJ2.fx2.enableButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_23",
+      "js": "RDJ2.fx2.enableButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_10",
+      "js": "RDJ2.fx2.enableButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_26",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.knob_6",
+      "js": "RDJ2.fx2.knobs[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_11",
+      "js": "RDJ2.fx2.knobs[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_5",
+      "js": "RDJ2.fx2.knobs[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_10",
+      "js": "RDJ2.fx2.knobs[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_8",
+      "js": "RDJ2.fx2.knobs[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_12",
+      "js": "RDJ2.fx2.knobs[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_7",
+      "js": "RDJ2.fx2.dryWetKnob.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "RDJ2.rightDeck.loopsizeKnob.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_7",
+      "js": "RDJ2.fx2.effectFocusButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_24",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.button_11",
+      "js": "RDJ2.leftDeck.loopInButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_27",
+      "js": "RDJ2.leftDeck.loopInButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_12",
+      "js": "RDJ2.leftDeck.loopOutButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_28",
+      "js": "RDJ2.leftDeck.loopOutButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_13",
+      "js": "RDJ2.leftDeck.autoLoopButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_29",
+      "js": "RDJ2.leftDeck.autoLoopButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_14",
+      "js": "RDJ2.leftDeck.loopActiveButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_30",
+      "js": "RDJ2.leftDeck.loopActiveButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.button_11",
+      "js": "RDJ2.rightDeck.loopInButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_27",
+      "js": "RDJ2.rightDeck.loopInButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_12",
+      "js": "RDJ2.rightDeck.loopOutButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_28",
+      "js": "RDJ2.rightDeck.loopOutButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_13",
+      "js": "RDJ2.rightDeck.autoLoopButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_29",
+      "js": "RDJ2.rightDeck.autoLoopButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_14",
+      "js": "RDJ2.rightDeck.loopActiveButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_30",
+      "js": "RDJ2.rightDeck.loopActiveButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "c_button_1",
+      "js": "RDJ2.trax.traxButton.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "c_button_4",
+      "js": "RDJ2.trax.traxButton.input",
+      "group": "[Master]"
+    },
+    {
+      "control": "c_knob_4",
+      "js": "RDJ2.trax.traxKnob.input",
+      "group": "[Library]"
+    },
+    {
+      "control": "c_knob_5",
+      "js": "RDJ2.trax.traxKnob.input",
+      "group": "[Library]"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.button_18",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter1",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.button_17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],button_parameter2",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "min": 0.5
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.button_19",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.button_18",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter1",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.button_17",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],button_parameter2",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "min": 0.5
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.button_19",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/reloop-digital-jockey-2-mapping-by-dj-ak/23971",
+  "mixxx_manual": "reloop_digital_jockey_2_interface_edition"
+}

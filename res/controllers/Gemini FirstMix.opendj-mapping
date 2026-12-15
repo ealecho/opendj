@@ -1,0 +1,193 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Gemini FirstMix",
+  "author": "mcsquared88",
+  "controller": {
+    "name": "Gemini FirstMix",
+    "ports": [
+      " firstmix  "
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Gemini-FirstMix-scripts.js",
+      "prefix": "firstmix"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "80 42",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "80 47",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 4A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 43",
+      "js": "firstmix.pfl",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 48",
+      "js": "firstmix.scratch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 4D",
+      "js": "firstmix.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "firstmix.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "90 0D",
+      "js": "firstmix.preview",
+      "group": "[Sample1]"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 18",
+      "js": "firstmix.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 33",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "B0 19",
+      "js": "firstmix.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "80 3B",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 35",
+      "js": "firstmix.scratch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 40",
+      "bind": "[Channel1],reverse"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3884",
+  "mixxx_manual": "gemini_firstmix"
+}

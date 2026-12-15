@@ -154,6 +154,13 @@ impl Browser {
             })
         });
         let w = with.clone();
+        edit.on_use_own_grid(move |first, last| {
+            w(&|b| {
+                let picked = b.picked_rows(first, last);
+                b.use_own_grid(&picked);
+            })
+        });
+        let w = with.clone();
         edit.on_prepare_hq_stems(move |first, last| {
             w(&|b| {
                 for i in b.picked_rows(first, last) {
@@ -180,6 +187,36 @@ impl Browser {
                 | Contents::Dir(_)
                 | Contents::Health(None)
         )
+    }
+
+    /// Replaces library tracks' (by index) grids with this app's analysis,
+    /// afresh, whatever brought them (an import, the DJ's edits, a lock);
+    /// the new grid is locked once it arrives (see
+    /// [`Browser::learn_analysis`]). A track on a deck is left to the
+    /// deck's Edit Grid Reset.
+    fn use_own_grid(&mut self, indices: &[usize]) {
+        let mut queued = Vec::new();
+        for &i in indices {
+            let Some(t) = self.library.get(i) else {
+                continue;
+            };
+            if !matches!(t.source, Source::File(_))
+                || is_browsed(t)
+                || self.loaded.contains(&Some(t.id))
+            {
+                continue;
+            }
+            // Taken for an analysed grid, unlocked: analysing afresh then
+            // replaces it, and saving the new one clears the old.
+            let mut q = (**t).clone();
+            q.info.fixed_grid = true;
+            q.info.grid_analysed = true;
+            q.info.grid_locked = false;
+            self.lock_when_analysed.insert(t.id);
+            queued.push(Arc::new(q));
+        }
+        self.analysis.add_fresh(&queued);
+        self.show_analysis();
     }
 
     /// Gives library tracks (by index) a grid mode and fits their grids

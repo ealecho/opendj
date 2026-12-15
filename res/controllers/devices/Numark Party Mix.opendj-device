@@ -4,7 +4,7 @@
   "name": "Numark Party Mix",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark-Party-Mix.midi.xml",
+  "mapping": "Numark-Party-Mix.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "jog", "label": "JOG WHEEL", "midi": "B0 06", "mode": "Turn"},
     "deck1.scratch": {"kind": "button", "label": "SCRATCH", "midi": "90 07"},

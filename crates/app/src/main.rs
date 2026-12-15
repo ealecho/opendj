@@ -53,6 +53,7 @@ mod backup;
 mod beat_counter;
 mod broadcast;
 mod browser;
+mod controller_audio;
 mod controller_editor;
 mod cover_scan;
 mod coverart;
@@ -64,6 +65,7 @@ mod edition;
 mod file_drop;
 mod files;
 mod fm_algo;
+mod frame_pace;
 mod gallery;
 mod graphics;
 mod groove_box;
@@ -141,6 +143,7 @@ mod smooth;
 mod sound_scan;
 mod soundcloud;
 mod sources;
+mod splash;
 mod spotify;
 mod stem_levels;
 mod step_lanes;
@@ -158,6 +161,7 @@ mod ui_load;
 mod ui_scale;
 mod update;
 mod usage;
+mod vinyl;
 mod vocal_pass;
 mod wall_clock;
 mod wave_look;
@@ -774,8 +778,8 @@ fn library_command(command: &str) -> i32 {
     let config = opendj_mcp::Config {
         library: opendj_library::default_path(&dir),
         marker: Some(opendj_mcp::change_marker(&dir)),
-        grouping: settings::field_names().grouping,
     };
+    prefs::apply_analysis_cache_settings();
     let args: Vec<String> = std::env::args().skip(1).collect();
     opendj_mcp::cli::run(&args, &config)
 }
@@ -795,8 +799,8 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     }
     // The graphics, first: with no GPU this may set an environment
     // variable, which is only safe before other threads start.
-    graphics.select(|configuration| {
-        let backend = slint::BackendSelector::new().require_wgpu_30(configuration);
+    graphics.select(|| {
+        let backend = slint::BackendSelector::new();
         // On macOS the app draws under a hidden title bar: only
         // the traffic lights stay, over the top bar.
         #[cfg(target_os = "macos")]
@@ -832,13 +836,18 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     if let Some(family) = ui_family {
         skin_fonts::set_default_ui(family);
     }
+    // The splash screen, from here until the main window is up (once the
+    // fonts are in, so it draws in the interface's font).
+    let splash = splash::Splash::open(graphics.on_wayland());
 
     let registry = ControlRegistry::new();
     // Not found yet (or the thread didn't start), the device lists are
     // scanned the first time they are read instead.
+    splash::step(&splash, "Finding audio devices", "", 0.05);
     if let Ok(scan) = device_scan {
         let _ = scan.join();
     }
+    splash::step(&splash, "Starting audio", "", 0.2);
     let engine = Rc::new(AudioEngine::start(
         registry.clone(),
         &settings::audio_setup(),
@@ -849,6 +858,7 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     let broadcast = broadcast::Broadcast::start(&registry, &engine);
     // The saved library, with the tracks it had last time; the built-in
     // samples until there is anything in it.
+    splash::step(&splash, "Opening the library", "", 0.35);
     let library_path = settings::config_dir().map(|d| opendj_library::default_path(&d));
     let db = library_path
         .as_deref()
@@ -877,6 +887,12 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
         .map(Arc::new)
         .collect();
     let samples = saved.is_empty();
+    let tracks_found = if samples {
+        String::new()
+    } else {
+        splash::tracks(saved.len())
+    };
+    splash::step(&splash, "Building the window", &tracks_found, 0.55);
     let library = if samples { sample_library() } else { saved };
     let app = AppWindow::new()?;
     {
@@ -1092,6 +1108,9 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
         &app,
         engine.clone(),
     )));
+    if audio_plugins.borrow().scans_on_start() {
+        splash::step(&splash, "Looking for plugins", "", 0.75);
+    }
     audio_plugins.borrow_mut().scan_on_start();
     {
         let engine = engine.clone();
@@ -1128,6 +1147,8 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
             reset_layers(layout);
             if layout == PREP_LAYOUT {
                 browser.borrow_mut().show_in_prep();
+            } else {
+                browser.borrow_mut().leave_prep();
             }
             if let Some(app) = app_weak.upgrade() {
                 layouts::refresh(&app);
@@ -1147,6 +1168,8 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
         });
     }
     let sources = sources::Sources::install(&app, library_path.clone());
+    // Streamed tracks from protected add-on sources load through it.
+    opendj_engine::streams::set_opener(Box::new(sources::open_stream));
     browser.borrow_mut().play_sites = sources.borrow().playing_sites();
     // An add-on that browses TIDAL's catalog signs in for the TIDAL source,
     // so one sign-in lists, searches and plays.
@@ -1347,6 +1370,7 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
             },
         )));
     }
+    splash::step(&splash, "Connecting controllers", "", 0.85);
     let controllers = match opendj_controllers::default_mappings_dir() {
         Some(dir) => Some(Rc::new(opendj_controllers::Controllers::start_with_added(
             registry.clone(),
@@ -1360,6 +1384,11 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
             None
         }
     };
+    // A controller with its own sound card: asked once whether to play
+    // through it.
+    let _controller_audio = controllers
+        .as_ref()
+        .map(|c| controller_audio::install(&app, engine.clone(), registry.clone(), c.clone()));
     // Bug reports name the controllers plugged in, and the mapping each runs.
     if let Some(c) = &controllers {
         let c = Rc::downgrade(c);
@@ -1432,6 +1461,10 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     let map_mode = map_mode::Mapper::install(&app, controllers.clone());
     prefs::apply_saved(&registry);
     room_eq::apply_saved(&registry);
+    // Timecode vinyl: each deck's decoder, as saved.
+    for (deck, e) in vinyl::apply(&engine, &registry) {
+        eprintln!("vinyl deck {}: {e}", deck + 1);
+    }
     let _room_eq = room_eq::install(&app, registry.clone(), &engine);
     let _levels = prefs::remember_levels(registry.clone());
     if let Some(note) = restored {
@@ -1453,6 +1486,7 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     // Each instrument's notes and scope, for the deck playing it.
     instrument_slots::install(&app);
     instrument_scope::install(&app);
+    let _vinyl_scope = vinyl::install_scope(&app, prefs::AUDIO_PAGE, prefs::VINYL_TAB as i32);
     let instrument_timer = slint::Timer::default();
     {
         struct Shown {
@@ -1463,9 +1497,13 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
             scope: instrument_scope::Scope,
         }
         let weak = app.as_weak();
-        let mut shown: Vec<Shown> = (0..instrument_slots::SLOTS)
-            .map(|n| Shown {
-                view: engine.instrument_view(n),
+        // The instrument slots, then each deck's Session track face.
+        let views = (0..instrument_slots::SLOTS)
+            .map(|n| engine.instrument_view(n))
+            .chain((0..opendj_engine::NUM_DECKS).map(|d| engine.session_view(d)));
+        let mut shown: Vec<Shown> = views
+            .map(|view| Shown {
+                view,
                 held: u128::MAX,
                 quiet: false,
                 choice: (false, false, instrument_scope::Style::Smooth),
@@ -1689,6 +1727,19 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
                 let engine = engine.clone();
                 Box::new(move || engine.input_status())
             },
+            vinyl: {
+                let engine = engine.clone();
+                let registry = registry.clone();
+                Box::new(move |deck| {
+                    vinyl::apply_deck(
+                        &engine,
+                        &registry,
+                        deck,
+                        &vinyl::load(deck),
+                        &settings::audio_setup(),
+                    )
+                })
+            },
         },
         audio_plugins.clone(),
         broadcast.clone(),
@@ -1892,11 +1943,16 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     // play position is as close as possible to when the frame is shown.
     let gpu: Rc<RefCell<Option<Gpu>>> = Rc::new(RefCell::new(None));
     let graphics_choice = graphics.clone();
+    // The UI timer's work, also run just before a paced frame (see
+    // `frame_pace`), so its changes land in that frame instead of drawing
+    // one of their own in between.
+    let ui_tick: UiTick = Default::default();
     {
         let gpu = gpu.clone();
         let app_weak = app.as_weak();
         let decks = decks.clone();
         let loaded = loaded.clone();
+        let ui_tick = ui_tick.clone();
         let mut live = engine.take_live_waves().map(live_trace::LiveTraces::new);
         let instruments: Vec<_> = (0..instrument_slots::SLOTS)
             .map(|n| engine.instrument_view(n))
@@ -1907,7 +1963,7 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
         }));
         let mut knobs = Some(macro_lanes::KnobHandles::new(&registry));
         let mut paging = paging::Paging::new(&registry);
-        // When the last frame started drawing, for Low quality's 60 Hz.
+        // When the last frame started drawing, for paced frames.
         let frame_started = std::cell::Cell::new(None::<Instant>);
         app.window()
             .set_rendering_notifier(move |state, api| match (state, api) {
@@ -1982,6 +2038,7 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
                         ..
                     } = gpu;
                     let scale = app.window().scale_factor();
+                    let refresh = frame_timer.refresh_hz();
                     frame_stats.frame(
                         start,
                         start.elapsed(),
@@ -1991,10 +2048,14 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
                         clocks,
                         || {
                             format!(
-                                "{}, {}, quality {:?}",
+                                "{}, {}, quality {:?}, {}",
                                 ui_load::take_report(),
                                 paging.report(),
-                                wave_quality::quality()
+                                wave_quality::quality(),
+                                frame_pace::report(
+                                    refresh,
+                                    wave_quality::quality() == opendj_waveform::Quality::Low
+                                )
                             )
                         },
                     );
@@ -2006,24 +2067,30 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
                     let gpu = gpu.borrow();
                     let moving = gpu.as_ref().is_some_and(|g| g.moving);
                     let now = Instant::now();
+                    let refresh = gpu.as_ref().and_then(|g| g.frame_timer.refresh_hz());
                     if let Some(took) = took {
                         wave_quality::frame_drawn(took, moving, now);
+                        frame_pace::frame_drawn(took, moving, refresh, now);
                     }
                     // While a deck moves, draw again as soon as the display
                     // can show it, rather than on the UI timer, which beats
                     // against the display's refresh and makes motion uneven.
-                    // At Low quality on a fast display, a 60 Hz frame later.
+                    // On a fast display, whole refreshes later when the
+                    // window can't keep up with every one, or at Low.
                     let (true, Some(app)) = (moving, app_weak.upgrade()) else {
                         return;
                     };
-                    let refresh = gpu.as_ref().and_then(|g| g.frame_timer.refresh_hz());
+                    let low = wave_quality::quality() == opendj_waveform::Quality::Low;
                     let wait = frame_started
                         .get()
-                        .and_then(|last| wave_quality::next_frame_in(last, now, refresh));
+                        .and_then(|last| frame_pace::next_frame_in(last, now, refresh, low));
                     match wait {
                         Some(wait) => {
                             let app_weak = app_weak.clone();
+                            let ui_tick = ui_tick.clone();
                             slint::Timer::single_shot(wait, move || {
+                                frame_pace::tick_from_frame(Instant::now());
+                                run_ui_tick(&ui_tick);
                                 if let Some(app) = app_weak.upgrade() {
                                     app.window().request_redraw();
                                 }
@@ -2149,6 +2216,9 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     // Prep's metronome, on while its grid is open.
     let prep_click = RefCell::new(prep_click::PrepClick::new(&registry, "[Channel1]"));
     let put_back = Rc::new(RefCell::new(put_back::PutBack::new(&registry)));
+    let instant_doubles = RefCell::new(opendj_engine::instant_double::InstantDoubles::new(
+        &registry,
+    ));
     {
         let put_back = put_back.clone();
         let engine = engine.clone();
@@ -2179,6 +2249,9 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     let shown_positions: Cell<[f64; NUM_DECKS]> = Cell::new([f64::NAN; NUM_DECKS]);
     let deck_rows = Rc::new(VecModel::from(vec![DeckInfo::default(); NUM_DECKS]));
     app.set_decks(ModelRc::from(deck_rows.clone()));
+    let clock_rows = Rc::new(VecModel::from(vec![DeckClock::default(); NUM_DECKS]));
+    app.global::<DeckClocks>()
+        .set_decks(ModelRc::from(clock_rows.clone()));
     let positions = engine.visual_positions();
     // Recordings finished so far, to add the next one's files to Mixed Sets.
     let recordings_seen = Cell::new(recorder.finished().0);
@@ -2197,372 +2270,429 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
         .map(|h| (h, Cell::new(0)))
         .collect();
     let finished_recorder = recorder.clone();
+    // Why recording last refused or stopped, once shown as an alert.
+    let rec_error_seen: RefCell<Option<String>> = RefCell::new(None);
+    let rec_error_engine = engine.clone();
     let quitting_engine = engine.clone();
+    let doubles_engine = engine.clone();
     let quitting_controllers = controllers.clone();
     {
         let app_weak = app.as_weak();
+        let tick: Box<dyn FnMut()> = Box::new(move || {
+            let Some(app) = app_weak.upgrade() else {
+                return;
+            };
+            ui_load::tick_start();
+            // The skin reads controls through `tick`; moving it makes
+            // every one of them look again, so only when one changed.
+            for (h, frames) in &pad_requests {
+                if h.get() < 0.0 {
+                    frames.set(0);
+                } else if frames.get() >= 3 {
+                    h.set(-1.0);
+                    frames.set(0);
+                } else {
+                    frames.set(frames.get() + 1);
+                }
+            }
+            let version = controls_version();
+            let controls_changed = shown_controls.replace(version) != version;
+            if controls_changed {
+                app.global::<Controls>()
+                    .set_tick(app.global::<Controls>().get_tick().wrapping_add(1));
+            }
+            app.global::<Controls>()
+                .set_blink(start.elapsed().as_millis() / 500 % 2 == 1);
+            // VIEW: on to the next of the DJ's layouts, applied below.
+            if layout_next_version.replace(layout_next.version()) != layout_next.version()
+                && layout_next.get_bool()
+            {
+                layout_control.set(layouts::next(app.get_layout()) as f64);
+            }
+            // Only when a controller moved it since the last look.
+            let layout = layout_control.get() as i32;
+            if layout_version.replace(layout_control.version()) != layout_control.version()
+                && layout != app.get_layout()
+                && layout_offered(layout)
+            {
+                app.set_layout(layout);
+                layouts::built_in_picked();
+                settings::set("layout", serde_json::json!(layout));
+                reset_layers(layout);
+                if layout == PREP_LAYOUT {
+                    browser.borrow_mut().show_in_prep();
+                } else {
+                    browser.borrow_mut().leave_prep();
+                }
+                layouts::refresh(&app);
+            }
+            if big_browser_version.get() != big_browser.version() {
+                app.set_library_expanded(big_browser.get_bool());
+            } else if big_browser.get_bool() != app.get_library_expanded() {
+                big_browser.set_bool(app.get_library_expanded());
+            }
+            big_browser_version.set(big_browser.version());
+            if xfader_version.replace(xfader_enabled.version()) != xfader_enabled.version() {
+                let on = xfader_enabled.get_bool();
+                if settings::flag("xfader_enabled", true) != on {
+                    settings::set("xfader_enabled", serde_json::json!(on));
+                }
+            }
+            // The newest alert shows for a while; a click closes it.
+            if let Some(message) = alert_engine.take_alerts().pop() {
+                app.set_alert(message.into());
+                alert_until.set(Some(Instant::now() + ALERT_SECONDS));
+            } else if let Some((device, target)) = opendj_controllers::browse::take_switches().pop()
+            {
+                // A controller switched what its browse knob moves.
+                app.set_alert(
+                    format!(
+                        "{} now browses {}.",
+                        short_port_name(&device),
+                        target.describe()
+                    )
+                    .into(),
+                );
+                alert_until.set(Some(Instant::now() + ALERT_SECONDS));
+            } else if alert_until.get().is_some_and(|t| Instant::now() >= t) {
+                alert_until.set(None);
+                app.set_alert("".into());
+            }
+            if let Ok(release) = update_check.try_recv() {
+                app.set_update_action(
+                    if release.asset.is_some() {
+                        "Install & restart".to_string()
+                    } else if let Some(package) = &release.package {
+                        format!("Download {}", package.kind)
+                    } else {
+                        "Download".to_string()
+                    }
+                    .into(),
+                );
+                *update.borrow_mut() = Some(release);
+            }
+            let progress = installing
+                .borrow()
+                .as_ref()
+                .and_then(|rx| rx.try_recv().ok());
+            match progress {
+                Some(update::Progress::Status(s)) => app.set_update_status(s.into()),
+                Some(update::Progress::Done) => update_ready.set(true),
+                Some(update::Progress::Failed(message)) => {
+                    installing.take();
+                    // The button opens the release page from now on.
+                    if let Some(r) = update.borrow_mut().as_mut() {
+                        r.asset = None;
+                    }
+                    app.set_update_status("".into());
+                    app.set_update_action("Download".into());
+                    app.set_alert(message.into());
+                    alert_until.set(Some(Instant::now() + ALERT_SECONDS));
+                }
+                None => {}
+            }
+            let playing = play_controls.iter().any(|c| c.get() > 0.5);
+            opendj_engine::background::set_playing(playing);
+            if update_ready.get() {
+                if playing {
+                    app.set_update_status("Restarts when the decks stop".into());
+                } else {
+                    update_ready.set(false);
+                    update::relaunch();
+                    let _ = slint::quit_event_loop();
+                }
+            }
+            // Never pops up mid-set; an install under way stays in view.
+            let shown = match &*update.borrow() {
+                Some(r) if !playing || installing.borrow().is_some() => r.version.clone(),
+                _ => String::new(),
+            };
+            if app.get_update_version() != shown.as_str() {
+                app.set_update_version(shown.into());
+            }
+            browser.borrow_mut().poll_missing();
+            browser.borrow_mut().poll_relink_files();
+            if let Ok(scanned) = scan_rx.try_recv() {
+                browser.borrow_mut().set_library(scanned);
+                // Started in Prep: the In Prep list, once the library is in.
+                if app.get_layout() == PREP_LAYOUT && !prep_shown.replace(true) {
+                    browser.borrow_mut().show_in_prep();
+                }
+            }
+            ui_load::lap("start of tick");
+            browser.borrow_mut().poll_controllers(&app);
+            ui_load::lap("browser.poll_controllers");
+            // A recording that just stopped shows in Mixed Sets.
+            let (finished, files) = finished_recorder.finished();
+            if finished != recordings_seen.get() {
+                recordings_seen.set(finished);
+                browser.borrow_mut().add_recordings(&files);
+            }
+            // Recording refused or stopped (a streamed track is loaded, a
+            // full disk): say why, once.
+            let rec_error = finished_recorder.last_error();
+            if rec_error != *rec_error_seen.borrow() {
+                if let Some(e) = &rec_error {
+                    rec_error_engine.alert(e.clone());
+                }
+                *rec_error_seen.borrow_mut() = rec_error;
+            }
+            browser.borrow_mut().poll_mix_export(&app);
+            ui_load::lap("browser.poll_mix_export");
+            browser.borrow_mut().poll_streams();
+            ui_load::lap("browser.poll_streams");
+            browser.borrow_mut().poll_stores(&app);
+            ui_load::lap("browser.poll_stores");
+            for track in sources.borrow_mut().poll() {
+                browser.borrow_mut().add_imported(track);
+            }
+            for update in sources.borrow_mut().take_play_updates() {
+                browser.borrow_mut().stream_update(update);
+            }
+            let plays = browser.borrow_mut().take_stream_plays();
+            for play in plays {
+                // A protected source's tracks play in memory, never downloaded.
+                let protected = match play.want {
+                    None => sources.borrow().protected_source(&play.link),
+                    Some(_) => None,
+                };
+                match protected {
+                    Some(service) => browser.borrow().load_stream(
+                        service,
+                        &play.link,
+                        &play.artist,
+                        &play.title,
+                        play.deck,
+                    ),
+                    None => {
+                        sources.borrow_mut().play_link(play);
+                    }
+                }
+            }
+            for path in sources.borrow_mut().take_loads() {
+                browser.borrow_mut().load_cached(&path);
+            }
+            for t in sources.borrow_mut().take_stream_loads() {
+                browser
+                    .borrow()
+                    .load_stream(t.service, &t.link, &t.artist, &t.title, None);
+            }
+            for action in sources.borrow_mut().take_preview_actions() {
+                browser.borrow().preview_download(action);
+            }
+            browser.borrow_mut().poll_art();
+            ui_load::lap("browser.poll_art");
+            browser.borrow_mut().poll_waves();
+            ui_load::lap("browser.poll_waves");
+            browser.borrow_mut().poll_analysis();
+            ui_load::lap("browser.poll_analysis");
+            browser.borrow_mut().poll_tasks();
+            ui_load::lap("browser.poll_tasks");
+            browser.borrow_mut().poll_usb_export();
+            ui_load::lap("browser.poll_usb_export");
+            browser.borrow_mut().poll_playlist_files();
+            ui_load::lap("browser.poll_playlist_files");
+            browser.borrow_mut().poll_stem_files();
+            ui_load::lap("browser.poll_stem_files");
+            browser.borrow_mut().poll_inbox_albums();
+            ui_load::lap("browser.poll_inbox_albums");
+            browser.borrow_mut().poll_rekordbox_xml();
+            ui_load::lap("browser.poll_rekordbox_xml");
+            browser.borrow_mut().poll_covers();
+            ui_load::lap("browser.poll_covers");
+            browser.borrow_mut().poll_sounds();
+            ui_load::lap("browser.poll_sounds");
+            browser.borrow_mut().poll_dupe_files();
+            ui_load::lap("browser.poll_dupe_files");
+            browser.borrow_mut().poll_located();
+            ui_load::lap("browser.poll_located");
+            browser.borrow_mut().poll_cleanup();
+            ui_load::lap("browser.poll_cleanup");
+            browser.borrow_mut().poll_files();
+            ui_load::lap("browser.poll_files");
+            sampler.borrow_mut().poll();
+            ui_load::lap("sampler.poll");
+            prefs.borrow_mut().poll();
+            ui_load::lap("prefs.poll");
+            tour.borrow_mut().poll();
+            ui_load::lap("tour.poll");
+            controller_editor.borrow_mut().poll();
+            ui_load::lap("controller_editor.poll");
+            map_mode.borrow_mut().poll();
+            ui_load::lap("map_mode.poll");
+            prep_click
+                .borrow_mut()
+                .tick(app.get_layout() == PREP_LAYOUT);
+            ui_load::lap("prep_click.tick");
+            if let Some(c) = &controllers {
+                let names: Vec<String> = c.connected().into_iter().map(|c| c.port).collect();
+                let status = if names.is_empty() {
+                    "None".to_string()
+                } else {
+                    names
+                        .iter()
+                        .map(|n| short_port_name(n))
+                        .collect::<Vec<_>>()
+                        .join(" · ")
+                };
+                let settings = app.global::<AudioSettings>();
+                if settings.get_controllers() != status.as_str() {
+                    settings.set_controllers(status.into());
+                }
+            }
+            ui_load::lap("controllers status");
+            let tracks = loaded.read().unwrap().clone();
+            put_back.borrow_mut().tick(&app, &tracks);
+            instant_doubles.borrow_mut().tick(&doubles_engine, &tracks);
+            ui_load::lap("put_back.tick");
+            let camelot = app.global::<KeyNotation>().get_camelot();
+            let mut b = browser.borrow_mut();
+            b.set_camelot(camelot);
+            b.set_decks_shown(if app.get_layout() == FOUR_DECK_LAYOUT {
+                4
+            } else {
+                2
+            });
+            b.set_loaded(
+                &app,
+                std::array::from_fn(|d| tracks[d].as_ref().map(|t| t.id)),
+            );
+            ui_load::lap("browser.set_loaded");
+            b.learn_deck_phrases(&tracks);
+            ui_load::lap("browser.learn_deck_phrases");
+            b.learn_analysis(&tracks);
+            ui_load::lap("browser.learn_analysis");
+            let fetches = b.deck_fetches();
+            b.show_row_fetches();
+            ui_load::lap("browser.show_row_fetches");
+            b.poll_prep();
+            ui_load::lap("browser.poll_prep");
+            b.keep(&tracks, 0.016);
+            b.tick_memory();
+            ui_load::lap("browser.keep");
+            let mut host = browser::AutomixHost {
+                browser: &mut b,
+                engine: &engine,
+            };
+            let now = Instant::now();
+            let dt = now.duration_since(last_tick.replace(now)).as_secs_f64();
+            if host.browser.take_album_request() {
+                automix.borrow_mut().play_album();
+            }
+            let player = app.get_layout() == PLAYER_LAYOUT;
+            let shown = app.get_player_deck().clamp(0, NUM_DECKS as i32 - 1) as usize;
+            let playing = tracks[shown].as_ref().map(|t| t.id);
+            host.browser
+                .keep_going_tick(player, &automix.borrow(), playing);
+            if let Some(mixes) = host.browser.take_mixes() {
+                automix.borrow_mut().set_overrides(mixes);
+            }
+            if host.browser.take_keep_going_automix() {
+                automix.borrow_mut().set_enabled(true);
+            }
+            ui_load::lap("keep_going");
+            automix.borrow_mut().tick(&mut host, &tracks, dt.min(0.1));
+            ui_load::lap("automix.tick");
+            remote.borrow_mut().tick(
+                &app,
+                &mut automix.borrow_mut(),
+                &mut b,
+                &tracks,
+                dt.min(0.1),
+            );
+            quick
+                .borrow_mut()
+                .tick(&app, &mut automix.borrow_mut(), &mut b, &tracks);
+            ui_load::lap("remote + quick");
+            automix.borrow().show(&app, &tracks);
+            let automix_spans = automix.borrow().spans(&tracks);
+            drop(b);
+            ui_load::lap("automix.show");
+            // Row by row and only when it differs: a whole new model
+            // would make everything on the decks lay out and draw again.
+            for (d, track) in tracks.iter().enumerate() {
+                // A track just dropped or LOADed shows its name and tags
+                // at once, from the library, while its file opens.
+                let asked = opendj_engine::loader::asked(d);
+                let track = asked.as_deref().or(track.as_deref());
+                let clock = decks.clock(d, track);
+                if clock_rows.row_data(d).as_ref() != Some(&clock) {
+                    clock_rows.set_row_data(d, clock);
+                }
+                let mut info = decks.info(d, track, camelot);
+                if let Some(image) = covers.borrow_mut()[d].get(track) {
+                    info.cover = image;
+                    info.has_cover = true;
+                }
+                let (tag, lossless) = qualities.borrow_mut().get(d, track);
+                info.quality = tag.into();
+                info.lossless = lossless;
+                // Automix's next mix, shaded on the overview. Rounded so
+                // small tempo changes don't lay the deck out again.
+                if let Some((from, to)) = automix_spans[d] {
+                    let round = |f: f64| ((f * 2000.0).round() / 2000.0) as f32;
+                    info.automix_from = round(from);
+                    info.automix_to = round(to);
+                }
+                // A streamed track downloading to load here shows its
+                // own name, and how it goes over the waveform.
+                if let Some(f) = &fetches[d] {
+                    info.title = f.title.as_str().into();
+                    info.artist = f.artist.as_str().into();
+                    info.fetching = true;
+                    info.fetch_note = f.note.as_str().into();
+                    info.fetch_progress = f.progress;
+                    info.fetch_failed = f.failed;
+                }
+                if !deck_rows
+                    .row_data(d)
+                    .is_some_and(|old| same_deck_info(&old, &info))
+                {
+                    // Controller screens (mapping spec 2.1 `draw`) show these.
+                    let group = format!("[Channel{}]", d + 1);
+                    let share = opendj_controllers::texts::set_text;
+                    share(&group, "title", info.title.as_str());
+                    share(&group, "artist", info.artist.as_str());
+                    share(&group, "key", info.key.as_str());
+                    deck_rows.set_row_data(d, info);
+                }
+            }
+            ui_load::lap("deck rows");
+            let clock = wall_clock::format(chrono::Local::now().time(), twenty_four_hour);
+            if app.get_clock() != clock.as_str() {
+                app.set_clock(clock.into());
+            }
+            // The waveforms are drawn outside Slint, so it can't tell
+            // when they change: redraw when a deck moved, a track or its
+            // waveform changed, or a control did (cues, loops, zoom).
+            // While a deck plays, each frame asks for the next itself.
+            let now = Instant::now();
+            let at: [f64; NUM_DECKS] = std::array::from_fn(|d| positions.position(d, now).0);
+            let moved = at != shown_positions.replace(at);
+            let mut shown = shown_tracks.borrow_mut();
+            let loaded_changed = shown.iter().zip(tracks.iter()).any(|(a, b)| match (a, b) {
+                (Some(a), Some(b)) => !Arc::ptr_eq(a, b),
+                (None, None) => false,
+                _ => true,
+            });
+            if loaded_changed {
+                *shown = tracks.clone();
+            }
+            if controls_changed || moved || loaded_changed {
+                app.window().request_redraw();
+            }
+            ui_load::tick_end();
+        });
+        *ui_tick.borrow_mut() = Some(tick);
+        let ui_tick = ui_tick.clone();
         timer.start(
             slint::TimerMode::Repeated,
             Duration::from_millis(16),
             move || {
-                let Some(app) = app_weak.upgrade() else {
-                    return;
-                };
-                ui_load::tick_start();
-                // The skin reads controls through `tick`; moving it makes
-                // every one of them look again, so only when one changed.
-                for (h, frames) in &pad_requests {
-                    if h.get() < 0.0 {
-                        frames.set(0);
-                    } else if frames.get() >= 3 {
-                        h.set(-1.0);
-                        frames.set(0);
-                    } else {
-                        frames.set(frames.get() + 1);
-                    }
+                // Paced frames run it themselves while a deck moves.
+                if frame_pace::tick_on_timer(Instant::now()) {
+                    run_ui_tick(&ui_tick);
                 }
-                let version = controls_version();
-                let controls_changed = shown_controls.replace(version) != version;
-                if controls_changed {
-                    app.global::<Controls>()
-                        .set_tick(app.global::<Controls>().get_tick().wrapping_add(1));
-                }
-                app.global::<Controls>()
-                    .set_blink(start.elapsed().as_millis() / 500 % 2 == 1);
-                // VIEW: on to the next of the DJ's layouts, applied below.
-                if layout_next_version.replace(layout_next.version()) != layout_next.version()
-                    && layout_next.get_bool()
-                {
-                    layout_control.set(layouts::next(app.get_layout()) as f64);
-                }
-                // Only when a controller moved it since the last look.
-                let layout = layout_control.get() as i32;
-                if layout_version.replace(layout_control.version()) != layout_control.version()
-                    && layout != app.get_layout()
-                    && layout_offered(layout)
-                {
-                    app.set_layout(layout);
-                    layouts::built_in_picked();
-                    settings::set("layout", serde_json::json!(layout));
-                    reset_layers(layout);
-                    if layout == PREP_LAYOUT {
-                        browser.borrow_mut().show_in_prep();
-                    }
-                    layouts::refresh(&app);
-                }
-                if big_browser_version.get() != big_browser.version() {
-                    app.set_library_expanded(big_browser.get_bool());
-                } else if big_browser.get_bool() != app.get_library_expanded() {
-                    big_browser.set_bool(app.get_library_expanded());
-                }
-                big_browser_version.set(big_browser.version());
-                if xfader_version.replace(xfader_enabled.version()) != xfader_enabled.version() {
-                    let on = xfader_enabled.get_bool();
-                    if settings::flag("xfader_enabled", true) != on {
-                        settings::set("xfader_enabled", serde_json::json!(on));
-                    }
-                }
-                // The newest alert shows for a while; a click closes it.
-                if let Some(message) = alert_engine.take_alerts().pop() {
-                    app.set_alert(message.into());
-                    alert_until.set(Some(Instant::now() + ALERT_SECONDS));
-                } else if let Some((device, target)) =
-                    opendj_controllers::browse::take_switches().pop()
-                {
-                    // A controller switched what its browse knob moves.
-                    app.set_alert(
-                        format!(
-                            "{} now browses {}.",
-                            short_port_name(&device),
-                            target.describe()
-                        )
-                        .into(),
-                    );
-                    alert_until.set(Some(Instant::now() + ALERT_SECONDS));
-                } else if alert_until.get().is_some_and(|t| Instant::now() >= t) {
-                    alert_until.set(None);
-                    app.set_alert("".into());
-                }
-                if let Ok(release) = update_check.try_recv() {
-                    app.set_update_action(
-                        if release.asset.is_some() {
-                            "Install & restart".to_string()
-                        } else if let Some(package) = &release.package {
-                            format!("Download {}", package.kind)
-                        } else {
-                            "Download".to_string()
-                        }
-                        .into(),
-                    );
-                    *update.borrow_mut() = Some(release);
-                }
-                let progress = installing
-                    .borrow()
-                    .as_ref()
-                    .and_then(|rx| rx.try_recv().ok());
-                match progress {
-                    Some(update::Progress::Status(s)) => app.set_update_status(s.into()),
-                    Some(update::Progress::Done) => update_ready.set(true),
-                    Some(update::Progress::Failed(message)) => {
-                        installing.take();
-                        // The button opens the release page from now on.
-                        if let Some(r) = update.borrow_mut().as_mut() {
-                            r.asset = None;
-                        }
-                        app.set_update_status("".into());
-                        app.set_update_action("Download".into());
-                        app.set_alert(message.into());
-                        alert_until.set(Some(Instant::now() + ALERT_SECONDS));
-                    }
-                    None => {}
-                }
-                let playing = play_controls.iter().any(|c| c.get() > 0.5);
-                opendj_engine::background::set_playing(playing);
-                if update_ready.get() {
-                    if playing {
-                        app.set_update_status("Restarts when the decks stop".into());
-                    } else {
-                        update_ready.set(false);
-                        update::relaunch();
-                        let _ = slint::quit_event_loop();
-                    }
-                }
-                // Never pops up mid-set; an install under way stays in view.
-                let shown = match &*update.borrow() {
-                    Some(r) if !playing || installing.borrow().is_some() => r.version.clone(),
-                    _ => String::new(),
-                };
-                if app.get_update_version() != shown.as_str() {
-                    app.set_update_version(shown.into());
-                }
-                browser.borrow_mut().poll_missing();
-                browser.borrow_mut().poll_relink_files();
-                if let Ok(scanned) = scan_rx.try_recv() {
-                    browser.borrow_mut().set_library(scanned);
-                    // Started in Prep: the In Prep list, once the library is in.
-                    if app.get_layout() == PREP_LAYOUT && !prep_shown.replace(true) {
-                        browser.borrow_mut().show_in_prep();
-                    }
-                }
-                ui_load::lap("start of tick");
-                browser.borrow_mut().poll_controllers(&app);
-                ui_load::lap("browser.poll_controllers");
-                // A recording that just stopped shows in Mixed Sets.
-                let (finished, files) = finished_recorder.finished();
-                if finished != recordings_seen.get() {
-                    recordings_seen.set(finished);
-                    browser.borrow_mut().add_recordings(&files);
-                }
-                browser.borrow_mut().poll_mix_export(&app);
-                ui_load::lap("browser.poll_mix_export");
-                browser.borrow_mut().poll_streams();
-                ui_load::lap("browser.poll_streams");
-                browser.borrow_mut().poll_stores(&app);
-                ui_load::lap("browser.poll_stores");
-                for track in sources.borrow_mut().poll() {
-                    browser.borrow_mut().add_imported(track);
-                }
-                for update in sources.borrow_mut().take_play_updates() {
-                    browser.borrow_mut().stream_update(update);
-                }
-                let plays = browser.borrow_mut().take_stream_plays();
-                for play in plays {
-                    sources.borrow_mut().play_link(play);
-                }
-                for path in sources.borrow_mut().take_loads() {
-                    browser.borrow_mut().load_cached(&path);
-                }
-                for action in sources.borrow_mut().take_preview_actions() {
-                    browser.borrow().preview_download(action);
-                }
-                browser.borrow_mut().poll_art();
-                ui_load::lap("browser.poll_art");
-                browser.borrow_mut().poll_waves();
-                ui_load::lap("browser.poll_waves");
-                browser.borrow_mut().poll_analysis();
-                ui_load::lap("browser.poll_analysis");
-                browser.borrow_mut().poll_tasks();
-                ui_load::lap("browser.poll_tasks");
-                browser.borrow_mut().poll_usb_export();
-                ui_load::lap("browser.poll_usb_export");
-                browser.borrow_mut().poll_playlist_files();
-                ui_load::lap("browser.poll_playlist_files");
-                browser.borrow_mut().poll_stem_files();
-                ui_load::lap("browser.poll_stem_files");
-                browser.borrow_mut().poll_inbox_albums();
-                ui_load::lap("browser.poll_inbox_albums");
-                browser.borrow_mut().poll_rekordbox_xml();
-                ui_load::lap("browser.poll_rekordbox_xml");
-                browser.borrow_mut().poll_covers();
-                ui_load::lap("browser.poll_covers");
-                browser.borrow_mut().poll_sounds();
-                ui_load::lap("browser.poll_sounds");
-                browser.borrow_mut().poll_dupe_files();
-                ui_load::lap("browser.poll_dupe_files");
-                browser.borrow_mut().poll_located();
-                ui_load::lap("browser.poll_located");
-                browser.borrow_mut().poll_cleanup();
-                ui_load::lap("browser.poll_cleanup");
-                browser.borrow_mut().poll_files();
-                ui_load::lap("browser.poll_files");
-                sampler.borrow_mut().poll();
-                ui_load::lap("sampler.poll");
-                prefs.borrow_mut().poll();
-                ui_load::lap("prefs.poll");
-                tour.borrow_mut().poll();
-                ui_load::lap("tour.poll");
-                controller_editor.borrow_mut().poll();
-                ui_load::lap("controller_editor.poll");
-                map_mode.borrow_mut().poll();
-                ui_load::lap("map_mode.poll");
-                prep_click
-                    .borrow_mut()
-                    .tick(app.get_layout() == PREP_LAYOUT);
-                ui_load::lap("prep_click.tick");
-                if let Some(c) = &controllers {
-                    let names: Vec<String> = c.connected().into_iter().map(|c| c.port).collect();
-                    let status = if names.is_empty() {
-                        "None".to_string()
-                    } else {
-                        names
-                            .iter()
-                            .map(|n| short_port_name(n))
-                            .collect::<Vec<_>>()
-                            .join(" · ")
-                    };
-                    let settings = app.global::<AudioSettings>();
-                    if settings.get_controllers() != status.as_str() {
-                        settings.set_controllers(status.into());
-                    }
-                }
-                ui_load::lap("controllers status");
-                let tracks = loaded.read().unwrap().clone();
-                put_back.borrow_mut().tick(&app, &tracks);
-                ui_load::lap("put_back.tick");
-                let camelot = app.global::<KeyNotation>().get_camelot();
-                let mut b = browser.borrow_mut();
-                b.set_camelot(camelot);
-                b.set_decks_shown(if app.get_layout() == FOUR_DECK_LAYOUT {
-                    4
-                } else {
-                    2
-                });
-                b.set_loaded(
-                    &app,
-                    std::array::from_fn(|d| tracks[d].as_ref().map(|t| t.id)),
-                );
-                ui_load::lap("browser.set_loaded");
-                b.learn_deck_phrases(&tracks);
-                ui_load::lap("browser.learn_deck_phrases");
-                b.learn_analysis(&tracks);
-                ui_load::lap("browser.learn_analysis");
-                let fetches = b.deck_fetches();
-                b.show_row_fetches();
-                ui_load::lap("browser.show_row_fetches");
-                b.poll_prep();
-                ui_load::lap("browser.poll_prep");
-                b.keep(&tracks, 0.016);
-                b.tick_memory();
-                ui_load::lap("browser.keep");
-                let mut host = browser::AutomixHost {
-                    browser: &mut b,
-                    engine: &engine,
-                };
-                let now = Instant::now();
-                let dt = now.duration_since(last_tick.replace(now)).as_secs_f64();
-                if host.browser.take_album_request() {
-                    automix.borrow_mut().play_album();
-                }
-                let player = app.get_layout() == PLAYER_LAYOUT;
-                let shown = app.get_player_deck().clamp(0, NUM_DECKS as i32 - 1) as usize;
-                let playing = tracks[shown].as_ref().map(|t| t.id);
-                host.browser
-                    .keep_going_tick(player, &automix.borrow(), playing);
-                if let Some(mixes) = host.browser.take_mixes() {
-                    automix.borrow_mut().set_overrides(mixes);
-                }
-                if host.browser.take_keep_going_automix() {
-                    automix.borrow_mut().set_enabled(true);
-                }
-                ui_load::lap("keep_going");
-                automix.borrow_mut().tick(&mut host, &tracks, dt.min(0.1));
-                ui_load::lap("automix.tick");
-                remote.borrow_mut().tick(
-                    &app,
-                    &mut automix.borrow_mut(),
-                    &mut b,
-                    &tracks,
-                    dt.min(0.1),
-                );
-                quick
-                    .borrow_mut()
-                    .tick(&app, &mut automix.borrow_mut(), &mut b, &tracks);
-                ui_load::lap("remote + quick");
-                automix.borrow().show(&app, &tracks);
-                let automix_spans = automix.borrow().spans(&tracks);
-                drop(b);
-                ui_load::lap("automix.show");
-                // Row by row and only when it differs: a whole new model
-                // would make everything on the decks lay out and draw again.
-                for (d, track) in tracks.iter().enumerate() {
-                    let track = track.as_deref();
-                    let mut info = decks.info(d, track, camelot);
-                    if let Some(image) = covers.borrow_mut()[d].get(track) {
-                        info.cover = image;
-                        info.has_cover = true;
-                    }
-                    let (tag, lossless) = qualities.borrow_mut().get(d, track);
-                    info.quality = tag.into();
-                    info.lossless = lossless;
-                    // Automix's next mix, shaded on the overview. Rounded so
-                    // small tempo changes don't lay the deck out again.
-                    if let Some((from, to)) = automix_spans[d] {
-                        let round = |f: f64| ((f * 2000.0).round() / 2000.0) as f32;
-                        info.automix_from = round(from);
-                        info.automix_to = round(to);
-                    }
-                    // A streamed track downloading to load here shows its
-                    // own name, and how it goes over the waveform.
-                    if let Some(f) = &fetches[d] {
-                        info.title = f.title.as_str().into();
-                        info.artist = f.artist.as_str().into();
-                        info.fetching = true;
-                        info.fetch_note = f.note.as_str().into();
-                        info.fetch_progress = f.progress;
-                        info.fetch_failed = f.failed;
-                    }
-                    if !deck_rows
-                        .row_data(d)
-                        .is_some_and(|old| same_deck_info(&old, &info))
-                    {
-                        deck_rows.set_row_data(d, info);
-                    }
-                }
-                ui_load::lap("deck rows");
-                let clock = wall_clock::format(chrono::Local::now().time(), twenty_four_hour);
-                if app.get_clock() != clock.as_str() {
-                    app.set_clock(clock.into());
-                }
-                // The waveforms are drawn outside Slint, so it can't tell
-                // when they change: redraw when a deck moved, a track or its
-                // waveform changed, or a control did (cues, loops, zoom).
-                // While a deck plays, each frame asks for the next itself.
-                let now = Instant::now();
-                let at: [f64; NUM_DECKS] = std::array::from_fn(|d| positions.position(d, now).0);
-                let moved = at != shown_positions.replace(at);
-                let mut shown = shown_tracks.borrow_mut();
-                let loaded_changed = shown.iter().zip(tracks.iter()).any(|(a, b)| match (a, b) {
-                    (Some(a), Some(b)) => !Arc::ptr_eq(a, b),
-                    (None, None) => false,
-                    _ => true,
-                });
-                if loaded_changed {
-                    *shown = tracks.clone();
-                }
-                if controls_changed || moved || loaded_changed {
-                    app.window().request_redraw();
-                }
-                ui_load::tick_end();
             },
         );
     }
@@ -2597,6 +2727,8 @@ fn run(graphics: Rc<graphics::Choice>) -> Result<(), Box<dyn std::error::Error>>
     // Until the first frame is drawn, a crash counts against these graphics.
     graphics_choice.arm();
     app.show()?;
+    // The splash goes once the main window's first frames are drawn.
+    let _splash_close = splash.map(|s| s.close_after(Duration::from_millis(400)));
     // The DJ's interface scale, once the window knows its screen.
     ui_scale::install(&app, first_run);
     fit_to_screen(&app);
@@ -2883,6 +3015,7 @@ fn list_controls() {
 fn control_list() -> String {
     let registry = ControlRegistry::new();
     opendj_engine::create_controls(&registry);
+    opendj_engine::instant_double::InstantDoubles::new(&registry);
     broadcast::create_controls(&registry);
     browser::LibraryControls::create(&registry);
     automix::AutoMix::new(&registry);
@@ -3129,5 +3262,17 @@ mod output_device_tests {
         );
         move_to_device(&mut s, 0, "MacBook Pro Speakers", 2);
         assert_eq!(s.routes[0], route(Role::Master, "MacBook Pro Speakers", 0));
+    }
+}
+
+/// The UI timer's work, once it is set up.
+type UiTick = Rc<RefCell<Option<Box<dyn FnMut()>>>>;
+
+fn run_ui_tick(tick: &UiTick) {
+    // Never into itself: a frame drawn from inside the tick waits for the next.
+    if let Ok(mut tick) = tick.try_borrow_mut() {
+        if let Some(tick) = tick.as_mut() {
+            tick();
+        }
     }
 }

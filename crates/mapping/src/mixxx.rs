@@ -4,7 +4,7 @@
 use serde_json::{json, Value};
 
 use crate::device::Device;
-use crate::mapping::{Controller, Light, Mapping, Row, ScriptFile};
+use crate::mapping::{Controller, HidProduct, Light, Mapping, Row, ScriptFile};
 use crate::Midi;
 
 /// Mixxx's `<options>` names, lower-cased as mappings write them, and the tag
@@ -58,7 +58,33 @@ struct Input {
     description: Option<String>,
 }
 
-/// Reads a Mixxx `.midi.xml` mapping.
+/// A `<product protocol="hid" vendor_id="0x17cc" …/>`; `None` for one that
+/// isn't HID or has no ids. Mixxx reads the numbers as hexadecimal.
+fn hid_product(p: roxmltree::Node) -> Option<HidProduct> {
+    if p.attribute("protocol")
+        .is_some_and(|x| !x.eq_ignore_ascii_case("hid"))
+    {
+        return None;
+    }
+    let num = |name: &str| {
+        let s = p.attribute(name)?.trim();
+        let s = s
+            .strip_prefix("0x")
+            .or_else(|| s.strip_prefix("0X"))
+            .unwrap_or(s);
+        u32::from_str_radix(s, 16).ok()
+    };
+    let hex = |name: &str| num(name).map(|v| format!("{v:x}"));
+    Some(HidProduct {
+        usb: format!("{:04x}:{:04x}", num("vendor_id")?, num("product_id")?),
+        usage_page: hex("usage_page"),
+        usage: hex("usage"),
+        interface: num("interface_number").and_then(|v| u8::try_from(v).ok()),
+        keys: p.attribute("keys").map(str::to_string),
+    })
+}
+
+/// Reads a Mixxx `.midi.xml` or `.hid.xml` mapping.
 pub fn read(xml: &str) -> Result<Mapping, String> {
     let doc = roxmltree::Document::parse_with_options(
         xml,
@@ -92,6 +118,15 @@ pub fn read(xml: &str) -> Result<Mapping, String> {
             .map(|s| vec![s.to_string()])
             .unwrap_or_default(),
         category: controller.attribute("category").map(str::to_string),
+        hid: info
+            .and_then(|i| child(i, "devices"))
+            .map(|d| {
+                d.children()
+                    .filter(|p| p.has_tag_name("product"))
+                    .filter_map(hid_product)
+                    .collect()
+            })
+            .unwrap_or_default(),
         ..Default::default()
     });
     if let Some(s) = child(controller, "scriptfiles") {
@@ -111,11 +146,18 @@ pub fn read(xml: &str) -> Result<Mapping, String> {
     let mut inputs = Vec::new();
     if let Some(cs) = child(controller, "controls") {
         for c in cs.children().filter(|c| c.has_tag_name("control")) {
-            let (Some(status), Some(number)) = (
-                text(c, "status").as_deref().and_then(int),
-                text(c, "midino").as_deref().and_then(int),
-            ) else {
+            let Some(status) = text(c, "status").as_deref().and_then(int) else {
                 continue;
+            };
+            // SysEx reaches a script's incomingData, never a binding.
+            if status >= 0xF0 {
+                continue;
+            }
+            // As in Mixxx: a missing number is 0, and pitch bend's is part
+            // of its value, whatever the mapping wrote.
+            let number = match status & 0xF0 {
+                0xE0 => 0,
+                _ => text(c, "midino").as_deref().and_then(int).unwrap_or(0),
             };
             let key = text(c, "key").unwrap_or_default();
             if key.is_empty() {
@@ -222,7 +264,9 @@ pub fn read(xml: &str) -> Result<Mapping, String> {
             m.lights.push(Light {
                 midi: Some(Midi::new(status as u8, number as u8).to_string()),
                 bind: Some(format!("{group},{key}")),
-                min: text(o, "minimum").as_deref().and_then(real),
+                // Mixxx lights from 0 when a file gives no minimum; the
+                // format's own default is 0.5.
+                min: text(o, "minimum").as_deref().and_then(real).or(Some(0.0)),
                 max: text(o, "maximum").as_deref().and_then(real),
                 on_value: text(o, "on").as_deref().and_then(int).map(|v| v as u8),
                 off_value: text(o, "off").as_deref().and_then(int).map(|v| v as u8),
@@ -292,6 +336,32 @@ pub fn write(m: &Mapping, device: Option<&Device>) -> (String, Vec<String>) {
         if let Some(Value::String(t)) = m.extra.get(&format!("mixxx_{extra}")) {
             x += &format!("        <{extra}>{}</{extra}>\n", esc(t));
         }
+    }
+    let hid = m
+        .controller
+        .as_ref()
+        .map(|c| c.hid.as_slice())
+        .unwrap_or(&[]);
+    if !hid.is_empty() {
+        x += "        <devices>\n";
+        for p in hid {
+            let (vendor, product) = p.usb.split_once(':').unwrap_or((&p.usb, ""));
+            x += &format!("            <product protocol=\"hid\" vendor_id=\"0x{vendor}\" product_id=\"0x{product}\"");
+            if let Some(v) = &p.usage_page {
+                x += &format!(" usage_page=\"0x{v}\"");
+            }
+            if let Some(v) = &p.usage {
+                x += &format!(" usage=\"0x{v}\"");
+            }
+            if let Some(v) = p.interface {
+                x += &format!(" interface_number=\"0x{v:x}\"");
+            }
+            if let Some(v) = &p.keys {
+                x += &format!(" keys=\"{}\"", esc(v));
+            }
+            x += " />\n";
+        }
+        x += "        </devices>\n";
     }
     x += "    </info>\n";
     if let Some(s) = m
@@ -447,9 +517,11 @@ pub fn write(m: &Mapping, device: Option<&Device>) -> (String, Vec<String>) {
         if let Some(v) = l.off_value {
             x += &format!("                <off>0x{v:02X}</off>\n");
         }
-        if let Some(v) = l.min {
-            x += &format!("                <minimum>{v}</minimum>\n");
-        }
+        // Always written: Mixxx's default (0) isn't the format's (0.5).
+        x += &format!(
+            "                <minimum>{}</minimum>\n",
+            l.min.unwrap_or(0.5)
+        );
         if let Some(v) = l.max {
             x += &format!("                <maximum>{v}</maximum>\n");
         }
@@ -501,6 +573,37 @@ mod tests {
             .as_str()
             .unwrap()
             .contains("Jog speed"));
+    }
+
+    #[test]
+    fn a_light_without_minimum_lights_from_zero_as_in_mixxx() {
+        let xml = SAMPLE.replace("<minimum>0.5</minimum>", "<maximum>0.09</maximum>");
+        let m = read(&xml).unwrap();
+        assert_eq!(m.lights[0].min, Some(0.0));
+        // And back: a light with the format's default keeps it in Mixxx.
+        let mut m = m;
+        m.lights[0].min = None;
+        let (xml, _) = write(&m, None);
+        assert!(xml.contains("<minimum>0.5</minimum>"), "{xml}");
+    }
+
+    #[test]
+    fn hid_devices_read_and_written() {
+        let xml = r#"<MixxxControllerPreset><info><name>F1</name><devices>
+            <product protocol="hid" vendor_id="0x17cc" product_id="0x1120" usage_page="0x1ff" usage="0x1" interface_number="0x1" />
+            <product protocol="hid" vendor_id="0x17CC" product_id="0x1860" keys="midi"/>
+            <product protocol="bulk" vendor_id="0x1" product_id="0x2"/>
+          </devices></info><controller id="F1"><scriptfiles><file filename="F1.js" functionprefix="F1"/></scriptfiles></controller></MixxxControllerPreset>"#;
+        let m = read(xml).unwrap();
+        let hid = &m.controller.as_ref().unwrap().hid;
+        assert_eq!(hid.len(), 2);
+        assert_eq!(hid[0].usb, "17cc:1120");
+        assert_eq!(hid[0].usage_page.as_deref(), Some("1ff"));
+        assert_eq!(hid[0].interface, Some(1));
+        assert_eq!(hid[1].usb, "17cc:1860");
+        assert_eq!(hid[1].keys.as_deref(), Some("midi"));
+        let (out, _) = write(&m, None);
+        assert_eq!(read(&out).unwrap().controller, m.controller);
     }
 
     #[test]

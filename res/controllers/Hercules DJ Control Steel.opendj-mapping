@@ -1,0 +1,419 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Control Steel",
+  "author": "Stephane List, from the work of Anders Gunnarsson",
+  "description": "Hercules DJ Control Steel controller mapping, v1.8.1. Requires script v1.8.1",
+  "controller": {
+    "name": "Hercules DJ Control Steel",
+    "ports": [
+      "Hercules DJ Control Steel MIDI"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules-DJ-Control-Steel-scripts.js",
+      "prefix": "HerculesSteel"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 3A",
+      "js": "HerculesSteel.headPhoneMix",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 2F",
+      "js": "HerculesSteel.jog_wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 30",
+      "js": "HerculesSteel.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 12",
+      "js": "HerculesSteel.load",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "HerculesSteel.load",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "HerculesSteel.stop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 25",
+      "js": "HerculesSteel.stop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 01",
+      "js": "HerculesSteel.keypad1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "HerculesSteel.keypad2",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 03",
+      "js": "HerculesSteel.keypad3",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 04",
+      "js": "HerculesSteel.keypad4",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 05",
+      "js": "HerculesSteel.keypad5",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 06",
+      "js": "HerculesSteel.keypad6",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 64",
+      "js": "HerculesSteel.keypad7",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 65",
+      "js": "HerculesSteel.keypad8",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 66",
+      "js": "HerculesSteel.keypad9",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 67",
+      "js": "HerculesSteel.keypad10",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 68",
+      "js": "HerculesSteel.keypad11",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 69",
+      "js": "HerculesSteel.keypad12",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "HerculesSteel.keypad1",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "HerculesSteel.keypad2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "HerculesSteel.keypad3",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "HerculesSteel.keypad4",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1D",
+      "js": "HerculesSteel.keypad5",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1E",
+      "js": "HerculesSteel.keypad6",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6A",
+      "js": "HerculesSteel.keypad7",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6B",
+      "js": "HerculesSteel.keypad8",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6C",
+      "js": "HerculesSteel.keypad9",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6D",
+      "js": "HerculesSteel.keypad10",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6E",
+      "js": "HerculesSteel.keypad11",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 6F",
+      "js": "HerculesSteel.keypad12",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 39",
+      "js": "HerculesSteel.crossFader",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 37",
+      "js": "HerculesSteel.balance",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 09",
+      "js": "HerculesSteel.previous",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0A",
+      "js": "HerculesSteel.next",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 32",
+      "js": "HerculesSteel.deckVolume",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 31",
+      "js": "HerculesSteel.rate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 38",
+      "js": "HerculesSteel.volume",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 14",
+      "js": "HerculesSteel.cueSelect",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "HerculesSteel.bass",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "HerculesSteel.medium",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 34",
+      "js": "HerculesSteel.treble",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 10",
+      "js": "HerculesSteel.killLow",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "HerculesSteel.killMid",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "HerculesSteel.killHigh",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 21",
+      "js": "HerculesSteel.previous",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 22",
+      "js": "HerculesSteel.next",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "HerculesSteel.deckVolume",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "HerculesSteel.rate",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "HerculesSteel.cueSelect",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 40",
+      "js": "HerculesSteel.bass",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3F",
+      "js": "HerculesSteel.medium",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3E",
+      "js": "HerculesSteel.treble",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 28",
+      "js": "HerculesSteel.killLow",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 27",
+      "js": "HerculesSteel.killMid",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 26",
+      "js": "HerculesSteel.killHigh",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "HerculesSteel.gain",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3D",
+      "js": "HerculesSteel.gain",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 07",
+      "js": "HerculesSteel.beatSync",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 1F",
+      "js": "HerculesSteel.beatSync",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "HerculesSteel.rateReset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 20",
+      "js": "HerculesSteel.rateReset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 29",
+      "js": "HerculesSteel.scratch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "HerculesSteel.up",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 2B",
+      "js": "HerculesSteel.down",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 2C",
+      "js": "HerculesSteel.left",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 2D",
+      "js": "HerculesSteel.right",
+      "group": "[Playlist]"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],play",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 23",
+      "bind": "[Channel2],play",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],cue_default",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 24",
+      "bind": "[Channel2],cue_default",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 3B",
+      "bind": "[Channel1],playposition",
+      "min": 0.9,
+      "max": 0.99
+    },
+    {
+      "midi": "B0 53",
+      "bind": "[Channel2],playposition",
+      "min": 0.9,
+      "max": 0.99
+    }
+  ]
+}

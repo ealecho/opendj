@@ -14,7 +14,7 @@ import { PageUi } from "pages.slint";
 import { LineEdit } from "line_edit.slint";
 import { ScrollView } from "scroll.slint";
 import { ControlButton, ControlFader, Controls, StereoMeter, SyncButton, TipChip, TipWatch } from "controls.slint";
-import { Cover, DeckInfo, Header, Jog, PlayButton } from "deck.slint";
+import { Cover, DeckClocks, DeckInfo, Header, Jog, PlayButton } from "deck.slint";
 import { LevelSlider } from "toppanels.slint";
 import { Knob, ModeMenu, SideKnob } from "mixer.slint";
 import { Icons } from "icons.slint";
@@ -254,7 +254,7 @@ export component PlayerBar inherits Rectangle {
     // While dragging, where the pointer is (0 to 1), drawn at once rather
     // than when the deck catches up.
     property <float> drag-at;
-    property <float> shown-progress: scrubbing ? drag-at : clamp(info.progress, 0, 1);
+    property <float> shown-progress: scrubbing ? drag-at : clamp(DeckClocks.decks[d].progress, 0, 1);
     // Time played and the track's length, "1:23" and "4:12".
     property <int> elapsed-s: info.loaded ? floor(shown-progress * info.duration) : 0;
     property <int> total-s: info.loaded ? floor(info.duration) : 0;

@@ -1,0 +1,143 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "AlphaTheta euphonia",
+  "author": "openDJ",
+  "description": "openDJ mapping for the AlphaTheta euphonia as an external mixer: its channel faders and INPUT SELECT tell openDJ which decks are on air, while the mixer does the mixing. Beta: written from the mixer's MIDI messages, not yet tried on the hardware.",
+  "device": "AlphaTheta euphonia",
+  "controller": {
+    "name": "AlphaTheta euphonia",
+    "ports": [
+      "EUPHONIA"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DJM-script.js",
+      "prefix": "PioneerDJM"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel1]",
+      "description": "VOLUME CH1 - turn - channel volume"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel2]",
+      "description": "VOLUME CH2 - turn - channel volume"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel3]",
+      "description": "VOLUME CH3 - turn - channel volume"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel4]",
+      "description": "VOLUME CH4 - turn - channel volume"
+    }
+  ]
+}

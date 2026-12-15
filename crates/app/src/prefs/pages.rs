@@ -312,6 +312,7 @@ impl Prefs {
                 }
                 items
             }
+            VINYL => self.vinyl_items(),
             LIBRARY => self.library_page(tab),
             ANALYSIS => {
                 let (lo, hi) = bpm_range();
@@ -379,6 +380,7 @@ impl Prefs {
                     },
                 ]
                 .into_iter()
+                .chain(self.analysis_cache.items())
                 .chain(self.stems_items())
                 .collect()
             }
@@ -389,6 +391,7 @@ impl Prefs {
                     .map(|r| format!("{}%", (r * 100.0).round()))
                     .collect();
                 let cue = settings::number("cue_mode", CUE_MODES[0]);
+                let hotcue = settings::number("hotcue_mode", HOTCUE_MODES[1]);
                 let mut items = Vec::new();
                 if shows(0) {
                     items.extend([
@@ -401,6 +404,18 @@ impl Prefs {
                                 SEGMENTED,
                                 "CUE button",
                                 "Hold to preview plays while CUE is held, as on club players.",
+                            )
+                        },
+                        PrefItem {
+                            choices: strings(&["Hold to preview", "Tap to play"]),
+                            chosen: HOTCUE_MODES.iter().position(|&m| m == hotcue).unwrap_or(1) as i32,
+                            ..item(
+                                "hotcue_mode",
+                                SEGMENTED,
+                                "Paused hot cues",
+                                "Hold to preview plays from the hot cue while you hold the pad, then goes \
+                                 back and stops; press PLAY while holding to keep it playing. Tap to play \
+                                 plays from the hot cue and keeps playing. A playing deck always jumps.",
                             )
                         },
                         switch(
@@ -776,6 +791,13 @@ impl Prefs {
                              uses the largest that fits.",
                         )
                     }]);
+                    items.push(switch(
+                        crate::splash::KEY,
+                        "Splash screen",
+                        "Shows the openDJ logo, the version and each startup step while \
+                         openDJ opens.",
+                        crate::splash::enabled(),
+                    ));
                 }
                 if shows(SKINS_TAB) {
                     items.push(item(
@@ -822,6 +844,19 @@ impl Prefs {
                                 SEGMENTED,
                                 "Track color",
                                 "How a track's color shows in the track list.",
+                            )
+                        },
+                        PrefItem {
+                            choices: strings(&["Accent", "Camelot"]),
+                            chosen: i32::from(settings::key_colors()),
+                            ..item(
+                                "key_colors",
+                                SEGMENTED,
+                                "Key color",
+                                "Accent: keys are white, and while a track plays the keys \
+                                 that mix with it light up in your accent color. Camelot: \
+                                 every key takes its color from the Camelot wheel, so keys \
+                                 that mix sit in neighboring colors; 8A and 8B share one.",
                             )
                         },
                         PrefItem {

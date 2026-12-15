@@ -299,6 +299,26 @@ impl ParamSync {
         }
     }
 
+    /// Reads back the values of the parameters openDJ follows (see
+    /// `shm::Header::watch_ids`).
+    fn watch(&mut self, m: &mut dyn MainThread, h: &shm::Header) {
+        let n = (h.watch_len.load(Ordering::Acquire) as usize).min(shm::MAX_WATCH);
+        if n == 0 {
+            return;
+        }
+        let ids: Vec<u32> = h.watch_ids[..n]
+            .iter()
+            .map(|a| a.load(Ordering::Relaxed))
+            .collect();
+        let mut out = vec![-1.0; n];
+        if m.values_of(&ids, &mut out) {
+            for (a, v) in h.watch_values.iter().zip(&out) {
+                shm::store_f32(a, *v as f32);
+            }
+            h.watch_seq.fetch_add(1, Ordering::Release);
+        }
+    }
+
     /// A sound was loaded: it set the plugin's values, so knob moves not
     /// passed on yet are dropped rather than undoing it.
     fn loaded(&mut self, h: &shm::Header) {
@@ -309,10 +329,14 @@ impl ParamSync {
     }
 
     fn step(&mut self, m: &mut dyn MainThread, h: &shm::Header) {
-        if self.set.is_empty() || std::time::Instant::now() < self.next {
+        if std::time::Instant::now() < self.next {
             return;
         }
         self.next = std::time::Instant::now() + READ_PARAMS;
+        self.watch(m, h);
+        if self.set.is_empty() {
+            return;
+        }
         for (i, set) in self.set.iter_mut().enumerate() {
             let v = shm::load_f32(&h.params[i]);
             if v != *set {

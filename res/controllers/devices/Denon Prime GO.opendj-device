@@ -4,7 +4,7 @@
   "name": "Denon Prime GO",
   "generated": true,
   "category": "standalone",
-  "mapping": "Denon-Prime-GO.midi.xml",
+  "mapping": "Denon-Prime-GO.opendj-mapping",
   "controls": {
     "browse.back": {"kind": "button", "label": "BACK", "midi": "9F 03"},
     "fwd": {"kind": "button", "label": "FWD", "midi": "9F 04"},

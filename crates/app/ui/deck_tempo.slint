@@ -1,5 +1,6 @@
 // The tempo column and tempo panel: fader, range, key lock and steps.
 import { Theme } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 import { ControlFader, Controls, PitchReset, Switch, SyncButton } from "controls.slint";
 import { MapMark } from "mapmark.slint";
 import { ListRow, PillCaret, TitledList, ValuePill } from "pills.slint";
@@ -208,50 +209,20 @@ component PanelPush inherits Rectangle {
     }
 }
 
-// The tempo % in a small value pill (2-Deck over the fader, 2-Deck Basic beside it).
-// A click opens the tempo panel: Tempo (the BPM and %, the tempo fader on
-// its side with fine − and +, key lock, the fader's range and Reset) or
-// Edit BPM (the track's beat grid: /2, its BPM to type, ×2, Tap, the grid
-// type, Undo and Reset). Quantize is on SYNC's right-click. It opens towards the
-// middle of the screen.
-export component TempoPanelMenu inherits Rectangle {
+// Edit BPM: the track's beat grid, the same edits as the grid editor
+// bar, waiting for Apply (Tap sets the BPM as you tap): /2, the BPM to
+// type, ×2, Tap, the grid type, Reset and Apply. In the tempo panel, and
+// `compact` (the grid type as one segmented row) in the jog's menu.
+export component BpmEditor inherits VerticalLayout {
     in property <string> group;
-    in property <DeckInfo> info;
-    in property <color> tint;
-    // Deck B: the panel opens leftwards.
-    in property <bool> mirrored;
-    // Just the % as text, no pill or caret (2-Deck, over its fader); a
-    // faint backdrop under the pointer says it opens.
-    in property <bool> plain;
-    property <int> rate-index: Controls.resolve(group, "rate");
-    // A small value pill, as the kit's: the tempo % and its caret.
-    height: 18px;
-    min-width: rate-row.preferred-width;
-    border-radius: Theme.corner(6px);
-    background: ta.has-hover ? Theme.pill-hover : plain ? transparent : Theme.pill;
-    border-width: plain ? 0px : 1px;
-    border-color: ta.has-hover ? Theme.n-6e58a8 : Theme.n-2c2c31;
-    rate-row := HorizontalLayout {
-        alignment: center;
-        padding-left: 6px;
-        padding-right: 6px;
-        spacing: 4px;
-        Text { text: info.rate; color: ta.has-hover || plain ? Theme.text : Theme.text-dim; font-size: plain ? 12px : 10px; font-family: Theme.number-font; vertical-alignment: center; }
-        if !plain: VerticalLayout { alignment: center; PillCaret { } }
-        // Over the fader: a small ▾, so it reads as a menu.
-        if plain: VerticalLayout { alignment: center; TempoChevron { hover: ta.has-hover; } }
-    }
-    ta := TouchArea { mouse-cursor: pointer; clicked => { root.forget(); panel.show(); } }
+    in property <bool> compact;
     property <float> bpm: Controls.value(Controls.resolve(group, "bpm"), Controls.tick);
-    property <int> keylock-index: Controls.resolve(group, "keylock");
     // The track's own BPM where it plays: the BPM heard over the speed
     // it plays at (the engine's, as sync can go past the fader's range).
     property <float> speed: Controls.value(Controls.resolve(group, "speed"), Controls.tick);
     property <float> track-bpm: speed > 0 ? bpm / speed : 0;
     property <int> mode-index: Controls.resolve(group, "beats_mode");
     property <int> mode: Controls.value(mode-index, Controls.tick);
-    // Tempo, or Edit BPM: the track's beat grid.
-    property <bool> editing;
     // Edit BPM's changes, waiting for Apply: /2 and ×2 so far, a typed
     // BPM (0: none), and the grid type (-1: as it is).
     property <float> draft-scale: 1;
@@ -292,6 +263,164 @@ export component TempoPanelMenu inherits Rectangle {
         }
         forget();
     }
+    spacing: compact ? 6px : 8px;
+    // /2, the track's BPM (click to type one, Enter sets it), ×2.
+    Rectangle {
+        height: 30px;
+        border-radius: Theme.small-radius;
+        background: Theme.pill;
+        border-width: 1px;
+        border-color: bpm-input.has-focus ? Theme.n-6e58a8 : Theme.n-2c2c31;
+        clip: true;
+        HorizontalLayout {
+            PanelPush { width: compact ? 32px : 38px; text: "/2"; clicked => { root.scale-by(0.5); } }
+            Rectangle { width: 1px; background: Theme.n-2c2c31; }
+            Rectangle {
+                clip: true;
+                horizontal-stretch: 1;
+                bpm-input := FieldInput {
+                    inset: 6px;
+                    room: parent.width - 12px;
+                    horizontal-alignment: center;
+                    vertical-alignment: center;
+                    color: root.pending ? Theme.lilac-text : Theme.text;
+                    font-size: 14px;
+                    font-weight: 600;
+                    font-family: Theme.number-font;
+                    input-type: decimal;
+                    init => { self.text = root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : ""; }
+                    changed has-focus => {
+                        if self.has-focus {
+                            self.select-all();
+                        } else {
+                            self.text = root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : "";
+                        }
+                    }
+                    accepted => {
+                        if self.text.is-float() && self.text.to-float() >= 20 && self.text.to-float() <= 300 {
+                            root.typed = self.text.to-float();
+                        }
+                        self.clear-focus();
+                    }
+                }
+                // Shows the BPM (with its changes) while not typing.
+                property <float> shown: root.draft-bpm;
+                changed shown => {
+                    if !bpm-input.has-focus {
+                        bpm-input.text = shown > 0 ? shown.to-fixed(1) : "";
+                    }
+                }
+            }
+            Rectangle { width: 1px; background: Theme.n-2c2c31; }
+            PanelPush { width: compact ? 32px : 38px; text: "×2"; clicked => { root.scale-by(2); } }
+        }
+    }
+    // Tap along to set it.
+    Rectangle {
+        height: 26px;
+        border-radius: Theme.small-radius;
+        background: Theme.pill;
+        border-width: 1px;
+        border-color: Theme.n-2c2c31;
+        PanelPush { width: parent.width; height: parent.height; group: group; key: "bpm_tap"; text: "Tap"; }
+    }
+    // The grid type (beats_mode: Auto 0, Fixed 1, Flexible 2): one
+    // segmented row when compact.
+    if compact: Rectangle {
+        height: 24px;
+        border-radius: Theme.small-radius;
+        background: Theme.tab-strip;
+        border-width: 1px;
+        border-color: Theme.n-2c2c31;
+        clip: true;
+        HorizontalLayout {
+            for item[i] in [{ text: "Auto", id: 0, detail: "Follows the music" }, { text: "Fixed", id: 1, detail: "One BPM" }, { text: "Flexible", id: 2, detail: "Keeps anchors" }]: Rectangle {
+                property <bool> on: (root.draft-mode >= 0 ? root.draft-mode : root.mode) == item.id;
+                horizontal-stretch: 1;
+                background: on ? Theme.tab-on : gta.has-hover ? Theme.pill-hover : transparent;
+                if i > 0: Rectangle { x: 0; width: 1px; background: Theme.n-2c2c31; }
+                Text { text: item.text; color: on || gta.has-hover ? Theme.text : Theme.text-dim; font-size: 11px; font-weight: on ? 600 : 400; }
+                gta := TouchArea { mouse-cursor: pointer; clicked => { root.draft-mode = item.id; } }
+            }
+        }
+    }
+    if !compact: Text { text: "Grid"; color: Theme.text-dim; font-size: 11px; x: 2px; }
+    if !compact: Rectangle {
+        border-radius: Theme.small-radius;
+        background: Theme.tab-strip;
+        border-width: 1px;
+        border-color: Theme.n-2c2c31;
+        VerticalLayout {
+            for item[i] in [{ text: "Auto", id: 0, detail: "Follows the music" }, { text: "Fixed", id: 1, detail: "One BPM" }, { text: "Flexible", id: 2, detail: "Keeps anchors" }]: Rectangle {
+                height: 30px;
+                background: mta.has-hover ? Theme.pill-hover : transparent;
+                if i > 0: Rectangle { y: 0; height: 1px; background: Theme.n-2c2c31; }
+                HorizontalLayout {
+                    padding-left: 8px;
+                    padding-right: 9px;
+                    spacing: 6px;
+                    Rectangle {
+                        width: 12px;
+                        if (root.draft-mode >= 0 ? root.draft-mode : root.mode) == item.id: Image {
+                            width: 11px;
+                            height: 9px;
+                            source: Icons.check;
+                            colorize: Theme.lilac;
+                        }
+                    }
+                    Text { text: item.text; color: (root.draft-mode >= 0 ? root.draft-mode : root.mode) == item.id || mta.has-hover ? Theme.text : Theme.text-dim; font-size: 12px; vertical-alignment: center; horizontal-stretch: 1; }
+                    Text { text: item.id == 1 && root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : item.detail; color: Theme.text-dim; font-size: 11px; font-family: Theme.number-font; vertical-alignment: center; }
+                }
+                mta := TouchArea { mouse-cursor: pointer; clicked => { root.draft-mode = item.id; } }
+            }
+        }
+    }
+    HorizontalLayout {
+        spacing: 6px;
+        // Reset: back to the grid analysis found. Apply: the changes above.
+        PanelTextButton { horizontal-stretch: 1; text: "Reset"; clicked => { root.forget(); root.press("beats_reset"); } }
+        PanelTextButton { horizontal-stretch: 1; text: "Apply"; lit: root.pending; clicked => { root.apply(); } }
+    }
+}
+
+// The tempo % in a small value pill (2-Deck over the fader, 2-Deck Basic beside it).
+// A click opens the tempo panel: Tempo (the BPM and %, the tempo fader on
+// its side with fine − and +, key lock, the fader's range and Reset) or
+// Edit BPM (the track's beat grid: /2, its BPM to type, ×2, Tap, the grid
+// type, Undo and Reset). Quantize is on SYNC's right-click. It opens towards the
+// middle of the screen.
+export component TempoPanelMenu inherits Rectangle {
+    in property <string> group;
+    in property <DeckInfo> info;
+    in property <color> tint;
+    // Deck B: the panel opens leftwards.
+    in property <bool> mirrored;
+    // Just the % as text, no pill or caret (2-Deck, over its fader); a
+    // faint backdrop under the pointer says it opens.
+    in property <bool> plain;
+    property <int> rate-index: Controls.resolve(group, "rate");
+    // A small value pill, as the kit's: the tempo % and its caret.
+    height: 18px;
+    min-width: rate-row.preferred-width;
+    border-radius: Theme.corner(6px);
+    background: ta.has-hover ? Theme.pill-hover : plain ? transparent : Theme.pill;
+    border-width: plain ? 0px : 1px;
+    border-color: ta.has-hover ? Theme.n-6e58a8 : Theme.n-2c2c31;
+    rate-row := HorizontalLayout {
+        alignment: center;
+        padding-left: 6px;
+        padding-right: 6px;
+        spacing: 4px;
+        Text { text: info.rate; color: ta.has-hover || plain ? Theme.text : Theme.text-dim; font-size: plain ? 12px : 10px; font-family: Theme.number-font; vertical-alignment: center; }
+        if !plain: VerticalLayout { alignment: center; PillCaret { } }
+        // Over the fader: a small ▾, so it reads as a menu.
+        if plain: VerticalLayout { alignment: center; TempoChevron { hover: ta.has-hover; } }
+    }
+    ta := TouchArea { mouse-cursor: pointer; clicked => { panel.show(); } }
+    property <float> bpm: Controls.value(Controls.resolve(group, "bpm"), Controls.tick);
+    property <int> keylock-index: Controls.resolve(group, "keylock");
+    // Tempo, or Edit BPM: the track's beat grid.
+    property <bool> editing;
     panel := PopupWindow {
         x: mirrored ? root.width - 196px : 0px;
         y: root.height + 6px;
@@ -317,7 +446,7 @@ export component TempoPanelMenu inherits Rectangle {
                     padding: 2px;
                     spacing: 2px;
                     PadTab { height: 20px; text: "Tempo"; on: !root.editing; clicked(shift) => { root.editing = false; } }
-                    PadTab { height: 20px; text: "Edit BPM"; on: root.editing; clicked(shift) => { root.forget(); root.editing = true; } }
+                    PadTab { height: 20px; text: "Edit BPM"; on: root.editing; clicked(shift) => { root.editing = true; } }
                 }
             }
             if !root.editing: VerticalLayout {
@@ -377,109 +506,8 @@ export component TempoPanelMenu inherits Rectangle {
                 // Back to the track's own tempo.
                 PanelTextButton { text: "Reset"; clicked => { Controls.set-value(rate-index, 0); } }
             }
-            // The track's beat grid: the same edits as the grid editor bar,
-            // waiting for Apply (Tap sets the BPM as you tap).
-            if root.editing: VerticalLayout {
-                spacing: 8px;
-                // /2, the track's BPM (click to type one, Enter sets it), ×2.
-                Rectangle {
-                    height: 30px;
-                    border-radius: Theme.small-radius;
-                    background: Theme.pill;
-                    border-width: 1px;
-                    border-color: bpm-input.has-focus ? Theme.n-6e58a8 : Theme.n-2c2c31;
-                    clip: true;
-                    HorizontalLayout {
-                        PanelPush { width: 38px; text: "/2"; clicked => { root.scale-by(0.5); } }
-                        Rectangle { width: 1px; background: Theme.n-2c2c31; }
-                        Rectangle {
-                            horizontal-stretch: 1;
-                            bpm-input := TextInput {
-                                x: 6px;
-                                width: parent.width - 12px;
-                                horizontal-alignment: center;
-                                vertical-alignment: center;
-                                color: root.pending ? Theme.lilac-text : Theme.text;
-                                font-size: 14px;
-                                font-weight: 600;
-                                font-family: Theme.number-font;
-                                input-type: decimal;
-                                single-line: true;
-                                init => { self.text = root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : ""; }
-                                changed has-focus => {
-                                    if self.has-focus {
-                                        self.select-all();
-                                    } else {
-                                        self.text = root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : "";
-                                    }
-                                }
-                                accepted => {
-                                    if self.text.is-float() && self.text.to-float() >= 20 && self.text.to-float() <= 300 {
-                                        root.typed = self.text.to-float();
-                                    }
-                                    self.clear-focus();
-                                }
-                            }
-                            // Shows the BPM (with its changes) while not typing.
-                            property <float> shown: root.draft-bpm;
-                            changed shown => {
-                                if !bpm-input.has-focus {
-                                    bpm-input.text = shown > 0 ? shown.to-fixed(1) : "";
-                                }
-                            }
-                        }
-                        Rectangle { width: 1px; background: Theme.n-2c2c31; }
-                        PanelPush { width: 38px; text: "×2"; clicked => { root.scale-by(2); } }
-                    }
-                }
-                // Tap along to set it.
-                Rectangle {
-                    height: 26px;
-                    border-radius: Theme.small-radius;
-                    background: Theme.pill;
-                    border-width: 1px;
-                    border-color: Theme.n-2c2c31;
-                    PanelPush { width: parent.width; height: parent.height; group: group; key: "bpm_tap"; text: "Tap"; }
-                }
-                Text { text: "Grid"; color: Theme.text-dim; font-size: 11px; x: 2px; }
-                // The grid type (beats_mode: Auto 0, Fixed 1, Flexible 2).
-                Rectangle {
-                    border-radius: Theme.small-radius;
-                    background: Theme.tab-strip;
-                    border-width: 1px;
-                    border-color: Theme.n-2c2c31;
-                    VerticalLayout {
-                        for item[i] in [{ text: "Auto", id: 0, detail: "Follows the music" }, { text: "Fixed", id: 1, detail: "One BPM" }, { text: "Flexible", id: 2, detail: "Keeps anchors" }]: Rectangle {
-                            height: 30px;
-                            background: mta.has-hover ? Theme.pill-hover : transparent;
-                            if i > 0: Rectangle { y: 0; height: 1px; background: Theme.n-2c2c31; }
-                            HorizontalLayout {
-                                padding-left: 8px;
-                                padding-right: 9px;
-                                spacing: 6px;
-                                Rectangle {
-                                    width: 12px;
-                                    if (root.draft-mode >= 0 ? root.draft-mode : root.mode) == item.id: Image {
-                                        width: 11px;
-                                        height: 9px;
-                                        source: Icons.check;
-                                        colorize: Theme.lilac;
-                                    }
-                                }
-                                Text { text: item.text; color: (root.draft-mode >= 0 ? root.draft-mode : root.mode) == item.id || mta.has-hover ? Theme.text : Theme.text-dim; font-size: 12px; vertical-alignment: center; horizontal-stretch: 1; }
-                                Text { text: item.id == 1 && root.draft-bpm > 0 ? root.draft-bpm.to-fixed(1) : item.detail; color: Theme.text-dim; font-size: 11px; font-family: Theme.number-font; vertical-alignment: center; }
-                            }
-                            mta := TouchArea { mouse-cursor: pointer; clicked => { root.draft-mode = item.id; } }
-                        }
-                    }
-                }
-                HorizontalLayout {
-                    spacing: 6px;
-                    // Reset: back to the grid analysis found. Apply: the changes above.
-                    PanelTextButton { horizontal-stretch: 1; text: "Reset"; clicked => { root.forget(); root.press("beats_reset"); } }
-                    PanelTextButton { horizontal-stretch: 1; text: "Apply"; lit: root.pending; clicked => { root.apply(); } }
-                }
-            }
+            // The track's beat grid (see BpmEditor).
+            if root.editing: BpmEditor { group: group; }
         }
     }
 }

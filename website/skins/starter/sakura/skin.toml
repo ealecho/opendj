@@ -1,0 +1,10 @@
+#:schema https://opendj.app/schema/skin/1/skin.json
+id = "opendj.sakura"
+name = "Sakura"
+version = "1.0.0"
+author = "openDJ"
+description = "Blossom pink and plum, round and soft, with a plum night side."
+license = "CC0-1.0"
+skin_api = 1
+base = "light"
+schemes = ["schemes/sakura.toml", "schemes/sakura-night.toml"]

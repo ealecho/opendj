@@ -1,13 +1,14 @@
 //! The library under the decks, in the desktop's parts (rail, tree, track
-//! list, side panel): the folder's tracks, its subfolders in the tree.
-//! There is no library database on the tablet: the tree is All Tracks and
-//! the music folder's folders, and the list is the tracks in the one open.
+//! list, side panel): the folder's tracks, and in the tree All Tracks, the
+//! Mac's crates and playlists when a backup of its library is found (see
+//! `shared.rs`), and the music folder's folders.
 
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 use opendj_engine::Track;
+use opendj_library::{Playlist, PlaylistKind};
 use slint::{ComponentHandle, Image, Model, ModelRc, SharedString, VecModel};
 
 use crate::{
@@ -111,13 +112,53 @@ impl SortBy {
     }
 }
 
+/// The Mac's lists, as the iPad lists them: each list's tracks as
+/// indices into the iPad's tracks (see `shared.rs`).
+#[derive(Default)]
+pub struct Lists {
+    pub lists: Vec<Playlist>,
+    pub tracks: HashMap<i64, Vec<usize>>,
+}
+
+/// What a tree row opens.
+#[derive(Clone, Debug, PartialEq)]
+enum Opens {
+    All,
+    /// A folder below the music folder.
+    Folder(PathBuf),
+    /// These tracks (a list, or everything in a folder of lists).
+    Tracks(Vec<usize>),
+}
+
+/// One row of the tree, shown or folded away.
+#[derive(Clone, Debug)]
+struct Node {
+    /// Stays the same across rescans, to keep the open row and what is folded.
+    key: String,
+    name: String,
+    depth: i32,
+    /// As the desktop's `Folder.kind`.
+    kind: i32,
+    icon: i32,
+    opens: Opens,
+}
+
+/// A heading's kind: bold, without an icon or a + button.
+const KIND_HEADING: i32 = 24;
 /// What the tree shows and which tracks are listed.
 #[derive(Default)]
 pub struct Listing {
-    /// The music folder's folders that hold tracks, by path below it.
-    folders: Vec<PathBuf>,
-    /// The open one: 0 All Tracks, else 1 + its index in `folders`.
-    pub current: usize,
+    nodes: Vec<Node>,
+    /// The rows shown: indices into `nodes`, without the folded-away ones.
+    visible: Vec<usize>,
+    /// Keys of the folded rows.
+    folded: HashSet<String>,
+    /// Keys seen before, so only new folders of lists start folded.
+    seen: HashSet<String>,
+    /// The open row, as an index into `nodes`.
+    open_node: usize,
+    /// The open one, as a row of the tree (-1 when folded away).
+    pub current: i32,
     /// The listed tracks, as indices into the folder's tracks.
     pub shown: Vec<usize>,
     /// Current sort column and direction.
@@ -128,16 +169,28 @@ pub struct Listing {
     /// Cached Slint cover textures by track path so refreshing deck highlights
     /// or analyzed BPM/Key never re-copies/re-uploads every track's artwork.
     covers: HashMap<PathBuf, Image>,
+    /// The tree's rows, changed in place so the tree keeps its scroll.
+    model: std::rc::Rc<VecModel<Folder>>,
 }
 
 impl Listing {
-    /// Finds the folders again after a scan, keeping the open one.
-    pub fn refresh(&mut self, root: &Path, tracks: &[Arc<Track>]) {
-        let open = self
-            .current
-            .checked_sub(1)
-            .and_then(|i| self.folders.get(i).cloned());
-        let found: BTreeSet<PathBuf> = tracks
+    /// Builds the tree again after a scan, keeping the open row: All
+    /// Tracks; with the Mac's library, its crates, playlists and imported
+    /// lists; then the music folder's folders.
+    pub fn refresh(&mut self, root: &Path, tracks: &[Arc<Track>], lists: Option<&Lists>) {
+        let open = self.nodes.get(self.open_node).map(|n| n.key.clone());
+        let mut nodes = vec![Node {
+            key: "all".into(),
+            name: "All Tracks".into(),
+            depth: 0,
+            kind: 0,
+            icon: 0,
+            opens: Opens::All,
+        }];
+        if let Some(lists) = lists {
+            nodes.extend(list_nodes(lists));
+        }
+        let folders: BTreeSet<PathBuf> = tracks
             .iter()
             .filter_map(|t| {
                 path_of(t)?
@@ -148,18 +201,97 @@ impl Listing {
             })
             .filter(|p| !p.as_os_str().is_empty())
             .collect();
-        self.folders = found.into_iter().collect();
-        self.current = open
-            .and_then(|o| self.folders.iter().position(|f| *f == o))
-            .map_or(0, |i| i + 1);
+        let under = i32::from(lists.is_some());
+        if lists.is_some() && !folders.is_empty() {
+            nodes.push(Node {
+                opens: Opens::All,
+                ..heading("Folders")
+            });
+        }
+        nodes.extend(folders.into_iter().map(|f| {
+            Node {
+                key: format!("folder:{}", f.display()),
+                name: f
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default(),
+                depth: f.components().count() as i32 - 1 + under,
+                kind: 1,
+                icon: 0,
+                opens: Opens::Folder(f),
+            }
+        }));
+        // A folder of lists, or a heading, lists all that is in it.
+        for i in 0..nodes.len() {
+            if nodes[i].opens == Opens::Tracks(Vec::new())
+                && nodes[i].kind != 2
+                && nodes[i].kind != 17
+            {
+                let depth = nodes[i].depth;
+                let mut all = Vec::new();
+                let mut seen = HashSet::new();
+                for n in nodes[i + 1..].iter().take_while(|n| n.depth > depth) {
+                    if let Opens::Tracks(t) = &n.opens {
+                        all.extend(t.iter().copied().filter(|&x| seen.insert(x)));
+                    }
+                }
+                nodes[i].opens = Opens::Tracks(all);
+            }
+        }
+        // Folders of lists start folded; headings and music folders open.
+        for (i, n) in nodes.iter().enumerate() {
+            let parent = nodes.get(i + 1).is_some_and(|c| c.depth > n.depth);
+            if self.seen.insert(n.key.clone()) && parent && n.key.starts_with("list:") {
+                self.folded.insert(n.key.clone());
+            }
+        }
+        self.nodes = nodes;
+        self.open_node = open
+            .and_then(|k| self.nodes.iter().position(|n| n.key == k))
+            .unwrap_or(0);
+        self.fold();
         self.list(root, tracks);
+    }
+
+    /// Works out the rows shown, and which is the open one.
+    fn fold(&mut self) {
+        self.visible.clear();
+        let mut hide_below: Option<i32> = None;
+        for (i, n) in self.nodes.iter().enumerate() {
+            if let Some(d) = hide_below {
+                if n.depth > d {
+                    continue;
+                }
+                hide_below = None;
+            }
+            self.visible.push(i);
+            if self.folded.contains(&n.key) {
+                hide_below = Some(n.depth);
+            }
+        }
+        self.current = self
+            .visible
+            .iter()
+            .position(|&i| i == self.open_node)
+            .map_or(-1, |r| r as i32);
     }
 
     /// Opens tree row `row`.
     pub fn open(&mut self, row: usize, root: &Path, tracks: &[Arc<Track>]) {
-        if row <= self.folders.len() {
-            self.current = row;
+        if let Some(&i) = self.visible.get(row) {
+            self.open_node = i;
+            self.current = row as i32;
             self.list(root, tracks);
+        }
+    }
+
+    /// Folds or unfolds tree row `row`.
+    pub fn toggle(&mut self, row: usize) {
+        if let Some(n) = self.visible.get(row).and_then(|&i| self.nodes.get(i)) {
+            if !self.folded.remove(&n.key) {
+                self.folded.insert(n.key.clone());
+            }
+            self.fold();
         }
     }
 
@@ -167,35 +299,6 @@ impl Listing {
     pub fn set_query(&mut self, query: &str, root: &Path, tracks: &[Arc<Track>]) {
         self.query = query.trim().to_lowercase();
         self.list(root, tracks);
-    }
-
-    fn list(&mut self, root: &Path, tracks: &[Arc<Track>]) {
-        let folder = self
-            .current
-            .checked_sub(1)
-            .and_then(|i| self.folders.get(i));
-        let q = self.query.as_str();
-        self.shown = (0..tracks.len())
-            .filter(|&i| {
-                let in_folder = folder.is_none_or(|f| {
-                    path_of(&tracks[i])
-                        .and_then(|p| p.strip_prefix(root).ok())
-                        .is_some_and(|p| p.starts_with(f))
-                });
-                if !in_folder {
-                    return false;
-                }
-                if q.is_empty() {
-                    return true;
-                }
-                let t = &tracks[i];
-                t.title.to_lowercase().contains(q)
-                    || t.artist.to_lowercase().contains(q)
-                    || t.key.to_lowercase().contains(q)
-                    || (t.bpm > 0.0 && format!("{:.0}", t.bpm).contains(q))
-            })
-            .collect();
-        self.sort(tracks);
     }
 
     /// Toggles direction when picking the active column, else sorts ascending by `col`.
@@ -268,40 +371,91 @@ impl Listing {
         });
     }
 
-    /// The open folder's name, for the list's header.
+    fn list(&mut self, root: &Path, tracks: &[Arc<Track>]) {
+        let opens = self
+            .nodes
+            .get(self.open_node)
+            .map_or(Opens::All, |n| n.opens.clone());
+        let base: Vec<usize> = match opens {
+            Opens::All => (0..tracks.len()).collect(),
+            Opens::Folder(f) => (0..tracks.len())
+                .filter(|&i| {
+                    path_of(&tracks[i])
+                        .and_then(|p| p.strip_prefix(root).ok())
+                        .is_some_and(|p| p.starts_with(&f))
+                })
+                .collect(),
+            Opens::Tracks(t) => t.into_iter().filter(|&i| i < tracks.len()).collect(),
+        };
+        let q = self.query.as_str();
+        self.shown = if q.is_empty() {
+            base
+        } else {
+            base.into_iter()
+                .filter(|&i| {
+                    let t = &tracks[i];
+                    t.title.to_lowercase().contains(q)
+                        || t.artist.to_lowercase().contains(q)
+                        || t.key.to_lowercase().contains(q)
+                        || (t.bpm > 0.0 && format!("{:.0}", t.bpm).contains(q))
+                })
+                .collect()
+        };
+        self.sort(tracks);
+    }
+
+    /// The open row's name, for the list's header.
     pub fn name(&self) -> String {
-        match self
-            .current
-            .checked_sub(1)
-            .and_then(|i| self.folders.get(i))
-        {
-            Some(f) => f.display().to_string(),
+        match self.nodes.get(self.open_node) {
+            Some(Node {
+                opens: Opens::Folder(f),
+                ..
+            }) => f.display().to_string(),
+            Some(n) => n.name.clone(),
             None => "All Tracks".into(),
         }
     }
 
-    /// The tree: All Tracks, then each folder (nested ones indented).
+    /// The tree's rows shown (nested ones indented).
     pub fn tree(&self) -> ModelRc<Folder> {
-        let mut rows = vec![Folder {
-            name: "All Tracks".into(),
-            kind: 0,
-            count: -1,
-            ..Default::default()
-        }];
-        rows.extend(self.folders.iter().map(|f| {
-            Folder {
-                name: f
-                    .file_name()
-                    .map(|n| n.to_string_lossy().into_owned())
-                    .unwrap_or_default()
-                    .into(),
-                depth: f.components().count() as i32 - 1,
-                kind: 1,
-                count: -1,
-                ..Default::default()
-            }
-        }));
-        ModelRc::new(VecModel::from(rows))
+        let rows = self.rows_of_tree();
+        let same = self.model.row_count() == rows.len()
+            && rows
+                .iter()
+                .enumerate()
+                .all(|(i, r)| self.model.row_data(i).as_ref() == Some(r));
+        if !same {
+            self.model.set_vec(rows);
+        }
+        ModelRc::from(self.model.clone())
+    }
+
+    fn rows_of_tree(&self) -> Vec<Folder> {
+        self.visible
+            .iter()
+            .enumerate()
+            .map(|(row, &i)| {
+                let n = &self.nodes[i];
+                let parent = self.nodes.get(i + 1).is_some_and(|c| c.depth > n.depth);
+                Folder {
+                    name: n.name.clone().into(),
+                    depth: n.depth,
+                    kind: n.kind,
+                    icon: n.icon,
+                    color: -1,
+                    children: match (parent, self.folded.contains(&n.key)) {
+                        (false, _) => 0,
+                        (true, true) => 1,
+                        (true, false) => 2,
+                    },
+                    count: -1,
+                    // Where the tree scrolls to show the open row (rows
+                    // without a line above are 34 px).
+                    top: row as f32 * 34.0,
+                    ..Default::default()
+                }
+            })
+            .collect()
     }
 
     /// The listed tracks' rows, with the decks they are on.
@@ -400,6 +554,73 @@ impl Listing {
         } else {
             format!("{minutes}m").into()
         }
+    }
+}
+
+fn heading(name: &str) -> Node {
+    Node {
+        key: format!("heading:{name}"),
+        name: name.into(),
+        depth: 0,
+        kind: KIND_HEADING,
+        icon: 0,
+        opens: Opens::Tracks(Vec::new()),
+    }
+}
+
+/// The Mac's lists under their headings, as its sidebar has them: the
+/// DJ's crates, their playlists, then lists other apps' imports brought.
+/// History sessions stay on the Mac.
+fn list_nodes(lists: &Lists) -> Vec<Node> {
+    use opendj_library::sets;
+    let mut depth: HashMap<i64, i32> = HashMap::new();
+    let mut side: HashMap<i64, usize> = HashMap::new();
+    let mut groups: [Vec<Node>; 3] = Default::default();
+    for p in &lists.lists {
+        let d = p.parent.and_then(|id| depth.get(&id)).map_or(1, |d| d + 1);
+        depth.insert(p.id, d);
+        let group = match p.parent.and_then(|id| side.get(&id)) {
+            Some(&g) => g,
+            None if sets::is_imported(p) => 2,
+            None if sets::is_crate(p) || p.source.as_deref() == Some(sets::CRATE_FOLDER) => 0,
+            None => 1,
+        };
+        side.insert(p.id, group);
+        let (kind, opens) = match p.kind {
+            PlaylistKind::History => continue,
+            PlaylistKind::Folder | PlaylistKind::Set => (1, Opens::Tracks(Vec::new())),
+            PlaylistKind::Smart => (3, tracks_of(lists, p.id)),
+            PlaylistKind::Crate => (17, tracks_of(lists, p.id)),
+            PlaylistKind::List => (2, tracks_of(lists, p.id)),
+        };
+        groups[group].push(Node {
+            key: format!("list:{}", p.id),
+            name: p.name.clone(),
+            depth: d,
+            kind,
+            icon: p
+                .icon
+                .as_deref()
+                .and_then(|i| opendj_library::LIST_ICONS.iter().position(|n| *n == i))
+                .map_or(0, |i| i as i32),
+            opens,
+        });
+    }
+    let mut out = Vec::new();
+    for (name, group) in ["Crates", "Playlists", "Imported"].into_iter().zip(groups) {
+        if !group.is_empty() {
+            out.push(heading(name));
+            out.extend(group);
+        }
+    }
+    out
+}
+
+fn tracks_of(lists: &Lists, id: i64) -> Opens {
+    // Never empty, so a list isn't taken for a folder of lists.
+    match lists.tracks.get(&id) {
+        Some(t) if !t.is_empty() => Opens::Tracks(t.clone()),
+        _ => Opens::Tracks(vec![usize::MAX]),
     }
 }
 

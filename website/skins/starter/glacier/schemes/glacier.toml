@@ -1,0 +1,23 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Glacier"
+base = "light"
+
+[base-colors]
+background = "#e9f0f5"
+panel = "#f5f9fc"
+raised = "#ffffff"
+line = "#cbd8e2"
+text = "#0f2233"
+muted-text = "#4c6478"
+accent = "#1f7ac9"
+selection = "#1f7ac9"
+deck-1 = "#1f7ac9"
+deck-2 = "#008a8a"
+deck-3 = "#5b5fc7"
+deck-4 = "#b8478a"
+waveform-bg = "#e2eaf1"
+
+[style]
+roundness = 1.0
+ring-width = 1.5
+arc-width = 2

@@ -1,0 +1,423 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Novation Launchpad Mini MK3",
+  "author": "Christian Neumann",
+  "description": "Novation Launchpad Mini MK3 mapping for Mixxx",
+  "controller": {
+    "name": "Novation Launchpad Mini MK3",
+    "ports": [
+      "Novation Launchpad Mini MK3"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Novation-Launchpad Mini MK3-scripts.js",
+      "prefix": "NLMMK3"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 5B",
+      "js": "NLMMK3.__midi_0xB0_0x5B",
+      "group": ""
+    },
+    {
+      "midi": "B0 5C",
+      "js": "NLMMK3.__midi_0xB0_0x5C",
+      "group": ""
+    },
+    {
+      "midi": "B0 5D",
+      "js": "NLMMK3.__midi_0xB0_0x5D",
+      "group": ""
+    },
+    {
+      "midi": "B0 5E",
+      "js": "NLMMK3.__midi_0xB0_0x5E",
+      "group": ""
+    },
+    {
+      "midi": "B0 5F",
+      "js": "NLMMK3.__midi_0xB0_0x5F",
+      "group": ""
+    },
+    {
+      "midi": "B0 60",
+      "js": "NLMMK3.__midi_0xB0_0x60",
+      "group": ""
+    },
+    {
+      "midi": "B0 61",
+      "js": "NLMMK3.__midi_0xB0_0x61",
+      "group": ""
+    },
+    {
+      "midi": "B0 62",
+      "js": "NLMMK3.__midi_0xB0_0x62",
+      "group": ""
+    },
+    {
+      "midi": "B0 59",
+      "js": "NLMMK3.__midi_0xB0_0x59",
+      "group": ""
+    },
+    {
+      "midi": "B0 4F",
+      "js": "NLMMK3.__midi_0xB0_0x4F",
+      "group": ""
+    },
+    {
+      "midi": "B0 45",
+      "js": "NLMMK3.__midi_0xB0_0x45",
+      "group": ""
+    },
+    {
+      "midi": "B0 3B",
+      "js": "NLMMK3.__midi_0xB0_0x3B",
+      "group": ""
+    },
+    {
+      "midi": "B0 31",
+      "js": "NLMMK3.__midi_0xB0_0x31",
+      "group": ""
+    },
+    {
+      "midi": "B0 27",
+      "js": "NLMMK3.__midi_0xB0_0x27",
+      "group": ""
+    },
+    {
+      "midi": "B0 1D",
+      "js": "NLMMK3.__midi_0xB0_0x1D",
+      "group": ""
+    },
+    {
+      "midi": "B0 13",
+      "js": "NLMMK3.__midi_0xB0_0x13",
+      "group": ""
+    },
+    {
+      "midi": "90 51",
+      "js": "NLMMK3.__midi_0x90_0x51",
+      "group": ""
+    },
+    {
+      "midi": "90 52",
+      "js": "NLMMK3.__midi_0x90_0x52",
+      "group": ""
+    },
+    {
+      "midi": "90 53",
+      "js": "NLMMK3.__midi_0x90_0x53",
+      "group": ""
+    },
+    {
+      "midi": "90 54",
+      "js": "NLMMK3.__midi_0x90_0x54",
+      "group": ""
+    },
+    {
+      "midi": "90 55",
+      "js": "NLMMK3.__midi_0x90_0x55",
+      "group": ""
+    },
+    {
+      "midi": "90 56",
+      "js": "NLMMK3.__midi_0x90_0x56",
+      "group": ""
+    },
+    {
+      "midi": "90 57",
+      "js": "NLMMK3.__midi_0x90_0x57",
+      "group": ""
+    },
+    {
+      "midi": "90 58",
+      "js": "NLMMK3.__midi_0x90_0x58",
+      "group": ""
+    },
+    {
+      "midi": "90 47",
+      "js": "NLMMK3.__midi_0x90_0x47",
+      "group": ""
+    },
+    {
+      "midi": "90 48",
+      "js": "NLMMK3.__midi_0x90_0x48",
+      "group": ""
+    },
+    {
+      "midi": "90 49",
+      "js": "NLMMK3.__midi_0x90_0x49",
+      "group": ""
+    },
+    {
+      "midi": "90 4A",
+      "js": "NLMMK3.__midi_0x90_0x4A",
+      "group": ""
+    },
+    {
+      "midi": "90 4B",
+      "js": "NLMMK3.__midi_0x90_0x4B",
+      "group": ""
+    },
+    {
+      "midi": "90 4C",
+      "js": "NLMMK3.__midi_0x90_0x4C",
+      "group": ""
+    },
+    {
+      "midi": "90 4D",
+      "js": "NLMMK3.__midi_0x90_0x4D",
+      "group": ""
+    },
+    {
+      "midi": "90 4E",
+      "js": "NLMMK3.__midi_0x90_0x4E",
+      "group": ""
+    },
+    {
+      "midi": "90 3D",
+      "js": "NLMMK3.__midi_0x90_0x3D",
+      "group": ""
+    },
+    {
+      "midi": "90 3E",
+      "js": "NLMMK3.__midi_0x90_0x3E",
+      "group": ""
+    },
+    {
+      "midi": "90 3F",
+      "js": "NLMMK3.__midi_0x90_0x3F",
+      "group": ""
+    },
+    {
+      "midi": "90 40",
+      "js": "NLMMK3.__midi_0x90_0x40",
+      "group": ""
+    },
+    {
+      "midi": "90 41",
+      "js": "NLMMK3.__midi_0x90_0x41",
+      "group": ""
+    },
+    {
+      "midi": "90 42",
+      "js": "NLMMK3.__midi_0x90_0x42",
+      "group": ""
+    },
+    {
+      "midi": "90 43",
+      "js": "NLMMK3.__midi_0x90_0x43",
+      "group": ""
+    },
+    {
+      "midi": "90 44",
+      "js": "NLMMK3.__midi_0x90_0x44",
+      "group": ""
+    },
+    {
+      "midi": "90 33",
+      "js": "NLMMK3.__midi_0x90_0x33",
+      "group": ""
+    },
+    {
+      "midi": "90 34",
+      "js": "NLMMK3.__midi_0x90_0x34",
+      "group": ""
+    },
+    {
+      "midi": "90 35",
+      "js": "NLMMK3.__midi_0x90_0x35",
+      "group": ""
+    },
+    {
+      "midi": "90 36",
+      "js": "NLMMK3.__midi_0x90_0x36",
+      "group": ""
+    },
+    {
+      "midi": "90 37",
+      "js": "NLMMK3.__midi_0x90_0x37",
+      "group": ""
+    },
+    {
+      "midi": "90 38",
+      "js": "NLMMK3.__midi_0x90_0x38",
+      "group": ""
+    },
+    {
+      "midi": "90 39",
+      "js": "NLMMK3.__midi_0x90_0x39",
+      "group": ""
+    },
+    {
+      "midi": "90 3A",
+      "js": "NLMMK3.__midi_0x90_0x3A",
+      "group": ""
+    },
+    {
+      "midi": "90 29",
+      "js": "NLMMK3.__midi_0x90_0x29",
+      "group": ""
+    },
+    {
+      "midi": "90 2A",
+      "js": "NLMMK3.__midi_0x90_0x2A",
+      "group": ""
+    },
+    {
+      "midi": "90 2B",
+      "js": "NLMMK3.__midi_0x90_0x2B",
+      "group": ""
+    },
+    {
+      "midi": "90 2C",
+      "js": "NLMMK3.__midi_0x90_0x2C",
+      "group": ""
+    },
+    {
+      "midi": "90 2D",
+      "js": "NLMMK3.__midi_0x90_0x2D",
+      "group": ""
+    },
+    {
+      "midi": "90 2E",
+      "js": "NLMMK3.__midi_0x90_0x2E",
+      "group": ""
+    },
+    {
+      "midi": "90 2F",
+      "js": "NLMMK3.__midi_0x90_0x2F",
+      "group": ""
+    },
+    {
+      "midi": "90 30",
+      "js": "NLMMK3.__midi_0x90_0x30",
+      "group": ""
+    },
+    {
+      "midi": "90 1F",
+      "js": "NLMMK3.__midi_0x90_0x1F",
+      "group": ""
+    },
+    {
+      "midi": "90 20",
+      "js": "NLMMK3.__midi_0x90_0x20",
+      "group": ""
+    },
+    {
+      "midi": "90 21",
+      "js": "NLMMK3.__midi_0x90_0x21",
+      "group": ""
+    },
+    {
+      "midi": "90 22",
+      "js": "NLMMK3.__midi_0x90_0x22",
+      "group": ""
+    },
+    {
+      "midi": "90 23",
+      "js": "NLMMK3.__midi_0x90_0x23",
+      "group": ""
+    },
+    {
+      "midi": "90 24",
+      "js": "NLMMK3.__midi_0x90_0x24",
+      "group": ""
+    },
+    {
+      "midi": "90 25",
+      "js": "NLMMK3.__midi_0x90_0x25",
+      "group": ""
+    },
+    {
+      "midi": "90 26",
+      "js": "NLMMK3.__midi_0x90_0x26",
+      "group": ""
+    },
+    {
+      "midi": "90 15",
+      "js": "NLMMK3.__midi_0x90_0x15",
+      "group": ""
+    },
+    {
+      "midi": "90 16",
+      "js": "NLMMK3.__midi_0x90_0x16",
+      "group": ""
+    },
+    {
+      "midi": "90 17",
+      "js": "NLMMK3.__midi_0x90_0x17",
+      "group": ""
+    },
+    {
+      "midi": "90 18",
+      "js": "NLMMK3.__midi_0x90_0x18",
+      "group": ""
+    },
+    {
+      "midi": "90 19",
+      "js": "NLMMK3.__midi_0x90_0x19",
+      "group": ""
+    },
+    {
+      "midi": "90 1A",
+      "js": "NLMMK3.__midi_0x90_0x1A",
+      "group": ""
+    },
+    {
+      "midi": "90 1B",
+      "js": "NLMMK3.__midi_0x90_0x1B",
+      "group": ""
+    },
+    {
+      "midi": "90 1C",
+      "js": "NLMMK3.__midi_0x90_0x1C",
+      "group": ""
+    },
+    {
+      "midi": "90 0B",
+      "js": "NLMMK3.__midi_0x90_0x0B",
+      "group": ""
+    },
+    {
+      "midi": "90 0C",
+      "js": "NLMMK3.__midi_0x90_0x0C",
+      "group": ""
+    },
+    {
+      "midi": "90 0D",
+      "js": "NLMMK3.__midi_0x90_0x0D",
+      "group": ""
+    },
+    {
+      "midi": "90 0E",
+      "js": "NLMMK3.__midi_0x90_0x0E",
+      "group": ""
+    },
+    {
+      "midi": "90 0F",
+      "js": "NLMMK3.__midi_0x90_0x0F",
+      "group": ""
+    },
+    {
+      "midi": "90 10",
+      "js": "NLMMK3.__midi_0x90_0x10",
+      "group": ""
+    },
+    {
+      "midi": "90 11",
+      "js": "NLMMK3.__midi_0x90_0x11",
+      "group": ""
+    },
+    {
+      "midi": "90 12",
+      "js": "NLMMK3.__midi_0x90_0x12",
+      "group": ""
+    }
+  ],
+  "mixxx_forums": "https://github.com/dszakallas/mixxx-launchpad"
+}

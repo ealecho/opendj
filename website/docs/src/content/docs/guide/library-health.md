@@ -14,6 +14,15 @@ tracks it finds and how many points the score would gain if you fixed
 them. Then every check has a tile, under its section; the first check with
 work says Start here.
 
+**Intake**, under Overview, lists what's still to get and to prepare:
+**Wanted** (tracks you went to buy or added with **Add to Wanted**), then
+**Inbox** and **In Prep** with their track counts (see
+[Stages](music.md#stages-inbox-in-prep-and-play-ready)). The Inbox page
+has **To Prep** and **To Play Ready** buttons for every track listed, In
+Prep has **To Play Ready** and **To Inbox**; pick some tracks and
+right-click › **Prepare** to move only those. Tracks with no stage are
+under **Strays**.
+
 The sidebar lists every check under five sections, in the order they're best
 fixed: **Files** (Missing files, Low bitrate), **Location** (Outside folders,
 Long tracks, Strays, Not music), **Duplicates**, **Metadata** (Junk in
@@ -58,8 +67,8 @@ opens the quarantine folder.
 | Check | Finds | Fixes |
 |---|---|---|
 | Not music | Audiobooks, podcasts and spoken word: Apple Books and Podcasts folders, `.m4b` files, genres such as Audiobook, "(Unabridged)" albums, and chapters (several tracks in one folder sharing a title) | Remove from library, It's music |
-| Strays | Files outside your Inbox, In Prep and Play Ready folders | Move to In Prep, Remove from library |
-| Outside folders | Files outside your music folders and stage folders, such as ones that came in with a VirtualDJ import | Move to In Prep, Remove from library |
+| Strays | Files outside your Inbox, In Prep and Play Ready folders | To Prep, Remove from library |
+| Outside folders | Files outside your music folders and stage folders, such as ones that came in with a VirtualDJ import | To Prep, Remove from library |
 | Duplicates | The same track more than once: same artist, title and remix | Merge the sure ones, Keep this copy, Link as versions (see [Duplicates](#duplicates)) |
 | Not analyzed | No tempo or key | Analyze, in the background |
 | Missing information | No artist, title, album, year or genre, or one that says nothing, like "Unknown Artist", "Untitled" or "Track 01" | Look up online (see [Online lookup](#online-lookup)); Fill from file name… (`Artist - Title.mp3`, shown in the review table before anything is written). The page says what the flagged tracks lack, such as "80 no genre, 12 no artist or title" |

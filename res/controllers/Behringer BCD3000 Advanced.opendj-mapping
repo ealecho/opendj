@@ -1,0 +1,487 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Behringer BCD3000 Advanced",
+  "author": "Joachim",
+  "description": "Advanced preset for BCD3000. See forums for more information.",
+  "controller": {
+    "name": "Behringer BCD3000 Advanced",
+    "ports": [
+      "BCD3000 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Behringer-BCD3000-Advanced-scripts.js",
+      "prefix": "BehringerBCD3000"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 11",
+      "js": "BehringerBCD3000.scratchButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 19",
+      "js": "BehringerBCD3000.scratchButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 12",
+      "js": "BehringerBCD3000.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 13",
+      "js": "BehringerBCD3000.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],filterLowKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],filterMidKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],filterHighKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel2],filterLowKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel2],filterMidKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel2],filterHighKill",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "80 00",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 04",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "80 05",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "80 06",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 07",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 00",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 0A",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "80 0B",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 0F",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 12",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "80 17",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "80 1A",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 1B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 00",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Master],balance"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 03",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "80 20",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "80 21",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "80 23",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "80 24",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "90 1C",
+      "js": "BehringerBCD3000.keykey",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 1F",
+      "js": "BehringerBCD3000.On",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 22",
+      "js": "BehringerBCD3000.Action",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Flanger],lfoDelay"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],pfl"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "B0 10",
+      "bind": "[Channel2],filterLowKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],filterHighKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],filterMidKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel1],cue_default",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel2],filterMidKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],filterHighKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],cue_default",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel2],play",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel1],filterLowKill",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel2],flanger",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],play",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],flanger",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4013",
+  "mixxx_manual": "behringer_b_control_deejay_bcd3000"
+}

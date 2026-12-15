@@ -4,7 +4,7 @@
   "name": "DJ TechTools MIDI Fighter Twister",
   "generated": false,
   "category": "assignable",
-  "mapping": "DJ TechTools MIDI Fighter Twister.midi.xml",
+  "mapping": "DJ TechTools MIDI Fighter Twister.opendj-mapping",
   "controls": {
     "enc1": {"kind": "encoder", "label": "ENCODER 1", "midi": "B0 00", "mode": "Bank 1"},
     "enc1.bank_1_press": {"kind": "button", "midi": "B1 00", "of": "enc1", "mode": "Bank 1 press"},

@@ -1,0 +1,510 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Icon P1-Nano MIDI 1",
+  "author": "Sam Whited",
+  "description": "MIDI mapping for the Icon P1-Nano controller and D-5 display.",
+  "controller": {
+    "name": "Icon P1-Nano MIDI 1",
+    "ports": [
+      "icon-p1nano"
+    ],
+    "category": "surfaces"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Icon-P1Nano-scripts.js",
+      "prefix": "P1Nano"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <option default=\"false\" variable=\"disableVuMeters\" type=\"boolean\" label=\"Disable VuMeters\">\n      <description>Disables showing the vumeter</description>\n    </option>\n    <option default=\"false\" variable=\"disableTimeDisplay\" type=\"boolean\" label=\"Disable Timecode Display\">\n      <description>Disables the 7-segment timecode display</description>\n    </option>\n    <option default=\"false\" variable=\"enableBPMBlink\" type=\"boolean\" label=\"Blink record arm button on beat\">\n      <description>Blink the record arm LED on the beat</description>\n    </option>\n  </settings>"
+  },
+  "rows": [
+    {
+      "midi": "E0",
+      "js": "P1Nano.controller.fader[0].input",
+      "group": "[Channel1]",
+      "description": "Virtual fader 1."
+    },
+    {
+      "midi": "E1",
+      "js": "P1Nano.controller.fader[1].input",
+      "group": "[Channel2]",
+      "description": "Virtual fader 2."
+    },
+    {
+      "midi": "E2",
+      "js": "P1Nano.controller.fader[2].input",
+      "group": "[Channel3]",
+      "description": "Virtual fader 3."
+    },
+    {
+      "midi": "E3",
+      "js": "P1Nano.controller.fader[3].input",
+      "group": "[Channel4]",
+      "description": "Virtual fader 4."
+    },
+    {
+      "midi": "E8",
+      "js": "P1Nano.controller.fader[4].input",
+      "group": "[Master]",
+      "description": "Virtual fader 9."
+    },
+    {
+      "midi": "B0 10",
+      "js": "P1Nano.controller.knob[0].input",
+      "group": "[Master]",
+      "description": "Knob 1."
+    },
+    {
+      "midi": "B0 11",
+      "js": "P1Nano.controller.knob[1].input",
+      "group": "[Master]",
+      "description": "Knob 2."
+    },
+    {
+      "midi": "B0 12",
+      "js": "P1Nano.controller.knob[2].input",
+      "group": "[Master]",
+      "description": "Knob 3."
+    },
+    {
+      "midi": "B0 13",
+      "js": "P1Nano.controller.knob[3].input",
+      "group": "[Master]",
+      "description": "Knob 4."
+    },
+    {
+      "midi": "90 20",
+      "js": "P1Nano.controller.knobPress[0].input",
+      "group": "[Channel1]",
+      "description": "Knob button 1."
+    },
+    {
+      "midi": "90 21",
+      "js": "P1Nano.controller.knobPress[1].input",
+      "group": "[Channel1]",
+      "description": "Knob button 2."
+    },
+    {
+      "midi": "90 22",
+      "js": "P1Nano.controller.knobPress[2].input",
+      "group": "[Channel1]",
+      "description": "Knob button 3."
+    },
+    {
+      "midi": "90 23",
+      "js": "P1Nano.controller.knobPress[3].input",
+      "group": "[Channel1]",
+      "description": "Knob button 4."
+    },
+    {
+      "midi": "90 56",
+      "js": "P1Nano.controller.activeDeck.loopButton.input",
+      "group": "[Channel1]",
+      "description": "Loop transport button."
+    },
+    {
+      "midi": "90 5B",
+      "js": "P1Nano.controller.activeDeck.backButton.input",
+      "group": "[Channel1]",
+      "description": "Rewind transport button."
+    },
+    {
+      "midi": "90 5C",
+      "js": "P1Nano.controller.activeDeck.forwardButton.input",
+      "group": "[Channel1]",
+      "description": "Fast forward transport button."
+    },
+    {
+      "midi": "90 5D",
+      "js": "P1Nano.controller.activeDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Pause transport button (used for Cue)."
+    },
+    {
+      "midi": "90 5E",
+      "js": "P1Nano.controller.activeDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Play transport button."
+    },
+    {
+      "midi": "90 5F",
+      "js": "P1Nano.controller.recordButton.input",
+      "group": "[Recording]",
+      "description": "Record transport button."
+    },
+    {
+      "midi": "90 18",
+      "js": "P1Nano.controller.deckSelectInput",
+      "group": "[Channel1]",
+      "description": "Deck 3 (volume) selected on controller."
+    },
+    {
+      "midi": "90 19",
+      "js": "P1Nano.controller.deckSelectInput",
+      "group": "[Channel2]",
+      "description": "Deck 1 (volume) selected on controller."
+    },
+    {
+      "midi": "90 1A",
+      "js": "P1Nano.controller.deckSelectInput",
+      "group": "[Channel3]",
+      "description": "Deck 2 (volume) selected on controller."
+    },
+    {
+      "midi": "90 1B",
+      "js": "P1Nano.controller.deckSelectInput",
+      "group": "[Channel4]",
+      "description": "Deck 4 (volume) selected on controller."
+    },
+    {
+      "midi": "90 60",
+      "js": "P1Nano.controller.jogUp.input",
+      "group": "[Library]",
+      "description": "Jogwheel move mode up."
+    },
+    {
+      "midi": "90 61",
+      "js": "P1Nano.controller.jogDown.input",
+      "group": "[Library]",
+      "description": "Jogwheel move mode down."
+    },
+    {
+      "midi": "90 62",
+      "js": "P1Nano.controller.jogLeft.input",
+      "group": "[Library]",
+      "description": "Jogwheel move mode left."
+    },
+    {
+      "midi": "90 63",
+      "js": "P1Nano.controller.jogRight.input",
+      "group": "[Library]",
+      "description": "Jogwheel move mode right."
+    },
+    {
+      "midi": "90 64",
+      "js": "P1Nano.controller.focusMode.input",
+      "group": "[Library]",
+      "description": "Jogwheel focus/zoom side up/down or left/right button."
+    },
+    {
+      "midi": "90 65",
+      "js": "P1Nano.controller.jogButton.input",
+      "group": "[Library]",
+      "description": "Jogwheel press."
+    },
+    {
+      "midi": "90 32",
+      "js": "P1Nano.controller.shiftButton.input",
+      "group": "[Channel1]",
+      "description": "Flip button."
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],mute",
+      "options": [
+        "button"
+      ],
+      "description": "\"M\" button."
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel2],mute",
+      "options": [
+        "button"
+      ],
+      "description": "\"M\" button."
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel3],mute",
+      "options": [
+        "button"
+      ],
+      "description": "\"M\" button."
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel4],mute",
+      "options": [
+        "button"
+      ],
+      "description": "\"M\" button."
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],beats_translate_curpos",
+      "options": [
+        "button"
+      ],
+      "description": "\"S\" button."
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel2],beats_translate_curpos",
+      "options": [
+        "button"
+      ],
+      "description": "\"S\" button."
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel3],beats_translate_curpos",
+      "options": [
+        "button"
+      ],
+      "description": "\"S\" button."
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel4],beats_translate_curpos",
+      "options": [
+        "button"
+      ],
+      "description": "\"S\" button."
+    },
+    {
+      "midi": "90 00",
+      "bind": "[Channel1],bpm_tap",
+      "options": [
+        "button"
+      ],
+      "description": "Record button."
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],bpm_tap",
+      "options": [
+        "button"
+      ],
+      "description": "Record button."
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel3],bpm_tap",
+      "options": [
+        "button"
+      ],
+      "description": "Record button."
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel4],bpm_tap",
+      "options": [
+        "button"
+      ],
+      "description": "Record button."
+    },
+    {
+      "midi": "B0 3C",
+      "js": "P1Nano.controller.activeDeck.jogWheel.inputWheel",
+      "group": "[Channel1]",
+      "description": "Jog wheel."
+    },
+    {
+      "midi": "90 55",
+      "js": "P1Nano.controller.activeDeck.tapTempoButton.input",
+      "group": "[Channel1]",
+      "description": "Tap Tempo"
+    },
+    {
+      "midi": "91 00",
+      "js": "P1Nano.controller.activeDeck.touchScreen.introStartBtn.input",
+      "group": "[Channel1]",
+      "description": "Intro Start"
+    },
+    {
+      "midi": "91 01",
+      "js": "P1Nano.controller.activeDeck.touchScreen.introEndBtn.input",
+      "group": "[Channel1]",
+      "description": "Intro End"
+    },
+    {
+      "midi": "91 02",
+      "js": "P1Nano.controller.activeDeck.touchScreen.outroStartBtn.input",
+      "group": "[Channel1]",
+      "description": "Outro Start"
+    },
+    {
+      "midi": "91 03",
+      "js": "P1Nano.controller.activeDeck.touchScreen.outroEndBtn.input",
+      "group": "[Channel1]",
+      "description": "Outro End"
+    },
+    {
+      "midi": "92 00",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[0].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 1"
+    },
+    {
+      "midi": "92 01",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[1].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 2"
+    },
+    {
+      "midi": "92 02",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[2].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 3"
+    },
+    {
+      "midi": "92 03",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[3].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 4"
+    },
+    {
+      "midi": "92 04",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[4].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 5"
+    },
+    {
+      "midi": "92 05",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[5].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 6"
+    },
+    {
+      "midi": "92 06",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[6].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 7"
+    },
+    {
+      "midi": "92 07",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[7].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 8"
+    },
+    {
+      "midi": "92 08",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[8].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 9"
+    },
+    {
+      "midi": "92 09",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[9].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 10"
+    },
+    {
+      "midi": "92 0A",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[10].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 11"
+    },
+    {
+      "midi": "92 0B",
+      "js": "P1Nano.controller.activeDeck.touchScreen.hotcues[11].input",
+      "group": "[Channel1]",
+      "description": "Hotcue 12"
+    },
+    {
+      "midi": "93 00",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[0].input",
+      "group": "[Channel1]",
+      "description": "Sampler 1"
+    },
+    {
+      "midi": "93 01",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[1].input",
+      "group": "[Channel1]",
+      "description": "Sampler 2"
+    },
+    {
+      "midi": "93 02",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[2].input",
+      "group": "[Channel1]",
+      "description": "Sampler 3"
+    },
+    {
+      "midi": "93 03",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[3].input",
+      "group": "[Channel1]",
+      "description": "Sampler 4"
+    },
+    {
+      "midi": "93 04",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[4].input",
+      "group": "[Channel1]",
+      "description": "Sampler 5"
+    },
+    {
+      "midi": "93 05",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[5].input",
+      "group": "[Channel1]",
+      "description": "Sampler 6"
+    },
+    {
+      "midi": "93 06",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[6].input",
+      "group": "[Channel1]",
+      "description": "Sampler 7"
+    },
+    {
+      "midi": "93 07",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[7].input",
+      "group": "[Channel1]",
+      "description": "Sampler 8"
+    },
+    {
+      "midi": "93 08",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[8].input",
+      "group": "[Channel1]",
+      "description": "Sampler 9"
+    },
+    {
+      "midi": "93 09",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[9].input",
+      "group": "[Channel1]",
+      "description": "Sampler 10"
+    },
+    {
+      "midi": "93 0A",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[10].input",
+      "group": "[Channel1]",
+      "description": "Sampler 11"
+    },
+    {
+      "midi": "93 0B",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[11].input",
+      "group": "[Channel1]",
+      "description": "Sampler 12"
+    },
+    {
+      "midi": "93 0C",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[12].input",
+      "group": "[Channel1]",
+      "description": "Sampler 13"
+    },
+    {
+      "midi": "93 0D",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[13].input",
+      "group": "[Channel1]",
+      "description": "Sampler 14"
+    },
+    {
+      "midi": "93 0E",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[14].input",
+      "group": "[Channel1]",
+      "description": "Sampler 15"
+    },
+    {
+      "midi": "93 0F",
+      "js": "P1Nano.controller.activeDeck.touchScreen.samplers[15].input",
+      "group": "[Channel1]",
+      "description": "Sampler 16"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/icon-pro-audio-p1-nano/31630",
+  "mixxx_manual": "icon_p1_nano"
+}

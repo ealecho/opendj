@@ -300,6 +300,13 @@
           "url": "https://github.com/Sinono3/souvlaki",
           "licence": "MIT",
           "use": "Media keys and now playing on your system."
+        },
+        {
+          "name": "ElHanko's DDJ-FLX4 mapping",
+          "github": "ElHanko/mixxx-ddj-flx4-mapping",
+          "url": "https://github.com/ElHanko/mixxx-ddj-flx4-mapping",
+          "licence": "MIT",
+          "use": "The DDJ-FLX4 (Stems & Pad FX) mapping: stems on SHIFT, Pad FX, Instant Doubles."
         }
       ]
     },

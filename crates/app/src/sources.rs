@@ -10,6 +10,7 @@ use std::collections::{HashMap, HashSet};
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::mpsc::{channel, Receiver, RecvTimeoutError, Sender};
+use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 use opendj_engine::Track;
@@ -64,6 +65,33 @@ pub fn source_plugins() -> Vec<(Box<dyn Plugin>, SourceInfo)> {
         .collect()
 }
 
+/// A streamed track's audio from the protected source called `service`,
+/// for [`opendj_engine::streams`]: the engine decodes it in memory. Each
+/// source gets a plugin of its own for this, kept for the next track.
+pub fn open_stream(service: &str, id: &str) -> Result<opendj_engine::streams::Opened, String> {
+    static OPEN: Mutex<Vec<(SourceInfo, Box<dyn Plugin>)>> = Mutex::new(Vec::new());
+    let mut open = OPEN.lock().unwrap_or_else(|e| e.into_inner());
+    if !open.iter().any(|(info, _)| info.name == service) {
+        let found = source_plugins().into_iter().find_map(|(mut p, info)| {
+            let protected = p.source().is_some_and(|s| s.protected());
+            (info.name == service && protected).then_some((info, p))
+        });
+        open.extend(found);
+    }
+    let (_, plugin) = open
+        .iter_mut()
+        .find(|(info, _)| info.name == service)
+        .ok_or_else(|| format!("{service} isn't set up"))?;
+    let source = plugin
+        .source()
+        .ok_or_else(|| format!("{service} isn't set up"))?;
+    let streamed = source.stream(id).map_err(|e| e.to_string())?;
+    Ok(opendj_engine::streams::Opened {
+        bytes: streamed.bytes,
+        extension: streamed.extension,
+    })
+}
+
 /// The names of add-on sources that stay out of the rail (see
 /// [`SearchSource::in_rail`]).
 pub fn off_rail_sources() -> Vec<String> {
@@ -97,6 +125,28 @@ enum Request {
     /// A question for the add-on browsing a service's catalog for the
     /// app's own source (see [`SearchSource::browse`]), and where to answer.
     Browse(serde_json::Value, Sender<Result<serde_json::Value, String>>),
+}
+
+/// A track of a protected source the DJ asked to hear: it streams onto a
+/// free deck in memory (see [`open_stream`]).
+#[derive(Clone, Debug, PartialEq)]
+pub struct StreamLoad {
+    pub service: &'static str,
+    /// The source's key for it, the id it streams by.
+    pub link: String,
+    pub artist: String,
+    pub title: String,
+}
+
+/// How a result of `source` plays, when the source is protected: lent to be
+/// heard only, it streams onto a deck by its key, never downloaded.
+fn stream_load(source: &Source, found: &Found) -> Option<StreamLoad> {
+    (source.protected && !found.folder).then(|| StreamLoad {
+        service: source.info.name,
+        link: found.key.clone(),
+        artist: found.artist.clone(),
+        title: found.title.clone(),
+    })
 }
 
 /// A streamed track to fetch through the add-on that plays its service's
@@ -573,6 +623,9 @@ struct Source {
     /// Its files can be heard before they're downloaded (see
     /// [`SearchSource::previews`]).
     previews: bool,
+    /// Its tracks are lent to be heard only, streamed in memory (see
+    /// [`SearchSource::protected`]).
+    protected: bool,
     /// The service whose catalog it browses (see [`SearchSource::catalog`]).
     catalog: Option<&'static str>,
 }
@@ -735,6 +788,8 @@ pub struct Sources {
     setup_status: String,
     /// Files to load onto a deck, once the frame loop takes them.
     loads: Vec<PathBuf>,
+    /// Tracks of a protected source to stream onto a deck.
+    stream_loads: Vec<StreamLoad>,
     /// Files to load once they're in the cache, by source and key.
     play_after: HashSet<(usize, String)>,
     /// Streamed tracks being fetched to play (see [`Self::play_link`]).
@@ -782,6 +837,7 @@ impl Sources {
                 let sites = plugin.source().map(|s| s.sites()).unwrap_or_default();
                 let plays = plugin.source().is_some_and(|s| s.plays());
                 let previews = plugin.source().is_some_and(|s| s.previews());
+                let protected = plugin.source().is_some_and(|s| s.protected());
                 let catalog = plugin.source().and_then(|s| s.catalog());
                 let cache = plays.then(|| cache_dir(info.name)).flatten();
                 let settings = plugin.settings();
@@ -802,6 +858,7 @@ impl Sources {
                     settings,
                     status: None,
                     previews,
+                    protected,
                     catalog,
                 }
             })
@@ -842,6 +899,7 @@ impl Sources {
             setup_values: HashMap::new(),
             setup_status: String::new(),
             loads: Vec::new(),
+            stream_loads: Vec::new(),
             play_after: HashSet::new(),
             fetching: Vec::new(),
             play_updates: Vec::new(),
@@ -1204,6 +1262,11 @@ impl Sources {
         std::mem::take(&mut self.loads)
     }
 
+    /// Tracks of a protected source to stream onto a deck.
+    pub fn take_stream_loads(&mut self) -> Vec<StreamLoad> {
+        std::mem::take(&mut self.stream_loads)
+    }
+
     /// Double-clicking a file of a source that plays: loads it from the
     /// cache, fetching it there first if it isn't yet.
     fn play_row(&mut self, row: usize) {
@@ -1234,6 +1297,17 @@ impl Sources {
             .filter(|s| s.cache.is_some())
             .flat_map(|s| s.sites.iter().copied())
             .collect()
+    }
+
+    /// The name of the protected source that streams links from `link`'s
+    /// site, if one does: its tracks play in memory straight onto a deck
+    /// (see [`open_stream`]) instead of being downloaded.
+    pub fn protected_source(&self, link: &str) -> Option<&'static str> {
+        let host = link_host(link)?;
+        self.sources
+            .iter()
+            .find(|s| s.protected && s.sites.contains(&host))
+            .map(|s| s.info.name)
     }
 
     /// Fetches a streamed track through the source that plays links from
@@ -1373,6 +1447,10 @@ impl Sources {
             return;
         };
         if found.folder {
+            return;
+        }
+        if let Some(load) = stream_load(source, found) {
+            self.stream_loads.push(load);
             return;
         }
         if let Some(path) = source.cached(found) {
@@ -1896,6 +1974,7 @@ impl Sources {
         ui.set_status_note(status.note.as_str().into());
         ui.set_status_lines(ModelRc::new(VecModel::from(status_lines(&status))));
         ui.set_plays(source.cache.is_some());
+        ui.set_streams(source.protected);
         ui.set_previews(source.previews);
         let config = crate::settings::plugin_config(source.id);
         let fields: Vec<SetupField> = if needs_setup(&source.settings, &config) {
@@ -2986,6 +3065,7 @@ mod tests {
             settings: Vec::new(),
             status: None,
             previews: false,
+            protected: false,
             catalog: None,
         };
         let progress = |key: &str, progress| Download {
@@ -3016,6 +3096,53 @@ mod tests {
         skip.sort();
         // Kong's only copy failed, so it's searched for again.
         assert_eq!(skip, ["1. Kerala", "3. Cirrus", "4. Grains"]);
+    }
+
+    /// A protected source's result streams onto a deck by its key; other
+    /// sources' results download as before.
+    #[test]
+    fn protected_results_stream_instead_of_downloading() {
+        let (requests, _rx) = channel();
+        let mut source = Source {
+            id: "tones",
+            info: SourceInfo {
+                name: "Tone Stream",
+                icon_svg: b"",
+                hint: "",
+            },
+            sites: &["tone.opendj.app"],
+            requests,
+            searches: Vec::new(),
+            downloads: Vec::new(),
+            cache: None,
+            settings: Vec::new(),
+            status: None,
+            previews: false,
+            protected: true,
+            catalog: None,
+        };
+        let tone = Found {
+            key: "https://tone.opendj.app/440".into(),
+            artist: "Tone Stream".into(),
+            title: "440 Hz".into(),
+            ..Default::default()
+        };
+        assert_eq!(
+            stream_load(&source, &tone),
+            Some(StreamLoad {
+                service: "Tone Stream",
+                link: "https://tone.opendj.app/440".into(),
+                artist: "Tone Stream".into(),
+                title: "440 Hz".into(),
+            })
+        );
+        let folder = Found {
+            folder: true,
+            ..tone.clone()
+        };
+        assert_eq!(stream_load(&source, &folder), None);
+        source.protected = false;
+        assert_eq!(stream_load(&source, &tone), None);
     }
 
     #[test]
@@ -3057,6 +3184,7 @@ mod tests {
             settings: Vec::new(),
             status: None,
             previews: false,
+            protected: false,
             catalog: None,
         };
         assert_eq!(auto_picks(&source, &source.searches[0]), ["a", "c"]);

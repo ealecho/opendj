@@ -4,7 +4,7 @@
   "name": "Hercules DJControl Inpulse 500",
   "generated": true,
   "category": "decks",
-  "mapping": "Hercules_DJControl_Inpulse_500.midi.xml",
+  "mapping": "Hercules_DJControl_Inpulse_500.opendj-mapping",
   "controls": {
     "deck1.vinyl": {"kind": "button", "label": "VINYL", "midi": "91 03"},
     "deck1.vinyl.shift": {"kind": "button", "midi": "94 03", "of": "deck1.vinyl", "mode": "SHIFT"},

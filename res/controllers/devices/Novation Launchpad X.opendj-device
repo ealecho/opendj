@@ -1,0 +1,1325 @@
+{
+  "format": "opendj-device",
+  "version": 2,
+  "name": "Novation Launchpad X",
+  "vendor": "Novation",
+  "generated": false,
+  "category": "pads",
+  "match": {
+    "midi_ports": [
+      "LPX MIDI",
+      "Launchpad X LPX MIDI",
+      "MIDIIN2 (LPX MIDI)"
+    ]
+  },
+  "mapping": "Novation Launchpad X.opendj-mapping",
+  "on_connect": [
+    "F0 00 20 29 02 0C 0E 01 F7"
+  ],
+  "on_disconnect": [
+    "F0 00 20 29 02 0C 0E 00 F7"
+  ],
+  "controls": {
+    "pad_1_1": {
+      "kind": "pad",
+      "label": "1.1",
+      "midi": "90 0B",
+      "light": {
+        "midi": "90 0B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_2": {
+      "kind": "pad",
+      "label": "1.2",
+      "midi": "90 0C",
+      "light": {
+        "midi": "90 0C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_3": {
+      "kind": "pad",
+      "label": "1.3",
+      "midi": "90 0D",
+      "light": {
+        "midi": "90 0D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_4": {
+      "kind": "pad",
+      "label": "1.4",
+      "midi": "90 0E",
+      "light": {
+        "midi": "90 0E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_5": {
+      "kind": "pad",
+      "label": "1.5",
+      "midi": "90 0F",
+      "light": {
+        "midi": "90 0F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_6": {
+      "kind": "pad",
+      "label": "1.6",
+      "midi": "90 10",
+      "light": {
+        "midi": "90 10",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_7": {
+      "kind": "pad",
+      "label": "1.7",
+      "midi": "90 11",
+      "light": {
+        "midi": "90 11",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_1_8": {
+      "kind": "pad",
+      "label": "1.8",
+      "midi": "90 12",
+      "light": {
+        "midi": "90 12",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_1": {
+      "kind": "pad",
+      "label": "2.1",
+      "midi": "90 15",
+      "light": {
+        "midi": "90 15",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_2": {
+      "kind": "pad",
+      "label": "2.2",
+      "midi": "90 16",
+      "light": {
+        "midi": "90 16",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_3": {
+      "kind": "pad",
+      "label": "2.3",
+      "midi": "90 17",
+      "light": {
+        "midi": "90 17",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_4": {
+      "kind": "pad",
+      "label": "2.4",
+      "midi": "90 18",
+      "light": {
+        "midi": "90 18",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_5": {
+      "kind": "pad",
+      "label": "2.5",
+      "midi": "90 19",
+      "light": {
+        "midi": "90 19",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_6": {
+      "kind": "pad",
+      "label": "2.6",
+      "midi": "90 1A",
+      "light": {
+        "midi": "90 1A",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_7": {
+      "kind": "pad",
+      "label": "2.7",
+      "midi": "90 1B",
+      "light": {
+        "midi": "90 1B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_2_8": {
+      "kind": "pad",
+      "label": "2.8",
+      "midi": "90 1C",
+      "light": {
+        "midi": "90 1C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_1": {
+      "kind": "pad",
+      "label": "3.1",
+      "midi": "90 1F",
+      "light": {
+        "midi": "90 1F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_2": {
+      "kind": "pad",
+      "label": "3.2",
+      "midi": "90 20",
+      "light": {
+        "midi": "90 20",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_3": {
+      "kind": "pad",
+      "label": "3.3",
+      "midi": "90 21",
+      "light": {
+        "midi": "90 21",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_4": {
+      "kind": "pad",
+      "label": "3.4",
+      "midi": "90 22",
+      "light": {
+        "midi": "90 22",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_5": {
+      "kind": "pad",
+      "label": "3.5",
+      "midi": "90 23",
+      "light": {
+        "midi": "90 23",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_6": {
+      "kind": "pad",
+      "label": "3.6",
+      "midi": "90 24",
+      "light": {
+        "midi": "90 24",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_7": {
+      "kind": "pad",
+      "label": "3.7",
+      "midi": "90 25",
+      "light": {
+        "midi": "90 25",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_3_8": {
+      "kind": "pad",
+      "label": "3.8",
+      "midi": "90 26",
+      "light": {
+        "midi": "90 26",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_1": {
+      "kind": "pad",
+      "label": "4.1",
+      "midi": "90 29",
+      "light": {
+        "midi": "90 29",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_2": {
+      "kind": "pad",
+      "label": "4.2",
+      "midi": "90 2A",
+      "light": {
+        "midi": "90 2A",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_3": {
+      "kind": "pad",
+      "label": "4.3",
+      "midi": "90 2B",
+      "light": {
+        "midi": "90 2B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_4": {
+      "kind": "pad",
+      "label": "4.4",
+      "midi": "90 2C",
+      "light": {
+        "midi": "90 2C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_5": {
+      "kind": "pad",
+      "label": "4.5",
+      "midi": "90 2D",
+      "light": {
+        "midi": "90 2D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_6": {
+      "kind": "pad",
+      "label": "4.6",
+      "midi": "90 2E",
+      "light": {
+        "midi": "90 2E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_7": {
+      "kind": "pad",
+      "label": "4.7",
+      "midi": "90 2F",
+      "light": {
+        "midi": "90 2F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_4_8": {
+      "kind": "pad",
+      "label": "4.8",
+      "midi": "90 30",
+      "light": {
+        "midi": "90 30",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_1": {
+      "kind": "pad",
+      "label": "5.1",
+      "midi": "90 33",
+      "light": {
+        "midi": "90 33",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_2": {
+      "kind": "pad",
+      "label": "5.2",
+      "midi": "90 34",
+      "light": {
+        "midi": "90 34",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_3": {
+      "kind": "pad",
+      "label": "5.3",
+      "midi": "90 35",
+      "light": {
+        "midi": "90 35",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_4": {
+      "kind": "pad",
+      "label": "5.4",
+      "midi": "90 36",
+      "light": {
+        "midi": "90 36",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_5": {
+      "kind": "pad",
+      "label": "5.5",
+      "midi": "90 37",
+      "light": {
+        "midi": "90 37",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_6": {
+      "kind": "pad",
+      "label": "5.6",
+      "midi": "90 38",
+      "light": {
+        "midi": "90 38",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_7": {
+      "kind": "pad",
+      "label": "5.7",
+      "midi": "90 39",
+      "light": {
+        "midi": "90 39",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_5_8": {
+      "kind": "pad",
+      "label": "5.8",
+      "midi": "90 3A",
+      "light": {
+        "midi": "90 3A",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_1": {
+      "kind": "pad",
+      "label": "6.1",
+      "midi": "90 3D",
+      "light": {
+        "midi": "90 3D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_2": {
+      "kind": "pad",
+      "label": "6.2",
+      "midi": "90 3E",
+      "light": {
+        "midi": "90 3E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_3": {
+      "kind": "pad",
+      "label": "6.3",
+      "midi": "90 3F",
+      "light": {
+        "midi": "90 3F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_4": {
+      "kind": "pad",
+      "label": "6.4",
+      "midi": "90 40",
+      "light": {
+        "midi": "90 40",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_5": {
+      "kind": "pad",
+      "label": "6.5",
+      "midi": "90 41",
+      "light": {
+        "midi": "90 41",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_6": {
+      "kind": "pad",
+      "label": "6.6",
+      "midi": "90 42",
+      "light": {
+        "midi": "90 42",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_7": {
+      "kind": "pad",
+      "label": "6.7",
+      "midi": "90 43",
+      "light": {
+        "midi": "90 43",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_6_8": {
+      "kind": "pad",
+      "label": "6.8",
+      "midi": "90 44",
+      "light": {
+        "midi": "90 44",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_1": {
+      "kind": "pad",
+      "label": "7.1",
+      "midi": "90 47",
+      "light": {
+        "midi": "90 47",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_2": {
+      "kind": "pad",
+      "label": "7.2",
+      "midi": "90 48",
+      "light": {
+        "midi": "90 48",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_3": {
+      "kind": "pad",
+      "label": "7.3",
+      "midi": "90 49",
+      "light": {
+        "midi": "90 49",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_4": {
+      "kind": "pad",
+      "label": "7.4",
+      "midi": "90 4A",
+      "light": {
+        "midi": "90 4A",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_5": {
+      "kind": "pad",
+      "label": "7.5",
+      "midi": "90 4B",
+      "light": {
+        "midi": "90 4B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_6": {
+      "kind": "pad",
+      "label": "7.6",
+      "midi": "90 4C",
+      "light": {
+        "midi": "90 4C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_7": {
+      "kind": "pad",
+      "label": "7.7",
+      "midi": "90 4D",
+      "light": {
+        "midi": "90 4D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_7_8": {
+      "kind": "pad",
+      "label": "7.8",
+      "midi": "90 4E",
+      "light": {
+        "midi": "90 4E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_1": {
+      "kind": "pad",
+      "label": "8.1",
+      "midi": "90 51",
+      "light": {
+        "midi": "90 51",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_2": {
+      "kind": "pad",
+      "label": "8.2",
+      "midi": "90 52",
+      "light": {
+        "midi": "90 52",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_3": {
+      "kind": "pad",
+      "label": "8.3",
+      "midi": "90 53",
+      "light": {
+        "midi": "90 53",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_4": {
+      "kind": "pad",
+      "label": "8.4",
+      "midi": "90 54",
+      "light": {
+        "midi": "90 54",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_5": {
+      "kind": "pad",
+      "label": "8.5",
+      "midi": "90 55",
+      "light": {
+        "midi": "90 55",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_6": {
+      "kind": "pad",
+      "label": "8.6",
+      "midi": "90 56",
+      "light": {
+        "midi": "90 56",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_7": {
+      "kind": "pad",
+      "label": "8.7",
+      "midi": "90 57",
+      "light": {
+        "midi": "90 57",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "pad_8_8": {
+      "kind": "pad",
+      "label": "8.8",
+      "midi": "90 58",
+      "light": {
+        "midi": "90 58",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "up": {
+      "kind": "button",
+      "label": "UP",
+      "midi": "B0 5B",
+      "light": {
+        "midi": "B0 5B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "down": {
+      "kind": "button",
+      "label": "DOWN",
+      "midi": "B0 5C",
+      "light": {
+        "midi": "B0 5C",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "left": {
+      "kind": "button",
+      "label": "LEFT",
+      "midi": "B0 5D",
+      "light": {
+        "midi": "B0 5D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "right": {
+      "kind": "button",
+      "label": "RIGHT",
+      "midi": "B0 5E",
+      "light": {
+        "midi": "B0 5E",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "session": {
+      "kind": "button",
+      "label": "SESSION",
+      "midi": "B0 5F",
+      "light": {
+        "midi": "B0 5F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "note": {
+      "kind": "button",
+      "label": "NOTE",
+      "midi": "B0 60",
+      "light": {
+        "midi": "B0 60",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "custom": {
+      "kind": "button",
+      "label": "CUSTOM",
+      "midi": "B0 61",
+      "light": {
+        "midi": "B0 61",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "capture": {
+      "kind": "button",
+      "label": "CAPTURE MIDI",
+      "midi": "B0 62",
+      "light": {
+        "midi": "B0 62",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene1": {
+      "kind": "button",
+      "label": "SCENE 1",
+      "midi": "B0 59",
+      "light": {
+        "midi": "B0 59",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene2": {
+      "kind": "button",
+      "label": "SCENE 2",
+      "midi": "B0 4F",
+      "light": {
+        "midi": "B0 4F",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene3": {
+      "kind": "button",
+      "label": "SCENE 3",
+      "midi": "B0 45",
+      "light": {
+        "midi": "B0 45",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene4": {
+      "kind": "button",
+      "label": "SCENE 4",
+      "midi": "B0 3B",
+      "light": {
+        "midi": "B0 3B",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene5": {
+      "kind": "button",
+      "label": "SCENE 5",
+      "midi": "B0 31",
+      "light": {
+        "midi": "B0 31",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene6": {
+      "kind": "button",
+      "label": "SCENE 6",
+      "midi": "B0 27",
+      "light": {
+        "midi": "B0 27",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene7": {
+      "kind": "button",
+      "label": "SCENE 7",
+      "midi": "B0 1D",
+      "light": {
+        "midi": "B0 1D",
+        "type": "palette",
+        "palette": "novation"
+      }
+    },
+    "scene8": {
+      "kind": "button",
+      "label": "SCENE 8",
+      "midi": "B0 13",
+      "light": {
+        "midi": "B0 13",
+        "type": "palette",
+        "palette": "novation"
+      }
+    }
+  },
+  "palettes": {
+    "novation": {
+      "off": 0,
+      "dim": 1,
+      "white": 3,
+      "red": 5,
+      "orange": 9,
+      "yellow": 13,
+      "green": 21,
+      "cyan": 37,
+      "blue": 45,
+      "purple": 49,
+      "pink": 53
+    }
+  },
+  "drawing": {
+    "width": 608,
+    "height": 588,
+    "parts": {
+      "up": [
+        20,
+        20,
+        56,
+        36
+      ],
+      "down": [
+        84,
+        20,
+        56,
+        36
+      ],
+      "left": [
+        148,
+        20,
+        56,
+        36
+      ],
+      "right": [
+        212,
+        20,
+        56,
+        36
+      ],
+      "session": [
+        276,
+        20,
+        56,
+        36
+      ],
+      "note": [
+        340,
+        20,
+        56,
+        36
+      ],
+      "custom": [
+        404,
+        20,
+        56,
+        36
+      ],
+      "capture": [
+        468,
+        20,
+        56,
+        36
+      ],
+      "pad_8_1": [
+        20,
+        64,
+        56,
+        56
+      ],
+      "pad_8_2": [
+        84,
+        64,
+        56,
+        56
+      ],
+      "pad_8_3": [
+        148,
+        64,
+        56,
+        56
+      ],
+      "pad_8_4": [
+        212,
+        64,
+        56,
+        56
+      ],
+      "pad_8_5": [
+        276,
+        64,
+        56,
+        56
+      ],
+      "pad_8_6": [
+        340,
+        64,
+        56,
+        56
+      ],
+      "pad_8_7": [
+        404,
+        64,
+        56,
+        56
+      ],
+      "pad_8_8": [
+        468,
+        64,
+        56,
+        56
+      ],
+      "pad_7_1": [
+        20,
+        128,
+        56,
+        56
+      ],
+      "pad_7_2": [
+        84,
+        128,
+        56,
+        56
+      ],
+      "pad_7_3": [
+        148,
+        128,
+        56,
+        56
+      ],
+      "pad_7_4": [
+        212,
+        128,
+        56,
+        56
+      ],
+      "pad_7_5": [
+        276,
+        128,
+        56,
+        56
+      ],
+      "pad_7_6": [
+        340,
+        128,
+        56,
+        56
+      ],
+      "pad_7_7": [
+        404,
+        128,
+        56,
+        56
+      ],
+      "pad_7_8": [
+        468,
+        128,
+        56,
+        56
+      ],
+      "pad_6_1": [
+        20,
+        192,
+        56,
+        56
+      ],
+      "pad_6_2": [
+        84,
+        192,
+        56,
+        56
+      ],
+      "pad_6_3": [
+        148,
+        192,
+        56,
+        56
+      ],
+      "pad_6_4": [
+        212,
+        192,
+        56,
+        56
+      ],
+      "pad_6_5": [
+        276,
+        192,
+        56,
+        56
+      ],
+      "pad_6_6": [
+        340,
+        192,
+        56,
+        56
+      ],
+      "pad_6_7": [
+        404,
+        192,
+        56,
+        56
+      ],
+      "pad_6_8": [
+        468,
+        192,
+        56,
+        56
+      ],
+      "pad_5_1": [
+        20,
+        256,
+        56,
+        56
+      ],
+      "pad_5_2": [
+        84,
+        256,
+        56,
+        56
+      ],
+      "pad_5_3": [
+        148,
+        256,
+        56,
+        56
+      ],
+      "pad_5_4": [
+        212,
+        256,
+        56,
+        56
+      ],
+      "pad_5_5": [
+        276,
+        256,
+        56,
+        56
+      ],
+      "pad_5_6": [
+        340,
+        256,
+        56,
+        56
+      ],
+      "pad_5_7": [
+        404,
+        256,
+        56,
+        56
+      ],
+      "pad_5_8": [
+        468,
+        256,
+        56,
+        56
+      ],
+      "pad_4_1": [
+        20,
+        320,
+        56,
+        56
+      ],
+      "pad_4_2": [
+        84,
+        320,
+        56,
+        56
+      ],
+      "pad_4_3": [
+        148,
+        320,
+        56,
+        56
+      ],
+      "pad_4_4": [
+        212,
+        320,
+        56,
+        56
+      ],
+      "pad_4_5": [
+        276,
+        320,
+        56,
+        56
+      ],
+      "pad_4_6": [
+        340,
+        320,
+        56,
+        56
+      ],
+      "pad_4_7": [
+        404,
+        320,
+        56,
+        56
+      ],
+      "pad_4_8": [
+        468,
+        320,
+        56,
+        56
+      ],
+      "pad_3_1": [
+        20,
+        384,
+        56,
+        56
+      ],
+      "pad_3_2": [
+        84,
+        384,
+        56,
+        56
+      ],
+      "pad_3_3": [
+        148,
+        384,
+        56,
+        56
+      ],
+      "pad_3_4": [
+        212,
+        384,
+        56,
+        56
+      ],
+      "pad_3_5": [
+        276,
+        384,
+        56,
+        56
+      ],
+      "pad_3_6": [
+        340,
+        384,
+        56,
+        56
+      ],
+      "pad_3_7": [
+        404,
+        384,
+        56,
+        56
+      ],
+      "pad_3_8": [
+        468,
+        384,
+        56,
+        56
+      ],
+      "pad_2_1": [
+        20,
+        448,
+        56,
+        56
+      ],
+      "pad_2_2": [
+        84,
+        448,
+        56,
+        56
+      ],
+      "pad_2_3": [
+        148,
+        448,
+        56,
+        56
+      ],
+      "pad_2_4": [
+        212,
+        448,
+        56,
+        56
+      ],
+      "pad_2_5": [
+        276,
+        448,
+        56,
+        56
+      ],
+      "pad_2_6": [
+        340,
+        448,
+        56,
+        56
+      ],
+      "pad_2_7": [
+        404,
+        448,
+        56,
+        56
+      ],
+      "pad_2_8": [
+        468,
+        448,
+        56,
+        56
+      ],
+      "pad_1_1": [
+        20,
+        512,
+        56,
+        56
+      ],
+      "pad_1_2": [
+        84,
+        512,
+        56,
+        56
+      ],
+      "pad_1_3": [
+        148,
+        512,
+        56,
+        56
+      ],
+      "pad_1_4": [
+        212,
+        512,
+        56,
+        56
+      ],
+      "pad_1_5": [
+        276,
+        512,
+        56,
+        56
+      ],
+      "pad_1_6": [
+        340,
+        512,
+        56,
+        56
+      ],
+      "pad_1_7": [
+        404,
+        512,
+        56,
+        56
+      ],
+      "pad_1_8": [
+        468,
+        512,
+        56,
+        56
+      ],
+      "scene1": [
+        532,
+        64,
+        56,
+        56
+      ],
+      "scene2": [
+        532,
+        128,
+        56,
+        56
+      ],
+      "scene3": [
+        532,
+        192,
+        56,
+        56
+      ],
+      "scene4": [
+        532,
+        256,
+        56,
+        56
+      ],
+      "scene5": [
+        532,
+        320,
+        56,
+        56
+      ],
+      "scene6": [
+        532,
+        384,
+        56,
+        56
+      ],
+      "scene7": [
+        532,
+        448,
+        56,
+        56
+      ],
+      "scene8": [
+        532,
+        512,
+        56,
+        56
+      ]
+    }
+  }
+}

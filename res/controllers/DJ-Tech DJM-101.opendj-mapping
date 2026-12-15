@@ -1,0 +1,98 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ-Tech DJM-101",
+  "author": "zestoi",
+  "description": "Mapping with full led feedback for the DJ-Tech DJM-101",
+  "controller": {
+    "name": "DJ-Tech DJM-101",
+    "ports": [
+      "DJM-101"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "DJ-Tech-DJM-101-scripts.js",
+      "prefix": "DJTechDJM101"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 45",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 44",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "90 24",
+      "js": "DJTechDJM101.vumeter_select_master",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 23",
+      "js": "DJTechDJM101.vumeter_select_pfl",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 43",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 40",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 48",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 41",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 4A",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 4E",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 4C",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 4F",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 42",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B0 4D",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 4B",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 49",
+      "bind": "[Channel2],filterLow"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3693",
+  "mixxx_manual": "dj_tech_djm_101"
+}

@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-GRV6",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-GRV6.midi.xml",
+  "mapping": "Pioneer-DDJ-GRV6.opendj-mapping",
   "controls": {
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 12+B0 32"},
     "mixer.ch1.gain.deck_3": {"kind": "knob", "midi": "B2 12", "of": "mixer.ch1.gain", "mode": "Deck 3"},

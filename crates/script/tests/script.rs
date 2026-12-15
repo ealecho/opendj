@@ -1,6 +1,6 @@
 use opendj_control::{Behavior, ControlRegistry};
 use opendj_script::{
-    level_control, parse, query_control, run, run_control, Call, Error, Host, Kind,
+    level_control, parse, query_control, run, run_control, Call, Error, Host, Kind, Script, Timing,
 };
 
 /// Runs control verbs on a registry and records the app's ones.
@@ -11,6 +11,8 @@ struct Test {
     /// What a controller fader would give.
     input: Option<f64>,
     steps: bool,
+    /// Chains left for later by `wait`.
+    deferred: Vec<(Timing, Script)>,
 }
 
 impl Test {
@@ -41,6 +43,7 @@ impl Test {
             ratings: Vec::new(),
             input: None,
             steps: false,
+            deferred: Vec::new(),
         }
     }
 
@@ -77,6 +80,44 @@ impl Host for Test {
     fn steps(&self) -> bool {
         self.steps
     }
+
+    fn defer(&mut self, time: Timing, rest: Script) -> Result<(), Error> {
+        self.deferred.push((time, rest));
+        Ok(())
+    }
+}
+
+#[test]
+fn wait_leaves_the_rest_of_the_chain_for_later_on_the_same_deck() {
+    let mut t = Test::new();
+    run(
+        "deck 2 (play & wait 200 ms & pause & wait 1 beat & play)",
+        &mut t,
+    )
+    .unwrap();
+    assert_eq!(t.get("[Channel2]", "play"), 1.0);
+    let (time, rest) = t.deferred.remove(0);
+    assert_eq!(time, Timing::Millis(200.0));
+    rest.run(&mut t).unwrap();
+    assert_eq!(t.get("[Channel2]", "play"), 0.0);
+    let (time, rest) = t.deferred.remove(0);
+    assert_eq!(time, Timing::Beats(1.0));
+    assert_eq!(time.duration(120.0), std::time::Duration::from_millis(500));
+    rest.run(&mut t).unwrap();
+    assert_eq!(t.get("[Channel2]", "play"), 1.0);
+    assert!(t.deferred.is_empty());
+    // Units: seconds and bars; a bare number is milliseconds.
+    for (line, want) in [
+        ("wait 2 s & play", Timing::Millis(2000.0)),
+        ("wait 2 bars & play", Timing::Beats(8.0)),
+        ("wait 300 & play", Timing::Millis(300.0)),
+    ] {
+        run(line, &mut t).unwrap();
+        assert_eq!(t.deferred.pop().unwrap().0, want, "{line}");
+    }
+    assert!(parse("wait 0 beats & play").is_err());
+    assert!(parse("blink 1 beat 'red'").is_ok());
+    assert!(parse("deck 1 play ? blink 0.5 bar : off").is_ok());
 }
 
 #[test]

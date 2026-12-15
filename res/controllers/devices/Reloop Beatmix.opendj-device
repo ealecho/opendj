@@ -4,7 +4,7 @@
   "name": "Reloop Beatmix",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Beatmix.midi.xml",
+  "mapping": "Reloop Beatmix.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "PITCH", "midi": "B0 76"},
     "deck1.fxamount": {"kind": "knob", "label": "FX AMOUNT", "midi": "B0 30"},

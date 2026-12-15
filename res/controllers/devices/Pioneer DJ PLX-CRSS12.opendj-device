@@ -4,7 +4,7 @@
   "name": "Pioneer DJ PLX-CRSS12",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-PLX-CRSS12.midi.xml",
+  "mapping": "Pioneer-PLX-CRSS12.opendj-mapping",
   "controls": {
     "mode_hot_cue": {"kind": "button", "label": "HOT CUE", "midi": "90 32"},
     "mode_hot_cue.deck_2": {"kind": "button", "midi": "91 32", "of": "mode_hot_cue", "mode": "Deck 2"},

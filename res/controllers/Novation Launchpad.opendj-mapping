@@ -1,0 +1,423 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Novation Launchpad",
+  "author": "Midiparse",
+  "description": "Novation Launchpad MK1 mapping for Mixxx",
+  "controller": {
+    "name": "Novation Launchpad",
+    "ports": [
+      "Novation Launchpad"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Novation-Launchpad-scripts.js",
+      "prefix": "NLMK1"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 68",
+      "js": "NLMK1.__midi_0xB0_0x68",
+      "group": ""
+    },
+    {
+      "midi": "B0 69",
+      "js": "NLMK1.__midi_0xB0_0x69",
+      "group": ""
+    },
+    {
+      "midi": "B0 6A",
+      "js": "NLMK1.__midi_0xB0_0x6A",
+      "group": ""
+    },
+    {
+      "midi": "B0 6B",
+      "js": "NLMK1.__midi_0xB0_0x6B",
+      "group": ""
+    },
+    {
+      "midi": "B0 6C",
+      "js": "NLMK1.__midi_0xB0_0x6C",
+      "group": ""
+    },
+    {
+      "midi": "B0 6D",
+      "js": "NLMK1.__midi_0xB0_0x6D",
+      "group": ""
+    },
+    {
+      "midi": "B0 6E",
+      "js": "NLMK1.__midi_0xB0_0x6E",
+      "group": ""
+    },
+    {
+      "midi": "B0 6F",
+      "js": "NLMK1.__midi_0xB0_0x6F",
+      "group": ""
+    },
+    {
+      "midi": "90 08",
+      "js": "NLMK1.__midi_0x90_0x08",
+      "group": ""
+    },
+    {
+      "midi": "90 18",
+      "js": "NLMK1.__midi_0x90_0x18",
+      "group": ""
+    },
+    {
+      "midi": "90 28",
+      "js": "NLMK1.__midi_0x90_0x28",
+      "group": ""
+    },
+    {
+      "midi": "90 38",
+      "js": "NLMK1.__midi_0x90_0x38",
+      "group": ""
+    },
+    {
+      "midi": "90 48",
+      "js": "NLMK1.__midi_0x90_0x48",
+      "group": ""
+    },
+    {
+      "midi": "90 58",
+      "js": "NLMK1.__midi_0x90_0x58",
+      "group": ""
+    },
+    {
+      "midi": "90 68",
+      "js": "NLMK1.__midi_0x90_0x68",
+      "group": ""
+    },
+    {
+      "midi": "90 78",
+      "js": "NLMK1.__midi_0x90_0x78",
+      "group": ""
+    },
+    {
+      "midi": "90 00",
+      "js": "NLMK1.__midi_0x90_0x00",
+      "group": ""
+    },
+    {
+      "midi": "90 01",
+      "js": "NLMK1.__midi_0x90_0x01",
+      "group": ""
+    },
+    {
+      "midi": "90 02",
+      "js": "NLMK1.__midi_0x90_0x02",
+      "group": ""
+    },
+    {
+      "midi": "90 03",
+      "js": "NLMK1.__midi_0x90_0x03",
+      "group": ""
+    },
+    {
+      "midi": "90 04",
+      "js": "NLMK1.__midi_0x90_0x04",
+      "group": ""
+    },
+    {
+      "midi": "90 05",
+      "js": "NLMK1.__midi_0x90_0x05",
+      "group": ""
+    },
+    {
+      "midi": "90 06",
+      "js": "NLMK1.__midi_0x90_0x06",
+      "group": ""
+    },
+    {
+      "midi": "90 07",
+      "js": "NLMK1.__midi_0x90_0x07",
+      "group": ""
+    },
+    {
+      "midi": "90 10",
+      "js": "NLMK1.__midi_0x90_0x10",
+      "group": ""
+    },
+    {
+      "midi": "90 11",
+      "js": "NLMK1.__midi_0x90_0x11",
+      "group": ""
+    },
+    {
+      "midi": "90 12",
+      "js": "NLMK1.__midi_0x90_0x12",
+      "group": ""
+    },
+    {
+      "midi": "90 13",
+      "js": "NLMK1.__midi_0x90_0x13",
+      "group": ""
+    },
+    {
+      "midi": "90 14",
+      "js": "NLMK1.__midi_0x90_0x14",
+      "group": ""
+    },
+    {
+      "midi": "90 15",
+      "js": "NLMK1.__midi_0x90_0x15",
+      "group": ""
+    },
+    {
+      "midi": "90 16",
+      "js": "NLMK1.__midi_0x90_0x16",
+      "group": ""
+    },
+    {
+      "midi": "90 17",
+      "js": "NLMK1.__midi_0x90_0x17",
+      "group": ""
+    },
+    {
+      "midi": "90 20",
+      "js": "NLMK1.__midi_0x90_0x20",
+      "group": ""
+    },
+    {
+      "midi": "90 21",
+      "js": "NLMK1.__midi_0x90_0x21",
+      "group": ""
+    },
+    {
+      "midi": "90 22",
+      "js": "NLMK1.__midi_0x90_0x22",
+      "group": ""
+    },
+    {
+      "midi": "90 23",
+      "js": "NLMK1.__midi_0x90_0x23",
+      "group": ""
+    },
+    {
+      "midi": "90 24",
+      "js": "NLMK1.__midi_0x90_0x24",
+      "group": ""
+    },
+    {
+      "midi": "90 25",
+      "js": "NLMK1.__midi_0x90_0x25",
+      "group": ""
+    },
+    {
+      "midi": "90 26",
+      "js": "NLMK1.__midi_0x90_0x26",
+      "group": ""
+    },
+    {
+      "midi": "90 27",
+      "js": "NLMK1.__midi_0x90_0x27",
+      "group": ""
+    },
+    {
+      "midi": "90 30",
+      "js": "NLMK1.__midi_0x90_0x30",
+      "group": ""
+    },
+    {
+      "midi": "90 31",
+      "js": "NLMK1.__midi_0x90_0x31",
+      "group": ""
+    },
+    {
+      "midi": "90 32",
+      "js": "NLMK1.__midi_0x90_0x32",
+      "group": ""
+    },
+    {
+      "midi": "90 33",
+      "js": "NLMK1.__midi_0x90_0x33",
+      "group": ""
+    },
+    {
+      "midi": "90 34",
+      "js": "NLMK1.__midi_0x90_0x34",
+      "group": ""
+    },
+    {
+      "midi": "90 35",
+      "js": "NLMK1.__midi_0x90_0x35",
+      "group": ""
+    },
+    {
+      "midi": "90 36",
+      "js": "NLMK1.__midi_0x90_0x36",
+      "group": ""
+    },
+    {
+      "midi": "90 37",
+      "js": "NLMK1.__midi_0x90_0x37",
+      "group": ""
+    },
+    {
+      "midi": "90 40",
+      "js": "NLMK1.__midi_0x90_0x40",
+      "group": ""
+    },
+    {
+      "midi": "90 41",
+      "js": "NLMK1.__midi_0x90_0x41",
+      "group": ""
+    },
+    {
+      "midi": "90 42",
+      "js": "NLMK1.__midi_0x90_0x42",
+      "group": ""
+    },
+    {
+      "midi": "90 43",
+      "js": "NLMK1.__midi_0x90_0x43",
+      "group": ""
+    },
+    {
+      "midi": "90 44",
+      "js": "NLMK1.__midi_0x90_0x44",
+      "group": ""
+    },
+    {
+      "midi": "90 45",
+      "js": "NLMK1.__midi_0x90_0x45",
+      "group": ""
+    },
+    {
+      "midi": "90 46",
+      "js": "NLMK1.__midi_0x90_0x46",
+      "group": ""
+    },
+    {
+      "midi": "90 47",
+      "js": "NLMK1.__midi_0x90_0x47",
+      "group": ""
+    },
+    {
+      "midi": "90 50",
+      "js": "NLMK1.__midi_0x90_0x50",
+      "group": ""
+    },
+    {
+      "midi": "90 51",
+      "js": "NLMK1.__midi_0x90_0x51",
+      "group": ""
+    },
+    {
+      "midi": "90 52",
+      "js": "NLMK1.__midi_0x90_0x52",
+      "group": ""
+    },
+    {
+      "midi": "90 53",
+      "js": "NLMK1.__midi_0x90_0x53",
+      "group": ""
+    },
+    {
+      "midi": "90 54",
+      "js": "NLMK1.__midi_0x90_0x54",
+      "group": ""
+    },
+    {
+      "midi": "90 55",
+      "js": "NLMK1.__midi_0x90_0x55",
+      "group": ""
+    },
+    {
+      "midi": "90 56",
+      "js": "NLMK1.__midi_0x90_0x56",
+      "group": ""
+    },
+    {
+      "midi": "90 57",
+      "js": "NLMK1.__midi_0x90_0x57",
+      "group": ""
+    },
+    {
+      "midi": "90 60",
+      "js": "NLMK1.__midi_0x90_0x60",
+      "group": ""
+    },
+    {
+      "midi": "90 61",
+      "js": "NLMK1.__midi_0x90_0x61",
+      "group": ""
+    },
+    {
+      "midi": "90 62",
+      "js": "NLMK1.__midi_0x90_0x62",
+      "group": ""
+    },
+    {
+      "midi": "90 63",
+      "js": "NLMK1.__midi_0x90_0x63",
+      "group": ""
+    },
+    {
+      "midi": "90 64",
+      "js": "NLMK1.__midi_0x90_0x64",
+      "group": ""
+    },
+    {
+      "midi": "90 65",
+      "js": "NLMK1.__midi_0x90_0x65",
+      "group": ""
+    },
+    {
+      "midi": "90 66",
+      "js": "NLMK1.__midi_0x90_0x66",
+      "group": ""
+    },
+    {
+      "midi": "90 67",
+      "js": "NLMK1.__midi_0x90_0x67",
+      "group": ""
+    },
+    {
+      "midi": "90 70",
+      "js": "NLMK1.__midi_0x90_0x70",
+      "group": ""
+    },
+    {
+      "midi": "90 71",
+      "js": "NLMK1.__midi_0x90_0x71",
+      "group": ""
+    },
+    {
+      "midi": "90 72",
+      "js": "NLMK1.__midi_0x90_0x72",
+      "group": ""
+    },
+    {
+      "midi": "90 73",
+      "js": "NLMK1.__midi_0x90_0x73",
+      "group": ""
+    },
+    {
+      "midi": "90 74",
+      "js": "NLMK1.__midi_0x90_0x74",
+      "group": ""
+    },
+    {
+      "midi": "90 75",
+      "js": "NLMK1.__midi_0x90_0x75",
+      "group": ""
+    },
+    {
+      "midi": "90 76",
+      "js": "NLMK1.__midi_0x90_0x76",
+      "group": ""
+    },
+    {
+      "midi": "90 77",
+      "js": "NLMK1.__midi_0x90_0x77",
+      "group": ""
+    }
+  ],
+  "mixxx_forums": "https://github.com/dszakallas/mixxx-launchpad"
+}

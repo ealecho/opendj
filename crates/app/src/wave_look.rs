@@ -27,6 +27,9 @@ pub const NEEDLE_KEY: &str = "waveform_needle";
 /// Settings › Appearance › Size follows gain, on at first: a deck's gain
 /// knob sizes its large waveform (not the overview).
 pub const GAIN_KEY: &str = "waveform_follows_gain";
+/// The Wave panel's Follow EQ switch, off at first: a deck's EQ knobs and
+/// kills shape its large waveform (not the overview).
+pub const EQ_KEY: &str = "waveform_follows_eq";
 /// Vocals, in the waveforms button's drop-down: what runs along the bottom
 /// of the large waveforms, one of [`VOCALS_LABELS`]. Lyrics at first.
 pub const VOCALS_KEY: &str = "waveform_vocals";
@@ -81,6 +84,7 @@ static HALF: AtomicU32 = AtomicU32::new(0);
 static NEEDLE: AtomicU32 = AtomicU32::new(0);
 static VERSION: AtomicU32 = AtomicU32::new(1);
 static GAIN: AtomicU32 = AtomicU32::new(1);
+static EQ: AtomicU32 = AtomicU32::new(0);
 static VOCALS: AtomicU32 = AtomicU32::new(VOCALS_LYRICS);
 static MONO_TINT: AtomicU32 = AtomicU32::new(0);
 static MONO_SWATCH: AtomicU32 = AtomicU32::new(0);
@@ -122,6 +126,7 @@ pub fn load() {
         Ordering::Relaxed,
     );
     GAIN.store(settings::flag(GAIN_KEY, true) as u32, Ordering::Relaxed);
+    EQ.store(settings::flag(EQ_KEY, false) as u32, Ordering::Relaxed);
     VOCALS.store(saved_vocals(), Ordering::Relaxed);
     crate::browser::set_wave_lyrics(vocals() == VOCALS_LYRICS as usize);
     VERSION.fetch_add(1, Ordering::Relaxed);
@@ -320,6 +325,25 @@ pub fn follows_gain() -> bool {
     GAIN.load(Ordering::Relaxed) == 1
 }
 
+/// Switches Follow EQ, and saves it.
+pub fn choose_follows_eq(on: bool) {
+    EQ.store(on as u32, Ordering::Relaxed);
+    settings::set(EQ_KEY, serde_json::json!(on));
+}
+
+pub fn follows_eq() -> bool {
+    EQ.load(Ordering::Relaxed) == 1
+}
+
+/// The EQ gains a deck's large waveform follows, from its low, mid and
+/// high knobs (1 flat, 0 to 4) and kills: none unless Follow EQ is on, nor
+/// while an outside mixer does the mixing (the knobs then change nothing
+/// heard).
+pub fn eq_gains(knobs: [f64; 3], kills: [bool; 3], external_mixer: bool) -> Option<[f32; 3]> {
+    (follows_eq() && !external_mixer)
+        .then(|| std::array::from_fn(|i| if kills[i] { 0.0 } else { knobs[i] as f32 }))
+}
+
 /// Picks what runs along the bottom of the large waveforms, and saves it.
 pub fn choose_vocals(index: usize) {
     let i = index.min(VOCALS_LABELS.len() - 1) as u32;
@@ -425,6 +449,8 @@ pub fn install(app: &crate::AppWindow) {
     ui.on_pick_mono_swatch(move |i| a(&|| choose_mono_swatch(i.max(0) as usize)));
     let a = after.clone();
     ui.on_pick_vocals(move |i| a(&|| choose_vocals(i.max(0) as usize)));
+    let a = after.clone();
+    ui.on_pick_follows_eq(move |on| a(&|| choose_follows_eq(on)));
     // Phrases: the overviews' bar and the large waveforms' flags.
     let phrases = app.global::<crate::PhraseView>();
     phrases.set_visible(settings::flag(PHRASE_BAR_KEY, true));
@@ -456,6 +482,7 @@ fn show(ui: &crate::WaveLook) {
     ui.set_half(half());
     ui.set_needle(needle());
     ui.set_vocals(vocals() as i32);
+    ui.set_follows_eq(follows_eq());
     ui.set_mono_tint(MONO_TINT.load(Ordering::Relaxed) as i32);
     ui.set_mono_swatch(MONO_SWATCH.load(Ordering::Relaxed) as i32);
     ui.set_skin_colors(slint::ModelRc::new(slint::VecModel::from(skin_swatches())));
@@ -617,6 +644,26 @@ mod tests {
         assert_eq!(PHRASES_LABELS[phrases_index(true, false)], "Overview");
         assert_eq!(PHRASES_LABELS[phrases_index(false, true)], "Waveform");
         assert_eq!(PHRASES_LABELS[phrases_index(true, true)], "Both");
+    }
+
+    #[test]
+    fn eq_gains_only_when_on() {
+        let knobs = [0.5, 1.0, 2.0];
+        choose_follows_eq_quietly(false);
+        assert_eq!(eq_gains(knobs, [false; 3], false), None);
+        choose_follows_eq_quietly(true);
+        assert_eq!(eq_gains(knobs, [false; 3], false), Some([0.5, 1.0, 2.0]));
+        assert_eq!(
+            eq_gains(knobs, [true, false, true], false),
+            Some([0.0, 1.0, 0.0])
+        );
+        assert_eq!(eq_gains(knobs, [false; 3], true), None, "outside mixer");
+        choose_follows_eq_quietly(false);
+    }
+
+    /// Switches Follow EQ without saving it.
+    fn choose_follows_eq_quietly(on: bool) {
+        EQ.store(on as u32, Ordering::Relaxed);
     }
 
     #[test]

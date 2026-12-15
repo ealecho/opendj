@@ -664,7 +664,11 @@ impl Editor {
         };
         let g = app.global::<ControllerEditor>();
         // A HID mapping is all script: shown, never copied or changed.
-        let hid = base.ends_with(".hid.xml");
+        let hid = base.ends_with(".hid.xml")
+            || self
+                .dir
+                .as_ref()
+                .is_some_and(|d| opendj_controllers::mapping::is_hid_file(&d.join(base)));
         g.set_hid(hid);
         if is_own_file(base) {
             // One that stands alone: there's no original to go back to.

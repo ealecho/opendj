@@ -1,0 +1,314 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Behringer CMD MM-1",
+  "author": "Swiftb0y",
+  "description": "4 deck mapping with options for controlling effect units. Refer to the Mixxx wiki page for how to configure it to control effect units.",
+  "controller": {
+    "name": "Behringer CMD MM-1",
+    "ports": [
+      "CMD"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "common-controller-scripts.js"
+    },
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Behringer-CMD-MM1-scripts.js",
+      "prefix": "CMDMM"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B4 0F",
+      "js": "CMDMM.Decks[1].knobUnit.knobs[2].input",
+      "group": "[MixerEQ]",
+      "description": "knob[2,3]"
+    },
+    {
+      "midi": "B4 09",
+      "js": "CMDMM.Decks[3].knobUnit.knobs[0].input",
+      "group": "[MixerEQ]",
+      "description": "knob[4,1]"
+    },
+    {
+      "midi": "94 33",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "pfl"
+    },
+    {
+      "midi": "94 17",
+      "js": "CMDMM.Decks[1].button1.input",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "group_[Channel2]_enable"
+    },
+    {
+      "midi": "B4 30",
+      "js": "CMDMM.Decks[0].fader.input",
+      "group": "[Channel1]",
+      "description": "volume"
+    },
+    {
+      "midi": "B4 14",
+      "js": "CMDMM.Decks[2].knobUnit.knobs[3].input",
+      "group": "[MixerEQ]",
+      "description": "knob[3,4]"
+    },
+    {
+      "midi": "84 10",
+      "js": "CMDMM.shiftButton.input",
+      "group": "[Master]",
+      "description": "shiftOff"
+    },
+    {
+      "midi": "B4 03",
+      "options": [
+        "selectknob"
+      ],
+      "js": "CMDMM.libraryEncoder.input",
+      "group": "[Library]",
+      "description": "left/right library select encoder"
+    },
+    {
+      "midi": "94 11",
+      "js": "CMDMM.ctrlButton.input",
+      "group": "[Master]",
+      "description": "ctrlOn"
+    },
+    {
+      "midi": "B4 0E",
+      "js": "CMDMM.Decks[0].knobUnit.knobs[2].input",
+      "group": "[MixerEQ]",
+      "description": "knob[1,3]"
+    },
+    {
+      "midi": "94 1C",
+      "js": "CMDMM.Decks[2].button2.input",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "group_[Channel3]_enable"
+    },
+    {
+      "midi": "B4 40",
+      "js": "CMDMM.crossfader.input",
+      "group": "[Master]",
+      "description": "crossfader"
+    },
+    {
+      "midi": "B4 08",
+      "js": "CMDMM.Decks[2].knobUnit.knobs[0].input",
+      "group": "[MixerEQ]",
+      "description": "knob[3,1]"
+    },
+    {
+      "midi": "94 32",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "pfl"
+    },
+    {
+      "midi": "B4 13",
+      "js": "CMDMM.Decks[1].knobUnit.knobs[3].input",
+      "group": "[MixerEQ]",
+      "description": "knob[2,4]"
+    },
+    {
+      "midi": "B4 02",
+      "js": "CMDMM.out2.input",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "Master Gain"
+    },
+    {
+      "midi": "94 10",
+      "js": "CMDMM.shiftButton.input",
+      "group": "[Master]",
+      "description": "shiftOn"
+    },
+    {
+      "midi": "B4 0D",
+      "js": "CMDMM.Decks[3].knobUnit.knobs[1].input",
+      "group": "[MixerEQ]",
+      "description": "knob[4,2]"
+    },
+    {
+      "midi": "94 1B",
+      "js": "CMDMM.Decks[2].button1.input",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "group_[Channel3]_enable"
+    },
+    {
+      "midi": "94 31",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "pfl"
+    },
+    {
+      "midi": "B4 07",
+      "js": "CMDMM.Decks[1].knobUnit.knobs[0].input",
+      "group": "[MixerEQ]",
+      "description": "knob[2,1]"
+    },
+    {
+      "midi": "B4 12",
+      "js": "CMDMM.Decks[0].knobUnit.knobs[3].input",
+      "group": "[MixerEQ]",
+      "description": "knob[1,4]"
+    },
+    {
+      "midi": "94 20",
+      "js": "CMDMM.Decks[3].button2.input",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "group_[Channel4]_enable"
+    },
+    {
+      "midi": "B4 01",
+      "js": "CMDMM.out1.input",
+      "group": "[Master]",
+      "description": "Master balance"
+    },
+    {
+      "midi": "B4 0C",
+      "js": "CMDMM.Decks[2].knobUnit.knobs[1].input",
+      "group": "[MixerEQ]",
+      "description": "knob[3,2]"
+    },
+    {
+      "midi": "B4 33",
+      "js": "CMDMM.Decks[3].fader.input",
+      "group": "[Channel4]",
+      "description": "volume"
+    },
+    {
+      "midi": "94 30",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "pfl"
+    },
+    {
+      "midi": "B4 06",
+      "js": "CMDMM.Decks[0].knobUnit.knobs[0].input",
+      "group": "[MixerEQ]",
+      "description": "knob[1,1]"
+    },
+    {
+      "midi": "94 14",
+      "js": "CMDMM.Decks[0].button2.input",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "group_[Channel1]_enable"
+    },
+    {
+      "midi": "B4 11",
+      "js": "CMDMM.Decks[3].knobUnit.knobs[2].input",
+      "group": "[MixerEQ]",
+      "description": "knob[4,3]"
+    },
+    {
+      "midi": "94 1F",
+      "js": "CMDMM.Decks[3].button1.input",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "group_[Channel4]_enable"
+    },
+    {
+      "midi": "94 03",
+      "js": "CMDMM.libraryButton.input",
+      "group": "[Library]",
+      "description": "Middle click libraryEncoder"
+    },
+    {
+      "midi": "84 03",
+      "js": "CMDMM.libraryButton.input",
+      "group": "[Library]",
+      "description": "Middle click libraryEncoder"
+    },
+    {
+      "midi": "B4 0B",
+      "js": "CMDMM.Decks[1].knobUnit.knobs[1].input",
+      "group": "[MixerEQ]",
+      "description": "knob[2,2]"
+    },
+    {
+      "midi": "B4 32",
+      "js": "CMDMM.Decks[2].fader.input",
+      "group": "[Channel3]",
+      "description": "volume"
+    },
+    {
+      "midi": "B4 05",
+      "js": "CMDMM.cueMix.input",
+      "group": "[Master]",
+      "description": "script pfl mix"
+    },
+    {
+      "midi": "94 13",
+      "js": "CMDMM.Decks[0].button1.input",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "group_[Channel1]_enable"
+    },
+    {
+      "midi": "B4 10",
+      "js": "CMDMM.Decks[2].knobUnit.knobs[2].input",
+      "group": "[MixerEQ]",
+      "description": "knob[3,3]"
+    },
+    {
+      "midi": "B4 0A",
+      "js": "CMDMM.Decks[0].knobUnit.knobs[1].input",
+      "group": "[MixerEQ]",
+      "description": "knob[1,2]"
+    },
+    {
+      "midi": "94 18",
+      "js": "CMDMM.Decks[1].button2.input",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "group_[Channel2]_enable"
+    },
+    {
+      "midi": "B4 31",
+      "js": "CMDMM.Decks[1].fader.input",
+      "group": "[Channel2]",
+      "description": "volume"
+    },
+    {
+      "midi": "B4 15",
+      "js": "CMDMM.Decks[3].knobUnit.knobs[3].input",
+      "group": "[MixerEQ]",
+      "description": "knob[4,4]"
+    },
+    {
+      "midi": "84 11",
+      "js": "CMDMM.ctrlButton.input",
+      "group": "[Master]",
+      "description": "ctrl"
+    },
+    {
+      "midi": "B4 04",
+      "js": "CMDMM.cueVol.input",
+      "group": "[Master]",
+      "description": "inscript pfl volume"
+    },
+    {
+      "midi": "94 12",
+      "js": "CMDMM.middleButton.input",
+      "group": "[Master]",
+      "description": "Button in the Middle (shift on other mappings)"
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=9276",
+  "mixxx_manual": "behringer_cmd_mm_1"
+}

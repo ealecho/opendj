@@ -227,7 +227,9 @@ pub fn paint(theme: &Theme) {
 pub fn remote_look(app: &AppWindow) -> serde_json::Value {
     let light = app.global::<Theme>().get_light();
     let accent = format!("#{:06x}", ACCENT.load(Ordering::Relaxed) & 0xff_ffff);
-    json!({ "light": light, "accent": accent })
+    // The deck's keys, Flat or Raised, so the phone's Deck page matches.
+    let raised = buttons() == 1;
+    json!({ "light": light, "accent": accent, "raised": raised })
 }
 
 /// The accent picked in Settings, if any (else the skin's is used).

@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Moss Light"
+base = "light"
+
+[base-colors]
+background = "#eef1e8"
+panel = "#f7f9f2"
+raised = "#ffffff"
+line = "#d5dccb"
+text = "#1d2a1c"
+muted-text = "#56664f"
+accent = "#3f7a1f"
+selection = "#3f7a1f"
+deck-1 = "#4d7a12"
+deck-2 = "#a3611c"
+deck-3 = "#287a5d"
+deck-4 = "#a8482b"
+waveform-bg = "#e6eadc"
+
+[style]
+roundness = 1.2

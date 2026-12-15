@@ -94,7 +94,7 @@ component ParamKnob inherits Rectangle {
     if index < count: TouchArea {
         pointer-event(e) => {
             if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
-                picker.show();
+                if root.inst < 4 { picker.show(); }
             }
         }
     }
@@ -106,7 +106,7 @@ component ParamKnob inherits Rectangle {
         size: root.knob-size;
         look: root.rack ? 4 : 0;
         arc-color: root.tint;
-        right-clicked => { picker.show(); }
+        right-clicked => { if root.inst < 4 { picker.show(); } }
         // Its value in a callout beside it while hovered or turned (by
         // mouse or controller), and for a second after.
         property <float> value: Controls.parameter(Controls.resolve(self.group, self.key), Controls.tick);
@@ -166,7 +166,7 @@ component ParamKnob inherits Rectangle {
         name-ta := TouchArea {
             pointer-event(e) => {
                 if e.kind == PointerEventKind.down && e.button == PointerEventButton.right {
-                    picker.show();
+                    if root.inst < 4 { picker.show(); }
                 }
             }
         }
@@ -2173,7 +2173,8 @@ export component InstrumentRack inherits Rectangle {
     in property <string> group;
     property <color> hue: StripColors.palette(InstrumentsUi.color-index(inst));
     // PLAY (0) or SEQ (2), as ☰ › Play with used to pick.
-    property <bool> steps: InstrumentsUi.keyboard-size != 0;
+    // A Session track's face has no SEQ (its notes come from the Session).
+    property <bool> steps: InstrumentsUi.keyboard-size != 0 && inst < 4;
     property <int> count: Controls.value(Controls.resolve(ig, "num_parameters"), Controls.tick);
     property <int> pages: max(1, ceil(count / 8));
     property <int> shown: 1;
@@ -2225,7 +2226,7 @@ export component InstrumentRack inherits Rectangle {
                 width: root.side;
                 spacing: 4px;
                 alignment: start;
-                RackViewSwitch { width: parent.width; }
+                if root.inst < 4: RackViewSwitch { width: parent.width; }
                 if !root.steps && root.count > 8: KnobPageStepper { inst: root.inst;
                     width: parent.width;
                     pages: root.pages;
@@ -2580,8 +2581,11 @@ component SeqMini inherits HorizontalLayout {
 // image and presets, and its channel the meter. No keyboard here.
 export component LiveStrip inherits Rectangle {
     in property <int> live;
+    // A Session track's face (see `InstrumentsUi.session-slot`), or -1.
+    in property <int> slot: -1;
     // The instrument slot shown, 0 for `[Instrument1]`.
-    property <int> inst: max(0, InstrumentsUi.slot-of(live));
+    property <int> inst: slot >= 0 ? slot : max(0, InstrumentsUi.slot-of(live));
+    property <bool> instrumental: slot >= 0 || InstrumentsUi.is-instrument(live);
     property <string> ig: InstrumentsUi.group-of(inst);
     in property <string> group;
     in property <color> tint;
@@ -2596,7 +2600,7 @@ export component LiveStrip inherits Rectangle {
         spacing: 6px;
         padding: 8px;
         Text {
-            text: InstrumentsUi.is-instrument(live) ? "Pick an instrument plugin to hear it." : "No input picked for it yet.";
+            text: root.instrumental ? "Pick an instrument plugin to hear it." : "No input picked for it yet.";
             color: Theme.c-ff9f0a;
             font-size: 12px;
             horizontal-alignment: center;
@@ -2605,10 +2609,10 @@ export component LiveStrip inherits Rectangle {
         HorizontalLayout {
             alignment: center;
             GrooveButton {
-                text: InstrumentsUi.is-instrument(live) ? "Settings › Instruments & plugins" : "Settings › Audio";
+                text: root.instrumental ? "Settings › Instruments & plugins" : "Settings › Audio";
                 width: 140px;
                 clicked => {
-                    if InstrumentsUi.is-instrument(live) {
+                    if root.instrumental {
                         InstrumentsUi.open-settings(InstrumentsUi.plugins-page, 1);
                     } else {
                         InstrumentsUi.open-settings(InstrumentsUi.audio-page, 0);
@@ -2623,20 +2627,22 @@ export component LiveStrip inherits Rectangle {
         spacing: 6px;
         // The scope keeps its shape (see InstrumentScope), so it sits
         // beside OPEN rather than across the strip.
-        if InstrumentsUi.is-instrument(live): HorizontalLayout {
+        if root.instrumental: HorizontalLayout {
             spacing: 8px;
             InstrumentScope { inst: root.inst; tint: tint; width: 128px; height: 32px; }
-            VerticalLayout {
+            // A Session track's built-in instrument has no window, and its
+            // notes come from the Session (no SEQ).
+            if root.slot < 0 || InstrumentsUi.has-window(root.inst): VerticalLayout {
                 alignment: center;
                 ControlButton { group: ig; key: "show_editor"; text: "OPEN"; tint: Theme.accent; height: 20px; font-size: 10px; outline-when-lit: true; }
             }
-            VerticalLayout {
+            if root.slot < 0: VerticalLayout {
                 alignment: center;
                 SeqMini { inst: root.inst; tint: root.tint; }
             }
         }
         // The interface input it comes in on; a click picks another.
-        if live != 3: HorizontalLayout {
+        if live != 3 && root.slot < 0: HorizontalLayout {
             alignment: center;
             GrooveButton {
                 text: InstrumentsUi.route(live) != "" ? InstrumentsUi.route(live) : "Live input";
@@ -2646,9 +2652,9 @@ export component LiveStrip inherits Rectangle {
             }
         }
         HorizontalLayout {
-            alignment: InstrumentsUi.is-instrument(live) ? LayoutAlignment.space-around : LayoutAlignment.center;
-            spacing: InstrumentsUi.is-instrument(live) ? 0px : 40px;
-            if InstrumentsUi.is-instrument(live): HorizontalLayout {
+            alignment: root.instrumental ? LayoutAlignment.space-around : LayoutAlignment.center;
+            spacing: root.instrumental ? 0px : 40px;
+            if root.instrumental: HorizontalLayout {
                 spacing: 0px;
                 for k in 4: ParamKnob { inst: root.inst; index: k; count: root.count; tint: root.tint; width: 52px; }
             }

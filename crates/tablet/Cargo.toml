@@ -20,6 +20,9 @@ opendj-control = { path = "../control" }
 opendj-controllers = { path = "../controllers" }
 # Without Whisper: word-timed lyrics aren't part of the mobile/tablet build.
 opendj-engine = { path = "../engine", default-features = false }
+# The Mac's library, read from one of its backups (see src/shared.rs).
+opendj-library = { path = "../library" }
+zip = { version = "9", default-features = false, features = ["deflate"] }
 # The phrase kinds of the desktop's beat counter, which the decks share.
 opendj-waveform = { path = "../waveform" }
 # Hot cues kept between launches (see src/cues.rs).
@@ -40,7 +43,7 @@ jni = "0.21"
 ndk-context = "0.1"
 
 [target.'cfg(target_os = "ios")'.dependencies]
-slint = { version = "~1.18", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-skia"] }
+slint = { version = "~1.18", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-skia", "unstable-winit-030"] }
 # The audio session: play with the ringer off, and use all four of a
 # controller's output channels (master and headphones).
 objc2-avf-audio = { version = "0.3", default-features = false, features = ["std", "AVAudioSession", "AVAudioSessionRoute", "AVAudioSessionTypes"] }

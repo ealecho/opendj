@@ -1077,7 +1077,7 @@ fn scan(window: slint::Weak<AppWindow>, state: Rc<RefCell<State>>) {
                 })
                 .collect();
             let s = &mut *s;
-            s.listing.refresh(&s.folder, &s.tracks);
+            s.listing.refresh(&s.folder, &s.tracks, None);
             w.set_selected(0);
             show_library(&w, s);
             if !cover_work.is_empty() {
@@ -2534,7 +2534,7 @@ mod tests {
     #[test]
     fn only_the_supported_controllers() {
         let files: Vec<_> = controller_files().collect();
-        assert!(files.contains(&"Pioneer-DDJ-FLX4.midi.xml"));
+        assert!(files.contains(&"Pioneer-DDJ-FLX4.opendj-mapping"));
         assert!(files.contains(&"Allen and Heath Xone K2 - 2 Decks.opendj-mapping"));
         assert!(files.contains(&"Teenage-Engineering-EP-136.midi.xml"));
         let res = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../res/controllers");

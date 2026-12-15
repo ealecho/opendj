@@ -4,7 +4,7 @@
   "name": "Numark DJ2GO2 Touch",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark_DJ2GO2_Touch.midi.xml",
+  "mapping": "Numark_DJ2GO2_Touch.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "PITCH FADER", "midi": "B0 09"},
     "deck1.jog": {"kind": "touch", "label": "JOG WHEEL", "midi": "90 06", "mode": "Touch"},

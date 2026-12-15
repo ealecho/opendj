@@ -1,0 +1,27 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DDJ-FLX10 jog screens",
+  "author": "openDJ, from the FLX10 screen protocol worked out by Veezuhz and Loui1979",
+  "description": "Draws each deck's waveform, cover art, time, BPM, key and tempo on the DDJ-FLX10's jog screens over USB HID. Runs beside the Pioneer DDJ-FLX10 MIDI mapping, which switches the screens over. Beta: the waveform shows on the hardware; the rest is not yet confirmed there.",
+  "controller": {
+    "name": "Pioneer DDJ-FLX10 jog screens",
+    "ports": [
+      "DDJ-FLX10 jog screens"
+    ],
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "2b73:0041",
+        "interface": 5
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DDJ-FLX10-screens.js",
+      "prefix": "PioneerDDJFLX10Screens"
+    }
+  ],
+  "mixxx_manual": "pioneer_ddj_flx10"
+}

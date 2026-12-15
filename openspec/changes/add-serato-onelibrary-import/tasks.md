@@ -6,7 +6,7 @@
 - [x] 1.2 Tag reader (`crates/plugins/src/serato`): `Serato Markers2`, `Serato BeatGrid` and `Serato Autotags` from ID3 GEOB, MP4 freeform and Vorbis comments: hot cues, loops, colors, track color, grid, gain; byte fixtures; Mixxx's MP3 offset (one frame) applied
 - [ ] 1.3 Serato 5 specifics on real files: Cue Loops, Lucid Beatgrids with tempo changes, Serato's pad color palette; MP3 and M4A cue timing checked against what Serato shows
 - [x] 1.4 Read tracks, crates and subcrates, smart crates (as the tracks they held) and History from `master.sqlite` (copied first); files found on the boot drive or a mounted drive; streamed tracks as placeholders
-- [ ] 1.5 Fallback to `database V2` and `Subcrates/*.crate` when `master.sqlite` can't be read, with the preview line saying History is left out
+- [x] 1.5 Fallback to `database V2` and `Subcrates/*.crate` (in `~/Music/_Serato_` and each mounted drive's `_Serato_`, crate order from `neworder.pref`) when `master.sqlite` can't be read or isn't there, with the preview line saying History is left out
 - [ ] 1.6 Settings › Library › Import row and wizard in place of the Coming soon row; "open in Serato 4 or newer first" hint; screenshot
 - [ ] 1.7 Smart crate rules as openDJ searches, once real rules beyond Serato's own Stems crate are seen; check a music drive's `location.sqlite` on a real drive
 

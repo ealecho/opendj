@@ -31,7 +31,7 @@ use crate::{settings, AppWindow, HardwareUi, HwPreset};
 const KEY: &str = "hardware_synths";
 
 /// How often the Jam column checks which synths are plugged in.
-const WATCH: Duration = Duration::from_secs(3);
+const WATCH: Duration = Duration::from_millis(500);
 
 /// How often a background read of preset names shows its progress.
 const READ_TICK: Duration = Duration::from_millis(200);
@@ -417,11 +417,13 @@ pub fn install(app: &AppWindow, engine: Rc<AudioEngine>, reg: Arc<ControlRegistr
     });
     let (weak, st) = (app.as_weak(), state.clone());
     let timer = slint::Timer::default();
-    let mut last: Vec<String> = Vec::new();
+    // The engine's own thread looks at the ports (asking the system can
+    // take seconds); this only notices that its list changed.
+    let mut last = 0;
     timer.start(slint::TimerMode::Repeated, WATCH, move || {
-        let ports = opendj_engine::hardware_synth::HardwareSynth::ports();
-        if ports != last {
-            last = ports;
+        let generation = opendj_engine::hardware_synth::HardwareSynth::ports_generation();
+        if generation != last {
+            last = generation;
             PORTS_GENERATION.fetch_add(1, Ordering::Relaxed);
             if let Some(app) = weak.upgrade() {
                 relist(&app, &st.borrow());

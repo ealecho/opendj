@@ -2,7 +2,34 @@
 // skins (std-widgets' LineEdit keeps its own palette, which only knows
 // Dark and Light). Same size and use as that LineEdit: a field 32 px
 // high, 12 px in from each side, a line in the accent while typing.
-import { Theme } from "theme.slint";
+import { Theme, CloseIcon } from "theme.slint";
+
+// A one-line text input that slides its text sideways to keep the
+// cursor in view, as text fields do everywhere, so typing past the
+// right edge never runs out of sight. Give it `inset` (where the text
+// starts in the parent) and `room` (how wide the text area is) in
+// place of x and width; the parent should clip.
+export component FieldInput inherits TextInput {
+    in property <length> inset;
+    in property <length> room;
+    // Wraps over several lines in place of sliding sideways.
+    in property <bool> wrap-lines;
+    property <length> scroll;
+    x: wrap-lines ? inset : inset + min(0px, max(room - self.width - self.text-cursor-width, scroll));
+    width: wrap-lines ? room : max(room - self.text-cursor-width, self.preferred-width);
+    single-line: !wrap-lines;
+    wrap: wrap-lines ? TextWrap.word-wrap : TextWrap.no-wrap;
+    cursor-position-changed(p) => {
+        if wrap-lines {
+            return;
+        }
+        if p.x + scroll < 0px {
+            scroll = -p.x;
+        } else if p.x + scroll > room - self.text-cursor-width {
+            scroll = room - p.x - self.text-cursor-width;
+        }
+    }
+}
 
 export component LineEdit inherits Rectangle {
     in-out property <string> text <=> input.text;
@@ -13,8 +40,12 @@ export component LineEdit inherits Rectangle {
     in property <bool> read-only <=> input.read-only;
     in property <TextHorizontalAlignment> horizontal-alignment <=> input.horizontal-alignment;
     out property <bool> has-focus: input.has-focus;
+    // An × at the right end while there's text; a click empties the
+    // field and says so through `cleared`.
+    in property <bool> clearable;
     callback accepted(text: string);
     callback edited(text: string);
+    callback cleared();
     callback key-pressed(event: KeyEvent) -> EventResult;
     callback key-released(event: KeyEvent) -> EventResult;
     key-pressed(e) => { reject }
@@ -56,12 +87,12 @@ export component LineEdit inherits Rectangle {
         horizontal-alignment: input.horizontal-alignment;
         overflow: elide;
     }
-    input := TextInput {
-        x: 12px;
-        width: parent.width - 24px;
+    property <bool> show-clear: clearable && root.text != "" && root.enabled && !root.read-only;
+    input := FieldInput {
+        inset: 12px;
+        room: parent.width - 24px - (show-clear ? 20px : 0px);
         height: parent.height;
         enabled: root.enabled;
-        single-line: true;
         vertical-alignment: center;
         color: Theme.text;
         font-size: root.font-size;
@@ -71,6 +102,26 @@ export component LineEdit inherits Rectangle {
         edited => { root.edited(self.text); }
         key-pressed(e) => { root.key-pressed(e) }
         key-released(e) => { root.key-released(e) }
+    }
+    if show-clear: Rectangle {
+        x: parent.width - 30px;
+        width: 26px;
+        height: parent.height;
+        Rectangle {
+            width: 16px;
+            height: 16px;
+            border-radius: 8px;
+            background: clear-ta.has-hover ? Theme.text-dim : Theme.field-hint;
+            CloseIcon { size: 8px; color: Theme.browser; }
+        }
+        clear-ta := TouchArea {
+            mouse-cursor: pointer;
+            clicked => {
+                root.text = "";
+                root.edited("");
+                root.cleared();
+            }
+        }
     }
     // The accent line while typing.
     if input.has-focus: Rectangle {

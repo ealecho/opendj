@@ -1,0 +1,217 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Wireless DJ App",
+  "author": "Evgen Bodunov / Ilya Birman",
+  "description": "iPad wireless midi controller application (http://wirelessdjapp.com)",
+  "controller": {
+    "name": "Wireless DJ App",
+    "ports": [
+      "Network Wireless DJ"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Wireless-DJ-scripts.js",
+      "prefix": "WirelessDJ"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "80 02",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Flanger],lfoDelay"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B0 1E",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "90 04",
+      "js": "WirelessDJ.seek_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 04",
+      "js": "WirelessDJ.seek_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 05",
+      "js": "WirelessDJ.jog_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 05",
+      "js": "WirelessDJ.jog_on",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 06",
+      "js": "WirelessDJ.tempo_tuning",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 08",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "B0 16",
+      "js": "WirelessDJ.magic_stripe_msb",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "WirelessDJ.magic_stripe_lsb",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "81 01",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "81 02",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B1 17",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B1 18",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B1 19",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B1 1C",
+      "bind": "[Flanger],lfoDelay"
+    },
+    {
+      "midi": "B1 1D",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B1 1E",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "91 04",
+      "js": "WirelessDJ.seek_on",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "81 04",
+      "js": "WirelessDJ.seek_on",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 08",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "81 08",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B1 16",
+      "js": "WirelessDJ.magic_stripe_msb",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 36",
+      "js": "WirelessDJ.magic_stripe_lsb",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Master],headMix"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=2767"
+}

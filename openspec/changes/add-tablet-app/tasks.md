@@ -24,7 +24,7 @@
 - [x] 3.1 Pick a folder anywhere (iCloud Drive, USB drives) with security-scoped bookmarks; download iCloud files before loading
 - [ ] 3.2 iPhone layout
 - [ ] 3.3 Android tablet build: entry point, APK, Android MIDI, Storage Access Framework
-- [ ] 3.4 Library from the SD card, read-only, with the desktop's analysis, cues and lists
+- [x] 3.4 Library from the SD card or iCloud, read-only, from the newest desktop backup in the music folder: tracks matched by path, with the desktop's grids, keys, cues, loops and phrases; crates, playlists, smart lists and imported lists in the tree
 - [x] 3.5 The desktop's waveform looks from a Wave menu (RGB in both palettes, 3-Band, Mono), with headroom, RGB's grey fade and white attacks, edge shading, the peak overview and the grid behind
 - [x] 3.6 The desktop's mixer between the decks; an FX panel under them (each deck's three effects as cards, Beat FX and Color FX under the mixer); a Pad FX pad page
 - [x] 3.7 Stems: instant stems on load and high-quality stems on the iPad's GPU (models downloaded on first use), or NI STEM files; a Stems page on the pads, whose side column makes high-quality stems

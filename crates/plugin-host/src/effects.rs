@@ -61,6 +61,14 @@ pub trait MainThread {
         false
     }
 
+    /// The values now of the parameters `ids` (any of the plugin's), from
+    /// 0 to 1 across each one's range, into `out` (as long as `ids`); -1
+    /// for one it can't read. False when it can't tell at all.
+    fn values_of(&mut self, ids: &[u32], out: &mut [f64]) -> bool {
+        let _ = (ids, out);
+        false
+    }
+
     /// openDJ set parameter `index` to `value` (its own range), for a
     /// plugin whose editor keeps its own copy of the values, as a VST3
     /// controller does.
@@ -246,6 +254,15 @@ impl MainThread for TestEditor {
             width: 320,
             height: 200,
         })
+    }
+}
+
+/// `value` from 0 to 1 across `min`..`max` (0 for an empty range).
+pub fn normalized(value: f64, min: f64, max: f64) -> f64 {
+    if max > min {
+        ((value - min) / (max - min)).clamp(0.0, 1.0)
+    } else {
+        0.0
     }
 }
 
@@ -591,6 +608,14 @@ mod tests {
         // Knobs 1-8 start on "Osc", 9-16 on "Filter", 17-20 on no page.
         assert_eq!(page_names(&knobs, &pages), ["Osc", "Filter", ""]);
         assert!(page_names(&knobs, &[]).is_empty());
+    }
+
+    #[test]
+    fn values_are_normalized_across_their_range() {
+        assert_eq!(normalized(5.0, 0.0, 10.0), 0.5);
+        assert_eq!(normalized(-20.0, -40.0, 0.0), 0.5);
+        assert_eq!(normalized(12.0, 0.0, 10.0), 1.0);
+        assert_eq!(normalized(1.0, 1.0, 1.0), 0.0);
     }
 
     #[test]

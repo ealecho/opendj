@@ -32,6 +32,10 @@ Each effect has:
   beats. Some effects have their own range: flanger and phaser 1/2 to 64
   beats, gate 1/16 to 16. Echo and filter echo go up to 4 beats on a deck
   and 16 on the Beat FX; rolls up to a beat on a deck and 16 on the Beat FX.
+  On the sweeps (Flanger, Phaser and Shepard) a click on the length turns
+  the sweep around, shown with a minus: **−4** sweeps down first, and on
+  Shepard it falls instead of rising. Controllers set this with a negative
+  `beats` value, −64 to +64.
   Switching to another effect with a
   length keeps it as near as that effect allows. Effects
   that have no length show a slider instead, for their main setting:
@@ -79,6 +83,34 @@ that deck.
 | Rhythm | Cuts the beat into slices and replays some from a little earlier, for a new rhythm |
 | Solo | Plays only the bands chosen in Band, muting the rest |
 | Resonator | The music strikes a bank of tuned metal and string resonances that ring on in the track's key. Structure goes from string-like to bell-like, Brightness opens the overtones, Decay sets how long it rings |
+| Stretch | Slows the music down on the beat, then snaps back to it at the next cycle. Stretch sets how slow (down to a quarter); Repitch makes it slow like a tape, with the pitch dropping |
+| Shepard | An endless filter sweep that seems to rise (or fall) for ever, for build-ups. Rate is how long each octave takes; Resonance narrows the bands |
+| Reverse Echo | An echo whose repeats play backwards, swelling into the beat |
+| Multi Tap | Repeats on every quarter of its time, thrown left and right, then the whole pattern repeats |
+| Reverb Up | A build-up on one knob: turning it up thins the track out from the bottom while a bright reverb grows over it |
+| Reverb Down | The same, falling: the track darkens while a dark reverb grows over it |
+| Spiral Up | A build-up on one knob: echoes that come faster and faster, rising, over a thinning track |
+| Spiral Down | Echoes that come slower and slower, falling, over a darkening track |
+| Echo Up | A build-up on one knob: each echo comes back a little higher, over a thinning track. Turning further adds more repeats and a bigger step |
+| Echo Down | Each echo comes back a little lower, over a darkening track |
+| Pan | Swings the track between the speakers on the beat. Depth sets how far |
+| Helix | Catches a slice when you switch it on and loops it, each time round a little higher (or lower) in pitch. Speed in the middle holds the pitch |
+| Slip Roll | A roll whose length follows its knob while it plays, catching the track afresh each time the length changes |
+| Pitch Echo | An echo whose repeats each come back shifted by Pitch, up to an octave up or down |
+| Robot | A metallic, talking-machine voice: ring modulation at Pitch, with a ringing comb set by Mod |
+
+The echoes (Echo, Tape Echo, Filter Echo, Multi Tap, Reverse Echo and Pitch
+Echo) have three small switches between their beat length and D/W in the FX bar:
+
+- **LC** (Low Cut) takes the bass out of the repeats, so they don't muddy the
+  next track's kick.
+- **HC** (Hi Cut) takes the top off the repeats, for darker, softer echoes.
+- **FZ** (Freeze) stops the echo taking in the track and keeps what it holds
+  repeating, without fading, until you turn it off.
+
+Both cuts touch only the repeats: the track itself plays on untouched.
+Controllers reach them as `button_parameter1` to `button_parameter3` of the
+effect slot.
 
 ## Release
 
@@ -149,6 +181,8 @@ middle and more the further you turn it either way.
 - **Crush**: lowers the bit depth and sample rate.
 - **Pitch**: shifts the deck down to the left and up to the right, up to an
   octave, keeping its tempo.
+- **Jet**: a jet-plane flanger that the knob sweeps by hand, falling to the
+  left and rising to the right, ringing harder the further you turn.
 
 On a DDJ-FLX4, **SHIFT** + **SMART CFX** steps through the Color FX.
 

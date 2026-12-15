@@ -12,7 +12,9 @@
 //   action=check only answers the checker's report. Skins hold no code, so
 //   a skin that loads is published straight away; warnings are shown.
 
-import { HttpError, db, handle, json, now, requireUser, slug, spend, text, turnstile } from "../mappings/_lib.js";
+import { HttpError, db, handle, json, requireUser, spend, text, turnstile } from "../mappings/_lib.js";
+import { publish } from "./_publish.js";
+import { syncOfficial } from "./_official.js";
 import {
   MAX_NOTES,
   MAX_SKIN,
@@ -20,12 +22,10 @@ import {
   SKIN_FROM,
   SKIN_TAGS,
   check,
-  look,
   namesAnotherApp,
   newer,
   openLicence,
   shape,
-  tagsFor,
 } from "./_lib.js";
 
 const PAGE = 48;
@@ -38,6 +38,9 @@ const ORDER = {
 };
 
 export const onRequestGet = handle(async ({ request, env }) => {
+  // openDJ's own gallery skins (website/skins/starter) join the list as the
+  // site's build packs them; a failure there never blocks the list.
+  await syncOfficial(env, request).catch(() => {});
   const url = new URL(request.url);
   const where = ["s.status = 'published'"];
   const binds = [];
@@ -100,6 +103,9 @@ export const onRequestPost = handle(async ({ request, env }) => {
     throw e;
   }
   const d = db(env);
+  if (report.id.startsWith("opendj.")) {
+    throw new HttpError(409, "Ids starting with opendj. are for openDJ's own skins; give yours an id of its own.");
+  }
   const existing = await d.prepare("SELECT * FROM skins WHERE skin_id = ?").bind(report.id).first();
   if (existing && existing.author !== user.id) {
     throw new HttpError(409, `Another author's skin already has the id ${report.id}; give yours an id of its own.`);
@@ -111,51 +117,7 @@ export const onRequestPost = handle(async ({ request, env }) => {
   await turnstile(env, form.get("cf-turnstile-response"), request);
   await spend(env, user, "submit");
   const picked = text(form.get("tags"), 200).split(",").map((t) => t.trim());
-  const tags = JSON.stringify(tagsFor(report, picked));
-  const shown = JSON.stringify(look(report));
-  const notes = text(form.get("notes"), MAX_NOTES);
-  const t = now();
-  let id = existing?.id;
-  let skinSlug = existing?.slug;
-  const number = existing ? existing.latest + 1 : 1;
-  if (!existing) {
-    skinSlug = await freeSlug(d, slug(report.name) || "skin");
-    const row = await d
-      .prepare(
-        `INSERT INTO skins (slug, skin_id, name, description, author, license, tags, look, status,
-           latest, version, created, updated)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'published', 1, ?, ?, ?) RETURNING id`,
-      )
-      .bind(
-        skinSlug, report.id, text(report.name, 80), text(report.description, 500), user.id,
-        report.license, tags, shown, text(report.version, 40), t, t,
-      )
-      .first();
-    id = row.id;
-  }
-  const key = await store(env, id, number, skinSlug, bytes);
-  const batch = [
-    d
-      .prepare(
-        `INSERT INTO skin_versions (skin, number, version, notes, file_key, size, report, created)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      )
-      .bind(id, number, text(report.version, 40), notes, key, bytes.length, JSON.stringify(report), t),
-  ];
-  if (existing) {
-    batch.push(
-      d
-        .prepare(
-          `UPDATE skins SET name = ?, description = ?, license = ?, tags = ?, look = ?, latest = ?,
-             version = ?, updated = ? WHERE id = ?`,
-        )
-        .bind(
-          text(report.name, 80), text(report.description, 500) || existing.description, report.license,
-          tags, shown, number, text(report.version, 40), t, id,
-        ),
-    );
-  }
-  await d.batch(batch);
+  const { id, slug: skinSlug, number } = await publish(env, d, existing, user.id, report, bytes, text(form.get("notes"), MAX_NOTES), picked);
   return json({ id, slug: skinSlug, number, report }, existing ? 200 : 201);
 });
 
@@ -175,21 +137,4 @@ export function refusals(report) {
     out.push("The gallery lists original looks: leave other DJ apps' names out of the skin.");
   }
   return out;
-}
-
-async function freeSlug(d, base) {
-  for (let n = 1; n < 100; n++) {
-    const s = n === 1 ? base : `${base}-${n}`;
-    const taken = await d.prepare("SELECT 1 AS yes FROM skins WHERE slug = ?").bind(s).first();
-    if (!taken) return s;
-  }
-  throw new HttpError(409, "Too many skins with that name.");
-}
-
-async function store(env, id, number, skinSlug, bytes) {
-  const bucket = env.MAPPING_FILES;
-  if (!bucket) throw new HttpError(503, "The skin gallery isn't set up yet.");
-  const key = `skins/${id}/${number}/${skinSlug}.opendjskin`;
-  await bucket.put(key, bytes, { httpMetadata: { contentType: "application/zip" } });
-  return key;
 }

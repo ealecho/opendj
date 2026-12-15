@@ -4,7 +4,7 @@
   "name": "Traktor Kontrol Z1 MK2",
   "generated": true,
   "category": "mixers",
-  "mapping": "Traktor Kontrol Z1 MK2.hid.xml",
+  "mapping": "Traktor Kontrol Z1 MK2.opendj-mapping",
   "controls": {
     "decks": {"kind": "button", "label": "A/B · C/D", "hid": {"report": 1, "byte": 1, "bit": 2}},
     "hp_mix": {"kind": "knob", "label": "MIX", "hid": {"report": 1, "byte": 23, "bits": 16}},

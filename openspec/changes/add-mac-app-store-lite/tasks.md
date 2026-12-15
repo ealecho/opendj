@@ -17,6 +17,7 @@
 - [x] 2.4 No online lyrics lookup in Lite (LRCLIB's lyrics aren't licensed); Player layout offered beside 2-Deck
 - [x] 2.5 Audio Unit plugins and a sandboxed plugin helper behind the `lite-au` feature, for test builds only (Release run with "lite_au"); off in App Store builds
 - [x] 2.6 Every layout offered in Lite (4-Deck, Prep, Player beside 2-Deck) and the Session, Jam's home for live sounds: it starts on its own, with New, Open and Save in the menu
+- [x] 2.7 No skin gallery in Lite (skins others share are user-generated content); skin files the DJ adds still work
 
 ## 3. Store
 

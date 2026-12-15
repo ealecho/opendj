@@ -7,7 +7,7 @@ import { MapMark } from "mapmark.slint";
 import { StepArrow } from "pills.slint";
 import { InstrumentsUi, LiveIcon } from "instruments.slint";
 import { FormatChip, MidiFromButton, PresetBar } from "deck_presets.slint";
-import { BeatCount, BeatCounter, DeckActions, DeckInfo, EffectList, GrooveUi, PhraseBars, PhraseTip, PhraseView } from "deck_state.slint";
+import { BeatCount, BeatCounter, DeckActions, DeckClock, DeckClocks, DeckInfo, EffectList, GrooveUi, PhraseBars, PhraseTip, PhraseView } from "deck_state.slint";
 import { GrooveMenuBackground, GrooveMenuItem } from "deck_widgets.slint";
 import { Icons } from "icons.slint";
 
@@ -472,7 +472,11 @@ component PhraseBar inherits Rectangle {
                 : b.bars <= 0 ? (PhraseBars.label == 2 ? b.name : "")
                 : PhraseBars.label == 2 ? b.name + " " + b.bars
                 : b.bars;
-            color: b.current || hover ? Theme.text : b.past ? b.color.with-alpha(0.8) : b.color.brighter(0.45);
+            // Light schemes darken the phrase color instead, so names stay
+            // readable on the pale blocks.
+            color: b.current || hover ? Theme.text
+                : Theme.light ? (b.past ? b.color.darker(0.35).with-alpha(0.8) : b.color.darker(0.5))
+                : b.past ? b.color.with-alpha(0.8) : b.color.brighter(0.45);
             font-size: 10px;
             font-weight: b.current ? 800 : 600;
             letter-spacing: 0.5px;
@@ -524,10 +528,11 @@ component TimeKey inherits HorizontalLayout {
     // The 2-Deck phrase counter between the time and the key.
     in property <bool> counter: false;
     in property <BeatCount> count;
+    property <DeckClock> clock: DeckClocks.of(group);
     spacing: 12px;
     if show-time: VerticalLayout {
         alignment: center;
-        Text { text: info.loaded ? "-" + info.remaining-seconds : "-0:00"; color: info.end-flash-time ? Theme.danger : Theme.text; font-size: 23px; font-weight: 500; horizontal-alignment: right; }
+        Text { text: info.loaded ? "-" + clock.remaining-seconds : "-0:00"; color: clock.end-flash-time ? Theme.danger : Theme.text; font-size: 23px; font-weight: 500; horizontal-alignment: right; }
     }
     if show-time: EdgeVLine { top: 6px; bottom: 6px; line-color: Theme.n-2c2c2f; }
     if counter: PhraseCounter { count: count; tint: tint; }
@@ -608,6 +613,12 @@ export component Header inherits Rectangle {
     property <float> groove-bpm: Controls.value(Controls.resolve(groove-group, "bpm"), Controls.tick);
     property <bool> playing: Controls.value(Controls.resolve(group, "play"), Controls.tick) > 0;
     property <bool> groove-following: Controls.value(Controls.resolve(groove-group, "following"), Controls.tick) > 0;
+    // Timecode vinyl drives the deck: its mode (0 absolute, 1 relative,
+    // 2 constant) shows as a chip by the title, bright while the record
+    // is read, dim with no signal.
+    property <bool> vinyl: Controls.value(Controls.resolve(group, "vinylcontrol_enabled"), Controls.tick) > 0;
+    property <int> vinyl-mode: Controls.value(Controls.resolve(group, "vinylcontrol_mode"), Controls.tick);
+    property <int> vinyl-status: Controls.value(Controls.resolve(group, "vinylcontrol_status"), Controls.tick);
     property <string> looper-group: "[Looper" + (deck + 1) + "]";
     property <bool> looper: Controls.value(Controls.resolve(looper-group, "enabled"), Controls.tick) > 0;
     property <float> looper-bpm: Controls.value(Controls.resolve(looper-group, "bpm"), Controls.tick);
@@ -724,6 +735,49 @@ export component Header inherits Rectangle {
                                 border-radius: self.height / 2;
                                 background: Theme.lilac;
                                 note-text := Text { text: played-note; color: Theme.f-1a1424; font-size: compact ? 10px : 11px; font-weight: 700; }
+                            }
+                        }
+                        // A streaming service's track: a lock and the service, as
+                        // it stays out of recordings and the air.
+                        if info.loaded && info.streamed != "" && live == 0 && !groove && !looper: VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                height: streamed-text.preferred-height + 4px;
+                                width: streamed-text.preferred-width + 26px;
+                                border-radius: self.height / 2;
+                                border-width: 1px;
+                                border-color: Theme.n-48484c;
+                                Image {
+                                    x: 7px;
+                                    width: 8px;
+                                    height: 10px;
+                                    source: Icons.stream-lock;
+                                    colorize: Theme.text-dim;
+                                }
+                                streamed-text := Text {
+                                    x: 19px;
+                                    text: info.streamed;
+                                    color: Theme.text-dim;
+                                    font-size: compact ? 9px : 10px;
+                                    font-weight: 700;
+                                }
+                            }
+                        }
+                        if vinyl: VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                property <color> ink: vinyl-status == 1 ? tint : vinyl-status == 2 ? Theme.text : Theme.text-dim;
+                                height: vinyl-text.preferred-height + 4px;
+                                width: vinyl-text.preferred-width + 12px;
+                                border-radius: self.height / 2;
+                                border-width: 1px;
+                                border-color: self.ink;
+                                vinyl-text := Text {
+                                    text: vinyl-mode == 1 ? "REL" : vinyl-mode == 2 ? "CONST" : "ABS";
+                                    color: parent.ink;
+                                    font-size: compact ? 9px : 10px;
+                                    font-weight: 700;
+                                }
                             }
                         }
                         if played-note != "": Rectangle { horizontal-stretch: 1; }
@@ -918,8 +972,8 @@ export component Header inherits Rectangle {
                 }
             }
             if compact: Text {
-                text: info.loaded ? "-" + info.remaining-seconds : "-0:00";
-                color: info.end-flash-time ? Theme.danger : Theme.text;
+                text: info.loaded ? "-" + DeckClocks.decks[deck].remaining-seconds : "-0:00";
+                color: DeckClocks.decks[deck].end-flash-time ? Theme.danger : Theme.text;
                 font-size: 20px;
                 font-weight: 500;
                 vertical-alignment: center;

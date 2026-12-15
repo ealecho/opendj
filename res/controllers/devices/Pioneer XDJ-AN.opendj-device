@@ -4,7 +4,7 @@
   "name": "Pioneer XDJ-AN",
   "generated": true,
   "category": "standalone",
-  "mapping": "Pioneer-XDJ-AN.midi.xml",
+  "mapping": "Pioneer-XDJ-AN.opendj-mapping",
   "controls": {
     "deck1.quantize": {"kind": "button", "label": "QUANTIZE", "midi": "90 09"},
     "deck1.param_left": {"kind": "button", "label": "PARAMETER ◀", "midi": "90 0C"},

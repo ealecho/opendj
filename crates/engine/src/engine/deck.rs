@@ -34,6 +34,9 @@ pub(super) struct Deck {
     pub(super) bpmlock_seen: u32,
     /// The `beats_mode` version last seen, likewise.
     pub(super) beats_mode_seen: u32,
+    /// The `beats_edit` version last seen: starting to edit a locked grid
+    /// unlocks it.
+    pub(super) beats_edit_seen: u32,
     /// The metronome: the last grid beat it passed, and the click playing
     /// (samples into it, and its pitch).
     pub(super) metronome_beat: f64,
@@ -92,6 +95,8 @@ pub(super) struct Deck {
     /// released, then back to the cue point. Holds play's version when the
     /// preview started, so pressing play meanwhile keeps it playing.
     pub(super) previewing: Option<u32>,
+    /// A hot cue held on a paused deck in "Hold to preview" mode.
+    pub(super) hotcue_hold: Option<HotcueHold>,
     pub(super) eject_edge: Edge,
     pub(super) sync_edge: Edge,
     pub(super) was_synced: bool,
@@ -269,6 +274,44 @@ impl Deck {
         // A paused deck jumps there and plays, as on Pioneer gear and as the
         // pads' guide says.
         self.c.play.set_bool(true);
+        if let Some(hold) = self.hotcue_hold.as_mut() {
+            if hold.pad == launch.pad && hold.play.is_none() {
+                hold.play = Some(self.c.play.version());
+            }
+        }
+    }
+
+    /// Ends a held paused hot cue: PLAY pressed during the hold keeps it
+    /// playing, as with CUE; letting go of the pad goes back to its point and
+    /// stops.
+    fn check_hotcue_hold(&mut self) {
+        let Some(hold) = self.hotcue_hold else {
+            return;
+        };
+        let held = self.c.hotcues[hold.pad].activate.get_bool();
+        match hold.play {
+            Some(version) if self.c.play.version() != version => {
+                // PLAY is a toggle and the cue already plays, so the press
+                // arrives as a stop.
+                self.hotcue_hold = None;
+                self.c.play.set_bool(true);
+            }
+            // The launch waiting for its quantize point was cancelled.
+            None if self.pending_hotcue.is_none() && self.hotcue_request.is_none() => {
+                self.hotcue_hold = None;
+            }
+            _ if !held => {
+                self.hotcue_hold = None;
+                self.pending_hotcue = None;
+                self.hotcue_request = None;
+                self.c.play.set_bool(false);
+                if !hold.loop_was_on {
+                    self.c.loop_enabled.set_bool(false);
+                }
+                self.seek(hold.position);
+            }
+            _ => {}
+        }
     }
 
     /// Whether a hot cue pad holds the loop that is playing.
@@ -437,6 +480,7 @@ impl Deck {
         self.hotcue_request = None;
         self.pending_hotcue = None;
         self.previewing = None;
+        self.hotcue_hold = None;
         self.cup_held = false;
         self.c.slip_position.set(-1.0);
         self.rolling = false;
@@ -544,6 +588,14 @@ impl Deck {
                 self.grid_edit = Some((GridEdit::Lock(on), self.seconds()));
             }
         }
+        // The pencil or G on a locked grid: the DJ means to edit it, so it
+        // unlocks rather than staying shut.
+        if self.c.beats_edit.version() != self.beats_edit_seen {
+            self.beats_edit_seen = self.c.beats_edit.version();
+            if self.c.beats_edit.get_bool() && track.info.grid_locked {
+                self.grid_edit = Some((GridEdit::Lock(false), self.seconds()));
+            }
+        }
         if self.c.beats_mode.version() != self.beats_mode_seen {
             self.beats_mode_seen = self.c.beats_mode.version();
             let mode = GridMode::from_id(self.c.beats_mode.get().round() as u8);
@@ -552,8 +604,10 @@ impl Deck {
             }
         }
 
+        self.check_hotcue_hold();
         let playing = self.c.play.get_bool();
         if self.cue_edge.pressed(&self.c.cue_default) {
+            self.hotcue_hold = None;
             if playing {
                 self.c.play.set_bool(false);
                 let cue = self.c.cue_point.get();
@@ -597,6 +651,9 @@ impl Deck {
             self.cup_held = false;
             self.c.play.set_bool(true);
         }
+        // Paused hot cues set to "Hold to preview": a pad pressed on a paused
+        // deck (or while another pad holds) plays only while held.
+        let hold_mode = self.c.hotcue_mode.get() == HOTCUE_MODE_HOLD;
         for h in 0..NUM_HOTCUES {
             let mut edges = self.c.hotcues[h].edges;
             let hc = &self.c.hotcues[h];
@@ -612,10 +669,24 @@ impl Deck {
             if activate || (set && (goto_play || goto_stop)) {
                 self.c.hotcue_focus.set((h + 1) as f64);
             }
+            let holds = activate && set && hold_mode && (!playing || self.hotcue_hold.is_some());
+            if holds {
+                let loop_was_on = match self.hotcue_hold {
+                    Some(held) => held.loop_was_on,
+                    None => self.c.loop_enabled.get_bool(),
+                };
+                self.hotcue_hold = Some(HotcueHold {
+                    pad: h,
+                    position,
+                    play: None,
+                    loop_was_on,
+                });
+            }
             if activate {
                 match saved_loop {
-                    // Pressing the loop that is playing turns it off, as in Mixxx.
-                    Some(end) if self.is_playing_loop(position, end) => {
+                    // Pressing the loop that is playing turns it off, as in
+                    // Mixxx; held on a paused deck, it previews it instead.
+                    Some(end) if self.is_playing_loop(position, end) && !holds => {
                         self.c.loop_enabled.set_bool(false)
                     }
                     Some(end) => {
@@ -828,6 +899,7 @@ impl Deck {
                         self.set_seconds(start);
                     }
                     self.previewing = None;
+                    self.hotcue_hold = None;
                     self.c.play.set_bool(false);
                 }
                 Action::BeatJump(n) => self.jump(beats_from(now, n)),

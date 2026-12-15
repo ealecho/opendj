@@ -7,13 +7,14 @@
 /* Top bar */
 .nav-links { gap: 26px; }
 .nav-links a[aria-current="page"] { color: var(--text); }
-.nav-discord { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px; border: 1px solid var(--discord); border-radius: 999px; color: var(--text); font-size: 14px; font-weight: 600; white-space: nowrap; }
-.nav-discord svg { color: #8c95ff; }
-.nav-discord:hover { background: var(--discord); text-decoration: none; }
-.nav-discord:hover svg { color: #fff; }
+/* GitHub (with its star count) and Discord as quiet icons; Download stays the one filled button. */
+.nav-sep { width: 1px; height: 22px; background: var(--line); margin-right: -10px; }
+.nav-icon { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 8px; margin-right: -14px; border-radius: 8px; color: var(--text-2); white-space: nowrap; }
+.nav-icon:hover { color: var(--text); background: rgba(255, 255, 255, 0.06); text-decoration: none; }
+.nav-stars { display: inline-flex; align-items: center; gap: 3px; font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.nav-stars[hidden] { display: none; }
 @media (max-width: 1060px) { .nav-links { gap: 18px; } }
-@media (max-width: 900px) { .nav-discord { margin-left: auto; } .nav-inner .btn { margin-left: 0; } }
-@media (max-width: 520px) { .nav-discord { padding: 0 10px; font-size: 0; gap: 0; } .nav-discord svg { width: 18px; height: 18px; } }
+@media (max-width: 900px) { .nav-sep { display: none; } .nav-github { margin-left: auto; } .nav-icon { margin-right: -8px; } .nav-inner .btn { margin-left: 0; } }
 .footer-inner { grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; }
 @media (max-width: 900px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
 
@@ -45,14 +46,21 @@ a.box:hover { border-color: var(--lilac); text-decoration: none; }
 .badge-plan { color: var(--text-2); border: 1px solid var(--line); padding: 1px 7px; }
 
 /* Home: hero */
-.hero-a { padding: 88px 0 0; text-align: center; }
+.hero-a { padding: 88px 0 0; text-align: center; position: relative; isolation: isolate; }
+/* The app's splash-screen waves behind the headline, running into the app shot. */
+.hero-a::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 40px; height: calc(max(1440px, 100vw) * 0.4363); background: url(/assets/home/hero-waves.jpg) center top / max(1440px, 100vw) auto no-repeat; -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 72%, transparent 100%); pointer-events: none; }
+.nowrap { white-space: nowrap; }
 .hero-a h1 { font-size: clamp(42px, 6.4vw, 76px); letter-spacing: -0.035em; max-width: 980px; margin: 0 auto 22px; }
 .hero-a .lede { margin: 0 auto 30px; max-width: 680px; font-size: 20px; color: var(--text-2); }
 .hero-a .btn-row { justify-content: center; }
 .hero-a .btn { height: 56px; padding: 0 28px; font-size: 17px; border-radius: 12px; }
-.hero-a .alt-links { margin: 18px 0 0; font-size: 15px; color: var(--text-3); }
-.hero-a .alt-links a { color: var(--text-2); }
-.hero-a .thanks { max-width: 640px; margin: 14px auto 0; font-size: 14px; color: var(--text-3); }
+/* Download leads; the Discord invite sits under it as a smaller pill. */
+.hero-a .hero-cta { flex-direction: column; gap: 16px; }
+.hero-a .hero-cta .btn-primary { padding: 0 40px; }
+.hero-a .btn-community { height: 40px; padding: 0 16px; gap: 8px; font-size: 15px; border-radius: 999px; background: rgba(88, 101, 242, 0.16); border: 1px solid var(--discord); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero-a .btn-community svg { color: #8c95ff; }
+.hero-a .btn-community:hover { background: var(--discord); }
+.hero-a .btn-community:hover svg { color: #fff; }
 .hero-shot { margin: 56px auto 0; max-width: 1240px; padding: 0 24px; }
 .hero-shot img { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 40px 120px -20px rgba(140, 114, 217, 0.32), 0 20px 50px rgba(0, 0, 0, 0.5); }
 

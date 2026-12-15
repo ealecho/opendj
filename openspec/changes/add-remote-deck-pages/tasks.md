@@ -20,6 +20,16 @@
 - [x] 1.13 LOAD: tap a track to load it (a deck heard in the room asks for a second tap), a table on wide screens with tempo, key and time beside the title, keys that mix in green, quick filters
 - [x] 1.14 FX page mockup
 
+## 1c. The app's new deck (2-Deck as of v0.9.7)
+
+- [x] 1.15 App sends each track's phrases and key changes, the hot cue bank, key shift and key match, stem state, the waveform quality and Flat or Raised; `deck.stems` for Acapella and Instrumental
+- [x] 1.16 Header: phrase counter (beat, bars to the next phrase in its colour, four beat squares), key with shift tag, ‹ KEY › key match; phrase bar under the overview
+- [x] 1.17 Flush pad block: Q corner, Hot cues / Beat loop / Beat jump / Key shift tabs, A/B banks (16 hot cues), pads with a colour line; bar with IN, OUT, loop size and the stem buttons
+- [x] 1.18 Tempo column: tempo with its menu, fader without fill, key lock padlock, slim SYNC; Slip and Reverse switches, PLAY and CUE as the app's
+- [x] 1.19 Waveform looks as the app's (RGB grey tails and white attacks, edge shading, bass glare, headroom, Mono, overview outline) and key change flags
+- [x] 1.20 Faster drawing: the big waveform drawn once into tiles and placed each frame; Quality Auto/High/Low from the app (Low: standard resolution, no attacks, 60 fps; Auto turns Low when frames run slow)
+- [ ] 1.21 Test on an iPad: look, touch, frame rate on an older iPad
+
 ## 2. Looks and library
 
 - [ ] 2.1 Player look: screen, 8 hot cues, platter (touch to nudge and search), tempo fader; a look switch on the Deck page

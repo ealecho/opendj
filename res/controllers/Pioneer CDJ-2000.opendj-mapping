@@ -1,0 +1,305 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer CDJ-2000",
+  "author": "Ilkka Tuohela <hile@iki.fi>",
+  "description": "Pioneer CDJ-2000 configuration for 2 decks on midi channels 1 and 2",
+  "controller": {
+    "name": "Pioneer CDJ-2000",
+    "ports": [
+      "PIONEER CDJ-2000"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-CDJ-2000-scripts.js",
+      "prefix": "PioneerCDJ2000"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "options": [
+        "invert",
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],beats_translate_curpos"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel1],eject"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],hotcue_4_activate"
+    },
+    {
+      "midi": "B0 30",
+      "js": "PioneerCDJ2000.jog_wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],loop_double"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],loop_enabled"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel1],loop_scale",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 00",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "B0 10",
+      "js": "PioneerCDJ2000.jog_scratch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],scratch2_enable"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "B0 4F",
+      "js": "PioneerCDJ2000.select_track_knob",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "91 33",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "options": [
+        "invert",
+        "selectknob"
+      ]
+    },
+    {
+      "midi": "91 03",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "91 0E",
+      "bind": "[Channel2],beats_translate_curpos"
+    },
+    {
+      "midi": "91 10",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "91 01",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "91 2F",
+      "bind": "[Channel2],eject"
+    },
+    {
+      "midi": "91 02",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "91 28",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "91 18",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "midi": "91 29",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "91 19",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "midi": "91 2A",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "midi": "91 1A",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "midi": "91 2B",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "midi": "91 1C",
+      "bind": "[Channel2],hotcue_4_activate"
+    },
+    {
+      "midi": "B1 30",
+      "js": "PioneerCDJ2000.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 11",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "91 0B",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "91 2D",
+      "bind": "[Channel2],loop_enabled"
+    },
+    {
+      "midi": "91 0C",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "91 06",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "91 07",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "B1 1C",
+      "bind": "[Channel2],loop_scale",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "91 00",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "B1 1D",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "91 08",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "B1 10",
+      "js": "PioneerCDJ2000.jog_scratch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 20",
+      "bind": "[Channel2],scratch2_enable"
+    },
+    {
+      "midi": "91 04",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "91 05",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "B1 4F",
+      "js": "PioneerCDJ2000.select_track_knob",
+      "group": "[Playlist]"
+    }
+  ],
+  "mixxx_manual": "pioneer_cdj_2000"
+}

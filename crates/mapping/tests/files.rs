@@ -79,6 +79,13 @@ fn bundled_mappings_read_and_round_trip() {
         .map(|e| e.unwrap().path())
         .collect();
     paths.sort();
+    let devices: Vec<Device> = std::fs::read_dir(dir.join("devices"))
+        .unwrap()
+        .filter_map(|e| match read_file(&e.unwrap().path()) {
+            Ok(File::Device(d)) => Some(d),
+            _ => None,
+        })
+        .collect();
     for path in paths {
         let name = path.file_name().unwrap().to_string_lossy().to_string();
         if name.ends_with(".midi.xml") {
@@ -113,20 +120,28 @@ fn bundled_mappings_read_and_round_trip() {
                 File::Mapping(m) => m,
                 File::Device(_) => panic!("{name} is a device file"),
             };
+            // Checked against the device file it names its controls from.
+            let device = m.device.as_ref().map(|d| {
+                devices
+                    .iter()
+                    .find(|x| &x.name == d)
+                    .unwrap_or_else(|| panic!("{name}: no device file {d}"))
+            });
             assert_eq!(
-                errors(&validate::mapping(&m, None)),
+                errors(&validate::mapping(&m, device)),
                 Vec::<String>::new(),
                 "{name}"
             );
         }
     }
-    assert!(xml > 200, "only {xml} Mixxx mappings found");
+    // Bundled Mixxx files move to version 2 in batches.
+    assert!(xml + own > 200, "only {} mappings found", xml + own);
     // Keep the list short: a new file here is a mapping to fix.
     assert!(
         bad_midi.len() <= 3,
         "Mixxx files with invalid MIDI messages: {bad_midi:?}"
     );
-    assert!(own >= 2, "only {own} openDJ mappings found");
+    assert!(own >= 70, "only {own} openDJ mappings found");
 }
 
 #[test]

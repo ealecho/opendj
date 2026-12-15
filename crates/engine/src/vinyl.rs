@@ -40,12 +40,13 @@
 //! can't be given a decoder ([`build_decoder`] says why) and the controls
 //! stay off.
 
-use std::sync::atomic::Ordering;
+use std::sync::atomic::{AtomicU32, AtomicU64, AtomicUsize, Ordering};
 
 use opendj_control::{Behavior, ControlHandle, ControlRegistry};
 
 use crate::controls::deck_group;
 use crate::inputs::{pull, InputFeed, Queue};
+use crate::NUM_DECKS;
 
 #[cfg(all(feature = "dvs", not(feature = "no-dvs")))]
 pub(crate) use opendj_timecode::Decoder;
@@ -91,6 +92,74 @@ pub const CUEING_OFF: u8 = 0;
 pub const CUEING_CUE: u8 = 1;
 /// or to the hot cue nearest to where the needle landed.
 pub const CUEING_HOTCUE: u8 = 2;
+
+/// Frames of each deck's timecode input the scope keeps: about five
+/// cycles of the carrier at 48 kHz.
+pub const SCOPE_FRAMES: usize = 256;
+
+/// A deck's timecode as last heard, for Settings' signal scope: the newest
+/// frames (left against right, which draw a circle when the signal is
+/// right), the speed read and the level. Written on the audio thread
+/// without waiting, read by the screen.
+pub struct VinylScope {
+    samples: [AtomicU32; 2 * SCOPE_FRAMES],
+    /// Where the next frame goes.
+    next: AtomicUsize,
+    pitch: AtomicU64,
+    level: AtomicU64,
+}
+
+impl VinylScope {
+    const fn new() -> Self {
+        Self {
+            samples: [const { AtomicU32::new(0) }; 2 * SCOPE_FRAMES],
+            next: AtomicUsize::new(0),
+            pitch: AtomicU64::new(0),
+            level: AtomicU64::new(0),
+        }
+    }
+
+    fn push(&self, frames: impl Iterator<Item = [f32; 2]>) {
+        let mut at = self.next.load(Ordering::Relaxed);
+        for [l, r] in frames {
+            self.samples[2 * at].store(l.to_bits(), Ordering::Relaxed);
+            self.samples[2 * at + 1].store(r.to_bits(), Ordering::Relaxed);
+            at = (at + 1) % SCOPE_FRAMES;
+        }
+        self.next.store(at, Ordering::Relaxed);
+    }
+
+    /// The newest [`SCOPE_FRAMES`] frames, oldest first.
+    pub fn frames(&self) -> Vec<[f32; 2]> {
+        let at = self.next.load(Ordering::Relaxed);
+        (0..SCOPE_FRAMES)
+            .map(|k| {
+                let i = (at + k) % SCOPE_FRAMES;
+                [
+                    f32::from_bits(self.samples[2 * i].load(Ordering::Relaxed)),
+                    f32::from_bits(self.samples[2 * i + 1].load(Ordering::Relaxed)),
+                ]
+            })
+            .collect()
+    }
+
+    /// The record's speed as read, in multiples of normal speed.
+    pub fn pitch(&self) -> f64 {
+        f64::from_bits(self.pitch.load(Ordering::Relaxed))
+    }
+
+    /// The timecode's level in dB full scale, after the input boost.
+    pub fn level_db(&self) -> f64 {
+        f64::from_bits(self.level.load(Ordering::Relaxed))
+    }
+}
+
+static SCOPES: [VinylScope; NUM_DECKS] = [const { VinylScope::new() }; NUM_DECKS];
+
+/// Deck `deck`'s (0 to 3) scope.
+pub fn scope(deck: usize) -> &'static VinylScope {
+    &SCOPES[deck.min(NUM_DECKS - 1)]
+}
 
 /// What a deck's timecode is: the record (a name from
 /// [`opendj_timecode::Format::from_name`], such as `serato_2a` or
@@ -192,6 +261,7 @@ pub(crate) enum Follow {
 
 /// One deck's timecode: its controls, decoder and input.
 pub(crate) struct Vinyl {
+    scope: &'static VinylScope,
     enabled: ControlHandle,
     mode: ControlHandle,
     cueing: ControlHandle,
@@ -222,6 +292,7 @@ impl Vinyl {
         let g = deck_group(deck);
         let g = g.as_str();
         Self {
+            scope: scope(deck),
             enabled: reg.create(g, "vinylcontrol_enabled", 0.0, 0.0, 1.0, Behavior::Toggle),
             mode: reg.create(g, "vinylcontrol_mode", 0.0, 0.0, 2.0, Behavior::Free),
             cueing: reg.create(g, "vinylcontrol_cueing", 0.0, 0.0, 2.0, Behavior::Free),
@@ -291,27 +362,46 @@ impl Vinyl {
             let out = &mut self.pass[..len];
             let n = pull(feed, &mut self.queue, out);
             out[n..].fill([0.0; 2]);
+            let heard = out[..n].iter().map(|f| [f[0] * gain, f[1] * gain]);
+            self.scope.push(heard.clone());
             if let Some(decoder) = &mut self.decoder {
-                for f in &out[..n] {
-                    decoder.submit_frame(f[0] * gain, f[1] * gain);
+                for [l, r] in heard {
+                    decoder.submit_frame(l, r);
                 }
             }
+            self.publish();
             return;
         }
         self.queue = Queue::default();
         let n = feed.rx.slots() & !1;
         if let Ok(chunk) = feed.rx.read_chunk(n) {
+            let (a, b) = chunk.as_slices();
+            let heard = a.as_chunks::<2>().0.iter().chain(b.as_chunks::<2>().0);
+            let heard = heard.map(|f| [f[0] * gain, f[1] * gain]);
+            // The scope only shows the newest frames.
+            self.scope
+                .push(heard.clone().skip((n / 2).saturating_sub(SCOPE_FRAMES)));
             if let Some(decoder) = &mut self.decoder {
-                let (a, b) = chunk.as_slices();
-                for half in [a, b] {
-                    for f in half.as_chunks::<2>().0 {
-                        decoder.submit_frame(f[0] * gain, f[1] * gain);
-                    }
+                for [l, r] in heard {
+                    decoder.submit_frame(l, r);
                 }
             }
             chunk.commit_all();
         }
         feed.queued.store(0, Ordering::Relaxed);
+        self.publish();
+    }
+
+    /// The speed and level read, for the scope.
+    fn publish(&self) {
+        if let Some(d) = &self.decoder {
+            self.scope
+                .pitch
+                .store(d.pitch().to_bits(), Ordering::Relaxed);
+            self.scope
+                .level
+                .store(d.level_db().to_bits(), Ordering::Relaxed);
+        }
     }
 
     /// The deck did something the record can't follow (a jump on the

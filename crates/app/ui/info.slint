@@ -2,6 +2,7 @@
 // deck), its tags and the library's own fields, editable in place, with a
 // preview player for the headphones and a cover art search.
 import { Theme, EdgeLine, CloseIcon } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 import { TipWatch } from "controls.slint";
 import { CrateIcon } from "crate_icon.slint";
 import { MenuTitle } from "pills.slint";
@@ -184,13 +185,17 @@ component TextButton inherits Rectangle {
 // A value that turns into a text field on click; Return or clicking
 // elsewhere saves it.
 component EditLine inherits Rectangle {
+    clip: true;
     in property <string> value;
     in property <string> hint;
     in property <bool> enabled: true;
+    // Long text (the comment): wraps over as many lines as it needs;
+    // Return still finishes, Shift+Return starts a new line.
+    in property <bool> lines;
     callback commit(text: string);
     callback typed(text: string);
     callback left();
-    height: 22px;
+    height: lines ? max(22px, input.preferred-height + 6px) : 22px;
     border-radius: Theme.corner(4px);
     background: input.has-focus ? Theme.well : hover.has-hover && enabled ? Theme.n-ffffff0c : transparent;
     border-width: input.has-focus ? 1px : 0px;
@@ -211,22 +216,30 @@ component EditLine inherits Rectangle {
         vertical-alignment: center;
         overflow: elide;
     }
-    input := TextInput {
-        x: 6px;
-        width: parent.width - 12px;
+    input := FieldInput {
+        inset: 6px;
+        room: parent.width - 12px;
         text: value;
         enabled: root.enabled;
         read-only: !root.enabled;
-        single-line: true;
         color: Theme.text;
         selection-background-color: Theme.selection;
         selection-foreground-color: Theme.on-selection;
         font-size: 13px;
         vertical-alignment: center;
+        wrap-lines: root.lines;
         edited => { root.typed(self.text); }
         accepted => {
             if self.text != value { commit(self.text); }
             self.clear-focus();
+        }
+        key-pressed(e) => {
+            if root.lines && e.text == Key.Return && !e.modifiers.shift {
+                if self.text != value { commit(self.text); }
+                self.clear-focus();
+                return accept;
+            }
+            reject
         }
         changed has-focus => {
             if !self.has-focus {
@@ -237,7 +250,8 @@ component EditLine inherits Rectangle {
     }
 }
 
-// Five stars to click; clicking the rating given takes it off.
+// Five stars to click; clicking the rating given, or the × after
+// them, takes it off.
 component Stars inherits HorizontalLayout {
     in property <int> rating;
     in property <bool> enabled: true;
@@ -262,6 +276,13 @@ component Stars inherits HorizontalLayout {
             clicked => { rate(rating == i + 1 ? 0 : i + 1); }
         }
     }
+    // Takes the rating off; shown only while there is one.
+    if rating > 0 && root.enabled: Rectangle {
+        width: 22px;
+        height: 22px;
+        CloseIcon { size: 8px; color: none-ta.has-hover ? Theme.text : Theme.text-dim; }
+        none-ta := TouchArea { mouse-cursor: pointer; clicked => { rate(0); } }
+    }
 }
 
 // A line of the values menu.
@@ -269,10 +290,12 @@ component ValueLine inherits Rectangle {
     in property <string> text;
     in property <int> count: -1;
     in property <bool> dim;
+    // Picked from the keys: Return takes it.
+    in property <bool> lit;
     callback clicked();
     height: 26px;
     border-radius: Theme.corner(4px);
-    background: ta.has-hover ? Theme.n-38373d : transparent;
+    background: ta.has-hover || lit ? Theme.n-38373d : transparent;
     HorizontalLayout {
         padding-left: 10px;
         padding-right: 10px;
@@ -418,6 +441,20 @@ component TagField inherits VerticalLayout {
                 width: 220px;
                 height: min(TrackInfo.choices.length * 26px, 260px) + 46px;
                 close-policy: close-on-click-outside;
+                // The match the keys picked in the tag box: -1 what was typed.
+                property <int> tag-pick: -1;
+                function add-tag() {
+                    if tag-pick >= 0 && tag-pick < TrackInfo.choices.length {
+                        TrackInfo.tag-add(field.id, TrackInfo.choices[tag-pick].value);
+                    } else if find.text != "" {
+                        TrackInfo.tag-add(field.id, find.text);
+                    } else {
+                        return;
+                    }
+                    find.text = "";
+                    tag-pick = -1;
+                    TrackInfo.tag-find(field.id, "");
+                }
                 Rectangle {
                     background: Theme.pill-list;
                     border-radius: Theme.corner(9px);
@@ -430,6 +467,7 @@ component TagField inherits VerticalLayout {
                     padding: 6px;
                     spacing: 4px;
                     Rectangle {
+                        clip: true;
                         height: 26px;
                         border-radius: Theme.corner(4px);
                         background: Theme.well;
@@ -442,20 +480,44 @@ component TagField inherits VerticalLayout {
                             font-size: 12px;
                             vertical-alignment: center;
                         }
-                        find := TextInput {
-                            x: 8px;
-                            width: parent.width - 16px;
-                            single-line: true;
+                        find := FieldInput {
+                            inset: 8px;
+                            room: parent.width - 16px;
                             color: Theme.text;
                             selection-background-color: Theme.selection;
                             selection-foreground-color: Theme.on-selection;
                             font-size: 12px;
                             vertical-alignment: center;
-                            init => { self.focus(); }
-                            edited => { TrackInfo.tag-find(field.id, self.text); }
-                            accepted => {
-                                if self.text != "" { TrackInfo.tag-add(field.id, self.text); }
-                                tags-menu.close();
+                            init => {
+                                tag-pick = -1;
+                                self.focus();
+                            }
+                            // ↓ and ↑ pick a match (↑ from the first goes back to
+                            // what was typed); Return or Tab adds it and empties
+                            // the box for the next tag; Esc closes.
+                            edited => {
+                                tag-pick = self.text != "" ? 0 : -1;
+                                TrackInfo.tag-find(field.id, self.text);
+                            }
+                            accepted => { add-tag(); }
+                            key-pressed(e) => {
+                                if e.text == Key.DownArrow {
+                                    tag-pick = min(tag-pick + 1, TrackInfo.choices.length - 1);
+                                    return accept;
+                                }
+                                if e.text == Key.UpArrow {
+                                    tag-pick = max(tag-pick - 1, -1);
+                                    return accept;
+                                }
+                                if e.text == Key.Tab {
+                                    add-tag();
+                                    return accept;
+                                }
+                                if e.text == Key.Escape {
+                                    tags-menu.close();
+                                    return accept;
+                                }
+                                reject
                             }
                         }
                     }
@@ -463,9 +525,10 @@ component TagField inherits VerticalLayout {
                         content-height: TrackInfo.choices.length * 26px;
                         VerticalLayout {
                             alignment: start;
-                            for c in TrackInfo.choices: ValueLine {
+                            for c[i] in TrackInfo.choices: ValueLine {
                                 text: c.value;
                                 count: c.count;
+                                lit: i == tag-pick;
                                 clicked => {
                                     TrackInfo.tag-add(field.id, c.value);
                                     tags-menu.close();
@@ -534,6 +597,7 @@ component PickValue inherits Rectangle {
             padding: 6px;
             spacing: 4px;
             if field.menu: Rectangle {
+                clip: true;
                 height: 26px;
                 border-radius: Theme.corner(4px);
                 background: Theme.well;
@@ -546,10 +610,9 @@ component PickValue inherits Rectangle {
                     font-size: 12px;
                     vertical-alignment: center;
                 }
-                find := TextInput {
-                    x: 8px;
-                    width: parent.width - 16px;
-                    single-line: true;
+                find := FieldInput {
+                    inset: 8px;
+                    room: parent.width - 16px;
                     color: Theme.text;
                     selection-background-color: Theme.selection;
                     selection-foreground-color: Theme.on-selection;
@@ -661,6 +724,7 @@ component InfoCell inherits Rectangle {
             EditLine {
                 value: field.value;
                 hint: field.hint;
+                lines: field.id == "comment";
                 enabled: editable;
                 commit(text) => { TrackInfo.edit(field.id, text); }
                 typed(text) => {

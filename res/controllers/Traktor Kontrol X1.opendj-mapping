@@ -1,0 +1,456 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Traktor Kontrol X1",
+  "author": "Ilkka Tuohela <hile@iki.fi>",
+  "description": "MIDI mapping for Native Instruments Traktor Kontrol X1.",
+  "controller": {
+    "name": "Native Instruments Traktor Kontrol X1",
+    "ports": [
+      "KontrolX1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Traktor-Kontrol-X1.js",
+      "prefix": "KontrolX1"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 00",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 01",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 02",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 03",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 04",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 05",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 06",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 07",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 08",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 09",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 0A",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 0B",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B0 10",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 11",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 12",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 13",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],quantize"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],quantize"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "B0 18",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 19",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 1D",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 1E",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 1F",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 20",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 21",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 22",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 23",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 24",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 25",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 26",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 27",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 28",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "B0 29",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "B0 2A",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 2B",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 2C",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 2D",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 2E",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 2F",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 30",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 31",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 32",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 33",
+      "js": "KontrolX1.knobs",
+      "group": "knobs"
+    },
+    {
+      "midi": "B0 34",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 35",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 36",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 37",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 38",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 39",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 3E",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 3D",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 3F",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 44",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 45",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 46",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 47",
+      "js": "KontrolX1.encoders",
+      "group": "encoders"
+    },
+    {
+      "midi": "B0 40",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 41",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 42",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 43",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 48",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 49",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4A",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4B",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4C",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4D",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4E",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 4F",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 50",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 51",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 52",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 53",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 54",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 55",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 56",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    },
+    {
+      "midi": "B0 57",
+      "js": "KontrolX1.buttons",
+      "group": "buttons"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3809",
+  "mixxx_manual": "native_instruments_traktor_kontrol_x1"
+}

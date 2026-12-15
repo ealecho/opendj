@@ -105,7 +105,7 @@ fn period(beats: &[f64]) -> Option<f64> {
 }
 
 /// A second-order low-pass filter (RBJ's cookbook), one sample at a time.
-struct LowPass {
+pub(crate) struct LowPass {
     b: [f32; 3],
     a: [f32; 2],
     x: [f32; 2],
@@ -113,7 +113,7 @@ struct LowPass {
 }
 
 impl LowPass {
-    fn new(hz: f32, rate: f32) -> Self {
+    pub(crate) fn new(hz: f32, rate: f32) -> Self {
         let w = std::f32::consts::TAU * hz / rate;
         let alpha = w.sin() / (2.0 * std::f32::consts::FRAC_1_SQRT_2);
         let cos = w.cos();
@@ -127,7 +127,7 @@ impl LowPass {
         }
     }
 
-    fn run(&mut self, x: f32) -> f32 {
+    pub(crate) fn run(&mut self, x: f32) -> f32 {
         let y = self.b[0] * x + self.b[1] * self.x[0] + self.b[2] * self.x[1]
             - self.a[0] * self.y[0]
             - self.a[1] * self.y[1];

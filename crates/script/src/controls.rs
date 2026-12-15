@@ -139,7 +139,7 @@ pub fn run_control(reg: &ControlRegistry, call: &Call) -> Result<(), Error> {
                 call.verb.name
             )))
         }
-        Kind::SetVar | Kind::ToggleVar | Kind::Light | Kind::App => {
+        Kind::SetVar | Kind::ToggleVar | Kind::Light | Kind::App | Kind::Wait => {
             return Err(Error::new(format!(
                 "'{}' isn't available here",
                 call.verb.name
@@ -174,7 +174,8 @@ pub fn query_control(reg: &ControlRegistry, call: &Call) -> Result<bool, Error> 
         | Kind::SetVar
         | Kind::ToggleVar
         | Kind::Light
-        | Kind::App => {
+        | Kind::App
+        | Kind::Wait => {
             return Err(Error::new(format!(
                 "'{}' can't be asked in a condition",
                 call.verb.name

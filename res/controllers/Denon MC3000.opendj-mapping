@@ -1,0 +1,838 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon MC3000 v0.995",
+  "author": "BeMixxx",
+  "description": "Optimized for Denon MC3000 - Default Midi Channel",
+  "device": "Denon MC3000 v0.995",
+  "controller": {
+    "name": "Denon MC3000 v0.995",
+    "ports": [
+      "MC3000 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Denon-MC3000-scripts.js",
+      "prefix": "mc3000"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "mix_l_fader",
+      "bind": "[Channel1],volume",
+      "description": "Volume Fader deck1 (A)"
+    },
+    {
+      "control": "mix_r_fader",
+      "bind": "[Channel2],volume",
+      "description": "Volume Fader deck2 (B)"
+    },
+    {
+      "control": "mix_l_fader.deck_c",
+      "bind": "[Channel3],volume",
+      "description": "Volume Fader deck3 (C)"
+    },
+    {
+      "control": "mix_r_fader.deck_d",
+      "bind": "[Channel4],volume",
+      "description": "Volume Fader deck4 (D)"
+    },
+    {
+      "control": "mix_l_level",
+      "bind": "[Channel1],pregain",
+      "description": "Pregain knob deck1 (A)"
+    },
+    {
+      "control": "mix_r_level",
+      "bind": "[Channel2],pregain",
+      "description": "Pregain knob deck2 (B)"
+    },
+    {
+      "control": "mix_l_level.deck_c",
+      "bind": "[Channel3],pregain",
+      "description": "Pregain knob deck3 (C)"
+    },
+    {
+      "control": "mix_r_level.deck_d",
+      "bind": "[Channel4],pregain",
+      "description": "Pregain knob deck4 (D)"
+    },
+    {
+      "control": "mix_l_hi",
+      "bind": "[Channel1],filterHigh",
+      "description": "FilterHigh knob deck1 (A)"
+    },
+    {
+      "control": "mix_r_hi",
+      "bind": "[Channel2],filterHigh",
+      "description": "FilterHigh knob deck2 (B)"
+    },
+    {
+      "control": "mix_l_hi.deck_c",
+      "bind": "[Channel3],filterHigh",
+      "description": "FilterHigh knob deck3 (C)"
+    },
+    {
+      "control": "mix_r_hi.deck_d",
+      "bind": "[Channel4],filterHigh",
+      "description": "FilterHigh knob deck4 (D)"
+    },
+    {
+      "control": "mix_l_mid",
+      "bind": "[Channel1],filterMid",
+      "description": "FilterMid knob deck1 (A)"
+    },
+    {
+      "control": "mix_r_mid",
+      "bind": "[Channel2],filterMid",
+      "description": "FilterMid knob deck2 (B)"
+    },
+    {
+      "control": "mix_l_mid.deck_c",
+      "bind": "[Channel3],filterMid",
+      "description": "FilterMid knob deck3 (C)"
+    },
+    {
+      "control": "mix_r_mid.deck_d",
+      "bind": "[Channel4],filterMid",
+      "description": "FilterMid knob deck4 (D)"
+    },
+    {
+      "control": "mix_l_low",
+      "bind": "[Channel1],filterLow",
+      "description": "FilterLow knob deck1 (A)"
+    },
+    {
+      "control": "mix_r_low",
+      "bind": "[Channel2],filterLow",
+      "description": "FilterLow knob deck2 (B)"
+    },
+    {
+      "control": "mix_l_low.deck_c",
+      "bind": "[Channel3],filterLow",
+      "description": "FilterLow knob deck3 (C)"
+    },
+    {
+      "control": "mix_r_low.deck_d",
+      "bind": "[Channel4],filterLow",
+      "description": "FilterLow knob deck4 (D)"
+    },
+    {
+      "control": "deck1.jog.turn",
+      "js": "mc3000.jogWheel",
+      "group": "[Channel1]",
+      "description": "JogWheel deck1 (A)"
+    },
+    {
+      "control": "deck2.jog.turn",
+      "js": "mc3000.jogWheel",
+      "group": "[Channel2]",
+      "description": "JogWheel deck2 (B)"
+    },
+    {
+      "control": "deck1.jog.deck_c_turn",
+      "js": "mc3000.jogWheel",
+      "group": "[Channel3]",
+      "description": "JogWheel deck3 (C)"
+    },
+    {
+      "control": "deck2.jog.deck_d_turn",
+      "js": "mc3000.jogWheel",
+      "group": "[Channel4]",
+      "description": "JogWheel deck4 (D)"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel1]",
+      "description": "TouchWheel pressed deck1 (A)"
+    },
+    {
+      "midi": "80 51",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel1]",
+      "description": "TouchWheel released deck1 (A)"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel2]",
+      "description": "TouchWheel pressed deck2 (B)"
+    },
+    {
+      "midi": "82 51",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel2]",
+      "description": "TouchWheel released deck2 (B)"
+    },
+    {
+      "control": "deck1.jog.deck_c_touch",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel3]",
+      "description": "TouchWheel pressed deck3 (C)"
+    },
+    {
+      "midi": "81 51",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel3]",
+      "description": "TouchWheel released deck3 (C)"
+    },
+    {
+      "control": "deck2.jog.deck_d_touch",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel4]",
+      "description": "TouchWheel pressed deck4 (D)"
+    },
+    {
+      "midi": "83 51",
+      "js": "mc3000.wheelTouch",
+      "group": "[Channel4]",
+      "description": "TouchWheel released deck4 (D)"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "mc3000.rate",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "mc3000.rate",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mix_l_cue",
+      "bind": "[Channel1],pfl",
+      "description": "Cue PFL deck1 (A)"
+    },
+    {
+      "control": "mix_r_cue",
+      "bind": "[Channel2],pfl",
+      "description": "Cue PFL deck2 (B)"
+    },
+    {
+      "control": "mix_l_cue.deck_c",
+      "bind": "[Channel3],pfl",
+      "description": "Cue PFL deck3 (C)"
+    },
+    {
+      "control": "mix_r_cue.deck_d",
+      "bind": "[Channel4],pfl",
+      "description": "Cue PFL deck4 (D)"
+    },
+    {
+      "control": "deck1.efx1",
+      "bind": "[Channel1],beatloop_2_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.efx2",
+      "bind": "[Channel1],beatloop_4_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.efx3",
+      "bind": "[Channel1],beatloop_8_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck1.efx4",
+      "bind": "[Channel1],beatloop_16_activate",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "control": "deck2.efx1",
+      "js": "mc3000.efx_beatLoopX",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.efx2",
+      "js": "mc3000.efx_beatLoopX",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.efx3",
+      "js": "mc3000.efx_beatLoopX",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.efx4",
+      "js": "mc3000.efx_beatLoopX",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_3",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_3",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_5",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_5",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_7",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_7",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_2",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_2",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_4",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_4",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_6",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_6",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.cue_8",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.cue_8",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 17",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 17",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 18",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 18",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 19",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 19",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 20",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 20",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 48",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 48",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 49",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 49",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 4A",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 4A",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 4B",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 4B",
+      "js": "mc3000.hotcueset",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.efx1_knob",
+      "js": "mc3000.lfoPeriod",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "deck1.efx2_knob",
+      "js": "mc3000.lfoDepth",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "deck1.efx3_knob",
+      "js": "mc3000.lfoDelay",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "deck1.efx4_knob",
+      "js": "mc3000.micVolume",
+      "group": "[Flanger]"
+    },
+    {
+      "control": "deck2.efx1_knob",
+      "js": "mc3000.headMix",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck2.efx2_knob",
+      "js": "mc3000.headVolume",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck2.efx3_knob",
+      "js": "mc3000.masterBalance",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck2.efx4_knob",
+      "js": "mc3000.masterVolume",
+      "group": "[Master]"
+    },
+    {
+      "control": "deck1.efx1.sampler_1",
+      "bind": "[Sampler1],play"
+    },
+    {
+      "control": "deck1.efx1_knob.samp_sampler_1_gain",
+      "bind": "[Sampler1],pregain"
+    },
+    {
+      "control": "deck1.efx2.sampler_2",
+      "bind": "[Sampler2],play"
+    },
+    {
+      "control": "deck1.efx2_knob.samp_sampler_2_gain",
+      "bind": "[Sampler2],pregain"
+    },
+    {
+      "control": "deck1.efx3.sampler_3",
+      "bind": "[Sampler3],play"
+    },
+    {
+      "control": "deck1.efx3_knob.samp_sampler_3_gain",
+      "bind": "[Sampler3],pregain"
+    },
+    {
+      "control": "deck1.efx4.sampler_4",
+      "bind": "[Sampler4],play"
+    },
+    {
+      "control": "deck1.efx4_knob.samp_sampler_4_gain",
+      "bind": "[Sampler4],pregain"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "mc3000.cue_default",
+      "group": "[Channel1]",
+      "description": "Cue BT pressed deck1 (A)"
+    },
+    {
+      "midi": "80 42",
+      "js": "mc3000.cue_default",
+      "group": "[Channel1]",
+      "description": "Cue BT released deck1 (A)"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "mc3000.cue_default",
+      "group": "[Channel2]",
+      "description": "Cue BT pressed deck2 (B)"
+    },
+    {
+      "midi": "82 42",
+      "js": "mc3000.cue_default",
+      "group": "[Channel2]",
+      "description": "Cue BT released deck2 (B)"
+    },
+    {
+      "control": "deck1.cue.deck_c",
+      "js": "mc3000.cue_default",
+      "group": "[Channel3]",
+      "description": "Cue BT pressed deck3 (C)"
+    },
+    {
+      "midi": "81 42",
+      "js": "mc3000.cue_default",
+      "group": "[Channel3]",
+      "description": "Cue BT released deck3 (C)"
+    },
+    {
+      "control": "deck2.cue.deck_d",
+      "js": "mc3000.cue_default",
+      "group": "[Channel4]",
+      "description": "Cue BT pressed deck4 (D)"
+    },
+    {
+      "midi": "83 42",
+      "js": "mc3000.cue_default",
+      "group": "[Channel4]",
+      "description": "Cue BT released deck4 (D)"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "description": "Play BT deck1 (A)"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "description": "Play BT deck2 (B)"
+    },
+    {
+      "control": "deck1.play.deck_c",
+      "bind": "[Channel3],play",
+      "description": "Play BT deck3 (C)"
+    },
+    {
+      "control": "deck2.play.deck_d",
+      "bind": "[Channel4],play",
+      "description": "Play BT deck4 (D)"
+    },
+    {
+      "control": "deck1.loop.in",
+      "js": "mc3000.loopIn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.in",
+      "js": "mc3000.loopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.out",
+      "js": "mc3000.loopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.out",
+      "js": "mc3000.loopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cut",
+      "js": "mc3000.loopCutM",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cut",
+      "js": "mc3000.loopCutM",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.cut_2",
+      "js": "mc3000.loopCutP",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.cut_2",
+      "js": "mc3000.loopCutP",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.auto",
+      "js": "mc3000.autoLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.loop.auto",
+      "js": "mc3000.autoLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 1D",
+      "js": "mc3000.autoLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 1D",
+      "js": "mc3000.autoLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "sample",
+      "js": "mc3000.killMid",
+      "group": "[Channel1]",
+      "description": "BT Sample"
+    },
+    {
+      "control": "efx",
+      "js": "mc3000.killMid",
+      "group": "[Channel2]",
+      "description": "BT EFX"
+    },
+    {
+      "control": "browse.knob",
+      "js": "mc3000.killBass",
+      "group": "[Channel1]",
+      "description": "BT Browse"
+    },
+    {
+      "control": "record",
+      "js": "mc3000.killBass",
+      "group": "[Channel2]",
+      "description": "BT Record"
+    },
+    {
+      "control": "cfmode",
+      "js": "mc3000.cfMode",
+      "group": "[Channel1]",
+      "description": "BT CfMode"
+    },
+    {
+      "control": "load_ac",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "control": "load_bd",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "control": "fwd",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "control": "sel.press",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "control": "sel",
+      "js": "mc3000.selectKnob",
+      "group": "[Playlist]",
+      "description": "Track select knob"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "description": "Keylock BT deck1 (A)"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "description": "Keylock BT deck2 (B)"
+    },
+    {
+      "control": "deck1.keylock.deck_c",
+      "bind": "[Channel3],keylock",
+      "description": "Keylock BT deck3 (C)"
+    },
+    {
+      "control": "deck2.keylock.deck_d",
+      "bind": "[Channel4],keylock",
+      "description": "Keylock BT deck4 (D)"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],beatsync",
+      "description": "Sync BT deck1 (A)"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],beatsync",
+      "description": "Sync BT deck2 (B)"
+    },
+    {
+      "control": "deck1.sync.deck_c",
+      "bind": "[Channel3],beatsync",
+      "description": "Sync BT deck3 (C)"
+    },
+    {
+      "control": "deck2.sync.deck_d",
+      "bind": "[Channel4],beatsync",
+      "description": "Sync BT deck4 (D)"
+    },
+    {
+      "control": "deck1.vinyl",
+      "js": "mc3000.vinylmode",
+      "group": "[Channel1]",
+      "description": "VinylMode BT deck1 (A)"
+    },
+    {
+      "control": "deck2.vinyl",
+      "js": "mc3000.vinylmode",
+      "group": "[Channel2]",
+      "description": "VinylMode BT deck2 (B)"
+    },
+    {
+      "control": "deck1.vinyl.deck_c",
+      "js": "mc3000.vinylmode",
+      "group": "[Channel3]",
+      "description": "VinylMode BT deck3 (C)"
+    },
+    {
+      "control": "deck2.vinyl.deck_d",
+      "js": "mc3000.vinylmode",
+      "group": "[Channel4]",
+      "description": "VinylMode BT deck4 (D)"
+    },
+    {
+      "control": "deck1.bend.up",
+      "js": "mc3000.bendUp",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.bend.down",
+      "js": "mc3000.bendDown",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0C",
+      "js": "mc3000.bendUp",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 0D",
+      "js": "mc3000.bendDown",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.bend.up",
+      "js": "mc3000.bendUp",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.bend.down",
+      "js": "mc3000.bendDown",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 0C",
+      "js": "mc3000.bendUp",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "82 0D",
+      "js": "mc3000.bendDown",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.shift",
+      "js": "mc3000.shift",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.shift",
+      "js": "mc3000.shift",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 60",
+      "js": "mc3000.shift",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "82 61",
+      "js": "mc3000.shift",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "fxon_l1",
+      "js": "mc3000.fxon1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "fxon_r1",
+      "js": "mc3000.fxon1",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "fxon_l2",
+      "js": "mc3000.fxon2",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "fxon_r2",
+      "js": "mc3000.fxon2",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_manual": "denon_mc3000"
+}

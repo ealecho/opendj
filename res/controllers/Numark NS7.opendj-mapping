@@ -1,0 +1,412 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark NS7",
+  "author": "Anders Gunnarsson",
+  "description": "Numark NS7 controller preliminary mapping, v1.9.0 Requires script v1.9.0",
+  "controller": {
+    "name": "Numark NS7",
+    "ports": [
+      "Numark NS7 MIDI"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-NS7-scripts.js",
+      "prefix": "NumarkNS7"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1A",
+      "js": "NumarkNS7.rate_range",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],hotcue_5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel1],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 21",
+      "js": "NumarkNS7.scratch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel1],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 00",
+      "js": "NumarkNS7.jog_move",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 45",
+      "bind": "[Channel1],playposition"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel2],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 3B",
+      "js": "NumarkNS7.rate_range",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],cue_default",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel2],hotcue_5_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel2],reloop_exit",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 42",
+      "js": "NumarkNS7.scratch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel2],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Channel2],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 02",
+      "js": "NumarkNS7.jog_move",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 4D",
+      "bind": "[Channel2],playposition"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 42",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 40",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel2],volume"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],play",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 1F",
+      "bind": "[Channel2],play",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],cue_default",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 1E",
+      "bind": "[Channel2],cue_default",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 3B",
+      "bind": "[Channel1],playposition",
+      "min": 0.9,
+      "max": 0.99
+    },
+    {
+      "midi": "B0 53",
+      "bind": "[Channel2],playposition",
+      "min": 0.9,
+      "max": 0.99
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],pfl",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel2],pfl",
+      "min": 0.5
+    },
+    {
+      "midi": "B0 36",
+      "bind": "[Master],vu_meter",
+      "min": 0.0
+    }
+  ],
+  "mixxx_manual": "numark_ns7"
+}

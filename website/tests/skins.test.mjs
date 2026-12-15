@@ -297,3 +297,45 @@ test("stars, comments, reports and taking a skin down", async () => {
   assert.equal((await call(one.onRequestGet, req("/api/skins/sunset", { cookie: dana }), p)).status, 200);
   assert.equal((await submit(dana, skin({ version: "2.0.0" }))).status, 403);
 });
+
+test("openDJ's own skins are published from the site's files, once", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const { mkdtempSync, readFileSync: read } = await import("node:fs");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { resetOfficial } = await import("../functions/api/skins/_official.js");
+  const out = mkdtempSync(join(tmpdir(), "official-"));
+  execFileSync("python3", [here("../tools/official_skins.py"), here(".."), out]);
+  let fetches = 0;
+  env.ASSETS = {
+    async fetch(url) {
+      fetches++;
+      const p = new URL(url).pathname.replace("/skins/official/", "");
+      try {
+        return new Response(read(join(out, "skins", "official", p)));
+      } catch {
+        return new Response("", { status: 404 });
+      }
+    },
+  };
+  resetOfficial();
+  // Someone else can't take an opendj. id.
+  const dana = await addUser(1, "dana");
+  const taken = await submit(dana, skin({ id: "opendj.moss" }));
+  assert.equal(taken.status, 409);
+
+  let r = await call(list.onRequestGet, req("/api/skins?sort=new"));
+  const names = r.data.skins.map((s) => s.name).sort();
+  assert.deepEqual(names, ["Glacier", "Moss", "Phosphor", "Sakura", "Tape"]);
+  assert.ok(r.data.skins.every((s) => s.author.login === "openDJ"));
+  const moss = r.data.skins.find((s) => s.name === "Moss");
+  assert.deepEqual(moss.tags, ["dark", "light"]);
+  r = await call(download.onRequestGet, req(`/api/skins/${moss.slug}/download`), { slug: moss.slug });
+  assert.equal(r.status, 200);
+
+  // The next list doesn't publish them again.
+  const before = fetches;
+  r = await call(list.onRequestGet, req("/api/skins"));
+  assert.equal(r.data.skins.length, 5);
+  assert.equal(fetches, before + 1);
+});

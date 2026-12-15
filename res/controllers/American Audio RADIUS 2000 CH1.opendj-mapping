@@ -1,0 +1,162 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "American Audio Radius 2000 CH1",
+  "author": "Markus Steinbauer",
+  "description": "American Audio Radius 2000 mapping for Deck 1",
+  "controller": {
+    "name": "American Audio Radius 2000 CH1",
+    "ports": [
+      "Radius 2000 MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "American-Audio-RADIUS-2000-scripts.js",
+      "prefix": "RADIUS2000"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 38",
+      "js": "RADIUS2000.trackSearch",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "RADIUS2000.menuSearch",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 30",
+      "js": "RADIUS2000.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 26",
+      "js": "RADIUS2000.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "RADIUS2000.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "RADIUS2000.play",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 06",
+      "js": "RADIUS2000.keylock",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "RADIUS2000.pitchRateRange",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 01",
+      "js": "RADIUS2000.pitchRate",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "RADIUS2000.flanger",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "RADIUS2000.flangerDelay",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],beatloop_4"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],loop_double"
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "E0",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],hotcue_4_activate"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Playlist],SelectPrevTrack"
+    }
+  ],
+  "mixxx_manual": "american_audio_radius_2000"
+}

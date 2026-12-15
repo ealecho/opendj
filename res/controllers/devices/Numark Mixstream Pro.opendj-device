@@ -4,7 +4,7 @@
   "name": "Numark Mixstream Pro",
   "generated": true,
   "category": "standalone",
-  "mapping": "Numark-Mixstream-Pro.midi.xml",
+  "mapping": "Numark-Mixstream-Pro.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "touch", "label": "PLATTER", "midi": "92 21", "mode": "Touch"},
     "deck1.jog.turn": {"kind": "jog", "midi": "B2 37", "of": "deck1.jog", "mode": "Turn"},

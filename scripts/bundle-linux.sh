@@ -1,9 +1,11 @@
 #!/bin/sh
 # Packages a compiled binary for Linux as
-#   dist/opendj-VERSION-linux-x86_64.tar.gz   (unpack anywhere)
-#   dist/openDJ-VERSION-x86_64.AppImage       (one file, updates itself)
-#   dist/opendj_VERSION_amd64.deb             (Debian, Ubuntu, Mint, Pop!_OS)
-#   dist/opendj-VERSION-1.x86_64.rpm          (Fedora, openSUSE, RHEL)
+#   dist/opendj-VERSION-linux-ARCH.tar.gz   (unpack anywhere)
+#   dist/openDJ-VERSION-ARCH.AppImage       (one file, updates itself)
+#   dist/opendj_VERSION_DEBARCH.deb         (Debian, Ubuntu, Mint, Pop!_OS)
+#   dist/opendj-VERSION-1.ARCH.rpm          (Fedora, openSUSE, RHEL)
+# ARCH is this machine's (uname -m): x86_64 or aarch64 (DEBARCH amd64 or
+# arm64), so run it on the architecture the binary was built for.
 # Usage: scripts/bundle-linux.sh BINARY VERSION
 # Needs ImageMagick (convert), dpkg-deb, rpmbuild (the "rpm" package on
 # Ubuntu) and network access to fetch appimagetool.
@@ -11,6 +13,7 @@ set -eu
 binary=$1
 version=$2
 root=$(pwd)
+arch=$(uname -m)
 mkdir -p dist
 
 # A usr/ tree, the same layout as an install under /usr or /usr/local.
@@ -52,7 +55,7 @@ sed -e "s/@VERSION@/$version/g" -e "s/@DATE@/$(date -u +%Y-%m-%d)/" \
   "res/linux/$id.metainfo.xml" > "$appdir/usr/share/metainfo/$id.metainfo.xml"
 
 # Tarball: unpack anywhere and run opendj/bin/opendj.
-tarname=opendj-$version-linux-x86_64
+tarname=opendj-$version-linux-$arch
 rm -rf "dist/$tarname"
 cp -R "$appdir/usr" "dist/$tarname"
 cp README.md LICENSE NOTICE "dist/$tarname/"
@@ -68,12 +71,12 @@ here=$(dirname "$(readlink -f "$0")")
 exec "$here/usr/bin/opendj" "$@"
 APPRUN
 chmod +x "$appdir/AppRun"
-tool=dist/appimagetool
+tool=dist/appimagetool-$arch
 if [ ! -x "$tool" ]; then
-  curl -fsSL -o "$tool" https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+  curl -fsSL -o "$tool" "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-$arch.AppImage"
   chmod +x "$tool"
 fi
-ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$tool" --no-appstream "$appdir" "$root/dist/openDJ-$version-x86_64.AppImage"
+ARCH=$arch APPIMAGE_EXTRACT_AND_RUN=1 "$tool" --no-appstream "$appdir" "$root/dist/openDJ-$version-$arch.AppImage"
 
 # .deb and .rpm: installed under /usr by the system's software installer.
 # They also put the HID controller rule where udev reads it, so Traktor
@@ -95,7 +98,7 @@ debroot=dist/deb
 rm -rf "$debroot"
 mkdir -p "$debroot/DEBIAN"
 cp -R "$pkgroot" "$debroot/usr"
-case $(uname -m) in x86_64) debarch=amd64 ;; aarch64) debarch=arm64 ;; *) debarch=$(uname -m) ;; esac
+case $arch in x86_64) debarch=amd64 ;; aarch64) debarch=arm64 ;; *) debarch=$arch ;; esac
 cat > "$debroot/DEBIAN/control" <<CONTROL
 Package: opendj
 Version: $pkgver
@@ -164,5 +167,5 @@ $studio_files
 SPEC
 rpmbuild --quiet -bb --define "_topdir $rpmtop" --define "__strip /bin/true" \
   --define "debug_package %{nil}" --define "_build_id_links none" "$rpmtop/SPECS/opendj.spec"
-rpmarch=$(uname -m)
+rpmarch=$arch
 cp "$rpmtop/RPMS/$rpmarch/opendj-$pkgver-1.$rpmarch.rpm" "dist/opendj-$version-1.$rpmarch.rpm"

@@ -1,0 +1,819 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Vestax VCI-300",
+  "author": "Uwe Klotz",
+  "controller": {
+    "name": "Vestax VCI-300",
+    "ports": [
+      "Vestax VCI-300"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Vestax-VCI-300-scripts.js",
+      "prefix": "VestaxVCI300"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 18",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "VestaxVCI300.onCrossfaderCurve",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "VestaxVCI300.onLinefaderCurve",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Master],headMix",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 52",
+      "js": "VestaxVCI300.onScrollButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "VestaxVCI300.onCratesButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "VestaxVCI300.onFilesButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "VestaxVCI300.onBrowseButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4D",
+      "js": "VestaxVCI300.onNavigationUpButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "VestaxVCI300.onNavigationDownButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 4F",
+      "js": "VestaxVCI300.onNavigationBackButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 50",
+      "js": "VestaxVCI300.onNavigationFwdButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 51",
+      "js": "VestaxVCI300.onNavigationTabButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 31",
+      "js": "VestaxVCI300.onShiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "js": "VestaxVCI300.onShiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 24",
+      "js": "VestaxVCI300.onCueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 37",
+      "js": "VestaxVCI300.onCueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 25",
+      "js": "VestaxVCI300.onPlayButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 38",
+      "js": "VestaxVCI300.onPlayButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],reverseroll",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],reverseroll",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 10",
+      "js": "VestaxVCI300.onFilterMidKnob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 16",
+      "js": "VestaxVCI300.onFilterMidKnob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "VestaxVCI300.onPitchHighValue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 2D",
+      "js": "VestaxVCI300.onPitchLowValue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 13",
+      "js": "VestaxVCI300.onPitchHighValue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "VestaxVCI300.onPitchLowValue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "80 29",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "midi": "80 3C",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "midi": "90 27",
+      "js": "VestaxVCI300.onPitchShiftDownButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 28",
+      "js": "VestaxVCI300.onPitchShiftUpButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "VestaxVCI300.onPitchShiftDownButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "VestaxVCI300.onPitchShiftUpButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "VestaxVCI300.onScratchButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 53",
+      "js": "VestaxVCI300.onJogTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "VestaxVCI300.onJogHighValue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "VestaxVCI300.onJogLowValue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 40",
+      "js": "VestaxVCI300.onScratchButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 54",
+      "js": "VestaxVCI300.onJogTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1D",
+      "js": "VestaxVCI300.onJogHighValue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3D",
+      "js": "VestaxVCI300.onJogLowValue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 2E",
+      "js": "VestaxVCI300.onOut1LoopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "VestaxVCI300.onOut2LoopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 30",
+      "js": "VestaxVCI300.onOut3LoopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3D",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 41",
+      "js": "VestaxVCI300.onOut1LoopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 42",
+      "js": "VestaxVCI300.onOut2LoopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 43",
+      "js": "VestaxVCI300.onOut3LoopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 33",
+      "js": "VestaxVCI300.onAutoLoopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 46",
+      "js": "VestaxVCI300.onAutoLoopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "button"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],keylock",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],keylock",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 71",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 73",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 72",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 74",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4D",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 55",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 57",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Channel1],loop_start_position",
+      "min": 0.0,
+      "max": 2147483647.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel1],loop_start_position",
+      "min": -2.0,
+      "max": -2.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],loop_end_position",
+      "min": 0.0,
+      "max": 2147483647.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],loop_end_position",
+      "min": -2.0,
+      "max": -2.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 54",
+      "bind": "[Channel2],loop_start_position",
+      "min": 0.0,
+      "max": 2147483647.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],loop_start_position",
+      "min": -2.0,
+      "max": -2.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 56",
+      "bind": "[Channel2],loop_end_position",
+      "min": 0.0,
+      "max": 2147483647.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel2],loop_end_position",
+      "min": -2.0,
+      "max": -2.0,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 58",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 64",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.09,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 70",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.09,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 63",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.18,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6F",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.18,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 62",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.27,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6E",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.27,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 61",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.36,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6D",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.36,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 60",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.45,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6C",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.45,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5F",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.54,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6B",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.54,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5E",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.63,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 6A",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.63,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5D",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.72,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 69",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.72,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5C",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.8,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 68",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.8,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5B",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.88,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 67",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.88,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 5A",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.94,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 66",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.94,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 59",
+      "bind": "[Channel1],peak_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    },
+    {
+      "midi": "90 65",
+      "bind": "[Channel2],peak_indicator",
+      "min": 0.5,
+      "on_value": 127,
+      "off_value": 0
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=4021",
+  "mixxx_manual": "vestax_vci_300"
+}

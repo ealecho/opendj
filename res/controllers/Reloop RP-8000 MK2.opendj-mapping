@@ -1,0 +1,854 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop RP-8000MK2",
+  "author": "openDJ",
+  "description": "openDJ's own mapping, from the control list djay Pro's mapping uses.",
+  "device": "Reloop RP-8000MK2",
+  "controller": {
+    "name": "Reloop RP-8000MK2",
+    "ports": [
+      "RP8000mk2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-djay-scripts.js"
+    },
+    {
+      "file": "Reloop-RP-8000-MK2-scripts.js",
+      "prefix": "ReloopRP8000MK2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "pad1",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1 | Pitch play 5 | Loop 32 beats | Loop roll 1/16 beats | ..."
+    },
+    {
+      "control": "pad2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2 | Pitch play 6 | Loop 16 beats | Loop roll 1/8 beats | ..."
+    },
+    {
+      "control": "pad3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3 | Pitch play 7 | Loop 8 beats | Loop roll 1/4 beats | ..."
+    },
+    {
+      "control": "pad4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4 | Pitch play 8 | Loop 4 beats | Loop roll 1/2 beats | ..."
+    },
+    {
+      "control": "pad5",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5 | Pitch play 1 | Loop 2 beats | Loop roll 1 beat | ..."
+    },
+    {
+      "control": "pad6",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6 | Pitch play 2 | Loop 1 beat | Loop roll 2 beats | ..."
+    },
+    {
+      "control": "pad7",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7 | Pitch play 3 | Loop 1/2 beats | Loop roll 4 beats | ..."
+    },
+    {
+      "control": "pad8",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8 | Pitch play 4 | Loop 1/4 beats | Loop roll 8 beats | ..."
+    },
+    {
+      "control": "pad1.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 1 | Pitch play: hot cue 1 | Sampler 1 stop"
+    },
+    {
+      "control": "pad2.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 2 | Pitch play: hot cue 2 | Sampler 2 stop"
+    },
+    {
+      "control": "pad3.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 3 | Pitch play: hot cue 3 | Sampler 3 stop"
+    },
+    {
+      "control": "pad4.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 4 | Pitch play: hot cue 4 | Sampler 4 stop"
+    },
+    {
+      "control": "pad5.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 5 | Pitch play: hot cue 5 | Sampler 5 stop"
+    },
+    {
+      "control": "pad6.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 6 | Pitch play: hot cue 6 | Sampler 6 stop"
+    },
+    {
+      "control": "pad7.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 7 | Pitch play: hot cue 7 | Sampler 7 stop"
+    },
+    {
+      "control": "pad8.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 8 | Pitch play: hot cue 8 | Sampler 8 stop"
+    },
+    {
+      "control": "pad1.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 1 on/off"
+    },
+    {
+      "control": "pad2.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 2 on/off"
+    },
+    {
+      "control": "pad3.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 3 on/off"
+    },
+    {
+      "control": "pad4.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 4 on/off"
+    },
+    {
+      "control": "pad5.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 1 alone"
+    },
+    {
+      "control": "pad6.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 2 alone"
+    },
+    {
+      "control": "pad7.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 3 alone"
+    },
+    {
+      "control": "pad8.stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Stem 4 alone"
+    },
+    {
+      "control": "pad1.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1 | Pitch play 5 | Loop 32 beats | Loop roll 1/16 beats | ..."
+    },
+    {
+      "control": "pad2.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2 | Pitch play 6 | Loop 16 beats | Loop roll 1/8 beats | ..."
+    },
+    {
+      "control": "pad3.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3 | Pitch play 7 | Loop 8 beats | Loop roll 1/4 beats | ..."
+    },
+    {
+      "control": "pad4.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4 | Pitch play 8 | Loop 4 beats | Loop roll 1/2 beats | ..."
+    },
+    {
+      "control": "pad5.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5 | Pitch play 1 | Loop 2 beats | Loop roll 1 beat | ..."
+    },
+    {
+      "control": "pad6.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6 | Pitch play 2 | Loop 1 beat | Loop roll 2 beats | ..."
+    },
+    {
+      "control": "pad7.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7 | Pitch play 3 | Loop 1/2 beats | Loop roll 4 beats | ..."
+    },
+    {
+      "control": "pad8.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8 | Pitch play 4 | Loop 1/4 beats | Loop roll 8 beats | ..."
+    },
+    {
+      "control": "pad1.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 1 | Pitch play: hot cue 1 | Sampler 1 stop"
+    },
+    {
+      "control": "pad2.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 2 | Pitch play: hot cue 2 | Sampler 2 stop"
+    },
+    {
+      "control": "pad3.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 3 | Pitch play: hot cue 3 | Sampler 3 stop"
+    },
+    {
+      "control": "pad4.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 4 | Pitch play: hot cue 4 | Sampler 4 stop"
+    },
+    {
+      "control": "pad5.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 5 | Pitch play: hot cue 5 | Sampler 5 stop"
+    },
+    {
+      "control": "pad6.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 6 | Pitch play: hot cue 6 | Sampler 6 stop"
+    },
+    {
+      "control": "pad7.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 7 | Pitch play: hot cue 7 | Sampler 7 stop"
+    },
+    {
+      "control": "pad8.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 8 | Pitch play: hot cue 8 | Sampler 8 stop"
+    },
+    {
+      "control": "pad1.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 1 on/off"
+    },
+    {
+      "control": "pad2.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 2 on/off"
+    },
+    {
+      "control": "pad3.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 3 on/off"
+    },
+    {
+      "control": "pad4.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 4 on/off"
+    },
+    {
+      "control": "pad5.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 1 alone"
+    },
+    {
+      "control": "pad6.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 2 alone"
+    },
+    {
+      "control": "pad7.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 3 alone"
+    },
+    {
+      "control": "pad8.deck_2_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Stem 4 alone"
+    },
+    {
+      "control": "pad1.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 1 | Pitch play 5 | Loop 32 beats | Loop roll 1/16 beats | ..."
+    },
+    {
+      "control": "pad2.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 2 | Pitch play 6 | Loop 16 beats | Loop roll 1/8 beats | ..."
+    },
+    {
+      "control": "pad3.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 3 | Pitch play 7 | Loop 8 beats | Loop roll 1/4 beats | ..."
+    },
+    {
+      "control": "pad4.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 4 | Pitch play 8 | Loop 4 beats | Loop roll 1/2 beats | ..."
+    },
+    {
+      "control": "pad5.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 5 | Pitch play 1 | Loop 2 beats | Loop roll 1 beat | ..."
+    },
+    {
+      "control": "pad6.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 6 | Pitch play 2 | Loop 1 beat | Loop roll 2 beats | ..."
+    },
+    {
+      "control": "pad7.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 7 | Pitch play 3 | Loop 1/2 beats | Loop roll 4 beats | ..."
+    },
+    {
+      "control": "pad8.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Hot cue 8 | Pitch play 4 | Loop 1/4 beats | Loop roll 8 beats | ..."
+    },
+    {
+      "control": "pad1.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 1 | Pitch play: hot cue 1 | Sampler 1 stop"
+    },
+    {
+      "control": "pad2.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 2 | Pitch play: hot cue 2 | Sampler 2 stop"
+    },
+    {
+      "control": "pad3.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 3 | Pitch play: hot cue 3 | Sampler 3 stop"
+    },
+    {
+      "control": "pad4.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 4 | Pitch play: hot cue 4 | Sampler 4 stop"
+    },
+    {
+      "control": "pad5.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 5 | Pitch play: hot cue 5 | Sampler 5 stop"
+    },
+    {
+      "control": "pad6.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 6 | Pitch play: hot cue 6 | Sampler 6 stop"
+    },
+    {
+      "control": "pad7.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 7 | Pitch play: hot cue 7 | Sampler 7 stop"
+    },
+    {
+      "control": "pad8.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel1]",
+      "description": "Delete hot cue 8 | Pitch play: hot cue 8 | Sampler 8 stop"
+    },
+    {
+      "control": "pad1.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 1 on/off"
+    },
+    {
+      "control": "pad2.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 2 on/off"
+    },
+    {
+      "control": "pad3.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 3 on/off"
+    },
+    {
+      "control": "pad4.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 4 on/off"
+    },
+    {
+      "control": "pad5.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 1 alone"
+    },
+    {
+      "control": "pad6.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 2 alone"
+    },
+    {
+      "control": "pad7.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 3 alone"
+    },
+    {
+      "control": "pad8.deck_3_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Stem 4 alone"
+    },
+    {
+      "control": "pad1.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 1 | Pitch play 5 | Loop 32 beats | Loop roll 1/16 beats | ..."
+    },
+    {
+      "control": "pad2.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 2 | Pitch play 6 | Loop 16 beats | Loop roll 1/8 beats | ..."
+    },
+    {
+      "control": "pad3.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 3 | Pitch play 7 | Loop 8 beats | Loop roll 1/4 beats | ..."
+    },
+    {
+      "control": "pad4.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 4 | Pitch play 8 | Loop 4 beats | Loop roll 1/2 beats | ..."
+    },
+    {
+      "control": "pad5.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 5 | Pitch play 1 | Loop 2 beats | Loop roll 1 beat | ..."
+    },
+    {
+      "control": "pad6.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 6 | Pitch play 2 | Loop 1 beat | Loop roll 2 beats | ..."
+    },
+    {
+      "control": "pad7.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 7 | Pitch play 3 | Loop 1/2 beats | Loop roll 4 beats | ..."
+    },
+    {
+      "control": "pad8.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Hot cue 8 | Pitch play 4 | Loop 1/4 beats | Loop roll 8 beats | ..."
+    },
+    {
+      "control": "pad1.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 1 | Pitch play: hot cue 1 | Sampler 1 stop"
+    },
+    {
+      "control": "pad2.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 2 | Pitch play: hot cue 2 | Sampler 2 stop"
+    },
+    {
+      "control": "pad3.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 3 | Pitch play: hot cue 3 | Sampler 3 stop"
+    },
+    {
+      "control": "pad4.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 4 | Pitch play: hot cue 4 | Sampler 4 stop"
+    },
+    {
+      "control": "pad5.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 5 | Pitch play: hot cue 5 | Sampler 5 stop"
+    },
+    {
+      "control": "pad6.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 6 | Pitch play: hot cue 6 | Sampler 6 stop"
+    },
+    {
+      "control": "pad7.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 7 | Pitch play: hot cue 7 | Sampler 7 stop"
+    },
+    {
+      "control": "pad8.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel2]",
+      "description": "Delete hot cue 8 | Pitch play: hot cue 8 | Sampler 8 stop"
+    },
+    {
+      "control": "pad1.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 1 on/off"
+    },
+    {
+      "control": "pad2.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 2 on/off"
+    },
+    {
+      "control": "pad3.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 3 on/off"
+    },
+    {
+      "control": "pad4.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 4 on/off"
+    },
+    {
+      "control": "pad5.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 1 alone"
+    },
+    {
+      "control": "pad6.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 2 alone"
+    },
+    {
+      "control": "pad7.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 3 alone"
+    },
+    {
+      "control": "pad8.deck_4_stems",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Stem 4 alone"
+    },
+    {
+      "control": "browse",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Browse the list"
+    },
+    {
+      "control": "browse.load_deck_1",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 1"
+    },
+    {
+      "control": "browse.load_deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 2"
+    },
+    {
+      "control": "browse.load_deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 3"
+    },
+    {
+      "control": "browse.load_deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 4"
+    },
+    {
+      "control": "browse.back",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Library]",
+      "description": "Back"
+    },
+    {
+      "control": "mode1",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "mode1.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "mode3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "mode3.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "mode2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: auto loop"
+    },
+    {
+      "control": "mode2.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "mode4.shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    },
+    {
+      "control": "mode4.user",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: user1"
+    },
+    {
+      "control": "mode4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "mode1.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "mode1.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "mode3.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "mode3.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "mode2.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: auto loop"
+    },
+    {
+      "control": "mode2.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "mode4.deck_2_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    },
+    {
+      "control": "mode4.deck_2_user",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: user1"
+    },
+    {
+      "control": "mode4.deck_2",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "mode1.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "mode1.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "mode3.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "mode3.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "mode2.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: auto loop"
+    },
+    {
+      "control": "mode2.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "mode4.deck_3_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    },
+    {
+      "control": "mode4.deck_3_user",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: user1"
+    },
+    {
+      "control": "mode4.deck_3",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "mode1.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "mode1.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "mode3.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "mode3.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "mode2.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: auto loop"
+    },
+    {
+      "control": "mode2.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "mode4.deck_4_shift",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    },
+    {
+      "control": "mode4.deck_4_user",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: user1"
+    },
+    {
+      "control": "mode4.deck_4",
+      "js": "ReloopRP8000MK2.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    }
+  ]
+}

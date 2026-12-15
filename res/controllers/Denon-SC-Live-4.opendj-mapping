@@ -1,0 +1,1253 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon SC Live 4",
+  "author": "Jammes Luckett (pka Sister Transistor) // Art Mechanix",
+  "description": "Mapping for Denon SC Live 4 integration with Mixxx. Includes core functions such as decks and mixer channels 1-4, pad modes, Sweep and BPM FX, beatjumps, active loops, meters, and library navigation. Also includes additional features from the controller's screen and helpful enhancements. See the Mixxx manual for the full feature guide. Code adapted from Denon Prime 4 mapping by Levi Williams (Whanake / whanake-music) and RattyDAVE.",
+  "device": "Denon SC Live 4",
+  "controller": {
+    "name": "Denon SC Live 4",
+    "ports": [
+      "denonsclive4"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Denon-SC-Live-4-scripts.js",
+      "prefix": "SCLive4"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n        <group label=\"Deck Buttons\">\n            <option variable=\"skipButtonBehavior\" type=\"enum\" label=\"What should the Track Skip buttons do?\">\n                <description>\n                    Choose what the |&lt;&lt; and &gt;&gt;| buttons do when pressed.\n                </description>\n                <value label=\"Load previous / next track (Denon)\" default=\"true\">denon</value>\n                <value label=\"Jump to start / end of track\">skip</value>\n                <value label=\"Hold to rewind / fast-forward\">seek</value>\n            </option>\n            <option variable=\"shiftSyncBehavior\" type=\"enum\" label=\"What should Shift + Sync do?\">\n                <description>\n                    Should this combination turn off Sync or turn Quantize on/off?\n                </description>\n                <value label=\"Turn sync off (Denon)\" default=\"true\">off</value>\n                <value label=\"Turn quantize on / off\">quantize</value>\n            </option>\n            <option variable=\"slipBehavior\" type=\"enum\" label=\"How should slip behave?\">\n                <description>\n                    Choose how slip ends\n                </description>\n                <value label=\"Resume after scratching and re-arm (Denon)\" default=\"true\">denon</value>\n                <value label=\"Manual end of slip\">mixxx</value>\n            </option>\n            <option variable=\"hotCueStemsLayer\" type=\"boolean\" default=\"false\" label=\"Second layer of hotcues pads will be stem mutes\">\n                <description>\n                    Enable the stems layer for the cue pads (requires Mixxx 2.6+)\n                </description>\n            </option>\n            <option variable=\"hotCuePitchPlayLayer\" type=\"boolean\" default=\"true\" label=\"Second (or third) layer of hotcues pads will be pitch play\">\n                <description>\n                    Enable the pitch play layer for the cue pads\n                </description>\n            </option>\n        </group>\n        <group label=\"When Mixxx Starts\">\n            <option variable=\"quantizeOnStartup\" type=\"boolean\" default=\"true\" label=\"Turn on quantize for all decks\">\n                <description>\n                    Snaps cues, loops and beat jumps to the beat.\n                </description>\n            </option>\n            <option variable=\"channelVolumesToZeroOnStartup\" type=\"boolean\" default=\"true\" label=\"Start with channel volumes at 0\">\n                <description>\n                    A safety net so nothing plays at full volume by surprise.\n                </description>\n            </option>\n        </group>\n        <group label=\"Loops\">\n            <option variable=\"loopAnchor\" type=\"enum\" label=\"When resizing loops, which end locks in place?\">\n                <description>\n                    Choose which point stays put when a loop gets longer or shorter.\n                </description>\n                <value label=\"Loop In point (Denon)\" default=\"true\">start</value>\n                <value label=\"Loop Out point\">end</value>\n                <value label=\"Each deck's own Mixxx setting\">mixxx</value>\n            </option>\n        </group>\n        <group label=\"Jog Wheels and Tempo\">\n            <option variable=\"wheelSensitivity\" type=\"real\" min=\"0.1\" max=\"2.0\" default=\"0.5\" label=\"Jog wheel sensitivity\">\n                <description>\n                    Larger numbers move the track further.\n                </description>\n            </option>\n            <option variable=\"rateRanges\" type=\"enum\" label=\"Tempo Range Preference\">\n                <description>\n                    Choose a range group for the tempo faders.\n                </description>\n                <value label=\"Denon: 4, 8, 10, 20, 50, 100%\" default=\"true\">denon</value>\n                <value label=\"Narrow: 4, 6, 8, 10, 16%\">narrow</value>\n                <value label=\"Wide: 8, 16, 50, 100%\">wide</value>\n            </option>\n        </group>\n        <group label=\"Sweep FX\">\n            <option variable=\"sweepFxMode\" type=\"enum\" label=\"Which presets have you assigned to the four Sweep FX buttons via the Quick Effects list?\">\n                <description>\n                    This may determine the behavior of some effects.\n                </description>\n                <value label=\"Default SCL4 Sweep FX\" default=\"true\">default</value>\n                <value label=\"Custom Sweep FX\">custom</value>\n            </option>\n            <option variable=\"sweepFxDisable\" type=\"enum\" label=\"Should pressing the active sweep FX button disable all sweep FX?\">\n                <description>\n                    Default follows Engine OS behavior; there's always a sweep effect enabled.\n                </description>\n                <value label=\"No (Denon)\" default=\"true\">nothing</value>\n                <value label=\"Yes\">disable</value>\n            </option>\n        </group>\n        <group label=\"Fader Echo\">\n            <option variable=\"faderEchoMode\" type=\"enum\" label=\"Fader Echo Style (when activated)\">\n                <description>\n                    Default uses Mixxx's Echo. Custom uses your own effect's settings.\n                </description>\n                <value label=\"Default SCL4 Fader Echo\" default=\"true\">default</value>\n                <value label=\"Custom Fader Echo\">custom</value>\n            </option>\n            <option variable=\"faderEchoTailBars\" type=\"integer\" min=\"1\" max=\"8\" default=\"1\" label=\"How many bars should Fader Echo last\">\n                <description>\n                    Counted from when the fader reaches zero.\n                </description>\n            </option>\n        </group>\n        <group label=\"Lighting Button\">\n            <option variable=\"lightingButtonAction\" type=\"enum\" label=\"What should the Lighting button do?\">\n                <description>\n                    Make sure your recording or live broadcast settings are set up in Mixxx's Preferences. Auto DJ needs tracks in its queue.\n                </description>\n                <value label=\"Nothing\" default=\"true\">none</value>\n                <value label=\"Record on / off\">record</value>\n                <value label=\"Auto DJ on / off\">autodj</value>\n                <value label=\"Live broadcast on / off\">broadcast</value>\n            </option>\n        </group>\n        <group label=\"Microphones\">\n            <option variable=\"talkoverDucking\" type=\"enum\" label=\"What style of Talkover or mic ducking do you prefer?\">\n                <description>\n                    When activating Shift + Mic 1 ON/Talkover, which Mixxx mode should be used? Manual - constant ducking or Auto - listens for audio.\n                </description>\n                <value label=\"Man\" default=\"true\">manual</value>\n                <value label=\"Auto\">auto</value>\n            </option>\n        </group>\n    </settings>"
+  },
+  "rows": [
+    {
+      "control": "mainvol",
+      "js": "SCLive4.masterGain.input",
+      "group": "[Master]",
+      "description": "SC Live 4 master volume knob (0xBF 0x14, captured)."
+    },
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Library Scroll Encoder"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "SCLive4.encoderLoad.input",
+      "group": "[Channel1]",
+      "description": "Library Scroll Button"
+    },
+    {
+      "midi": "8F 06",
+      "js": "SCLive4.encoderLoad.input",
+      "group": "[Channel1]",
+      "description": "Library Scroll Button (release)"
+    },
+    {
+      "control": "browse.back",
+      "js": "SCLive4.moveBack.input",
+      "group": "",
+      "description": "BACK Button"
+    },
+    {
+      "control": "fwd",
+      "js": "SCLive4.moveForward.input",
+      "group": "",
+      "description": "FWD Button"
+    },
+    {
+      "midi": "8F 03",
+      "js": "SCLive4.moveBack.input",
+      "group": "",
+      "description": "BACK Button (release)"
+    },
+    {
+      "midi": "8F 04",
+      "js": "SCLive4.moveForward.input",
+      "group": "",
+      "description": "FWD Button (release)"
+    },
+    {
+      "control": "load2",
+      "js": "SCLive4.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "Load to Right Deck Button"
+    },
+    {
+      "midi": "8F 01",
+      "js": "SCLive4.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "Load to Left Deck Button (release)"
+    },
+    {
+      "control": "load1",
+      "js": "SCLive4.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "Load to Left Deck Button"
+    },
+    {
+      "midi": "8F 02",
+      "js": "SCLive4.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "Load to Right Deck Button (release)"
+    },
+    {
+      "control": "browse.view",
+      "js": "SCLive4.maxView.input",
+      "group": "[Master]",
+      "description": "Maximize Mixxx Library View"
+    },
+    {
+      "midi": "8F 0E",
+      "js": "SCLive4.maxView.input",
+      "group": "[Master]",
+      "description": "Maximize Mixxx Library View"
+    },
+    {
+      "control": "cuemix",
+      "bind": "[Master],headMix",
+      "description": "SC Live 4 headphone cue/mix knob (0xBF 0x12, captured)."
+    },
+    {
+      "control": "split",
+      "js": "SCLive4.split.input",
+      "group": "",
+      "description": "Headphone Split Button"
+    },
+    {
+      "midi": "8F 0B",
+      "js": "SCLive4.split.input",
+      "group": "",
+      "description": "Headphone Split Button (release)"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "SCLive4.crossfader.input",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "control": "sfilter",
+      "js": "SCLive4.sweepFx.filter.input",
+      "group": "",
+      "description": "Sweep FX - Filter"
+    },
+    {
+      "control": "secho",
+      "js": "SCLive4.sweepFx.echo.input",
+      "group": "",
+      "description": "Sweep FX - Echo"
+    },
+    {
+      "control": "swash",
+      "js": "SCLive4.sweepFx.wash.input",
+      "group": "",
+      "description": "Sweep FX - Wash"
+    },
+    {
+      "control": "snoise",
+      "js": "SCLive4.sweepFx.noise.input",
+      "group": "",
+      "description": "Sweep FX - Noise"
+    },
+    {
+      "midi": "8F 15",
+      "js": "SCLive4.sweepFx.filter.input",
+      "group": "",
+      "description": "Sweep FX - Filter (release)"
+    },
+    {
+      "midi": "8F 16",
+      "js": "SCLive4.sweepFx.echo.input",
+      "group": "",
+      "description": "Sweep FX - Echo (release)"
+    },
+    {
+      "midi": "8F 18",
+      "js": "SCLive4.sweepFx.wash.input",
+      "group": "",
+      "description": "Sweep FX - Wash (release)"
+    },
+    {
+      "midi": "8F 17",
+      "js": "SCLive4.sweepFx.noise.input",
+      "group": "",
+      "description": "Sweep FX - Noise (release)"
+    },
+    {
+      "control": "ch1thru",
+      "js": "SCLive4.mixerA.xFaderSwitch.input",
+      "group": "[Channel1]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch2thru",
+      "js": "SCLive4.mixerB.xFaderSwitch.input",
+      "group": "[Channel2]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch3thru",
+      "js": "SCLive4.mixerC.xFaderSwitch.input",
+      "group": "[Channel3]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch4thru",
+      "js": "SCLive4.mixerD.xFaderSwitch.input",
+      "group": "[Channel4]",
+      "description": "Entered manually with Emacs"
+    },
+    {
+      "control": "ch1level",
+      "js": "SCLive4.mixerA.gain.input",
+      "group": "",
+      "description": "Deck 1 - Gain Knob"
+    },
+    {
+      "control": "ch1hi",
+      "js": "SCLive4.mixerA.eqHigh.input",
+      "group": "",
+      "description": "Deck 1 - EQ High Knob"
+    },
+    {
+      "control": "ch1mid",
+      "js": "SCLive4.mixerA.eqMid.input",
+      "group": "",
+      "description": "Deck 1 - EQ Mid Knob"
+    },
+    {
+      "control": "ch1low",
+      "js": "SCLive4.mixerA.eqLow.input",
+      "group": "",
+      "description": "Deck 1 - EQ Low Knob"
+    },
+    {
+      "control": "ch1sweep",
+      "js": "SCLive4.mixerA.filterKnob.input",
+      "group": "",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch1cue",
+      "js": "SCLive4.mixerA.headphoneCue.input",
+      "group": "[Channel1]",
+      "description": "Deck 1 - PFL Button"
+    },
+    {
+      "midi": "80 0D",
+      "js": "SCLive4.mixerA.headphoneCue.input",
+      "group": "[Channel1]",
+      "description": "Deck 1 - PFL Button (release)"
+    },
+    {
+      "control": "ch1fader",
+      "js": "SCLive4.mixerA.volumeFader.input",
+      "group": "",
+      "description": "Deck 1 Volume Slider"
+    },
+    {
+      "control": "ch2level",
+      "js": "SCLive4.mixerB.gain.input",
+      "group": "",
+      "description": "Deck 2 - Gain Knob"
+    },
+    {
+      "control": "ch2hi",
+      "js": "SCLive4.mixerB.eqHigh.input",
+      "group": "",
+      "description": "Deck 2 - EQ High Knob"
+    },
+    {
+      "control": "ch2mid",
+      "js": "SCLive4.mixerB.eqMid.input",
+      "group": "",
+      "description": "Deck 2 - EQ Mid Knob"
+    },
+    {
+      "control": "ch2low",
+      "js": "SCLive4.mixerB.eqLow.input",
+      "group": "",
+      "description": "Deck 2 - EQ Low Knob"
+    },
+    {
+      "control": "ch2sweep",
+      "js": "SCLive4.mixerB.filterKnob.input",
+      "group": "",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch2cue",
+      "js": "SCLive4.mixerB.headphoneCue.input",
+      "group": "[Channel2]",
+      "description": "Deck 2 - PFL Button"
+    },
+    {
+      "midi": "81 0D",
+      "js": "SCLive4.mixerB.headphoneCue.input",
+      "group": "[Channel2]",
+      "description": "Deck 2 - PFL Button (release)"
+    },
+    {
+      "control": "ch2fader",
+      "js": "SCLive4.mixerB.volumeFader.input",
+      "group": "",
+      "description": "Deck 2 Volume Slider"
+    },
+    {
+      "control": "ch3level",
+      "js": "SCLive4.mixerC.gain.input",
+      "group": "",
+      "description": "Deck 3 - Gain Knob"
+    },
+    {
+      "control": "ch3hi",
+      "js": "SCLive4.mixerC.eqHigh.input",
+      "group": "",
+      "description": "Deck 3 - EQ High Knob"
+    },
+    {
+      "control": "ch3mid",
+      "js": "SCLive4.mixerC.eqMid.input",
+      "group": "",
+      "description": "Deck 3 - EQ Mid Knob"
+    },
+    {
+      "control": "ch3low",
+      "js": "SCLive4.mixerC.eqLow.input",
+      "group": "",
+      "description": "Deck 3 - EQ Low Knob"
+    },
+    {
+      "control": "ch3sweep",
+      "js": "SCLive4.mixerC.filterKnob.input",
+      "group": "",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch3cue",
+      "js": "SCLive4.mixerC.headphoneCue.input",
+      "group": "[Channel3]",
+      "description": "Deck 3 - PFL Button"
+    },
+    {
+      "midi": "82 0D",
+      "js": "SCLive4.mixerC.headphoneCue.input",
+      "group": "[Channel3]",
+      "description": "Deck 3 - PFL Button (release)"
+    },
+    {
+      "control": "ch3fader",
+      "js": "SCLive4.mixerC.volumeFader.input",
+      "group": "",
+      "description": "Deck 3 Volume Slider"
+    },
+    {
+      "control": "ch4level",
+      "js": "SCLive4.mixerD.gain.input",
+      "group": "",
+      "description": "Deck 4 - Gain Knob"
+    },
+    {
+      "control": "ch4hi",
+      "js": "SCLive4.mixerD.eqHigh.input",
+      "group": "",
+      "description": "Deck 4 - EQ High Knob"
+    },
+    {
+      "control": "ch4mid",
+      "js": "SCLive4.mixerD.eqMid.input",
+      "group": "",
+      "description": "Deck 4 - EQ Mid Knob"
+    },
+    {
+      "control": "ch4low",
+      "js": "SCLive4.mixerD.eqLow.input",
+      "group": "",
+      "description": "Deck 4 - EQ Low Knob"
+    },
+    {
+      "control": "ch4sweep",
+      "js": "SCLive4.mixerD.filterKnob.input",
+      "group": "",
+      "description": "Assigned manually using Vim."
+    },
+    {
+      "control": "ch4cue",
+      "js": "SCLive4.mixerD.headphoneCue.input",
+      "group": "[Channel4]",
+      "description": "Deck 4 - PFL Button"
+    },
+    {
+      "midi": "83 0D",
+      "js": "SCLive4.mixerD.headphoneCue.input",
+      "group": "[Channel4]",
+      "description": "Deck 4 - PFL Button (release)"
+    },
+    {
+      "control": "ch4fader",
+      "js": "SCLive4.mixerD.volumeFader.input",
+      "group": "",
+      "description": "Deck 4 Volume Slider"
+    },
+    {
+      "control": "ldeck",
+      "js": "SCLive4.deckToggle.left.input",
+      "group": "",
+      "description": "Switches the left side between decks 1 and 3."
+    },
+    {
+      "midi": "84 1F",
+      "js": "SCLive4.deckToggle.left.input",
+      "group": "",
+      "description": "Switches the left side between decks 1 and 3."
+    },
+    {
+      "control": "rdeck",
+      "js": "SCLive4.deckToggle.right.input",
+      "group": "",
+      "description": "Switches the right side between decks 2 and 4."
+    },
+    {
+      "midi": "85 1F",
+      "js": "SCLive4.deckToggle.right.input",
+      "group": "",
+      "description": "Switches the right side between decks 2 and 4."
+    },
+    {
+      "control": "fxselect",
+      "js": "SCLive4.beatFx.selectInput",
+      "group": "",
+      "description": "BPM FX knob (turn): choose the effect"
+    },
+    {
+      "control": "fxselect.press",
+      "js": "SCLive4.beatFx.selectPushInput",
+      "group": "",
+      "description": "BPM FX knob (push)"
+    },
+    {
+      "control": "fxassign",
+      "js": "SCLive4.beatFx.assignInput",
+      "group": "",
+      "description": "Channel Assign knob: 3 / 1 / 2 / 4 / M"
+    },
+    {
+      "control": "fxtime",
+      "js": "SCLive4.beatFx.timeInput",
+      "group": "",
+      "description": "Time/Parameter knob (turn)"
+    },
+    {
+      "control": "fxtime.press",
+      "js": "SCLive4.beatFx.timePushInput",
+      "group": "",
+      "description": "Time/Parameter knob (push): switch setting"
+    },
+    {
+      "control": "fxamount",
+      "js": "SCLive4.beatFx.amountInput",
+      "group": "",
+      "description": "FX Amount knob: effect wet/dry"
+    },
+    {
+      "control": "fxon",
+      "js": "SCLive4.beatFx.onOffInput",
+      "group": "",
+      "description": "FX On/Off button"
+    },
+    {
+      "control": "lin",
+      "js": "SCLive4.leftDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop In"
+    },
+    {
+      "midi": "84 25",
+      "js": "SCLive4.leftDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop In"
+    },
+    {
+      "control": "lout",
+      "js": "SCLive4.leftDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop Out"
+    },
+    {
+      "midi": "84 26",
+      "js": "SCLive4.leftDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 1-3 Loop Out"
+    },
+    {
+      "control": "lautoloop",
+      "js": "SCLive4.leftDeck.loopEncoder.input",
+      "group": ""
+    },
+    {
+      "control": "lautoloop.press",
+      "js": "SCLive4.leftDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "midi": "84 27",
+      "js": "SCLive4.leftDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "control": "lcensor",
+      "js": "SCLive4.leftDeck.censorButton.input",
+      "group": "[Channel1]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "midi": "84 01",
+      "js": "SCLive4.leftDeck.censorButton.input",
+      "group": "[Channel1]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "control": "lskipb",
+      "js": "SCLive4.leftDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "control": "lskipf",
+      "js": "SCLive4.leftDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "midi": "84 04",
+      "js": "SCLive4.leftDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "midi": "84 05",
+      "js": "SCLive4.leftDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "control": "ljumpb",
+      "js": "SCLive4.leftDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "midi": "84 06",
+      "js": "SCLive4.leftDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "control": "ljumpf",
+      "js": "SCLive4.leftDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "midi": "84 07",
+      "js": "SCLive4.leftDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "control": "lsync",
+      "js": "SCLive4.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "midi": "84 08",
+      "js": "SCLive4.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "control": "lcue",
+      "js": "SCLive4.leftDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Cue Button"
+    },
+    {
+      "midi": "84 09",
+      "js": "SCLive4.leftDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Cue Button"
+    },
+    {
+      "control": "lplay",
+      "js": "SCLive4.leftDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Play/Stop Button"
+    },
+    {
+      "midi": "84 0A",
+      "js": "SCLive4.leftDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Deck A - Play/Stop Button"
+    },
+    {
+      "control": "ljog",
+      "js": "SCLive4.leftDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "midi": "84 21",
+      "js": "SCLive4.leftDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "control": "ljog.turn",
+      "js": "SCLive4.leftDeck.jogWheel.inputWheelMSB",
+      "group": ""
+    },
+    {
+      "control": "ljog.turn_fine",
+      "js": "SCLive4.leftDeck.jogWheel.inputWheelLSB",
+      "group": ""
+    },
+    {
+      "control": "lparl",
+      "js": "SCLive4.leftDeck.paramLeftButton.input",
+      "group": "",
+      "description": "Parameter Left"
+    },
+    {
+      "control": "lparr",
+      "js": "SCLive4.leftDeck.paramRightButton.input",
+      "group": "",
+      "description": "Parameter Right"
+    },
+    {
+      "control": "shift",
+      "js": "SCLive4.shiftState",
+      "group": "[Shift]",
+      "description": "Shift Button"
+    },
+    {
+      "midi": "84 1C",
+      "js": "SCLive4.shiftState",
+      "group": "[Shift]",
+      "description": "Shift Button"
+    },
+    {
+      "control": "lpitch.fine",
+      "js": "SCLive4.leftDeck.tempoFader.inputLSB",
+      "group": ""
+    },
+    {
+      "control": "lpitch",
+      "js": "SCLive4.leftDeck.tempoFader.inputMSB",
+      "group": ""
+    },
+    {
+      "control": "lbend",
+      "js": "SCLive4.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "control": "lbend_2",
+      "js": "SCLive4.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "midi": "84 1D",
+      "js": "SCLive4.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "midi": "84 1E",
+      "js": "SCLive4.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "control": "lkeysync",
+      "js": "SCLive4.leftDeck.keylockButton.input",
+      "group": "[Channel1]",
+      "description": "Key Lock / Reset Keylock (Key Sync)"
+    },
+    {
+      "control": "lvinyl",
+      "js": "SCLive4.leftDeck.vinylButton.input",
+      "group": "[Channel1]",
+      "description": "Vinyl Mode"
+    },
+    {
+      "control": "lslip",
+      "js": "SCLive4.leftDeck.slipButton.input",
+      "group": "[Channel1]",
+      "description": "Slip Mode"
+    },
+    {
+      "midi": "84 24",
+      "js": "SCLive4.leftDeck.slipButton.input",
+      "group": "[Channel1]",
+      "description": "Slip Mode"
+    },
+    {
+      "control": "lhotcue",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "control": "lloop",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "control": "lroll",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "control": "lslicer",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "midi": "84 0B",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "midi": "84 0C",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "midi": "84 0D",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "midi": "84 0E",
+      "js": "SCLive4.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "control": "lpad1",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "control": "lpad2",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "control": "lpad3",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "control": "lpad4",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "control": "lpad5",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "control": "lpad6",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "control": "lpad7",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "control": "lpad8",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "midi": "84 0F",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "midi": "84 10",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "midi": "84 11",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "midi": "84 12",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "midi": "84 13",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "midi": "84 14",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "midi": "84 15",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "midi": "84 16",
+      "js": "SCLive4.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "control": "rin",
+      "js": "SCLive4.rightDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop In"
+    },
+    {
+      "control": "rout",
+      "js": "SCLive4.rightDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop Out"
+    },
+    {
+      "midi": "85 25",
+      "js": "SCLive4.rightDeck.loopInButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop In"
+    },
+    {
+      "midi": "85 26",
+      "js": "SCLive4.rightDeck.loopOutButton.input",
+      "group": "",
+      "description": "Deck 2-4 Loop Out"
+    },
+    {
+      "control": "rautoloop",
+      "js": "SCLive4.rightDeck.loopEncoder.input",
+      "group": ""
+    },
+    {
+      "control": "rautoloop.press",
+      "js": "SCLive4.rightDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "midi": "85 27",
+      "js": "SCLive4.rightDeck.beatLoopTrigger.input",
+      "group": ""
+    },
+    {
+      "control": "rcensor",
+      "js": "SCLive4.rightDeck.censorButton.input",
+      "group": "[Channel2]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "midi": "85 01",
+      "js": "SCLive4.rightDeck.censorButton.input",
+      "group": "[Channel2]",
+      "description": "Censor + Reverse button for left deck"
+    },
+    {
+      "control": "rskipb",
+      "js": "SCLive4.rightDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "control": "rskipf",
+      "js": "SCLive4.rightDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "midi": "85 04",
+      "js": "SCLive4.rightDeck.skipBackButton.input",
+      "group": "",
+      "description": "Previous Track"
+    },
+    {
+      "midi": "85 05",
+      "js": "SCLive4.rightDeck.skipFwdButton.input",
+      "group": "",
+      "description": "Next Track"
+    },
+    {
+      "control": "rjumpb",
+      "js": "SCLive4.rightDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "midi": "85 06",
+      "js": "SCLive4.rightDeck.bjumpBackButton.input",
+      "group": "",
+      "description": "Beat-Jump Back"
+    },
+    {
+      "control": "rjumpf",
+      "js": "SCLive4.rightDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "midi": "85 07",
+      "js": "SCLive4.rightDeck.bjumpFwdButton.input",
+      "group": "",
+      "description": "Beat-Jump Forward"
+    },
+    {
+      "control": "rsync",
+      "js": "SCLive4.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "midi": "85 08",
+      "js": "SCLive4.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Sync"
+    },
+    {
+      "control": "rcue",
+      "js": "SCLive4.rightDeck.cueButton.input",
+      "group": "[Channel2]",
+      "description": "Cue"
+    },
+    {
+      "midi": "85 09",
+      "js": "SCLive4.rightDeck.cueButton.input",
+      "group": "[Channel2]",
+      "description": "Cue"
+    },
+    {
+      "control": "rplay",
+      "js": "SCLive4.rightDeck.playButton.input",
+      "group": "[Channel2]",
+      "description": "Play/Stop"
+    },
+    {
+      "control": "rjog",
+      "js": "SCLive4.rightDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "midi": "85 21",
+      "js": "SCLive4.rightDeck.jogWheel.inputTouch",
+      "group": ""
+    },
+    {
+      "control": "rjog.turn",
+      "js": "SCLive4.rightDeck.jogWheel.inputWheelMSB",
+      "group": ""
+    },
+    {
+      "control": "rjog.turn_fine",
+      "js": "SCLive4.rightDeck.jogWheel.inputWheelLSB",
+      "group": ""
+    },
+    {
+      "control": "rparl",
+      "js": "SCLive4.rightDeck.paramLeftButton.input",
+      "group": "",
+      "description": "Parameter Left"
+    },
+    {
+      "control": "rparr",
+      "js": "SCLive4.rightDeck.paramRightButton.input",
+      "group": "",
+      "description": "Parameter Right"
+    },
+    {
+      "control": "shift_2",
+      "js": "SCLive4.shiftState",
+      "group": "",
+      "description": "Shift Button"
+    },
+    {
+      "midi": "85 1C",
+      "js": "SCLive4.shiftState",
+      "group": "",
+      "description": "Shift Button"
+    },
+    {
+      "control": "rpitch.fine",
+      "js": "SCLive4.rightDeck.tempoFader.inputLSB",
+      "group": ""
+    },
+    {
+      "control": "rpitch",
+      "js": "SCLive4.rightDeck.tempoFader.inputMSB",
+      "group": ""
+    },
+    {
+      "control": "rbend",
+      "js": "SCLive4.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "control": "rbend_2",
+      "js": "SCLive4.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "midi": "85 1D",
+      "js": "SCLive4.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Pitch Bend Down / Pitch Bend Range Down"
+    },
+    {
+      "midi": "85 1E",
+      "js": "SCLive4.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Pitch Bend Up / Pitch Bend Range Up"
+    },
+    {
+      "control": "rkeysync",
+      "js": "SCLive4.rightDeck.keylockButton.input",
+      "group": "",
+      "description": "Key Lock / Reset Keylock (Key Sync)"
+    },
+    {
+      "control": "rvinyl",
+      "js": "SCLive4.rightDeck.vinylButton.input",
+      "group": "",
+      "description": "Vinyl Mode"
+    },
+    {
+      "control": "rslip",
+      "js": "SCLive4.rightDeck.slipButton.input",
+      "group": "[Channel2]",
+      "description": "Slip Mode"
+    },
+    {
+      "control": "rhotcue",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "control": "rloop",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "control": "rroll",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "control": "rslicer",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "midi": "85 0B",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "HOT CUE"
+    },
+    {
+      "midi": "85 0C",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "LOOP / AUTOLOOP"
+    },
+    {
+      "midi": "85 0D",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "ROLL"
+    },
+    {
+      "midi": "85 0E",
+      "js": "SCLive4.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "SLICER / SLICER LOOP"
+    },
+    {
+      "control": "rpad1",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "control": "rpad2",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "control": "rpad3",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "control": "rpad4",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "control": "rpad5",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "control": "rpad6",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "control": "rpad7",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "control": "rpad8",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "midi": "85 0F",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 1"
+    },
+    {
+      "midi": "85 10",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 2"
+    },
+    {
+      "midi": "85 11",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 3"
+    },
+    {
+      "midi": "85 12",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 4"
+    },
+    {
+      "midi": "85 13",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 5"
+    },
+    {
+      "midi": "85 14",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 6"
+    },
+    {
+      "midi": "85 15",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 7"
+    },
+    {
+      "midi": "85 16",
+      "js": "SCLive4.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Hotcue 8"
+    },
+    {
+      "control": "menu",
+      "js": "SCLive4.menuButton.input",
+      "group": "[Master]",
+      "description": "Menu button: show / hide Mixxx's effects panel (SHIFT: microphone panel)"
+    },
+    {
+      "control": "lighting",
+      "js": "SCLive4.lightingButton.input",
+      "group": "[Master]",
+      "description": "Lighting button: the Mixxx feature chosen in Preferences"
+    },
+    {
+      "control": "talk1",
+      "js": "SCLive4.mics.buttonInput",
+      "group": "[Master]",
+      "description": "Mic 1 button: Microphone 1 talkover"
+    },
+    {
+      "control": "talk2",
+      "js": "SCLive4.mics.buttonInput",
+      "group": "[Master]",
+      "description": "Aux/Mic 2 button: Microphone 2 talkover"
+    },
+    {
+      "control": "mic2aux",
+      "js": "SCLive4.mics.inputSelect",
+      "group": "[Master]",
+      "description": "Mic 2 / Aux switch"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/denon-sc-live-4-mapping-tested-in-2-5-6-2-6-beta/34288",
+  "mixxx_manual": "denon_sc_live_4"
+}

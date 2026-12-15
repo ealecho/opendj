@@ -9,9 +9,18 @@ use crate::{AppWindow, InstrumentSlotView, InstrumentsUi};
 /// How many instrument slots there are: one per deck.
 pub const SLOTS: usize = opendj_engine::NUM_DECKS;
 
-/// Gives `InstrumentsUi.slots` a row for each slot.
+/// The row deck `d`'s Session track face uses, after the slots' (see
+/// `InstrumentsUi.session-slot`).
+pub fn session_slot(d: usize) -> usize {
+    SLOTS + d
+}
+
+/// Gives `InstrumentsUi.slots` a row for each slot, then one for each
+/// deck's Session track face.
 pub fn install(app: &AppWindow) {
-    let rows: Vec<InstrumentSlotView> = (0..SLOTS).map(|_| InstrumentSlotView::default()).collect();
+    let rows: Vec<InstrumentSlotView> = (0..SLOTS + opendj_engine::NUM_DECKS)
+        .map(|_| InstrumentSlotView::default())
+        .collect();
     app.global::<InstrumentsUi>()
         .set_slots(ModelRc::new(VecModel::from(rows)));
 }

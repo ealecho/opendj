@@ -1,0 +1,575 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Stanton SCS.1m",
+  "author": "Sean M. Pappalardo",
+  "description": "This is a complete mapping for a single Stanton SCS.1m mixer controller. Requires scripting.",
+  "controller": {
+    "name": "Stanton SCS.1m",
+    "ports": [
+      "Stanton SCS.1m"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Stanton-SCS1m-scripts.js",
+      "prefix": "StantonSCS1m"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 01",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 02",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 03",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 0C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 0D",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 0E",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "90 29",
+      "js": "StantonSCS1m.playButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 29",
+      "js": "StantonSCS1m.playButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "StantonSCS1m.playButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2A",
+      "js": "StantonSCS1m.playButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "StantonSCS1m.cueButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 2D",
+      "js": "StantonSCS1m.cueButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "StantonSCS1m.cueButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 2E",
+      "js": "StantonSCS1m.cueButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 00",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[Channel1],rate_perm_down_small"
+    },
+    {
+      "midi": "80 0A",
+      "bind": "[Channel1],rate_perm_down_small"
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel2],rate_perm_down_small"
+    },
+    {
+      "midi": "80 05",
+      "bind": "[Channel2],rate_perm_down_small"
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[Channel1],rate_perm_up_small"
+    },
+    {
+      "midi": "80 0B",
+      "bind": "[Channel1],rate_perm_up_small"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel2],rate_perm_up_small"
+    },
+    {
+      "midi": "80 06",
+      "bind": "[Channel2],rate_perm_up_small"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "80 2F",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "80 28",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 1E",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 1F",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "80 10",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "80 13",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 7E",
+      "js": "StantonSCS1m.encoderJog1",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 7D",
+      "js": "StantonSCS1m.encoderJog2",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 11",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 12",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "80 09",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "80 04",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "80 19",
+      "bind": "[Channel1],bpm_tap"
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "80 1D",
+      "bind": "[Channel2],bpm_tap"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Flanger],lfoDelay"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Master],balance"
+    },
+    {
+      "midi": "B0 70",
+      "js": "StantonSCS1m.selectKnob",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 18",
+      "js": "StantonSCS1m.cancelButton",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "80 18",
+      "js": "StantonSCS1m.cancelButton",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 1A",
+      "js": "StantonSCS1m.enterButton",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "80 1A",
+      "js": "StantonSCS1m.enterButton",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 27",
+      "js": "StantonSCS1m.pressSelectKnob",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 27",
+      "js": "StantonSCS1m.pressSelectKnob",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "80 1F",
+      "bind": "[Playlist],SelectPrevPlaylist"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "80 21",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "90 20",
+      "js": "StantonSCS1m.browseButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 20",
+      "js": "StantonSCS1m.browseButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1E",
+      "js": "StantonSCS1m.controlButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1E",
+      "js": "StantonSCS1m.controlButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 1C",
+      "js": "StantonSCS1m.setupButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 1C",
+      "js": "StantonSCS1m.setupButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7F",
+      "js": "StantonSCS1m.pitchRangeKnob1",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 7C",
+      "js": "StantonSCS1m.pitchRangeKnob2",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 08",
+      "js": "StantonSCS1m.faderStartToggle",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 22",
+      "js": "StantonSCS1m.hotCueDeckChange",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 22",
+      "js": "StantonSCS1m.hotCueDeckChange",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 23",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 23",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 24",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 24",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 25",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 25",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 26",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "80 26",
+      "js": "StantonSCS1m.presetButton",
+      "group": "[Master]"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],play",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 32
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel2],play",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 32
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],cue_default",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 0
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel2],cue_default",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 0
+    },
+    {
+      "midi": "90 28",
+      "bind": "[Channel1],rate_temp_up",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 32
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel2],rate_temp_up",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 32
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],rate_temp_down",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 0
+    },
+    {
+      "midi": "90 2F",
+      "bind": "[Channel2],rate_temp_down",
+      "min": 0.1,
+      "on_value": 64,
+      "off_value": 0
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 127,
+      "off_value": 32
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 127,
+      "off_value": 32
+    },
+    {
+      "midi": "90 09",
+      "bind": "[Channel1],beatsync",
+      "min": 0.1,
+      "on_value": 127,
+      "off_value": 64
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel2],beatsync",
+      "min": 0.1,
+      "on_value": 127,
+      "off_value": 64
+    },
+    {
+      "midi": "B0 7F",
+      "bind": "[Channel1],flanger",
+      "min": 0.1,
+      "on_value": 21,
+      "off_value": 0
+    },
+    {
+      "midi": "B0 7C",
+      "bind": "[Channel2],flanger",
+      "min": 0.1,
+      "on_value": 39,
+      "off_value": 0
+    }
+  ],
+  "mixxx_manual": "stanton_scs1m"
+}

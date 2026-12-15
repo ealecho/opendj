@@ -1,0 +1,396 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Vestax Spin",
+  "author": "Bill Good, based on the work of Anders Gunnarsson",
+  "description": "Bill's controller mapping for Vestax Spin + script",
+  "controller": {
+    "name": "Vestax Spin",
+    "ports": [
+      "Vestax Spin"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Vestax-Spin-scripts.js",
+      "prefix": "VestaxSpin"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 46",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "90 21",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 42",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 24",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 35",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 33",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 36",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 37",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 38",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 10",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 0E",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "91 22",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "91 46",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 23",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "91 20",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "91 21",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 42",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 17",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B1 16",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "91 24",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 25",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B1 0C",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "91 32",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "91 35",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 33",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 36",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 37",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 38",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2E",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2F",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 10",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 11",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "92 26",
+      "js": "VestaxSpin.handleEvent",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "92 5C",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "92 60",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "92 61",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "92 5D",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "B2 08",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "92 29",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "92 28",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B2 51",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B2 52",
+      "bind": "[Flanger],lfoPeriod"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],play",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.2,
+      "on_value": 127
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.4,
+      "on_value": 127
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.6,
+      "on_value": 127
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],vu_meter",
+      "min": 0.8,
+      "on_value": 127
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel1],vu_meter",
+      "min": 1.0,
+      "on_value": 127
+    },
+    {
+      "midi": "92 29",
+      "bind": "[Channel1],flanger",
+      "min": 0.1
+    },
+    {
+      "midi": "91 32",
+      "bind": "[Channel2],play",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 20",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 25",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 29",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.2,
+      "on_value": 127
+    },
+    {
+      "midi": "91 2A",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.4,
+      "on_value": 127
+    },
+    {
+      "midi": "91 2B",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.6,
+      "on_value": 127
+    },
+    {
+      "midi": "91 2C",
+      "bind": "[Channel2],vu_meter",
+      "min": 0.8,
+      "on_value": 127
+    },
+    {
+      "midi": "91 2D",
+      "bind": "[Channel2],vu_meter",
+      "min": 1.0,
+      "on_value": 127
+    },
+    {
+      "midi": "92 28",
+      "bind": "[Channel2],flanger",
+      "min": 0.1
+    }
+  ],
+  "mixxx_manual": "vestax_spin"
+}

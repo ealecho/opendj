@@ -15,6 +15,9 @@ pub fn install(app: &AppWindow, registry: Arc<ControlRegistry>) {
     let mut next = crate::keep_going::random();
     app.global::<InstrumentsUi>()
         .on_seq_lane(move |inst, slot, lane, random| {
+            if !(0..4).contains(&inst) {
+                return;
+            }
             let group = format!("[Instrument{}]", inst.clamp(0, 3) + 1);
             let (Ok(slot), Ok(lane)) = (usize::try_from(slot), usize::try_from(lane)) else {
                 return;

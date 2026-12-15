@@ -227,6 +227,8 @@ body.wide .tabs { display: none; }
 .topbar { position: fixed; left: 0; right: 0; top: 0; height: var(--tt); z-index: 4; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px;
   padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right)) 0 max(12px, env(safe-area-inset-left)); background: #141416; border-bottom: 1px solid #000; }
 body:not(.wide) .topbar { display: none; }
+/* The top bar stays dark in light mode, as the app's. */
+.topbar .clock, .topbar .loadbtn { color: #f4f4f6; }
 .topbar .tl, .topbar .tr { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .topbar .tr { justify-content: flex-end; }
 .topbar .logo { height: 22px; display: flex; }
@@ -248,14 +250,27 @@ body:not(.wide) .topbar { display: none; }
 .loadbtn { height: 32px; padding: 0 12px; border-radius: 7px; box-shadow: inset 0 0 0 1.5px #44444b; font-size: 12px; font-weight: 700; letter-spacing: .5px; }
 body:not(.deckpage) .topbar .decksel, body:not(.deckpage) .topbar .loadbtn { display: none; }
 
-/* Deck page */
-#deckView { position: fixed; left: 0; right: 0; top: var(--tt); bottom: var(--tb); display: grid; gap: 8px; padding: 8px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
+/* Deck page, as the app's 2-Deck: flat keys on a dark key bed, a flush pad
+   block, the phrase bar under the overview */
+#deckView {
+  --key: #161618; --key-line: #353538; --key-text: #f2f2f7; --key-off: #8e8e93;
+  --sw: #111113; --sw-line: #2c2c31; --sw-off: #6f6d78; --sw-on-line: color-mix(in srgb, var(--lilac) 60%, #111113);
+  --bed: #0c0c0e; --pad: #1a1a1d; --pad-lit: #232327; --tab: #131315; --tab-on: #1f1f22;
+  --play: #30d158; --cue: #ffcc00; --wave-bg: #0c0c0e;
+  --key-up: #ff9f0a; --key-down: #5ac8fa;
+  position: fixed; left: 0; right: 0; top: var(--tt); bottom: var(--tb); display: grid; gap: 8px; padding: 8px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left));
   grid-template-columns: 62px 148px minmax(0, 1fr) 156px; grid-template-rows: auto clamp(96px, 15vh, 160px) minmax(0, 1fr);
   grid-template-areas: "head head head head" "wave wave wave wave" "pitch trans pads chan"; }
+:root.light #deckView {
+  --key: #ffffff; --key-line: #c4c4cc; --key-text: #18181b; --key-off: #5f5f68;
+  --sw: #f6f6f8; --sw-line: #d0d0d6; --sw-off: #7a7a84; --sw-on-line: var(--lilac);
+  --bed: #c9c9d0; --pad: #f4f4f6; --pad-lit: #e4e4ea; --tab: #e6e6ea; --tab-on: #f4f4f6; --play: #1fa84a; --cue: #d9a400;
+}
 body.port #deckView { grid-template-rows: auto clamp(120px, 15vh, 200px) minmax(0, 1fr); }
 #deckView canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-/* The header, as a deck's in the app: cover, title and artist, bar and
-   beat, time left, tempo and key, the overview underneath */
+#deckView button { touch-action: none; }
+/* The header: cover, title and artist, the phrase counter, time left,
+   tempo and key, the overview with its phrase bar underneath */
 #deckView .dhead { grid-area: head; display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 0 10px; min-width: 0; }
 #deckView .cover { width: 84px; height: 84px; border-radius: 6px; overflow: hidden; background: linear-gradient(135deg, color-mix(in srgb, var(--lilac) 30%, var(--sheet)), color-mix(in srgb, var(--lilac) 12%, var(--sheet))); display: grid; place-items: center; font-size: 26px; font-weight: 800; color: #ffffffd0; }
 #deckView .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -264,88 +279,152 @@ body.port #deckView { grid-template-rows: auto clamp(120px, 15vh, 200px) minmax(
 #deckView .dt { flex: 1; min-width: 0; }
 #deckView .dt b { display: block; font-size: 19px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #deckView .dt span { display: block; color: var(--dim); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#deckView .bb { font-variant-numeric: tabular-nums; font-size: 14px; font-weight: 600; line-height: 1.25; min-width: 52px; }
-#deckView .bb span { display: block; color: #ff7a6b; font-size: 11px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
+/* The phrase counter: the beat in the bar, the next phrase and when, and
+   the bar's four beats */
+#deckView .pc { display: flex; align-items: center; gap: 8px; padding: 0 12px; border-left: 1px solid var(--line); border-right: 1px solid var(--line); height: 38px; min-width: 120px; font-variant-numeric: tabular-nums; }
+#deckView .pc > b { font-size: 26px; font-weight: 600; min-width: 16px; text-align: center; }
+#deckView .pc small { display: block; font-size: 12px; font-weight: 600; letter-spacing: .3px; margin-bottom: 4px; white-space: nowrap; min-height: 15px; }
+#deckView .pc .sq { display: flex; gap: 3px; }
+#deckView .pc .sq i { width: 18px; height: 8px; border-radius: 2px; background: var(--edge); }
+#deckView .pc .sq i.on { background: var(--c, #e8e8ee); }
+#deckView .pc .sq i.on.one { background: #e8e8ee; }
 #deckView .dtime { font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.5px; min-width: 92px; text-align: right; }
 #deckView .dtime.end { color: var(--red); }
 #deckView .dbpm { text-align: right; font-variant-numeric: tabular-nums; line-height: 1.1; min-width: 56px; }
 #deckView .dbpm b { display: block; font-size: 20px; font-weight: 600; }
 #deckView .dbpm span { font-size: 10px; font-weight: 700; color: var(--dim); letter-spacing: .8px; }
-#deckView .keybox { display: flex; flex-direction: column; gap: 3px; border-left: 1px solid var(--line); padding-left: 10px; }
-#deckView .kstep { display: grid; grid-template-columns: 26px 46px 26px; align-items: center; height: 26px; border-radius: 6px; background: var(--well); }
-#deckView .kstep button { height: 100%; color: var(--dim); font-size: 15px; touch-action: none; }
-#deckView .kstep b { text-align: center; color: var(--lilac); font-size: 17px; font-weight: 600; }
-#deckView .kstep.mix b { color: #59d98e; }
-#deckView .kbtns { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-#deckView .kbtns button { height: 16px; border-radius: 4px; background: var(--well); color: var(--dim); font-size: 9px; font-weight: 700; letter-spacing: .5px; touch-action: none; }
-#deckView .kbtns button.down { color: var(--lilac); }
-#deckView .ov { height: 34px; border-radius: 3px; overflow: hidden; background: #0c0c0e; }
-#deckView .wv { grid-area: wave; position: relative; border-radius: 6px; overflow: hidden; background: #0c0c0e; min-height: 0; }
-#deckView .wv .tag { position: absolute; left: 8px; top: 8px; font: 700 11px/1 -apple-system, sans-serif; background: #000a; color: #59d98e; padding: 4px 7px; border-radius: 5px; letter-spacing: .3px; }
-#deckView .wv .empty { position: absolute; inset: 0; display: grid; place-items: center; color: var(--dim); font-size: 15px; text-align: center; padding: 0 20px; }
-#deckView .k { background: var(--raised); border-radius: 8px; height: 36px; padding: 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .4px; display: grid; place-items: center; color: var(--text); touch-action: none; }
-#deckView .k.out { background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
-#deckView .k.on { background: var(--lilac-soft); color: var(--lilac); box-shadow: inset 0 0 0 1.5px var(--lilac); }
-#deckView .k.down, #deckView .pad.down { filter: brightness(1.5); }
+/* The key it plays in, with the shift tag (orange up, blue down), and
+   ‹ KEY ›: a semitone down, match the other deck, a semitone up */
+#deckView .keybox { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 84px; }
+#deckView .kname { display: flex; align-items: center; gap: 6px; height: 24px; }
+#deckView .kname b { font-size: 18px; font-weight: 600; }
+#deckView .kname.mix b { color: #59d98e; }
+#deckView .kname i { font-style: normal; font-size: 11px; font-weight: 800; color: #141416; border-radius: 4px; padding: 1px 4px; line-height: 15px; background: var(--key-up); }
+#deckView .kname i.dn { background: var(--key-down); }
+#deckView .kname i:empty { display: none; }
+#deckView .kb2 { display: grid; grid-template-columns: 22px auto 22px; align-items: center; gap: 2px; }
+#deckView .kb2 button { color: var(--key-off); font-size: 15px; height: 22px; }
+#deckView .kb2 .kbtn { font-size: 10px; font-weight: 600; letter-spacing: .6px; padding: 0 8px; border-radius: 4px; box-shadow: inset 0 0 0 1px var(--key-line); color: var(--key-text); }
+#deckView .kb2 .kbtn.on { color: var(--lilac); box-shadow: inset 0 0 0 1px var(--lilac); background: color-mix(in srgb, var(--lilac) 14%, transparent); }
+#deckView .kb2 button.down { color: var(--lilac); }
+#deckView .ovw { background: var(--wave-bg); border-radius: 3px; overflow: hidden; }
+#deckView .ov { height: 34px; }
+#deckView .phr { position: relative; height: 16px; margin-top: 2px; }
+#deckView .phr:empty { display: none; }
+#deckView .phr i { position: absolute; top: 0; bottom: 0; font: 600 10px/16px -apple-system, sans-serif; letter-spacing: .6px; text-align: center; font-style: normal; color: color-mix(in srgb, var(--c) 70%, #fff); background: color-mix(in srgb, var(--c) 28%, #0c0c0e); box-shadow: inset 1px 0 0 #0c0c0e; overflow: hidden; white-space: nowrap; }
+#deckView .phr i.now { background: var(--c); color: #fff; }
+#deckView .phr i.past { opacity: .55; }
+#deckView .wv { grid-area: wave; position: relative; border-radius: 6px; overflow: hidden; background: var(--wave-bg); min-height: 0; }
+#deckView .wv .empty { position: absolute; inset: 0; display: grid; place-items: center; color: #9a9aa2; font-size: 15px; text-align: center; padding: 0 20px; }
+/* Keys as the app's ControlButton, switches as its quieter switch pill */
+#deckView .k { background: var(--key); box-shadow: inset 0 0 0 1px var(--key-line); color: var(--key-text); border-radius: 6px; height: 36px; padding: 0 10px; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+#deckView .k.on { background: color-mix(in srgb, var(--lilac) 14%, var(--key)); box-shadow: inset 0 0 0 1px var(--lilac); color: var(--lilac); }
+#deckView .k.sw { background: var(--sw); box-shadow: inset 0 0 0 1px var(--sw-line); color: var(--sw-off); font-weight: 500; border-radius: 7px; }
+#deckView .k.sw.on { background: color-mix(in srgb, var(--lilac) 12%, var(--sw)); box-shadow: inset 0 0 0 1px var(--sw-on-line); color: var(--lilac); }
+#deckView .down { filter: brightness(1.4); }
 #deckView .trans { grid-area: trans; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
 #deckView .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-#deckView .nudge { height: 40px; border-radius: 10px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: repeating-linear-gradient(90deg, var(--well) 0 8px, var(--sheet) 8px 16px); color: var(--dim); font-size: 11px; font-weight: 700; }
-#deckView .nudge button { height: 100%; color: var(--text); touch-action: none; }
+#deckView .nudge { height: 40px; border-radius: 6px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--key); box-shadow: inset 0 0 0 1px var(--key-line); color: var(--key-off); font-size: 10px; font-weight: 600; letter-spacing: .4px; }
+#deckView .nudge button { height: 100%; color: var(--key-text); }
 #deckView .nudge button.down { background: var(--wash-2); }
 #deckView .grow { flex: 1; }
 #deckView .tp { display: flex; flex-direction: column; gap: 8px; }
-#deckView .tp button { height: 52px; border-radius: 10px; font-weight: 800; font-size: 14px; background: var(--well); touch-action: none; }
-#deckView .cue { box-shadow: inset 0 0 0 2px var(--edge); color: var(--text); }
-#deckView .play { box-shadow: inset 0 0 0 2px #59d98e; color: #59d98e; font-size: 20px !important; }
-#deckView .play.on { background: #59d98e; color: var(--ink); }
-#deckView .cue.down { background: #ffb347; color: var(--ink); box-shadow: none; }
-#deckView .padcol { grid-area: pads; display: flex; flex-direction: column; gap: 8px; min-height: 0; min-width: 0; }
-#deckView .seg { display: flex; background: #19191c; border-radius: 8px; padding: 3px; gap: 2px; align-self: flex-start; max-width: 100%; overflow-x: auto; }
-#deckView .seg button { padding: 5px 11px; border-radius: 6px; color: var(--dim); font-weight: 600; font-size: 12px; white-space: nowrap; }
-#deckView .seg button.on { background: var(--lilac-soft); color: var(--lilac); }
-#deckView .pads { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 8px; }
-#deckView .pad { border-radius: 9px; background: var(--well); border: 1.5px solid var(--line); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; padding: 7px 9px; font-size: 12px; color: var(--dim); text-align: left; min-height: 0; overflow: hidden; touch-action: none; }
-#deckView .pad b { font-size: 16px; color: var(--text); }
-#deckView .pad.set { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, var(--well)); }
-#deckView .pad.set b { color: var(--c); }
-#deckView .pad.lit { background: color-mix(in srgb, var(--c) 45%, var(--well)); }
-#deckView .pad span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-#deckView .loops { display: grid; grid-template-columns: auto auto 1fr auto 1fr; gap: 8px; }
-#deckView .step { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; background: var(--well); border-radius: 8px; height: 36px; }
-#deckView .step button { height: 100%; color: var(--dim); font-size: 15px; touch-action: none; }
-#deckView .step .mid { color: var(--text); font-size: 12px; font-weight: 700; letter-spacing: .3px; white-space: nowrap; }
-#deckView .step.on { box-shadow: inset 0 0 0 1.5px #59d98e; }
-#deckView .step.on .mid { color: #59d98e; }
-/* The channel strip: one side of the 2-Deck mixer, the knobs in a column
-   beside gain, the fader, the meter and the headphones button */
-#deckView .chan { grid-area: chan; background: #161618; border-radius: 10px; padding: 10px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-height: 0; }
+#deckView .tp button { height: 52px; border-radius: 6px; font-weight: 700; font-size: 14px; background: var(--key); }
+#deckView .tp .mini { display: none; }
+#deckView .play { box-shadow: inset 0 0 0 1px var(--key-line); color: var(--key-text); }
+#deckView .play::before { content: ""; display: block; margin: auto; width: 0; height: 0; border-left: 16px solid currentColor; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+#deckView .play.on { box-shadow: inset 0 0 0 2px var(--play); color: var(--play); }
+#deckView .cue { box-shadow: inset 0 0 0 1px var(--key-line); color: var(--key-text); }
+#deckView .cue.down { box-shadow: inset 0 0 0 2px var(--cue); color: var(--cue); filter: none; }
+/* The pad block, flush as the app's: Q in the corner, the page tabs, the
+   A/B banks down the side, the pads, and the bar under them (loop in and
+   out, loop length, the stem buttons) */
+#deckView .padcol { grid-area: pads; display: flex; min-height: 0; min-width: 0; }
+#deckView .pblock { flex: 1; min-height: 0; min-width: 0; display: grid; grid-template-columns: 52px minmax(0, 1fr); grid-template-rows: 34px minmax(0, 1fr) 42px; background: var(--bed); gap: 1px; border: 1px solid var(--bed); border-radius: 4px; overflow: hidden; }
+#deckView .corner { background: var(--key); color: var(--key-off); font-weight: 700; font-size: 14px; }
+#deckView .corner.on { color: var(--lilac); }
+#deckView .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--bed); }
+#deckView .seg button { display: grid; place-items: center; background: var(--tab); color: var(--key-off); font-size: 14px; font-weight: 500; border-radius: 2px 2px 0 0; white-space: nowrap; overflow: hidden; }
+#deckView .seg button.on { background: var(--tab-on); color: var(--key-text); font-weight: 600; }
+#deckView .side { display: grid; grid-template-rows: 1fr 1fr; gap: 1px; background: var(--bed); }
+#deckView .side button { background: var(--key); color: var(--key-off); font-weight: 600; font-size: 14px; }
+#deckView .side button.on { background: color-mix(in srgb, var(--lilac) 12%, var(--key)); color: var(--lilac); }
+#deckView .side.off button { color: transparent; pointer-events: none; }
+#deckView .pads { min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr 1fr; gap: 1px; background: var(--bed); }
+#deckView .pad { position: relative; background: var(--pad); display: grid; place-items: center; min-height: 0; min-width: 0; overflow: hidden; padding: 0 8px; }
+#deckView .pad b { font-size: 15px; font-weight: 500; color: var(--key-off); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#deckView .pad.set b { color: var(--key-text); opacity: .82; }
+#deckView .pad i { position: absolute; left: 12%; right: 12%; bottom: 20%; height: 3px; border-radius: 2px; background: var(--edge); opacity: .5; }
+#deckView .pad.set i { background: var(--c); opacity: 1; }
+#deckView .pad.lit { background: var(--pad-lit); }
+#deckView .pad.lit b { color: var(--key-text); opacity: 1; font-weight: 700; }
+#deckView .pad.lit i { box-shadow: 0 0 8px var(--c); }
+#deckView .pad.down { filter: brightness(1.3); }
+#deckView .pbar { grid-column: 1 / -1; display: flex; gap: 1px; background: var(--bed); min-width: 0; }
+#deckView .pbar > button, #deckView .pbar .lstep, #deckView .pbar .flex, #deckView .pbar .stems button { background: var(--key); color: var(--key-text); font-size: 13px; font-weight: 600; }
+#deckView .pbar > button { padding: 0 16px; }
+#deckView .pbar .flex { flex: 1; }
+#deckView .pbar .lstep { display: flex; align-items: stretch; }
+#deckView .pbar .lstep button { padding: 0 12px; font-size: 17px; color: var(--key-text); }
+#deckView .pbar .lstep .mid { font-size: 15px; min-width: 40px; color: var(--key-off); }
+#deckView .pbar .lstep.on .mid, #deckView #dkOut.on { color: var(--lilac); }
+#deckView .pbar .stems { display: flex; gap: 1px; }
+#deckView .pbar .stems button { width: 46px; display: grid; place-items: center; color: var(--sw-off); }
+#deckView .pbar .stems button svg { width: 16px; height: 16px; }
+#deckView .pbar .stems button.on { color: var(--lilac); background: color-mix(in srgb, var(--lilac) 12%, var(--key)); }
+#deckView .pbar .stems.off { display: none; }
+/* Raised (Settings › Appearance › Buttons): keys lit from above */
+:root.raised #deckView .k, :root.raised #deckView .tp button, :root.raised #deckView .pad, :root.raised #deckView .corner, :root.raised #deckView .side button,
+:root.raised #deckView .seg button, :root.raised #deckView .pbar > button, :root.raised #deckView .pbar .lstep, :root.raised #deckView .pbar .flex, :root.raised #deckView .pbar .stems button, :root.raised #deckView .nudge {
+  background-image: linear-gradient(#ffffff12, #ffffff00 55%, #00000026); }
+:root.raised #deckView { --bed: #060607; }
+:root.raised.light #deckView { --bed: #a9a9b2; }
+:root.raised #deckView .pblock, :root.raised #deckView .pads, :root.raised #deckView .seg, :root.raised #deckView .side, :root.raised #deckView .pbar, :root.raised #deckView .pbar .stems { gap: 2px; }
+/* The channel strip: one side of the 2-Deck mixer */
+#deckView .chan { grid-area: chan; background: #0d0d0f; border-radius: 10px; padding: 10px 8px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; min-height: 0; }
+:root.light #deckView .chan { background: var(--sheet); }
 #deckView .knobs { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 0; }
 #deckView .fcol { display: flex; flex-direction: column; align-items: center; gap: 8px; min-height: 0; }
 #deckView .fwrap { flex: 1; min-height: 0; display: flex; gap: 6px; width: 100%; justify-content: center; }
 #deckView .kn { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 700; color: var(--dim); letter-spacing: .8px; touch-action: none; }
 #deckView .knob { width: 42px; height: 42px; border-radius: 50%; position: relative; }
-#deckView .knob::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, var(--edge), #222226); box-shadow: 0 1px 3px #000c; }
+#deckView .knob::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #3a3a40, #222226); box-shadow: 0 1px 3px #000c; }
 #deckView .knob i { position: absolute; left: 50%; top: calc(50% - 14px); width: 2px; height: 10px; margin-left: -1px; background: #fff; transform-origin: 50% 14px; z-index: 1; border-radius: 1px; }
 #deckView .fader { position: relative; touch-action: none; }
 #deckView .fader::before { content: ""; position: absolute; left: 50%; top: 10px; bottom: 10px; width: 4px; margin-left: -2px; background: var(--raised); border-radius: 2px; }
 #deckView .fader .fill { position: absolute; left: 50%; width: 4px; margin-left: -2px; bottom: 10px; background: var(--lilac); border-radius: 2px; }
 #deckView .fader .cap { position: absolute; left: 50%; width: 44px; margin-left: -22px; height: 26px; margin-top: -13px; border-radius: 7px; background: linear-gradient(#4a4a50, #333338); box-shadow: 0 2px 6px #000b; }
-#deckView .fader .cap::after { content: ""; position: absolute; left: 9px; right: 9px; top: 12px; height: 2px; background: #fff; border-radius: 1px; }
+#deckView .fader .cap::after { content: ""; position: absolute; left: 9px; right: 9px; top: 12px; height: 2px; background: #e8e8ee; border-radius: 1px; }
 #deckView .vf { width: 44px; }
 #deckView .vu { width: 7px; margin: 10px 0; position: relative; background: linear-gradient(to top, #59d98e 0 60%, #ffe066 60% 85%, #ff5c6c 85%);
   -webkit-mask: repeating-linear-gradient(to top, #000 0 4px, transparent 4px 6px); mask: repeating-linear-gradient(to top, #000 0 4px, transparent 4px 6px); }
 #deckView .vu i { position: absolute; left: 0; right: 0; top: 0; background: var(--raised); height: 100%; }
-#deckView .pfl { width: 40px; height: 32px; border-radius: 8px; background: none; color: var(--dim); display: grid; place-items: center; touch-action: none; }
+#deckView .pfl { width: 40px; height: 32px; border-radius: 8px; background: none; color: var(--dim); display: grid; place-items: center; }
 #deckView .pfl .ico { width: 22px; height: 22px; }
 #deckView .pfl.on { color: var(--lilac); background: var(--lilac-soft); }
-/* The tempo fader, on the left as on the app's left deck */
+/* The tempo column, on the left as on the app's left deck: the tempo with
+   its menu, the fader (track grey, no fill) with the key lock padlock on
+   its inner side, and a slim SYNC under it */
 #deckView .pitch { grid-area: pitch; display: flex; flex-direction: column; align-items: stretch; gap: 6px; min-height: 0; }
-#deckView .pitch .v { text-align: center; font-weight: 600; font-size: 12px; font-variant-numeric: tabular-nums; background: var(--well); border-radius: 6px; padding: 4px 0; }
-#deckView .pitch .fader { flex: 1; }
-#deckView .pitch .fader .cap { width: 50px; margin-left: -25px; background: var(--lilac); }
-#deckView .pitch .fader .cap::after { background: var(--ink); }
-#deckView .pitch .fader .zero { position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: #555; }
-#deckView .pitch .k { height: 30px; font-size: 10px; padding: 0; }
+#deckView .pitch .v { display: flex; justify-content: center; gap: 3px; align-items: baseline; font-weight: 600; font-size: 13px; font-variant-numeric: tabular-nums; padding: 4px 0; border-radius: 6px; }
+#deckView .pitch .v small, #deckView .hpitch .lbl small { color: var(--key-off); font-size: 10px; }
+#deckView .pitch .v.down { background: var(--wash-2); }
+#deckView .pitch .fw { flex: 1; position: relative; min-height: 0; }
+#deckView .pitch .fader { position: absolute; inset: 0; }
+#deckView .pitch .fader .zero, #deckView .hpitch .fader .zero { position: absolute; left: 4px; right: 4px; top: 50%; height: 1px; background: var(--edge); }
+#deckView .pitch .fader .cap { width: 50px; margin-left: -25px; background: linear-gradient(#3a3a40, #2a2a2e); }
+#deckView .fader[data-fader="rate"].drag .cap::after, #deckView .fader[data-fader="rate"]:hover .cap::after { background: var(--lilac); }
+#deckView .lock { position: absolute; left: calc(50% + 28px); top: 50%; margin-top: -10px; width: 18px; height: 20px; color: var(--sw-off); display: grid; place-items: center; z-index: 2; }
+#deckView .lock svg { width: 11px; height: 15px; }
+#deckView .lock.on { color: var(--lilac); }
+#deckView .pitch .k.slim { height: 30px; font-size: 11px; font-weight: 600; letter-spacing: .5px; background: var(--sw); box-shadow: inset 0 0 0 1px var(--sw-line); color: var(--key-off); border-radius: 0; padding: 0; }
+#deckView .pitch .k.slim.on { color: var(--lilac); box-shadow: inset 0 0 0 1px var(--sw-on-line); background: color-mix(in srgb, var(--lilac) 10%, var(--sw)); }
+#deckView .tmenu { position: fixed; z-index: 25; background: var(--well); border: 1px solid var(--edge); border-radius: 10px; padding: 5px; min-width: 180px; box-shadow: 0 12px 30px #000a; display: flex; flex-direction: column; }
+#deckView .tmenu.hidden { display: none; }
+#deckView .tmenu button { text-align: left; padding: 10px 12px; border-radius: 7px; font-size: 15px; }
+#deckView .tmenu button.down { background: var(--wash-2); filter: none; }
+#deckView .tmenu .sw::after { content: "Off"; float: right; color: var(--faint); font-size: 13px; margin-left: 16px; }
+#deckView .tmenu .sw.on::after { content: "On"; color: var(--lilac); }
 #deckView .hpitch { display: none; }
 #deckView .lbl { font-size: 12px; font-weight: 700; color: var(--dim); font-variant-numeric: tabular-nums; }
 #deckView .phonesel { display: none; }
@@ -358,21 +437,28 @@ body:not(.wide) #deckView .phonesel .loadbtn { margin-left: auto; }
 body:not(.wide) #deckView .dhead { grid-template-columns: 52px minmax(0, 1fr); }
 body:not(.wide) #deckView .cover { width: 52px; height: 52px; font-size: 18px; }
 body:not(.wide) #deckView .drow { height: auto; gap: 10px; }
-body:not(.wide) #deckView .bb, body:not(.wide) #deckView .dbpm, body:not(.wide) #deckView .kbtns { display: none; }
+body:not(.wide) #deckView .pc, body:not(.wide) #deckView .dbpm { display: none; }
 body:not(.wide) #deckView .dtime { font-size: 20px; min-width: 0; }
-body:not(.wide) #deckView .keybox { border: 0; padding: 0; }
-body:not(.wide) #deckView .ov { height: 24px; grid-column: 1 / 3; }
+body:not(.wide) #deckView .keybox { min-width: 0; }
+body:not(.wide) #deckView .ov { height: 24px; }
+body:not(.wide) #deckView .ovw { grid-column: 1 / 3; }
 body:not(.wide) #deckView .dinfo { display: contents; }
-body:not(.wide) #deckView .padcol { height: clamp(170px, 32vh, 280px); }
-body:not(.wide) #deckView .loops { grid-template-columns: auto auto 1fr 1fr; }
-body:not(.wide) #deckView .loops .reloop { display: none; }
+body:not(.wide) #deckView .padcol { height: clamp(190px, 34vh, 300px); }
+body:not(.wide) #deckView .pblock { grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 30px minmax(0, 1fr) 40px; }
+body:not(.wide) #deckView .seg button { font-size: 12px; }
+body:not(.wide) #deckView .corner { font-size: 12px; }
+body:not(.wide) #deckView .pbar > button { padding: 0 10px; }
+body:not(.wide) #deckView .pbar .lstep button { padding: 0 8px; }
+body:not(.wide) #deckView .pbar .stems button { width: 38px; }
+body:not(.wide) #deckView .pad b { font-size: 13px; }
 body:not(.wide) #deckView .pitch { display: none; }
-body:not(.wide) #deckView .hpitch { grid-area: hpitch; display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; }
+body:not(.wide) #deckView .hpitch { grid-area: hpitch; display: grid; grid-template-columns: 64px 1fr 22px; gap: 10px; align-items: center; }
+body:not(.wide) #deckView .hpitch .lock { position: static; margin: 0; }
 body:not(.wide) #deckView .hpitch .fader { height: 36px; }
 body:not(.wide) #deckView .hpitch .fader::before { left: 10px; right: 10px; top: 50%; bottom: auto; width: auto; height: 4px; margin: -2px 0 0; }
-body:not(.wide) #deckView .hpitch .fader .cap { top: 5px; height: 26px; width: 22px; margin: 0 0 0 -11px; background: var(--lilac); }
-body:not(.wide) #deckView .hpitch .fader .cap::after { left: 10px; right: auto; top: 5px; bottom: 5px; width: 2px; height: auto; background: var(--ink); }
-body:not(.wide) #deckView .hpitch .fader .zero { position: absolute; left: 50%; top: 6px; bottom: 6px; width: 2px; background: #555; }
+body:not(.wide) #deckView .hpitch .fader .cap { top: 5px; height: 26px; width: 22px; margin: 0 0 0 -11px; background: linear-gradient(#3a3a40, #2a2a2e); }
+body:not(.wide) #deckView .hpitch .fader .cap::after { left: 10px; right: auto; top: 5px; bottom: 5px; width: 2px; height: auto; }
+body:not(.wide) #deckView .hpitch .fader .zero { left: 50%; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
 body:not(.wide) #deckView .trans { flex-direction: row; align-items: center; }
 body:not(.wide) #deckView .trans > :not(.tp) { display: none; }
 body:not(.wide) #deckView .tp { flex: 1; flex-direction: row; }
@@ -390,20 +476,21 @@ body:not(.wide) #deckView .vf .cap::after { left: 10px; right: auto; top: 5px; b
 body:not(.wide) #deckView .vu { display: none; }
 body:not(.wide) #deckView .knob { width: 36px; height: 36px; }
 body:not(.wide) #deckView .knob i { top: calc(50% - 11px); height: 8px; transform-origin: 50% 11px; }
-#deckView .tp .mini { display: none; }
 @media (max-height: 640px) { body:not(.wide) #deckView .chan { display: none; } }
 /* A phone on its side: the waveform, transport, pads and pitch only */
 body.short.tabbed.wide { --tt: calc(42px + env(safe-area-inset-top)); }
 body.short .topbar .logo { height: 16px; }
-body.short #deckView { grid-template-columns: 56px 128px minmax(0, 1fr); grid-template-rows: auto minmax(50px, 1fr) 176px; grid-template-areas: "head head head" "wave wave wave" "pitch trans pads"; gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+body.short #deckView { grid-template-columns: 56px 128px minmax(0, 1fr); grid-template-rows: auto minmax(50px, 1fr) 186px; grid-template-areas: "head head head" "wave wave wave" "pitch trans pads"; gap: 6px; padding-top: 6px; padding-bottom: 6px; }
 body.short #deckView .dhead { grid-template-columns: 40px minmax(0, 1fr); }
 body.short #deckView .cover { width: 40px; height: 40px; font-size: 14px; }
 body.short #deckView .drow { height: 40px; }
-body.short #deckView .ov, body.short #deckView .chan, body.short #deckView .nudge, body.short #deckView .kbtns, body.short #deckView .bb, body.short #deckView .trans > .row2:nth-child(2) { display: none; }
+body.short #deckView .ovw, body.short #deckView .chan, body.short #deckView .nudge, body.short #deckView .dbpm, body.short #deckView .trans > .row2 { display: none; }
 body.short #deckView .dtime { font-size: 20px; }
 body.short #deckView .tp button { height: 46px; }
-body.short #deckView .pitch .k, body.short #deckView .pad span { display: none; }
-body.short #deckView .pad { justify-content: center; }
+body.short #deckView .pblock { grid-template-columns: 34px minmax(0, 1fr); grid-template-rows: 28px minmax(0, 1fr) 36px; }
+body.short #deckView .seg button { font-size: 12px; }
+body.short #deckView .pad i { bottom: 12%; }
+body.short #deckView .pitch .lock { display: none; }
 
 /* Load onto a deck: the collection as a table on wide screens */
 .chips { display: flex; gap: 6px; padding: 0 16px 8px; overflow-x: auto; scrollbar-width: none; }
@@ -574,39 +661,50 @@ body.wide #searchView.load .row .c.mix { color: #59d98e; }
     <div class="dinfo">
       <div class="drow">
         <div class="dt"><b id="dkTitle">No track</b><span id="dkArtist"></span></div>
-        <div class="bb"><b id="dkBB">–</b><span id="dkLoopTag"></span></div>
+        <div class="pc" id="dkCount"><b id="dkBeat">–</b><div><small id="dkNext"></small><span class="sq" id="dkSq"><i></i><i></i><i></i><i></i></span></div></div>
         <div class="dtime" id="dkLeft">-0:00</div>
         <div class="dbpm"><b id="dkBpm">–</b><span>BPM</span></div>
         <div class="keybox">
-          <div class="kstep" id="dkKeyBox"><button data-h="pitch_down" aria-label="Key down">‹</button><b id="dkKey">–</b><button data-h="pitch_up" aria-label="Key up">›</button></div>
-          <div class="kbtns"><button data-h="sync_key">MATCH</button><button data-h="reset_key">RESET</button></div>
+          <div class="kname" id="dkKeyBox"><b id="dkKey">–</b><i id="dkShift"></i></div>
+          <div class="kb2"><button data-h="pitch_down" aria-label="Key down">‹</button><button class="kbtn" data-h="key_match" id="dkMatch">KEY</button><button data-h="pitch_up" aria-label="Key up">›</button></div>
         </div>
       </div>
-      <div class="ov"><canvas id="dkOv"></canvas></div>
+      <div class="ovw"><div class="ov"><canvas id="dkOv"></canvas></div><div class="phr" id="dkPhr"></div></div>
     </div>
   </div>
   <div class="wv"><canvas id="dkWave"></canvas><div class="empty" id="dkEmpty">Tap LOAD to put a track on this deck.</div></div>
   <div class="pitch">
-    <div class="v" id="dkPitch">0.0%</div>
-    <div class="fader" data-fader="rate"><div class="zero"></div><div class="cap"></div></div>
-    <button class="k" data-t="keylock">KEY</button>
-    <button class="k" id="dkReset">RESET</button>
+    <button class="v" id="dkTempoBtn"><span id="dkPitch">0.0%</span><small>▾</small></button>
+    <div class="fw">
+      <div class="fader" data-fader="rate"><div class="zero"></div><div class="cap"></div></div>
+      <button class="lock" data-t="keylock" aria-label="Key lock"><svg viewBox="0 0 11 15"><rect x="0" y="6" width="11" height="9" rx="1.5" fill="currentColor"/><path d="M2.5 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    </div>
+    <button class="k slim" data-t="sync_enabled">SYNC</button>
+  </div>
+  <div class="tmenu hidden" id="dkTempoMenu">
+    <button data-tm="reset">Reset tempo</button>
+    <button data-tm="keylock" class="sw">Key lock</button>
+    <button data-tm="sync_key">Match key</button>
+    <button data-tm="reset_key">Reset key</button>
   </div>
   <div class="trans">
-    <div class="row2"><button class="k" data-t="sync_enabled">SYNC</button><button class="k out" data-t="quantize">Q</button></div>
-    <div class="row2"><button class="k out" data-t="slip_enabled">SLIP</button><button class="k out" data-h="reverse">REV</button></div>
-    <div class="nudge"><button data-h="rate_temp_down">◀</button><span>NUDGE</span><button data-h="rate_temp_up">▶</button></div>
+    <div class="row2"><button class="k sw" data-t="slip_enabled">Slip</button><button class="k sw" data-h="reverse">Reverse</button></div>
+    <div class="nudge"><button data-h="rate_temp_down" aria-label="Nudge back">◀</button><span>NUDGE</span><button data-h="rate_temp_up" aria-label="Nudge on">▶</button></div>
     <div class="grow"></div>
-    <div class="tp"><button class="play" data-t="play">▶ ❙❙</button><button class="k mini" data-t="sync_enabled">SYNC</button><button class="cue" data-h="cue_default">CUE</button></div>
+    <div class="tp"><button class="play" data-t="play" aria-label="Play"></button><button class="k sw mini" data-t="sync_enabled">SYNC</button><button class="cue" data-h="cue_default">CUE</button></div>
   </div>
   <div class="padcol">
-    <div class="seg" id="dkModes"><button data-m="cue" class="on">Hot Cue</button><button data-m="loop">Loop</button><button data-m="jump">Beat Jump</button></div>
-    <div class="pads" id="dkPads"></div>
-    <div class="loops">
-      <button class="k" data-h="loop_in">IN</button><button class="k" data-h="loop_out">OUT</button>
-      <div class="step" id="dkLoop"><button data-h="loop_halve">‹</button><button class="mid" data-h="beatloop_activate">LOOP 4</button><button data-h="loop_double">›</button></div>
-      <button class="k out reloop" data-h="reloop_toggle">RELOOP</button>
-      <div class="step" id="dkJump"><button data-h="beatjump_backward">‹</button><button class="mid" id="dkJumpSize">JUMP 4</button><button data-h="beatjump_forward">›</button></div>
+    <div class="pblock">
+      <button class="corner" data-t="quantize" aria-label="Quantize">Q</button>
+      <div class="seg" id="dkModes"><button data-m="cue" class="on">Hot cues</button><button data-m="loop">Beat loop</button><button data-m="jump">Beat jump</button><button data-m="key">Key shift</button></div>
+      <div class="side" id="dkBanks"><button data-bank="0">A</button><button data-bank="1">B</button></div>
+      <div class="pads" id="dkPads"></div>
+      <div class="pbar">
+        <span class="flex"></span>
+        <button data-h="loop_in">IN</button><button data-h="loop_out" id="dkOut">OUT</button>
+        <span class="lstep" id="dkLoop"><button data-h="loop_halve" aria-label="Halve loop">‹</button><button class="mid" data-h="beatloop_activate">4</button><button data-h="loop_double" aria-label="Double loop">›</button></span>
+        <span class="stems" id="dkStems"><button data-stem="instrumental" aria-label="Instrumental"><svg viewBox="0 0 16 16"><path d="M6 12.5V3.2l7-1.7v9.3" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="4.2" cy="12.6" rx="2.2" ry="1.8" fill="currentColor"/><ellipse cx="11.2" cy="11" rx="2.2" ry="1.8" fill="currentColor"/></svg></button><button data-stem="acapella" aria-label="Acapella"><svg viewBox="0 0 16 16"><circle cx="11" cy="5" r="3.2" fill="currentColor"/><path d="M9 7.5 3 14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span>
+      </div>
     </div>
   </div>
   <div class="chan">
@@ -623,9 +721,9 @@ body.wide #searchView.load .row .c.mix { color: #59d98e; }
     </div>
   </div>
   <div class="hpitch">
-    <span class="lbl" id="dkPitch2">0.0%</span>
+    <button class="lbl" id="dkTempoBtn2"><span id="dkPitch2">0.0%</span> ▾</button>
     <div class="fader" data-fader="rate"><div class="zero"></div><div class="cap"></div></div>
-    <button class="k" data-t="keylock" style="height:36px">KEY</button>
+    <button class="lock" data-t="keylock" aria-label="Key lock"><svg viewBox="0 0 11 15"><rect x="0" y="6" width="11" height="9" rx="1.5" fill="currentColor"/><path d="M2.5 6V4a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   </div>
 </section>
 
@@ -751,6 +849,7 @@ function onEvent(name, data) {
 function applyLook(look) {
   const root = document.documentElement;
   root.classList.toggle("light", !!look.light);
+  root.classList.toggle("raised", !!look.raised);
   if (/^#[0-9a-f]{6}$/i.test(look.accent || "")) root.style.setProperty("--lilac", look.accent);
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
@@ -1293,11 +1392,17 @@ let dk = Math.min(3, Math.max(0, +stored(DECK_KEY, 2) || 0));
 const decks = { state: null, pos: [], tracks: [null, null, null, null], waves: [null, null, null, null] };
 const PAD_COLORS = ["#ff5c6c", "#ffb347", "#ffe066", "#59d98e", "#5ed1ff", "#6c8cff", "#c38bff", "#ff7ad9"];
 const LOOP_SIZES = [0.25, 0.5, 1, 2, 4, 8, 16, 32];
-const JUMP_SIZES = [1, 2, 4, 8, 16, 32];
-let padMode = "cue";
+// Beat jump pads as the app lays them out: back and on in pairs, 4 to 32
+// beats, at full size, halved or quartered.
+const JUMPS = [4, 8, 16, 32];
+// Key shift pads, as the app's (and the DDJ-FLX4's).
+const KEY_SHIFTS = [0, 1, 2, 3, -3, -2, -1, 0];
+// The app's key colours by Camelot number, 1 to 12.
+const KEY_COLORS = ["#4fe3c6", "#5fe68e", "#93e85f", "#cde65c", "#f1d35e", "#f4a960", "#f2806c", "#ef6f9a", "#dc72d4", "#ad80f4", "#7f95f6", "#5cc3f0"];
+let padMode = "cue", jumpScale = 1;
 
 function beatsName(n) { return n >= 1 ? String(n) : "1/" + Math.round(1 / n); }
-function setDeck(i) { dk = i; store(DECK_KEY, i); view.pos = null; drawDeck(); drawOverview(); }
+function setDeck(i) { dk = i; store(DECK_KEY, i); view.pos = null; tiles.clear(); drawDeck(); drawOverview(); drawPhr(); }
 for (const sel of document.querySelectorAll(".decksel")) sel.addEventListener("click", e => { const b = e.target.closest("button"); if (b) setDeck([...b.parentNode.children].indexOf(b)); });
 
 // The app's clock against this page's: the smallest gap seen between a
@@ -1320,7 +1425,7 @@ function deckEvent(name, data) {
     decks.tracks[d] = data;
     if (!data || !data.wave) decks.waves[d] = null;
     else if (!decks.waves[d] || decks.waves[d].id !== data.wave) fetchWave(d, data.wave);
-    if (d === dk) { view.pos = null; drawDeck(); }
+    if (d === dk) { view.pos = null; drawDeck(); drawPhr(); }
     return true;
   }
   return false;
@@ -1361,68 +1466,107 @@ dv.addEventListener("pointerdown", e => {
   b.classList.add("down");
   if (b.dataset.t) { const s = ds(); if (s) setCtl(b.dataset.t, s[TOGGLES[b.dataset.t]] ? 0 : 1, true); return; }
   try { b.setPointerCapture(e.pointerId); } catch (_) {}
-  setCtl(b.dataset.h, 1, true);
+  b._key = b.dataset.h;
+  setCtl(b._key, 1, true);
   b._held = true;
 });
 function release(e) {
   for (const b of dv.querySelectorAll(".down")) {
     b.classList.remove("down");
-    if (b._held) { b._held = false; setCtl(b.dataset.h, 0, true); }
+    if (b._held) { b._held = false; setCtl(b._key, 0, true); }
     if (b._pad) padUp(b);
   }
 }
 dv.addEventListener("pointerup", release);
 dv.addEventListener("pointercancel", release);
-$("dkReset").onclick = () => setCtl("rate", 0, true);
-$("dkJumpSize").onclick = () => { const s = ds(); if (!s) return; const i = JUMP_SIZES.indexOf(s.jump); setCtl("beatjump_size", JUMP_SIZES[(i + 1) % JUMP_SIZES.length], true); };
 $("dkModes").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; padMode = b.dataset.m; for (const x of b.parentNode.children) x.classList.toggle("on", x === b); drawPads(); });
+// The side column: hot cue banks A (1-8) and B (9-16), as the app's; on
+// Beat jump, the pads' size.
+$("dkBanks").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (padMode === "cue") setCtl("hotcue_page", +b.dataset.bank, true);
+  else if (padMode === "jump" && b.dataset.bank === "0") { jumpScale = jumpScale <= 0.25 ? 1 : jumpScale / 2; drawPads(); }
+});
+$("dkStems").addEventListener("click", e => { const b = e.target.closest("button"); if (b) act("deck.stems", { deck: dk, mode: b.dataset.stem }).catch(() => {}); });
 for (const b of document.querySelectorAll(".loadbtn")) b.onclick = () => { loadDeck = dk; $("searchView").classList.add("load"); drawChips(); openPanel("searchView"); runSearch(); };
 
-// Pads: hot cues (hold a set one to clear it), loops and beat jumps.
+// The tempo menu (the ▾ beside the tempo): reset the tempo, key lock, and
+// the key's own resets.
+function openTempoMenu(btn) {
+  const m = $("dkTempoMenu"), r = btn.getBoundingClientRect();
+  m.classList.remove("hidden");
+  const h = m.offsetHeight;
+  m.style.left = Math.min(innerWidth - m.offsetWidth - 8, r.left) + "px";
+  m.style.top = (r.bottom + 4 + h > innerHeight ? r.top - 4 - h : r.bottom + 4) + "px";
+  drawDeck();
+}
+for (const id of ["dkTempoBtn", "dkTempoBtn2"]) $(id).addEventListener("click", e => { e.stopPropagation(); $("dkTempoMenu").classList.contains("hidden") ? openTempoMenu($(id)) : $("dkTempoMenu").classList.add("hidden"); });
+$("dkTempoMenu").addEventListener("click", e => {
+  const b = e.target.closest("button"), s = ds(); if (!b || !s) return;
+  const what = b.dataset.tm;
+  if (what === "reset") setCtl("rate", 0, true);
+  else if (what === "keylock") { setCtl("keylock", s.keylock ? 0 : 1, true); return; }
+  else { setCtl(what, 1, true); setTimeout(() => setCtl(what, 0, true), 60); }
+  $("dkTempoMenu").classList.add("hidden");
+});
+document.addEventListener("pointerdown", e => { if (!e.target.closest("#dkTempoMenu,#dkTempoBtn,#dkTempoBtn2")) $("dkTempoMenu").classList.add("hidden"); });
+
+// Pads: hot cues (hold a set one to clear it), loops, beat jumps and key
+// shifts.
 let padTimer = 0;
+const cueNumber = i => (ds() ? ds().page : 0) * 8 + i;
 function padDown(b, e) {
   b.classList.add("down"); b._pad = true;
   try { b.setPointerCapture(e.pointerId); } catch (_) {}
   const i = +b.dataset.i, s = ds(); if (!s) return;
   if (padMode === "cue") {
-    setCtl(`hotcue_${i + 1}_activate`, 1, true);
-    if (s.hotcues[i]) padTimer = setTimeout(() => { b._cleared = true; setCtl(`hotcue_${i + 1}_clear`, 1, true); setTimeout(() => setCtl(`hotcue_${i + 1}_clear`, 0, true), 60); toast(`Hot cue ${i + 1} cleared`); }, 900);
+    const n = cueNumber(i);
+    b._n = n;
+    setCtl(`hotcue_${n + 1}_activate`, 1, true);
+    if (s.hotcues[n]) padTimer = setTimeout(() => { setCtl(`hotcue_${n + 1}_clear`, 1, true); setTimeout(() => setCtl(`hotcue_${n + 1}_clear`, 0, true), 60); toast(`Hot cue ${n + 1} cleared`); }, 900);
   } else if (padMode === "loop") {
     const size = LOOP_SIZES[i];
     if (s.loop.on && s.loop.size === size) setCtl("reloop_toggle", 1, true);
     else { setCtl("beatloop_size", size, true); setCtl("beatloop_activate", 1, true); }
+  } else if (padMode === "jump") {
+    setCtl("beatjump_size", jumpSize(i), true);
+    setCtl(i % 2 ? "beatjump_forward" : "beatjump_backward", 1, true);
   } else {
-    const size = JUMP_SIZES[i % 4 + (i < 4 ? 0 : 0)] ;
-    setCtl("beatjump_size", [1, 2, 4, 8][i % 4] * (i < 4 ? 1 : 4), true);
-    setCtl(i < 4 ? "beatjump_backward" : "beatjump_forward", 1, true);
+    setCtl("pitch_adjust", KEY_SHIFTS[i], true);
   }
 }
 function padUp(b) {
   b._pad = false; clearTimeout(padTimer);
-  const i = +b.dataset.i;
-  if (padMode === "cue") setCtl(`hotcue_${i + 1}_activate`, 0, true);
+  if (padMode === "cue") setCtl(`hotcue_${(b._n ?? +b.dataset.i) + 1}_activate`, 0, true);
   else if (padMode === "loop") { setCtl("beatloop_activate", 0, true); setCtl("reloop_toggle", 0, true); }
-  else { setCtl("beatjump_backward", 0, true); setCtl("beatjump_forward", 0, true); }
-  b._cleared = false;
+  else if (padMode === "jump") { setCtl("beatjump_backward", 0, true); setCtl("beatjump_forward", 0, true); }
 }
+const jumpSize = i => JUMPS[Math.floor(i / 4) * 2 + Math.floor((i % 4) / 2)] * jumpScale;
+// A pad: its name in the middle and a colour line under it, grey until set.
+const pad = (i, name, color, set, lit) => `<button class="pad${set ? " set" : ""}${lit ? " lit" : ""}" data-i="${i}"${color ? ` style="--c:${color}"` : ""}><b>${esc(name)}</b><i></i></button>`;
 function drawPads() {
-  const s = ds(), t = decks.tracks[dk];
+  const s = ds(), t = decks.tracks[dk], page = s ? s.page : 0;
   let h = "";
   for (let i = 0; i < 8; i++) {
     if (padMode === "cue") {
-      const c = s && s.hotcues[i], info = t && t.cues.find(x => x.n === i);
-      const col = (info && info.color) || PAD_COLORS[i];
-      h += c ? `<button class="pad set${c.held ? " lit" : ""}" data-i="${i}" style="--c:${col}"><b>${i + 1}</b><span>${esc(info && info.name || (c.loop ? "Loop" : time(c.at)))}</span></button>`
-        : `<button class="pad" data-i="${i}"><b style="color:var(--dim)">${i + 1}</b><span>Tap to set</span></button>`;
+      const n = page * 8 + i, c = s && s.hotcues[n], info = t && t.cues.find(x => x.n === n);
+      h += c ? pad(i, (info && info.name) || (c.loop ? "Loop" : String(n + 1)), (info && info.color) || PAD_COLORS[n % 8], true, c.held) : pad(i, "", null, false, false);
     } else if (padMode === "loop") {
-      const size = LOOP_SIZES[i], on = s && s.loop.on && s.loop.size === size;
-      h += `<button class="pad set${on ? " lit" : ""}" data-i="${i}" style="--c:#59d98e"><b>${beatsName(size)}</b><span>beat${size > 1 ? "s" : ""}</span></button>`;
+      const size = LOOP_SIZES[i];
+      h += pad(i, beatsName(size), "var(--lilac)", true, !!(s && s.loop.on && s.loop.size === size));
+    } else if (padMode === "jump") {
+      const size = jumpSize(i);
+      h += pad(i, i % 2 ? `${beatsName(size)} ▶` : `◀ ${beatsName(size)}`, "#6c8cff", true, false);
     } else {
-      const size = [1, 2, 4, 8][i % 4] * (i < 4 ? 1 : 4);
-      h += `<button class="pad set" data-i="${i}" style="--c:#6c8cff"><b>${i < 4 ? "◀" : "▶"} ${size}</b><span>${size === 1 ? "beat" : size % 4 ? "beats" : size / 4 + " bar" + (size > 4 ? "s" : "")}</span></button>`;
+      const v = KEY_SHIFTS[i];
+      h += pad(i, v === 0 ? "±0" : v > 0 ? "+" + v : "−" + -v, "#ff9f0a", true, !!(s && s.shift === v));
     }
   }
   setHTML($("dkPads"), h);
+  const side = $("dkBanks"), [a, b] = side.children;
+  side.classList.toggle("off", padMode === "loop" || padMode === "key");
+  if (padMode === "jump") { a.textContent = jumpScale === 1 ? "×1" : jumpScale === 0.5 ? "×½" : "×¼"; b.textContent = ""; a.classList.toggle("on", jumpScale < 1); b.classList.remove("on"); }
+  else { const cue = padMode === "cue"; a.textContent = "A"; b.textContent = "B"; a.classList.toggle("on", cue && page === 0); b.classList.toggle("on", cue && page === 1); }
 }
 
 // Knobs (drag up or down; double tap for the middle) and faders.
@@ -1444,7 +1588,7 @@ dv.addEventListener("pointerdown", e => {
     return;
   }
   const f = e.target.closest("[data-fader]");
-  if (f) { f.setPointerCapture(e.pointerId); dragging[f.dataset.fader] = f; faderMove(f, e); }
+  if (f) { f.setPointerCapture(e.pointerId); f.classList.add("drag"); dragging[f.dataset.fader] = f; faderMove(f, e); }
 });
 dv.addEventListener("pointermove", e => {
   if (knobDrag) {
@@ -1458,7 +1602,7 @@ dv.addEventListener("pointermove", e => {
 const local = {};
 function endDrags() {
   if (knobDrag) { dragging[knobDrag.key] = false; knobDrag = null; }
-  for (const key of ["volume", "rate"]) dragging[key] = false;
+  for (const key of ["volume", "rate"]) { if (dragging[key] instanceof Element) dragging[key].classList.remove("drag"); dragging[key] = false; }
   setTimeout(() => { for (const k in local) if (!dragging[k]) delete local[k]; }, 400);
 }
 dv.addEventListener("pointerup", endDrags);
@@ -1530,20 +1674,31 @@ function drawDeck() {
   $("dkArtist").textContent = t ? t.artist : `Deck ${dk + 1} is empty`;
   drawArt(t);
   // The key it plays in now (shifted or sped up), green when it mixes with
-  // the deck playing to the room.
+  // the deck playing to the room, and the shift beside it.
   const key = (s && t && s.key) || (t && t.key) || "–";
   $("dkKey").textContent = key;
   const r = reference(), other = r && r !== s ? r.key : null;
   $("dkKeyBox").classList.toggle("mix", !!(other && t && keysMix(key, other)));
+  const shift = s && t ? s.shift : 0, tag = $("dkShift");
+  tag.textContent = shift ? (shift > 0 ? "+" : "−") + Math.abs(shift) : "";
+  tag.classList.toggle("dn", shift < 0);
   $("dkBpm").textContent = s && t ? s.bpm.toFixed(1) : "–";
   $("dkEmpty").classList.toggle("hidden", !!t);
   if (!s) return;
   for (const b of dv.querySelectorAll("[data-t]")) b.classList.toggle("on", !!s[TOGGLES[b.dataset.t]]);
   for (const b of dv.querySelectorAll('[data-h="reverse"]')) b.classList.toggle("on", s.reverse);
-  $("dkLoop").classList.toggle("on", s.loop.on);
-  $("dkLoop").querySelector(".mid").textContent = "LOOP " + beatsName(s.loop.size);
-  $("dkLoopTag").textContent = s.loop.on ? beatsName(s.loop.size) + " BEAT LOOP" : "";
-  $("dkJumpSize").textContent = "JUMP " + (s.jump >= 4 && s.jump % 4 === 0 ? s.jump / 4 + " BAR" + (s.jump > 4 ? "S" : "") : beatsName(s.jump));
+  $("dkMatch").classList.toggle("on", !!s.key_matched);
+  for (const b of $("dkTempoMenu").querySelectorAll(".sw")) b.classList.toggle("on", !!s[b.dataset.tm]);
+  // The loop: its length lilac while it plays, and its middle ends it.
+  const lp = $("dkLoop"), mid = lp.querySelector(".mid");
+  lp.classList.toggle("on", s.loop.on); $("dkOut").classList.toggle("on", s.loop.on);
+  mid.textContent = beatsName(s.loop.size);
+  if (!mid._held) mid.dataset.h = s.loop.on ? "reloop_toggle" : "beatloop_activate";
+  // Acapella and Instrumental, only for a track split into stems.
+  const st = $("dkStems");
+  st.classList.toggle("off", !(t && s.stems >= 4));
+  st.querySelector('[data-stem="acapella"]').classList.toggle("on", !!s.acapella);
+  st.querySelector('[data-stem="instrumental"]').classList.toggle("on", !!s.instrumental);
   drawPads(); drawChan();
 }
 // Whether two Camelot keys mix: the same, a step round the wheel, or the
@@ -1555,16 +1710,85 @@ function keysMix(a, b) {
   return x[0] === y[0];
 }
 
+/* The phrase bar under the overview and the phrase counter in the header,
+   as the app's 2-Deck: each phrase a block in its colour, the one playing
+   filled, those played faded. */
+let phrNow = -2;
+function drawPhr() {
+  const t = decks.tracks[dk], ph = (t && t.phrases) || [], el = $("dkPhr");
+  phrNow = -2;
+  if (!t || !(t.duration > 0) || !ph.length) { el.innerHTML = ""; return; }
+  el.innerHTML = ph.map(([a, b, name, color]) => {
+    const l = Math.max(0, a) / t.duration * 100, w = Math.max(0, Math.min(t.duration, b) - Math.max(0, a)) / t.duration * 100;
+    return `<i style="left:${l}%;width:${w}%;--c:${color}">${w > 4 ? esc(name) : ""}</i>`;
+  }).join("");
+}
+function markPhr(pos) {
+  const t = decks.tracks[dk], ph = (t && t.phrases) || [];
+  let now = -1;
+  for (let i = 0; i < ph.length; i++) if (ph[i][0] <= pos) now = i;
+  if (now === phrNow) return;
+  phrNow = now;
+  [...$("dkPhr").children].forEach((b, i) => { b.classList.toggle("now", i === now); b.classList.toggle("past", i < now); });
+}
+// The beat index (with its fraction) at a time, from the beat list.
+function beatAt(beats, sec) {
+  let lo = 0, hi = beats.length;
+  while (lo < hi) { const m = (lo + hi) >> 1; beats[m] <= sec ? lo = m + 1 : hi = m; }
+  const i = lo - 1;
+  if (i < 0) return (sec - beats[0]) / Math.max(1e-3, (beats[1] || beats[0] + 0.5) - beats[0]);
+  const next = beats[i + 1] ?? beats[i] + (beats[i] - (beats[i - 1] ?? beats[i] - 0.5));
+  return i + (sec - beats[i]) / Math.max(1e-3, next - beats[i]);
+}
+function drawCount(t, pos) {
+  const beats = t && t.beats || [];
+  const sq = $("dkSq").children;
+  if (beats.length < 2) { $("dkBeat").textContent = "–"; $("dkNext").textContent = ""; for (const q of sq) q.className = ""; return; }
+  const b = beatAt(beats, pos) + 1e-6, n = Math.floor(b) - t.downbeat;
+  const beat = ((n % 4) + 4) % 4, bar = Math.floor((b - t.downbeat) / 4);
+  $("dkBeat").textContent = beat + 1;
+  // Bars to the next phrase and its kind, in the colour the app names it in.
+  const ph = t.phrases || [], barOf = s => Math.round((beatAt(beats, s) - t.downbeat) / 4);
+  let next = null, kindNow = null;
+  for (const p of ph) { if (barOf(p[0]) > bar) { next = p; break; } kindNow = p; }
+  const nx = $("dkNext");
+  if (next) { nx.textContent = `↓ ${barOf(next[0]) - bar} ${next[2]}`; nx.style.color = next[4]; } else { nx.textContent = ""; }
+  const c = kindNow ? kindNow[4] : "#e8e8ee";
+  for (let i = 0; i < 4; i++) { sq[i].className = i === beat ? (i === 0 ? "on one" : "on") : ""; sq[i].style.setProperty("--c", c); }
+}
+
 /* The waveforms, drawn every frame from where the deck was last heard of
-   and how fast it moves, in the colours the app draws them with. */
+   and how fast it moves, in the colours the app draws them with. The big
+   one is drawn once into tiles a few hundred pixels wide and each frame
+   only places them, so it stays smooth on an older iPad. */
 const view = { pos: null, last: 0 };
 const WINDOW = 8; // seconds across the big waveform on a wide screen
+// Quality, as Settings › Appearance › Waveform › Quality in the app: High
+// draws everything at the screen's own resolution; Low draws at standard
+// resolution, without the white attacks, at most 60 frames a second; Auto
+// starts High and turns Low when more than 1 frame in 20 is slow.
+const quality = { pick: "auto", low: false, slow: 0, frames: 0, since: 0 };
+const pixelRatio = () => quality.low ? 1 : Math.min(2, devicePixelRatio || 1);
 function sizeCanvases() {
+  const dpr = pixelRatio();
   for (const c of [$("dkOv"), $("dkWave")]) {
-    const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+    const r = c.getBoundingClientRect();
     if (r.width && (c.width !== Math.round(r.width * dpr) || c.height !== Math.round(r.height * dpr))) { c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr); }
   }
-  ovCache = null;
+  ovCache = null; tiles.clear();
+}
+function setQuality(low) {
+  if (quality.low === low) return;
+  quality.low = low; sizeCanvases();
+}
+// Auto: once a second, how many frames took longer than one at 60 Hz.
+function timeFrame(at, dt) {
+  if (quality.pick !== "auto" || quality.low) return;
+  if (dt > 1000 / 60 * 1.5 && dt < 250) quality.slow++;
+  quality.frames++;
+  if (at - quality.since < 1000) return;
+  if (quality.frames >= 20 && quality.slow / quality.frames > 0.05) setQuality(true);
+  quality.since = at; quality.slow = 0; quality.frames = 0;
 }
 // The play position now: the page's own clock moves it on at the deck's
 // speed, and each update from the app steers it gently back on time.
@@ -1578,22 +1802,31 @@ function nowPos(at) {
   return view.pos;
 }
 
-// The app's waveform colours: RGB colours each slice by the balance of
-// its bands; 3-Band layers low, mid and high (see waveform.wgsl).
+// The app's waveform colours (see waveform.wgsl): RGB colours each slice
+// by the balance of its bands, fading quiet tails to grey and lighting the
+// start of a hit white; 3-Band layers low, mid and high; Mono shades one
+// tint by how bright the sound is.
 const look = { style: "rgb", colors: [[0.784, 0.216, 0.176], [0.941, 0.659, 0.188], [0.706, 0.894, 1]], half: false };
 function setLook(l) {
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
   const key = JSON.stringify(l);
   if (look.key === key) return;
   Object.assign(look, { key, style: l.style, colors: l.colors.map(hex), half: !!l.half });
-  ovCache = null;
+  quality.pick = l.quality || "auto";
+  if (quality.pick !== "auto") setQuality(quality.pick === "low"); else { quality.since = 0; setQuality(false); }
+  ovCache = null; tiles.clear();
 }
-const LIFT = [1, 1.4, 2], BAND_MID = 0.75, BAND_HIGH = 0.2, BAND_BOTH = [0.7, 0.6, 0.6];
+const LIFT = [1, 1.4, 2], LOW_WEIGHT = 1.6, BAND_MID = 0.75, BAND_HIGH = 0.2, BAND_BOTH = [0.7, 0.6, 0.6];
+const QUIET = [0.02, 0.3], QUIET_GREY = [0.58, 0.58, 0.6], ATTACK_WHITE = 0.75, ATTACK_RISE = [1.6, 2.6], ATTACK_BACK = [0.06, 0.015];
+const EDGE_SHADE = 0.62, BASS_GLARE = 0.32, WAVE_TOP = 0.72, HIGH_SHELF = 0.12;
 const vmax = c => Math.max(c[0], c[1], c[2]);
 const curve = v => Math.min(1, Math.pow(v, 0.8) * 0.94);
 const body = (rms, peak) => Math.min(rms * 2, peak);
-// One column's slices merged: peaks by the largest, RMS by mean power
-// (the bytes are square roots of the level).
+const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mixc = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+const WHITE = [1, 1, 1];
+// One column's slices merged, as levels (the bytes are square roots of
+// the level): peaks by the largest, RMS by mean power.
 const col = { pk: [0, 0, 0, 0], rm: [0, 0, 0, 0] };
 function merge(bins, a, b) {
   const pk = col.pk, rm = col.rm;
@@ -1607,15 +1840,26 @@ function merge(bins, a, b) {
     }
   }
   const n = Math.max(1, b - a);
-  for (let k = 0; k < 4; k++) { pk[k] /= 255; rm[k] = Math.sqrt(Math.sqrt(acc[k] / n)); }
+  for (let k = 0; k < 4; k++) { pk[k] = pk[k] * pk[k] / 65025; rm[k] = Math.sqrt(acc[k] / n); }
   return col;
 }
+// The loudest overall peak in slices a to b, for the attacks.
+function peakIn(bins, a, b) {
+  let m = 0;
+  for (let i = Math.max(0, a); i < b; i++) { const v = bins[i * 8 + 3]; if (v > m) m = v; }
+  return m * m / 65025;
+}
 function bandColor(rm) {
-  const c = look.colors, w = [0, 1, 2].map(k => rm[k] * rm[k] / LIFT[k] + 1e-5), sum = w[0] + w[1] + w[2];
+  const c = look.colors, w = [0, 1, 2].map(k => rm[k] * rm[k] / LIFT[k] * (k ? 1 : LOW_WEIGHT) + 1e-5), sum = w[0] + w[1] + w[2];
   const mix = [0, 1, 2].map(ch => (w[0] * c[0][ch] + w[1] * c[1][ch] + w[2] * c[2][ch]) / sum);
   const v = (w[0] * vmax(c[0]) + w[1] * vmax(c[1]) + w[2] * vmax(c[2])) / sum;
   const s = v / Math.max(vmax(mix), 0.35);
   return mix.map(x => x * s);
+}
+// RGB's glare: the bass's share, so a kick glows on its centre line.
+function glare(rm) {
+  const w = [0, 1, 2].map(k => rm[k] * rm[k] / LIFT[k] + 1e-5);
+  return BASS_GLARE * w[0] / (w[0] + w[1] + w[2]);
 }
 const inks = new Map();
 // A colour as a fill style, scaled; rounded so the strings are reused.
@@ -1634,28 +1878,56 @@ function bar(g, x, w, h, H, style) {
   if (look.half) g.fillRect(x, H - h * H, w, h * H);
   else g.fillRect(x, H / 2 - h * H / 2, w, h * H);
 }
-// One column of the waveform: a bright core shading darker to its edge.
-function column(g, x, w, H, c, overview) {
+// A shape h tall in colour c, lightest on the centre line and darker to
+// its edges, with a white glare on the centre line: drawn as rings.
+const RINGS = [1, 0.875, 0.75, 0.625, 0.5, 0.375, 0.25, 0.125];
+function shaded(g, x, w, h, H, c, gl) {
+  for (const f of RINGS) {
+    const t = f - 0.0625, cc = 0.5 + 0.5 * Math.cos(Math.PI * t);
+    const k = EDGE_SHADE + (1 - EDGE_SHADE) * cc;
+    bar(g, x, w, h * f, H, ink(mixc([c[0] * k, c[1] * k, c[2] * k], WHITE, gl * cc)));
+  }
+}
+function monoColor(rm) {
+  const tint = look.colors[0], tone = Math.max(0, Math.min(1, (rm[1] * 0.6 + rm[2] * 1.6) / Math.max(rm[3], 0.05)));
+  return mixc(tint.map(v => v * 0.55), mixc(tint, WHITE, 0.85), tone);
+}
+// One column of the waveform. `before` is the loudest peak just before
+// it, for the white attacks (null to skip them).
+function column(g, x, w, H, c, overview, before) {
   if (look.style === "bands") {
+    const cl = look.colors;
     if (overview) {
-      const b0 = 0.4 * Math.pow(c.rm[0], 0.45), b1 = 1.13 * c.rm[1], b2 = 1.08 * c.rm[2], cl = look.colors;
-      bar(g, x, w, Math.min(1, b0 + b1 + b2), H, ink(cl[2]));
-      bar(g, x, w, Math.min(1, b0 + b1), H, ink(cl[1]));
-      bar(g, x, w, Math.min(1, b0), H, ink(cl[0]));
+      const p = c.pk.map(Math.sqrt), sum = p[0] + p[1] + p[2] + 1e-5, h = Math.min(1, c.pk[3] * 0.95);
+      bar(g, x, w, h, H, ink(cl[2]));
+      bar(g, x, w, h * (p[0] + p[1]) / sum, H, ink(cl[1]));
+      bar(g, x, w, h * p[0] / sum, H, ink(cl[0]));
       return;
     }
-    const cl = look.colors;
-    const lr = curve(body(c.rm[0], c.pk[0])), mr = curve(body(c.rm[1], c.pk[1]) * BAND_MID), hr = curve(body(c.rm[2], c.pk[2]) * BAND_HIGH);
+    const lr = curve(body(c.rm[0], c.pk[0])) * WAVE_TOP, mr = curve(body(c.rm[1], c.pk[1]) * BAND_MID) * WAVE_TOP, hr = curve(body(c.rm[2], c.pk[2]) * BAND_HIGH) * WAVE_TOP;
     bar(g, x, w, Math.max(lr, mr), H, ink(lr > mr ? cl[0] : cl[1]));
     bar(g, x, w, Math.min(lr, mr), H, ink([cl[1][0] * BAND_BOTH[0], cl[1][1] * BAND_BOTH[1], cl[1][2] * BAND_BOTH[2]]));
     bar(g, x, w, hr, H, ink(cl[2]));
     return;
   }
-  const h = overview ? Math.min(1, 0.4 * Math.pow(c.rm[0], 0.45) + 1.13 * c.rm[1] + 1.08 * c.rm[2]) : curve(body(c.rm[3], c.pk[3]));
-  const cc = bandColor(c.rm);
-  bar(g, x, w, h, H, ink(cc, 0.68));
-  bar(g, x, w, h * 0.72, H, ink(cc, 0.86));
-  bar(g, x, w, h * 0.38, H, ink(cc, 0.98));
+  let h;
+  if (overview) {
+    const b = [0, 1, 2].map(k => c.pk[k] / LIFT[k]);
+    h = Math.min(1, c.pk[3] * (b[0] + b[1] + HIGH_SHELF * b[2]) / Math.max(b[0] + b[1] + b[2], 1e-5) * 0.95);
+  } else h = curve(body(c.rm[3], c.pk[3])) * WAVE_TOP;
+  if (look.style === "mono") { shaded(g, x, w, h, H, monoColor(c.rm), 0); return; }
+  let cc = bandColor(c.rm);
+  if (!overview) {
+    const loud = smooth(QUIET[0], QUIET[1], c.pk[3]);
+    if (before != null) {
+      const ws = [0, 1, 2].map(k => c.rm[k] * c.rm[k] / LIFT[k] + 1e-5), sum = ws[0] + ws[1] + ws[2];
+      const spread = 3 * Math.min(ws[0], ws[1], ws[2]) / sum;
+      const attack = smooth(ATTACK_RISE[0], ATTACK_RISE[1], c.pk[3] / Math.max(before, 0.01));
+      cc = mixc(cc, WHITE, ATTACK_WHITE * smooth(0.15, 0.55, spread) * attack * loud);
+    }
+    cc = mixc(QUIET_GREY, cc, loud);
+  }
+  shaded(g, x, w, h, H, cc, glare(c.rm));
 }
 
 let ovCache = null;
@@ -1667,78 +1939,120 @@ function renderOverview(w) {
     const per = w.n / c.width;
     for (let x = 0; x < c.width; x++) {
       const a = Math.floor(x * per), b = Math.max(a + 1, Math.floor((x + 1) * per));
-      column(g, x, 1, c.height, merge(w.bins, a, Math.min(w.n, b)), true);
+      column(g, x, 1, c.height, merge(w.bins, a, Math.min(w.n, b)), true, null);
     }
   }
   return c;
 }
-function cueColor(i) { const t = decks.tracks[dk], info = t && t.cues.find(x => x.n === i); return (info && info.color) || PAD_COLORS[i % 8]; }
+// The big waveform's tiles, by their index along the track at the zoom
+// they were drawn at.
+const TILE = 256;
+const tiles = new Map();
+let tileKey = "";
+function renderTile(w, k, tw, H, secPerPx, step) {
+  const c = document.createElement("canvas"); c.width = tw; c.height = H;
+  const g = c.getContext("2d"), attacks = !quality.low && look.style === "rgb";
+  const back = ATTACK_BACK.map(s => Math.round(s * w.rate));
+  for (let x = 0; x < tw; x += step) {
+    const s0 = (k * tw + x) * secPerPx;
+    const a = Math.floor(s0 * w.rate), b = Math.floor((s0 + step * secPerPx) * w.rate);
+    if (b <= 0 || a >= w.n) continue;
+    const lo = Math.max(0, a);
+    const before = attacks ? peakIn(w.bins, lo - back[0], lo - back[1]) : null;
+    column(g, x, step, H, merge(w.bins, lo, Math.min(w.n, Math.max(a + 1, b))), false, before);
+  }
+  return c;
+}
+function cueColor(n) { const t = decks.tracks[dk], info = t && t.cues.find(x => x.n === n); return (info && info.color) || PAD_COLORS[n % 8]; }
+const keyColor = num => KEY_COLORS[(num - 1 + 12) % 12] || "#59d98e";
 function frame(at) {
   requestAnimationFrame(frame);
   if (tab !== "deck" || !authed) return;
+  const dt = at - (frame.prev || at);
+  // Low quality: at most 60 frames a second.
+  if (quality.low && frame.prev && dt < 1000 / 60 - 2) return;
+  frame.prev = at;
+  timeFrame(at, dt);
   const t = decks.tracks[dk], w = decks.waves[dk], s = ds(), p = decks.pos[dk];
   const pos = nowPos(at);
-  const dpr = Math.min(2, devicePixelRatio || 1);
-  // Overview: the whole track, the part played dimmed.
+  const dpr = pixelRatio();
+  // Overview: the whole track, the part played dimmed, hot cues and key
+  // changes as lines.
   const oc = $("dkOv"), og = oc.getContext("2d");
-  if (!ovCache || ovCache.id !== (w && w.id) || !ovCache.bins !== !(w && w.bins) || ovCache.look !== look.key) ovCache = { id: w && w.id, bins: !!(w && w.bins), look: look.key, c: renderOverview(w) };
+  if (!ovCache || ovCache.id !== (w && w.id) || ovCache.bins !== (w && w.bins) || ovCache.look !== look.key) ovCache = { id: w && w.id, bins: w && w.bins, look: look.key, c: renderOverview(w) };
   og.clearRect(0, 0, oc.width, oc.height);
   og.drawImage(ovCache.c, 0, 0);
   if (t && t.duration > 0 && pos != null) {
     const x = pos / t.duration * oc.width;
     og.fillStyle = "#000000a0"; og.fillRect(0, 0, x, oc.height);
-    if (s) s.hotcues.forEach((c, i) => { if (c) { og.fillStyle = cueColor(i); og.fillRect(c.at / t.duration * oc.width, 0, 2, oc.height); } });
+    if (s) s.hotcues.forEach((c, i) => { if (c) { og.fillStyle = cueColor(i); og.fillRect(Math.round(c.at / t.duration * oc.width), 0, dpr, oc.height); } });
+    for (const [at2, , num] of t.keys || []) {
+      const kx = Math.round(at2 / t.duration * oc.width);
+      og.fillStyle = keyColor(num); og.fillRect(kx, 0, dpr, oc.height);
+      og.beginPath(); og.moveTo(kx, 0); og.lineTo(kx + 5 * dpr, 0); og.lineTo(kx, 5 * dpr); og.fill();
+    }
     og.fillStyle = "#fff"; og.fillRect(x - dpr / 2, 0, dpr, oc.height);
   }
-  // The big waveform, the play position in the middle, played and coming
-  // parts alike.
+  // The big waveform, the play position in the middle.
   const c = $("dkWave"), g = c.getContext("2d"), W = c.width, H = c.height;
   g.clearRect(0, 0, W, H);
   if (!t || pos == null) return;
   const span = WINDOW * Math.max(0.5, Math.min(1.4, W / dpr / 1100)), secPerPx = span / W;
-  // Whole device pixels per step, the window snapped to them so the
-  // columns don't shimmer as it scrolls.
-  const step = Math.max(1, Math.round(dpr)), startPx = Math.round((pos - span / 2) / secPerPx);
-  const start = startPx * secPerPx, shift = (pos - span / 2) / secPerPx - startPx;
-  const toX = sec => (sec - start) / secPerPx - shift;
-  if (s && s.loop.on && s.loop.end > s.loop.start) { g.fillStyle = "#59d98e22"; g.fillRect(toX(s.loop.start), 0, (s.loop.end - s.loop.start) / secPerPx, H); }
-  if (w && w.bins) {
-    for (let x = 0; x < W + step; x += step) {
-      const a = Math.floor((start + x * secPerPx) * w.rate), b = Math.floor((start + (x + step) * secPerPx) * w.rate);
-      if (b <= 0 || a >= w.n) continue;
-      column(g, x - shift, step, H, merge(w.bins, Math.max(0, a), Math.min(w.n, Math.max(a + 1, b))), false);
-    }
-  }
-  // Beats, bars brighter.
+  // The view snapped to whole device pixels, so the tiles stay sharp.
+  const P = pos / secPerPx, left = Math.round(P - W / 2), start = left * secPerPx;
+  const toX = sec => sec / secPerPx - left;
+  if (s && s.loop.on && s.loop.end > s.loop.start) { g.fillStyle = "#b69cff29"; g.fillRect(toX(s.loop.start), 0, (s.loop.end - s.loop.start) / secPerPx, H); }
+  // Beats behind the waveform, faint; bars amber.
   const beats = t.beats || [];
   let lo = 0, hi = beats.length;
   while (lo < hi) { const m = (lo + hi) >> 1; beats[m] < start ? lo = m + 1 : hi = m; }
-  for (let i = lo; i < beats.length && beats[i] <= start + span; i++) {
-    const bar4 = (i - t.downbeat) % 4 === 0;
-    g.fillStyle = bar4 ? "#ffffffa0" : "#ffffff38";
-    g.fillRect(Math.round(toX(beats[i])), 0, bar4 ? Math.max(1, Math.round(dpr * 1.2)) : 1, H);
+  if (beats.length > 1 && (beats[1] - beats[0]) / secPerPx > 4 * dpr)
+    for (let i = lo; i < beats.length && beats[i] <= start + span; i++) {
+      const bar4 = (i - t.downbeat) % 4 === 0;
+      g.fillStyle = bar4 ? "#e8b33b66" : "#ffffff22";
+      g.fillRect(Math.round(toX(beats[i])), 0, bar4 ? Math.max(1, Math.round(dpr)) : 1, H);
+    }
+  if (w && w.bins) {
+    const tw = TILE * dpr, step = Math.max(1, Math.round(dpr));
+    const key = `${w.id}|${secPerPx}|${H}|${look.key}|${quality.low}`;
+    if (key !== tileKey || tiles.bins !== w.bins) { tiles.clear(); tileKey = key; tiles.bins = w.bins; }
+    const k0 = Math.floor(left / tw), k1 = Math.floor((left + W) / tw);
+    for (let k = k0; k <= k1; k++) {
+      if (k * tw * secPerPx > w.n / w.rate || (k + 1) * tw * secPerPx < 0) continue;
+      let tile = tiles.get(k);
+      if (!tile) {
+        tile = renderTile(w, k, tw, H, secPerPx, step); tiles.set(k, tile);
+        // Keep the tiles near the play position only.
+        if (tiles.size > 24) for (const old of tiles.keys()) if (old < k0 - 4 || old > k1 + 4) tiles.delete(old);
+      }
+      g.drawImage(tile, k * tw - left, 0);
+    }
+  }
+  // Key changes: a line in the key's colour with its name on a flag.
+  g.font = `700 ${10 * dpr}px -apple-system, sans-serif`;
+  for (const [ks, label, num] of t.keys || []) {
+    const x = Math.round(toX(ks)); if (x < -60 * dpr || x > W) continue;
+    const kc = keyColor(num), tw2 = g.measureText(label).width + 8 * dpr;
+    g.fillStyle = kc; g.fillRect(x, 0, Math.max(1, Math.round(1.5 * dpr)), H);
+    g.fillRect(x, 6 * dpr, tw2, 15 * dpr);
+    g.fillStyle = "#0c0c0e"; g.fillText(label, x + 4 * dpr, 17 * dpr);
   }
   // Hot cues with their number.
+  g.font = `bold ${10 * dpr}px -apple-system, sans-serif`;
   if (s) s.hotcues.forEach((cue, i) => {
     if (!cue) return;
-    const x = toX(cue.at); if (x < -20 || x > W) return;
-    g.fillStyle = cueColor(i); g.fillRect(x, 0, 2 * dpr, H);
-    g.fillRect(x, 0, 15 * dpr, 15 * dpr);
-    g.fillStyle = "#000"; g.font = `bold ${10 * dpr}px -apple-system, sans-serif`; g.fillText(String(i + 1), x + 4 * dpr, 11 * dpr);
+    const x = Math.round(toX(cue.at)); if (x < -20 * dpr || x > W) return;
+    g.fillStyle = cueColor(i); g.fillRect(x, 0, Math.max(1, Math.round(1.5 * dpr)), H);
+    g.fillRect(x, H - 15 * dpr, 15 * dpr, 15 * dpr);
+    g.fillStyle = "#000"; g.fillText(String(i + 1), x + 3 * dpr, H - 4 * dpr);
   });
-  g.fillStyle = "#fff"; g.fillRect(W / 2 - dpr, 0, 2 * dpr, H);
-  // Time left, bar and beat.
+  g.fillStyle = "#fff"; g.fillRect(Math.round(W / 2 - dpr), 0, Math.max(2, Math.round(2 * dpr)), H);
+  // Time left, the phrase counter and the phrase bar.
   if (at - (frame.last || 0) > 100) {
     frame.last = at;
-    const left = Math.max(0, t.duration - pos);
-    $("dkLeft").textContent = "-" + time(left); $("dkLeft").classList.toggle("end", left < 30 && left > 0);
-    let bi = lo - 1;
-    while (bi + 1 < beats.length && beats[bi + 1] <= pos) bi++;
-    while (bi >= 0 && beats[bi] > pos) bi--;
-    if (bi >= 0 && beats.length) {
-      const n = bi - t.downbeat, b4 = Math.floor(n / 4) + 1, beat = ((n % 4) + 4) % 4 + 1;
-      $("dkBB").textContent = `${b4}.${beat}`;
-    } else $("dkBB").textContent = "–";
+    const left2 = Math.max(0, t.duration - pos);
+    $("dkLeft").textContent = "-" + time(left2); $("dkLeft").classList.toggle("end", left2 < 30 && left2 > 0);
+    drawCount(t, pos); markPhr(pos);
     if (p) $("dkVu").style.height = (100 - Math.min(1, p.vu) * 100) + "%";
   }
 }

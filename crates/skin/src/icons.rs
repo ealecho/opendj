@@ -242,6 +242,7 @@ pub const ICON_NAMES: &[&str] = &[
     "step-forward",
     "step-left",
     "step-right",
+    "stream-lock",
     "strike",
     "synth-keys",
     "task-cancel",
@@ -1241,6 +1242,10 @@ macro_rules! set_icon {
                 i.set_step_right($image);
                 true
             }
+            "stream-lock" => {
+                i.set_stream_lock($image);
+                true
+            }
             "strike" => {
                 i.set_strike($image);
                 true
@@ -1616,6 +1621,7 @@ macro_rules! get_icon {
             "step-forward" => Some(i.get_step_forward()),
             "step-left" => Some(i.get_step_left()),
             "step-right" => Some(i.get_step_right()),
+            "stream-lock" => Some(i.get_stream_lock()),
             "strike" => Some(i.get_strike()),
             "synth-keys" => Some(i.get_synth_keys()),
             "task-cancel" => Some(i.get_task_cancel()),

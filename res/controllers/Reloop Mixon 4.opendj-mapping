@@ -1,0 +1,3716 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Mixon 4",
+  "author": "openDJ",
+  "description": "openDJ's own mapping, from the control list djay Pro's mapping uses.",
+  "device": "Reloop Mixon 4",
+  "controller": {
+    "name": "Reloop Mixon 4",
+    "ports": [
+      "Mixon 4"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-djay-scripts.js"
+    },
+    {
+      "file": "Reloop-Mixon-4-scripts.js",
+      "prefix": "ReloopMixon4"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse",
+      "js": "ReloopMixon4.input",
+      "group": "[Library]",
+      "description": "Browse the list"
+    },
+    {
+      "control": "browse.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Library]",
+      "description": "Browse the sidebar"
+    },
+    {
+      "control": "browse.press",
+      "js": "ReloopMixon4.input",
+      "group": "[Library]",
+      "description": "Open the selected list"
+    },
+    {
+      "control": "browse.shift_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Library]",
+      "description": "Back"
+    },
+    {
+      "control": "mixer.ch4.load.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Library]",
+      "description": "Open the selected list"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "control": "sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Sampler level"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Headphones mix"
+    },
+    {
+      "control": "mixer.phones.level",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Headphones level"
+    },
+    {
+      "control": "deck1.fx1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck1.fxon1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 1 on/off"
+    },
+    {
+      "control": "deck1.fxon1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 1: next"
+    },
+    {
+      "control": "deck1.fx2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck1.fxon2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 2 on/off"
+    },
+    {
+      "control": "deck1.fxon2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 2: next"
+    },
+    {
+      "control": "deck1.fx3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck1.fxon3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 3 on/off"
+    },
+    {
+      "control": "deck1.fxon3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 3: next"
+    },
+    {
+      "control": "deck1.fxamount",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 1 amount | Effect 2 amount | Effect 3 amount"
+    },
+    {
+      "control": "deck1.fxamount.press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 1 amount reset | Effect 2 amount reset | Effect 3 amount reset"
+    },
+    {
+      "control": "deck1.fxhold",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Effect 1 on/off | Effect 2 on/off | Effect 3 on/off"
+    },
+    {
+      "control": "deck1.fxhold.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Set the downbeat here"
+    },
+    {
+      "control": "deck2.fx1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck2.fxon1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 1 on/off"
+    },
+    {
+      "control": "deck2.fxon1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 1: next"
+    },
+    {
+      "control": "deck2.fx2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck2.fxon2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 2 on/off"
+    },
+    {
+      "control": "deck2.fxon2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 2: next"
+    },
+    {
+      "control": "deck2.fx3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effects dry/wet"
+    },
+    {
+      "control": "deck2.fxon3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 3 on/off"
+    },
+    {
+      "control": "deck2.fxon3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 3: next"
+    },
+    {
+      "control": "deck2.fxamount",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 1 amount | Effect 2 amount | Effect 3 amount"
+    },
+    {
+      "control": "deck2.fxamount.press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 1 amount reset | Effect 2 amount reset | Effect 3 amount reset"
+    },
+    {
+      "control": "deck2.fxhold",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Effect 1 on/off | Effect 2 on/off | Effect 3 on/off"
+    },
+    {
+      "control": "deck2.fxhold.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Set the downbeat here"
+    },
+    {
+      "control": "mixer.ch1.vol.fader_up",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Play/pause"
+    },
+    {
+      "control": "mixer.ch1.vol.fader_down",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start and stop"
+    },
+    {
+      "control": "mixer.ch1.vol",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 1 volume"
+    },
+    {
+      "control": "mixer.ch1.xf.thru",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 1 crossfader side: through"
+    },
+    {
+      "control": "mixer.ch1.xf",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 1 crossfader side: left"
+    },
+    {
+      "control": "mixer.ch1.xf.right",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 1 crossfader side: right"
+    },
+    {
+      "control": "mixer.ch1.pfl",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 1 headphones cue"
+    },
+    {
+      "control": "mixer.ch1.pfl.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tap tempo"
+    },
+    {
+      "control": "mixer.ch1.load",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Load the selected track"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Filter | Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch1.fx",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 on/off"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ low"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ mid"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ high"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Gain"
+    },
+    {
+      "control": "deck1.jog.touch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog touch"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog"
+    },
+    {
+      "control": "deck1.jog.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Jog: search"
+    },
+    {
+      "control": "deck1.play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Play/pause"
+    },
+    {
+      "control": "deck1.play.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start and play"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Cue"
+    },
+    {
+      "control": "deck1.cue.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Back to the start"
+    },
+    {
+      "control": "deck1.sync",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sync"
+    },
+    {
+      "control": "deck1.sync.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Reset tempo"
+    },
+    {
+      "control": "deck1.jumpb",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump back"
+    },
+    {
+      "control": "deck1.jumpf",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump forward"
+    },
+    {
+      "control": "deck1.loop.press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop on/off"
+    },
+    {
+      "control": "deck1.loop.shift_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Reloop/exit"
+    },
+    {
+      "control": "deck1.loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop size"
+    },
+    {
+      "control": "deck1.loop.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Beat jump"
+    },
+    {
+      "control": "deck1.keymatch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Match key"
+    },
+    {
+      "control": "deck1.keyreset",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Reset key"
+    },
+    {
+      "control": "deck1.keymatch.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Censor (reverse roll)"
+    },
+    {
+      "control": "deck1.keylock",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Key lock"
+    },
+    {
+      "control": "deck1.temporeset",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Reset tempo"
+    },
+    {
+      "control": "deck1.keylock.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo range"
+    },
+    {
+      "control": "deck1.slip",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slip"
+    },
+    {
+      "control": "deck1.slip.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Vinyl (jog scratches)"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tempo"
+    },
+    {
+      "control": "deck1.mode1",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck1.mode1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: cue loop"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1"
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2"
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3"
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4"
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5"
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6"
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7"
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 1"
+    },
+    {
+      "control": "deck1.pad2.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 2"
+    },
+    {
+      "control": "deck1.pad3.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 3"
+    },
+    {
+      "control": "deck1.pad4.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 4"
+    },
+    {
+      "control": "deck1.pad5.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 5"
+    },
+    {
+      "control": "deck1.pad6.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 6"
+    },
+    {
+      "control": "deck1.pad7.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 7"
+    },
+    {
+      "control": "deck1.pad8.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play 8"
+    },
+    {
+      "control": "deck1.pad1.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Pitch play: hot cue 8"
+    },
+    {
+      "control": "deck1.jumpb.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Key down"
+    },
+    {
+      "control": "deck1.jumpf.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Key up"
+    },
+    {
+      "control": "deck1.pad1.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck1.pad2.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck1.pad3.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck1.pad4.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck1.pad5.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck1.pad6.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck1.pad7.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck1.pad8.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck1.pad1.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck1.pad2.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck1.pad3.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck1.pad4.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck1.pad5.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck1.pad6.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck1.pad7.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck1.pad8.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck1.mode2",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck1.mode2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck1.pad1.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck1.pad2.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck1.pad3.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck1.pad4.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck1.pad5.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 1 beat"
+    },
+    {
+      "control": "deck1.pad6.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 2 beats"
+    },
+    {
+      "control": "deck1.pad7.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 4 beats"
+    },
+    {
+      "control": "deck1.pad8.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop roll 8 beats"
+    },
+    {
+      "control": "deck1.mode3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck1.mode3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck1.pad1.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 play"
+    },
+    {
+      "control": "deck1.pad2.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 play"
+    },
+    {
+      "control": "deck1.pad3.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 play"
+    },
+    {
+      "control": "deck1.pad4.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 play"
+    },
+    {
+      "control": "deck1.pad5.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 play"
+    },
+    {
+      "control": "deck1.pad6.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 play"
+    },
+    {
+      "control": "deck1.pad7.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 play"
+    },
+    {
+      "control": "deck1.pad8.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 play"
+    },
+    {
+      "control": "deck1.pad1.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 stop"
+    },
+    {
+      "control": "deck1.pad2.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 stop"
+    },
+    {
+      "control": "deck1.pad3.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 stop"
+    },
+    {
+      "control": "deck1.pad4.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 stop"
+    },
+    {
+      "control": "deck1.pad5.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 stop"
+    },
+    {
+      "control": "deck1.pad6.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 stop"
+    },
+    {
+      "control": "deck1.pad7.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 stop"
+    },
+    {
+      "control": "deck1.pad8.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 stop"
+    },
+    {
+      "control": "deck1.pad1.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 level"
+    },
+    {
+      "control": "deck1.pad2.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 level"
+    },
+    {
+      "control": "deck1.pad3.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 level"
+    },
+    {
+      "control": "deck1.pad4.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 level"
+    },
+    {
+      "control": "deck1.pad5.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 level"
+    },
+    {
+      "control": "deck1.pad6.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 level"
+    },
+    {
+      "control": "deck1.pad7.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 level"
+    },
+    {
+      "control": "deck1.pad8.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 level"
+    },
+    {
+      "control": "deck1.mode4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck1.mode4.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck1.pad1.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 8"
+    },
+    {
+      "control": "deck1.pad1.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Slice 8"
+    },
+    {
+      "control": "mixer.ch2.vol.fader_up",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Play/pause"
+    },
+    {
+      "control": "mixer.ch2.vol.fader_down",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start and stop"
+    },
+    {
+      "control": "mixer.ch2.vol",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 2 volume"
+    },
+    {
+      "control": "mixer.ch2.xf.thru",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 2 crossfader side: through"
+    },
+    {
+      "control": "mixer.ch2.xf",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 2 crossfader side: left"
+    },
+    {
+      "control": "mixer.ch2.xf.right",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 2 crossfader side: right"
+    },
+    {
+      "control": "mixer.ch2.pfl",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 2 headphones cue"
+    },
+    {
+      "control": "mixer.ch2.pfl.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tap tempo"
+    },
+    {
+      "control": "mixer.ch2.load",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Load the selected track"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Filter | Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch2.fx",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 on/off"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ low"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ mid"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ high"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Gain"
+    },
+    {
+      "control": "deck2.jog.touch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog touch"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog"
+    },
+    {
+      "control": "deck2.jog.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Jog: search"
+    },
+    {
+      "control": "deck2.play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Play/pause"
+    },
+    {
+      "control": "deck2.play.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start and play"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Cue"
+    },
+    {
+      "control": "deck2.cue.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Back to the start"
+    },
+    {
+      "control": "deck2.sync",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sync"
+    },
+    {
+      "control": "deck2.sync.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Reset tempo"
+    },
+    {
+      "control": "deck2.jumpb",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump back"
+    },
+    {
+      "control": "deck2.jumpf",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump forward"
+    },
+    {
+      "control": "deck2.loop.press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop on/off"
+    },
+    {
+      "control": "deck2.loop.shift_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Reloop/exit"
+    },
+    {
+      "control": "deck2.loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop size"
+    },
+    {
+      "control": "deck2.loop.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Beat jump"
+    },
+    {
+      "control": "deck2.keymatch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Match key"
+    },
+    {
+      "control": "deck2.keyreset",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Reset key"
+    },
+    {
+      "control": "deck2.keymatch.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Censor (reverse roll)"
+    },
+    {
+      "control": "deck2.keylock",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Key lock"
+    },
+    {
+      "control": "deck2.temporeset",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Reset tempo"
+    },
+    {
+      "control": "deck2.keylock.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo range"
+    },
+    {
+      "control": "deck2.slip",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slip"
+    },
+    {
+      "control": "deck2.slip.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Vinyl (jog scratches)"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tempo"
+    },
+    {
+      "control": "deck2.mode1",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck2.mode1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: cue loop"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1"
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2"
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3"
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4"
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5"
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6"
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7"
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 1"
+    },
+    {
+      "control": "deck2.pad2.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 2"
+    },
+    {
+      "control": "deck2.pad3.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 3"
+    },
+    {
+      "control": "deck2.pad4.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 4"
+    },
+    {
+      "control": "deck2.pad5.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 5"
+    },
+    {
+      "control": "deck2.pad6.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 6"
+    },
+    {
+      "control": "deck2.pad7.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 7"
+    },
+    {
+      "control": "deck2.pad8.pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play 8"
+    },
+    {
+      "control": "deck2.pad1.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Pitch play: hot cue 8"
+    },
+    {
+      "control": "deck2.jumpb.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Key down"
+    },
+    {
+      "control": "deck2.jumpf.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Key up"
+    },
+    {
+      "control": "deck2.pad1.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck2.pad2.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck2.pad3.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck2.pad4.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck2.pad5.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck2.pad6.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck2.pad7.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck2.pad8.cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck2.pad1.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck2.pad2.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck2.pad3.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck2.pad4.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck2.pad5.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck2.pad6.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck2.pad7.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck2.pad8.cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck2.mode2",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck2.mode2.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck2.pad1.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck2.pad2.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck2.pad3.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck2.pad4.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck2.pad5.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 1 beat"
+    },
+    {
+      "control": "deck2.pad6.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 2 beats"
+    },
+    {
+      "control": "deck2.pad7.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 4 beats"
+    },
+    {
+      "control": "deck2.pad8.loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop roll 8 beats"
+    },
+    {
+      "control": "deck2.mode3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck2.mode3.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck2.pad1.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 play"
+    },
+    {
+      "control": "deck2.pad2.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 play"
+    },
+    {
+      "control": "deck2.pad3.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 play"
+    },
+    {
+      "control": "deck2.pad4.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 play"
+    },
+    {
+      "control": "deck2.pad5.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 play"
+    },
+    {
+      "control": "deck2.pad6.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 play"
+    },
+    {
+      "control": "deck2.pad7.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 play"
+    },
+    {
+      "control": "deck2.pad8.sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 play"
+    },
+    {
+      "control": "deck2.pad1.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 stop"
+    },
+    {
+      "control": "deck2.pad2.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 stop"
+    },
+    {
+      "control": "deck2.pad3.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 stop"
+    },
+    {
+      "control": "deck2.pad4.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 stop"
+    },
+    {
+      "control": "deck2.pad5.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 stop"
+    },
+    {
+      "control": "deck2.pad6.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 stop"
+    },
+    {
+      "control": "deck2.pad7.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 stop"
+    },
+    {
+      "control": "deck2.pad8.sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 stop"
+    },
+    {
+      "control": "deck2.pad1.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 level"
+    },
+    {
+      "control": "deck2.pad2.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 level"
+    },
+    {
+      "control": "deck2.pad3.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 level"
+    },
+    {
+      "control": "deck2.pad4.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 level"
+    },
+    {
+      "control": "deck2.pad5.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 level"
+    },
+    {
+      "control": "deck2.pad6.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 level"
+    },
+    {
+      "control": "deck2.pad7.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 level"
+    },
+    {
+      "control": "deck2.pad8.sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 level"
+    },
+    {
+      "control": "deck2.mode4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck2.mode4.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck2.pad1.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 8"
+    },
+    {
+      "control": "deck2.pad1.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Slice 8"
+    },
+    {
+      "control": "mixer.ch3.vol.fader_up",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Play/pause"
+    },
+    {
+      "control": "mixer.ch3.vol.fader_down",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Back to the start and stop"
+    },
+    {
+      "control": "mixer.ch3.vol",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 3 volume"
+    },
+    {
+      "control": "mixer.ch3.xf.thru",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 3 crossfader side: through"
+    },
+    {
+      "control": "mixer.ch3.xf",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 3 crossfader side: left"
+    },
+    {
+      "control": "mixer.ch3.xf.right",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 3 crossfader side: right"
+    },
+    {
+      "control": "mixer.ch3.pfl",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 3 headphones cue"
+    },
+    {
+      "control": "mixer.ch3.pfl.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Tap tempo"
+    },
+    {
+      "control": "mixer.ch3.load",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Load the selected track"
+    },
+    {
+      "control": "mixer.ch3.filter",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Filter | Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch3.fx",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Effect 1 on/off"
+    },
+    {
+      "control": "mixer.ch3.eq.low",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: EQ low"
+    },
+    {
+      "control": "mixer.ch3.eq.mid",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: EQ mid"
+    },
+    {
+      "control": "mixer.ch3.eq.high",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: EQ high"
+    },
+    {
+      "control": "mixer.ch3.gain",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Gain"
+    },
+    {
+      "control": "deck1.jog.deck_3_touch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Jog touch"
+    },
+    {
+      "control": "deck1.jog.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Jog"
+    },
+    {
+      "control": "deck1.jog.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Jog: search"
+    },
+    {
+      "control": "deck1.play.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Play/pause"
+    },
+    {
+      "control": "deck1.play.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Back to the start and play"
+    },
+    {
+      "control": "deck1.cue.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Cue"
+    },
+    {
+      "control": "deck1.cue.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Back to the start"
+    },
+    {
+      "control": "deck1.sync.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Sync"
+    },
+    {
+      "control": "deck1.sync.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Reset tempo"
+    },
+    {
+      "control": "deck1.jumpb.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Beat jump back"
+    },
+    {
+      "control": "deck1.jumpf.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Beat jump forward"
+    },
+    {
+      "control": "deck1.loop.deck_3_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop on/off"
+    },
+    {
+      "control": "deck1.loop.deck_3_shift_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Reloop/exit"
+    },
+    {
+      "control": "deck1.loop.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop size"
+    },
+    {
+      "control": "deck1.loop.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Beat jump"
+    },
+    {
+      "control": "deck1.keymatch.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Match key"
+    },
+    {
+      "control": "deck1.keyreset.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Reset key"
+    },
+    {
+      "control": "deck1.keymatch.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Censor (reverse roll)"
+    },
+    {
+      "control": "deck1.keylock.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Key lock"
+    },
+    {
+      "control": "deck1.temporeset.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Reset tempo"
+    },
+    {
+      "control": "deck1.keylock.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Tempo range"
+    },
+    {
+      "control": "deck1.slip.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slip"
+    },
+    {
+      "control": "deck1.slip.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Vinyl (jog scratches)"
+    },
+    {
+      "control": "deck1.tempo.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Tempo"
+    },
+    {
+      "control": "deck1.mode1.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck1.mode1.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: cue loop"
+    },
+    {
+      "control": "deck1.pad1.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Delete hot cue 8"
+    },
+    {
+      "control": "deck1.pad1.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play 8"
+    },
+    {
+      "control": "deck1.pad1.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Pitch play: hot cue 8"
+    },
+    {
+      "control": "deck1.jumpb.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Key down"
+    },
+    {
+      "control": "deck1.jumpf.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Key up"
+    },
+    {
+      "control": "deck1.pad1.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck1.pad3.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck1.pad4.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck1.pad5.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck1.pad7.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck1.pad8.deck_3_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck1.pad1.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck1.pad3.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck1.pad4.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck1.pad5.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck1.pad7.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck1.pad8.deck_3_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck1.mode2.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck1.mode2.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck1.pad1.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck1.pad2.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck1.pad3.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck1.pad4.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck1.pad5.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 1 beat"
+    },
+    {
+      "control": "deck1.pad6.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 2 beats"
+    },
+    {
+      "control": "deck1.pad7.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 4 beats"
+    },
+    {
+      "control": "deck1.pad8.deck_3_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Loop roll 8 beats"
+    },
+    {
+      "control": "deck1.mode3.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck1.mode3.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 play"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 play"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 play"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 play"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 play"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 play"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 play"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 play"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 stop"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 stop"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 stop"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 stop"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 stop"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 stop"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 stop"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 stop"
+    },
+    {
+      "control": "deck1.pad1.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 level"
+    },
+    {
+      "control": "deck1.pad2.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 level"
+    },
+    {
+      "control": "deck1.pad3.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 level"
+    },
+    {
+      "control": "deck1.pad4.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 level"
+    },
+    {
+      "control": "deck1.pad5.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 level"
+    },
+    {
+      "control": "deck1.pad6.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 level"
+    },
+    {
+      "control": "deck1.pad7.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 level"
+    },
+    {
+      "control": "deck1.pad8.deck_3_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 level"
+    },
+    {
+      "control": "deck1.mode4.deck_3",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck1.mode4.deck_3_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck1.pad1.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 8"
+    },
+    {
+      "control": "deck1.pad1.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 1"
+    },
+    {
+      "control": "deck1.pad2.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 2"
+    },
+    {
+      "control": "deck1.pad3.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 3"
+    },
+    {
+      "control": "deck1.pad4.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 4"
+    },
+    {
+      "control": "deck1.pad5.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 5"
+    },
+    {
+      "control": "deck1.pad6.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 6"
+    },
+    {
+      "control": "deck1.pad7.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 7"
+    },
+    {
+      "control": "deck1.pad8.deck_3_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel3]",
+      "description": "Deck 3: Slice 8"
+    },
+    {
+      "control": "mixer.ch4.vol.fader_up",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Play/pause"
+    },
+    {
+      "control": "mixer.ch4.vol.fader_down",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Back to the start and stop"
+    },
+    {
+      "control": "mixer.ch4.vol",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 4 volume"
+    },
+    {
+      "control": "mixer.ch4.xf.thru",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 4 crossfader side: through"
+    },
+    {
+      "control": "mixer.ch4.xf",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 4 crossfader side: left"
+    },
+    {
+      "control": "mixer.ch4.xf.right",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 4 crossfader side: right"
+    },
+    {
+      "control": "mixer.ch4.pfl",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Deck 4 headphones cue"
+    },
+    {
+      "control": "mixer.ch4.pfl.shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Tap tempo"
+    },
+    {
+      "control": "mixer.ch4.load",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Load the selected track"
+    },
+    {
+      "control": "mixer.ch4.filter",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Filter | Effect 1 amount"
+    },
+    {
+      "control": "mixer.ch4.fx",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Effect 1 on/off"
+    },
+    {
+      "control": "mixer.ch4.eq.low",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: EQ low"
+    },
+    {
+      "control": "mixer.ch4.eq.mid",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: EQ mid"
+    },
+    {
+      "control": "mixer.ch4.eq.high",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: EQ high"
+    },
+    {
+      "control": "mixer.ch4.gain",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Gain"
+    },
+    {
+      "control": "deck2.jog.deck_4_touch",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Jog touch"
+    },
+    {
+      "control": "deck2.jog.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Jog"
+    },
+    {
+      "control": "deck2.jog.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Jog: search"
+    },
+    {
+      "control": "deck2.play.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Play/pause"
+    },
+    {
+      "control": "deck2.play.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Back to the start and play"
+    },
+    {
+      "control": "deck2.cue.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Cue"
+    },
+    {
+      "control": "deck2.cue.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Back to the start"
+    },
+    {
+      "control": "deck2.sync.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Sync"
+    },
+    {
+      "control": "deck2.sync.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Reset tempo"
+    },
+    {
+      "control": "deck2.jumpb.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Beat jump back"
+    },
+    {
+      "control": "deck2.jumpf.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Beat jump forward"
+    },
+    {
+      "control": "deck2.loop.deck_4_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop on/off"
+    },
+    {
+      "control": "deck2.loop.deck_4_shift_press",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Reloop/exit"
+    },
+    {
+      "control": "deck2.loop.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop size"
+    },
+    {
+      "control": "deck2.loop.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Beat jump"
+    },
+    {
+      "control": "deck2.keymatch.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Match key"
+    },
+    {
+      "control": "deck2.keyreset.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Reset key"
+    },
+    {
+      "control": "deck2.keymatch.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Censor (reverse roll)"
+    },
+    {
+      "control": "deck2.keylock.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Key lock"
+    },
+    {
+      "control": "deck2.temporeset.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Reset tempo"
+    },
+    {
+      "control": "deck2.keylock.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Tempo range"
+    },
+    {
+      "control": "deck2.slip.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slip"
+    },
+    {
+      "control": "deck2.slip.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Vinyl (jog scratches)"
+    },
+    {
+      "control": "deck2.tempo.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Tempo"
+    },
+    {
+      "control": "deck2.mode1.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck2.mode1.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: cue loop"
+    },
+    {
+      "control": "deck2.pad1.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Delete hot cue 8"
+    },
+    {
+      "control": "deck2.pad1.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pitch_play",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play 8"
+    },
+    {
+      "control": "deck2.pad1.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4_pitch_play_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Pitch play: hot cue 8"
+    },
+    {
+      "control": "deck2.jumpb.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Key down"
+    },
+    {
+      "control": "deck2.jumpf.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Key up"
+    },
+    {
+      "control": "deck2.pad1.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck2.pad3.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck2.pad4.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck2.pad5.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck2.pad7.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck2.pad8.deck_4_cue_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck2.pad1.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 1 and loop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 2 and loop"
+    },
+    {
+      "control": "deck2.pad3.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 3 and loop"
+    },
+    {
+      "control": "deck2.pad4.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 4 and loop"
+    },
+    {
+      "control": "deck2.pad5.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 5 and loop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 6 and loop"
+    },
+    {
+      "control": "deck2.pad7.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 7 and loop"
+    },
+    {
+      "control": "deck2.pad8.deck_4_cue_loop_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Hot cue 8 and loop"
+    },
+    {
+      "control": "deck2.mode2.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck2.mode2.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck2.pad1.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 1/16 beats"
+    },
+    {
+      "control": "deck2.pad2.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 1/8 beats"
+    },
+    {
+      "control": "deck2.pad3.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 1/4 beats"
+    },
+    {
+      "control": "deck2.pad4.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 1/2 beats"
+    },
+    {
+      "control": "deck2.pad5.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 1 beat"
+    },
+    {
+      "control": "deck2.pad6.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 2 beats"
+    },
+    {
+      "control": "deck2.pad7.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 4 beats"
+    },
+    {
+      "control": "deck2.pad8.deck_4_loop_roll",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Loop roll 8 beats"
+    },
+    {
+      "control": "deck2.mode3.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck2.mode3.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 play"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 play"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 play"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 play"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 play"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 play"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 play"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 play"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 stop"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 stop"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 stop"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 stop"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 stop"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 stop"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 stop"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 stop"
+    },
+    {
+      "control": "deck2.pad1.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 level"
+    },
+    {
+      "control": "deck2.pad2.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 level"
+    },
+    {
+      "control": "deck2.pad3.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 level"
+    },
+    {
+      "control": "deck2.pad4.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 level"
+    },
+    {
+      "control": "deck2.pad5.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 level"
+    },
+    {
+      "control": "deck2.pad6.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 level"
+    },
+    {
+      "control": "deck2.pad7.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 level"
+    },
+    {
+      "control": "deck2.pad8.deck_4_sampler_pressure",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 level"
+    },
+    {
+      "control": "deck2.mode4.deck_4",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck2.mode4.deck_4_shift",
+      "js": "ReloopMixon4.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck2.pad1.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4_slicer",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 8"
+    },
+    {
+      "control": "deck2.pad1.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 1"
+    },
+    {
+      "control": "deck2.pad2.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 2"
+    },
+    {
+      "control": "deck2.pad3.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 3"
+    },
+    {
+      "control": "deck2.pad4.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 4"
+    },
+    {
+      "control": "deck2.pad5.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 5"
+    },
+    {
+      "control": "deck2.pad6.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 6"
+    },
+    {
+      "control": "deck2.pad7.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 7"
+    },
+    {
+      "control": "deck2.pad8.deck_4_slicer_loop",
+      "js": "ReloopMixon4.input",
+      "group": "[Channel4]",
+      "description": "Deck 4: Slice 8"
+    }
+  ]
+}

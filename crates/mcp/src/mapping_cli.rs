@@ -227,6 +227,11 @@ fn controls_template() -> std::sync::Arc<opendj_control::ControlRegistry> {
 /// a `devices` folder beside it whose `mapping` is the file's name.
 fn device_beside(path: &Path) -> Option<Device> {
     let name = path.file_name()?.to_str()?;
+    fn stem(s: &str) -> &str {
+        s.strip_suffix(".midi.xml")
+            .or_else(|| s.strip_suffix(".opendj-mapping"))
+            .unwrap_or(s)
+    }
     let dir = path.parent()?.join("devices");
     for e in std::fs::read_dir(dir).ok()?.flatten() {
         let p = e.path();
@@ -236,11 +241,12 @@ fn device_beside(path: &Path) -> Option<Device> {
         let Ok(text) = std::fs::read_to_string(&p) else {
             continue;
         };
-        if !text.contains(name) {
+        if !text.contains(stem(name)) {
             continue;
         }
         if let Ok(d) = Device::from_json(&text) {
-            if d.extra.get("mapping").and_then(|v| v.as_str()) == Some(name) {
+            // Named as a Mixxx file, or as the version 2 file it became.
+            if d.extra.get("mapping").and_then(|v| v.as_str()).map(stem) == Some(stem(name)) {
                 return Some(d);
             }
         }
@@ -431,8 +437,20 @@ fn test(a: &Args, out: &mut impl Write, err: &mut impl Write) -> Result<i32, Str
     for line in &player.report {
         let _ = writeln!(err, "{line}");
     }
+    // Set-up messages: the device file's, then the mapping's (going away,
+    // the mapping's first), as the app sends them.
+    let (dev_on, dev_off) = device
+        .as_ref()
+        .map(|d| (d.on_connect.clone(), d.on_disconnect.clone()))
+        .unwrap_or_default();
+    for msg in dev_on.iter().chain(&m.on_connect) {
+        let _ = writeln!(out, "on connect: sends {msg}");
+    }
     for acted in player.play(&events) {
         let _ = writeln!(out, "{acted}");
+    }
+    for msg in m.on_disconnect.iter().chain(&dev_off) {
+        let _ = writeln!(out, "on disconnect: sends {msg}");
     }
     Ok(0)
 }
@@ -448,6 +466,45 @@ mod tests {
     fn spec_examples() -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR"))
             .join("../../website/schema/controller-mapping/2/examples")
+    }
+
+    #[test]
+    fn test_prints_set_up_messages() {
+        let dir = std::env::temp_dir().join(format!("opendj-cli-hello-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let device = dir.join("Hello.opendj-device");
+        std::fs::write(
+            &device,
+            r#"{ "format": "opendj-device", "version": 2, "name": "Hello Pad",
+                 "on_connect": ["9F 0C 7F"], "on_disconnect": ["9F 0C 00"],
+                 "controls": { "pad1": { "kind": "pad", "midi": "90 24" } } }"#,
+        )
+        .unwrap();
+        let mapping = dir.join("Hello.opendj-mapping");
+        std::fs::write(
+            &mapping,
+            r#"{ "format": "opendj-mapping", "version": 2, "name": "Hello", "device": "Hello Pad",
+                 "rows": [ { "control": "pad1", "bind": "[Channel1],play" } ] }"#,
+        )
+        .unwrap();
+        let recording = dir.join("rec.txt");
+        std::fs::write(&recording, "90 24 7F\n").unwrap();
+        let (m, r, d) = (
+            mapping.display().to_string(),
+            recording.display().to_string(),
+            device.display().to_string(),
+        );
+        let (mut out, mut err) = (Vec::new(), Vec::new());
+        test(&args(&[&m, &r, "--device", &d]), &mut out, &mut err).unwrap();
+        let text = String::from_utf8(out).unwrap();
+        let lines: Vec<&str> = text.lines().collect();
+        assert_eq!(lines.first(), Some(&"on connect: sends 9F 0C 7F"), "{text}");
+        assert_eq!(
+            lines.last(),
+            Some(&"on disconnect: sends 9F 0C 00"),
+            "{text}"
+        );
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
@@ -470,17 +527,26 @@ mod tests {
     #[test]
     fn converts_a_mixxx_mapping_and_tests_it() {
         let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../res/controllers");
-        let xml = std::fs::read_dir(&root)
-            .unwrap()
-            .flatten()
-            .map(|e| e.path())
-            .find(|p| {
-                p.to_string_lossy().contains("DDJ-FLX4")
-                    && p.to_string_lossy().ends_with(".midi.xml")
-            })
-            .unwrap();
         let tmp = std::env::temp_dir().join(format!("opendj-mapping-cli-{}", std::process::id()));
-        std::fs::create_dir_all(&tmp).unwrap();
+        // The FLX4's Mixxx file as it was before it moved to version 2,
+        // with the device file beside it as the bundled ones sit.
+        let src = tmp.join("mixxx");
+        std::fs::create_dir_all(src.join("devices")).unwrap();
+        let xml = src.join("Pioneer-DDJ-FLX4.midi.xml");
+        std::fs::copy(
+            Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../controllers/tests/fixtures/Pioneer-DDJ-FLX4.midi.xml"),
+            &xml,
+        )
+        .unwrap();
+        std::fs::copy(
+            root.join("devices/Pioneer DDJ-FLX4.opendj-device"),
+            src.join("devices/Pioneer DDJ-FLX4.opendj-device"),
+        )
+        .unwrap();
+        for script in ["Pioneer-DDJ-FLX4-script.js", "common-controller-scripts.js"] {
+            std::fs::copy(root.join(script), src.join(script)).unwrap();
+        }
         let v2 = tmp.join("flx4.opendj-mapping");
         let (mut out, mut err) = (Vec::new(), Vec::new());
         let a = args(&[xml.to_str().unwrap(), "--out", v2.to_str().unwrap()]);

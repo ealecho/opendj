@@ -1,0 +1,424 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Novation Launchpad Mini",
+  "author": "marczis",
+  "description": "Multi page mapping for the Novation Launchpad Mini",
+  "controller": {
+    "name": "Novation Launchpad Mini",
+    "ports": [
+      "Novation Launchpad Mini"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Novation-Launchpad-Mini-scripts.js",
+      "prefix": "NLM"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 68",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 69",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6A",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6B",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6C",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6D",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6E",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 6F",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 08",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 18",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 28",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 38",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 48",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 58",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 68",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 78",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 00",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 01",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 02",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 03",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 04",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 05",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 06",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 07",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 10",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 11",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 12",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 13",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 14",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 15",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 16",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 17",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 20",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 21",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 22",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 23",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 24",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 25",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 26",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 27",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 30",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 31",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 32",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 33",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 34",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 35",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 36",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 37",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 40",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 41",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 42",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 43",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 44",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 45",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 46",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 47",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 50",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 51",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 52",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 53",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 54",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 55",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 56",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 57",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 60",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 61",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 62",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 63",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 64",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 65",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 66",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 67",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 70",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 71",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 72",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 73",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 74",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 75",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 76",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 77",
+      "js": "NLM.incomingData",
+      "group": "[Master]"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/novation-launchpad-mini-mapping-official-forum/14299",
+  "mixxx_manual": "novation_launchpad_mini"
+}

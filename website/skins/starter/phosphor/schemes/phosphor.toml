@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Phosphor"
+
+[base-colors]
+background = "#030604"
+panel = "#08100a"
+raised = "#0e1a11"
+line = "#1d3322"
+text = "#b6ffc8"
+muted-text = "#5fae74"
+accent = "#39ff7a"
+selection = "#145c2b"
+deck-1 = "#39ff7a"
+deck-2 = "#ffc63a"
+deck-3 = "#3ad7ff"
+deck-4 = "#ff6a9a"
+waveform-bg = "#020403"
+
+[style]
+roundness = 0.0
+glow-blur = 10

@@ -41,7 +41,7 @@ fn has(v: &MappingView, name: &str, target: &str, control: &str, layer: &str) ->
 
 #[test]
 fn ddj_flx4() {
-    let v = view("Pioneer-DDJ-FLX4.midi.xml");
+    let v = view("Pioneer-DDJ-FLX4.opendj-mapping");
     dump(&v);
     assert!(has(&v, "Play / pause", "Deck 1", "PLAY/PAUSE", ""));
     assert!(has(&v, "Hot cue 2", "Deck 1", "PAD 2", "Hot cue"));
@@ -67,7 +67,7 @@ fn ddj_flx4() {
 
 #[test]
 fn xone_k2() {
-    let v = view("Allen and Heath Xone K2.midi.xml");
+    let v = view("Allen and Heath Xone K2.opendj-mapping");
     dump(&v);
     // Only the device's channel (15) is listed.
     assert!(v.rows.iter().all(|r| r.midi.ends_with("ch 15")));
@@ -83,7 +83,7 @@ fn xone_k2() {
 
 #[test]
 fn midi_fighter_twister() {
-    let v = view("DJ TechTools MIDI Fighter Twister.midi.xml");
+    let v = view("DJ TechTools MIDI Fighter Twister.opendj-mapping");
     dump(&v);
     assert!(has(&v, "High EQ", "Deck 1", "ENCODER 2", "Bank 1"));
     assert!(has(&v, "Gain", "Deck 2", "ENCODER 4", "Bank 1"));
@@ -99,7 +99,7 @@ fn midi_fighter_twister() {
 /// the controller sends it in, never "SHIFT + SHIFT".
 #[test]
 fn ddj_sb3_shift_layers() {
-    let v = view("Pioneer-DDJ-SB3.midi.xml");
+    let v = view("Pioneer-DDJ-SB3.opendj-mapping");
     dump(&v);
     assert!(v.rows.iter().all(|r| !r.layer.contains("SHIFT + SHIFT")));
     assert!(has(&v, "Play / pause", "Deck 1", "PLAY/PAUSE", ""));
@@ -114,14 +114,19 @@ fn looked_after_mappings_read_cleanly() {
     for c in opendj_controllers::support::all() {
         let Some(file) = c.file else { continue };
         let v = view(&file);
+        let hid = opendj_controllers::mapping::is_hid_file(
+            &opendj_controllers::default_mappings_dir()
+                .unwrap()
+                .join(&file),
+        );
         // HID mappings are all script: one without a picture has no rows.
-        if file.ends_with(".hid.xml") && v.layout.is_none() {
+        if hid && v.layout.is_none() {
             continue;
         }
         assert!(!v.rows.is_empty(), "{file}");
         // HID mappings are all script: their picture says what each control
         // does, every row in a known place.
-        if file.ends_with(".hid.xml") {
+        if hid {
             let l = v.layout.as_ref().expect(&file);
             assert!(v.rows.iter().all(|r| r.part.is_some()), "{file}");
             // A control the script doesn't read works on the device itself.
@@ -147,7 +152,7 @@ fn looked_after_mappings_read_cleanly() {
 /// layers, with where the control is in the input report.
 #[test]
 fn traktor_hid_pictures_say_what_controls_do() {
-    let v = view("Traktor Kontrol S2 MK3.hid.xml");
+    let v = view("Traktor Kontrol S2 MK3.opendj-mapping");
     dump(&v);
     assert!(has(&v, "Back to the start", "Deck 1", "CUE", "SHIFT"));
     assert!(has(&v, "Stem 1 on or off", "Deck 2", "PAD 1", "Stems"));
@@ -158,13 +163,13 @@ fn traktor_hid_pictures_say_what_controls_do() {
         .unwrap();
     assert_eq!(play.midi, "Report 01 · byte 2 · 0x08");
     for file in [
-        "Traktor Kontrol S2 Mk1.hid.xml",
-        "Traktor Kontrol S3.hid.xml",
-        "Traktor Kontrol S4 MK3.hid.xml",
-        "Traktor MX2.hid.xml",
-        "Traktor Kontrol D2.hid.xml",
-        "Traktor Kontrol S8.hid.xml",
-        "Traktor Kontrol S5.hid.xml",
+        "Traktor Kontrol S2 Mk1.opendj-mapping",
+        "Traktor Kontrol S3.opendj-mapping",
+        "Traktor Kontrol S4 MK3.opendj-mapping",
+        "Traktor MX2.opendj-mapping",
+        "Traktor Kontrol D2.opendj-mapping",
+        "Traktor Kontrol S8.opendj-mapping",
+        "Traktor Kontrol S5.opendj-mapping",
     ] {
         let v = view(file);
         let play = v

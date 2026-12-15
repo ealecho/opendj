@@ -4,7 +4,7 @@
   "name": "Hercules DJControl Inpulse 200",
   "generated": true,
   "category": "decks",
-  "mapping": "Hercules_DJControl_Inpulse_200.midi.xml",
+  "mapping": "Hercules_DJControl_Inpulse_200.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "touch", "label": "JOG WHEEL", "midi": "91 08", "mode": "Touch"},
     "deck1.jog.shift_touch": {"kind": "jog", "midi": "94 08", "of": "deck1.jog", "mode": "SHIFT touch"},

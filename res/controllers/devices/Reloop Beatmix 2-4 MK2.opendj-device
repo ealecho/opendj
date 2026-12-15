@@ -4,7 +4,7 @@
   "name": "Reloop Beatmix 2/4 MK2",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop-Beatmix-2-4-MK2.midi.xml",
+  "mapping": "Reloop-Beatmix-2-4-MK2.opendj-mapping",
   "controls": {
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B1 10"},
     "mixer.ch1.gain.deck_3_gain": {"kind": "knob", "midi": "B3 10", "of": "mixer.ch1.gain", "mode": "Deck 3 Gain"},

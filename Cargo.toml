@@ -1,10 +1,10 @@
 [workspace]
 resolver = "2"
-members = ["crates/control", "crates/mcp", "crates/engine", "crates/controllers", "crates/mapping", "crates/mapping-wasm", "crates/waveform", "crates/library", "crates/library-bench", "crates/export", "crates/plugins", "crates/plugin-host", "crates/plugin-host/test-plugin", "crates/plugin-host/test-vst3", "crates/separation", "crates/stem-bench", "crates/phrase-bench", "crates/script", "crates/skin", "crates/skin-wasm", "crates/remote", "crates/osc", "crates/timecode", "crates/broadcast", "crates/app", "crates/ui", "crates/karaoke-render", "crates/tablet", "crates/studio", "crates/studio-engine", "crates/push"]
+members = ["crates/control", "crates/mcp", "crates/engine", "crates/controllers", "crates/mapping", "crates/mapping-wasm", "crates/waveform", "crates/library", "crates/library-bench", "crates/export", "crates/plugins", "crates/plugin-host", "crates/plugin-host/test-plugin", "crates/plugin-host/test-vst3", "crates/separation", "crates/stem-bench", "crates/phrase-bench", "crates/script", "crates/skin", "crates/skin-wasm", "crates/remote", "crates/osc", "crates/timecode", "crates/broadcast", "crates/app", "crates/ui", "crates/karaoke-render", "crates/tablet", "crates/studio", "crates/studio-engine", "crates/push", "crates/screens"]
 exclude = ["third_party"]
 
 [workspace.package]
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 edition = "2021"
 license = "GPL-2.0-or-later"
 

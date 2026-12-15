@@ -29,9 +29,14 @@ issue, and we can ship it from there.
   chord) and conditions on app state. openDJ runs version 2 files too, and
   `opendj mapping validate|convert|test` checks, converts and tries them from
   a terminal (see [Command line](../guide/command-line.md#controller-mappings)).
-- **Files.** Everything shipped lives in `res/controllers/`: the
-  `<Brand> <Model>.midi.xml` file and its `<Brand>-<Model>-scripts.js`. USB
-  HID controllers use `.hid.xml` with a script built on
+- **Files.** Everything shipped lives in `res/controllers/`: the mapping, its
+  `<Brand>-<Model>-scripts.js` and its device file in `devices/`. The
+  supported controllers' mappings are version 2 `.opendj-mapping` files,
+  converted from Mixxx's `.midi.xml` and checked to act the same on every
+  message (`cargo run --release -p opendj-controllers --example v2_check --
+  <file>.midi.xml`); the rest are still Mixxx `.midi.xml` files. A setting or
+  a DJ's own mapping that names the old `.midi.xml` loads the version 2 file
+  in its place. USB HID controllers use `.hid.xml` with a script built on
   `common-hid-packet-parser.js`.
 - **Picking a mapping.** When a controller is plugged in, openDJ matches its
   MIDI port name against each mapping's `<info><name>`

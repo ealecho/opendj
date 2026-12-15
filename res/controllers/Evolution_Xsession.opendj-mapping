@@ -1,0 +1,165 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Evolution X-Session",
+  "author": "Amias Channer",
+  "description": "MIDI Mapping for Evolution X-Session",
+  "controller": {
+    "name": "Evolution X-Session",
+    "ports": [
+      "Evolution Xsession"
+    ],
+    "category": "assignable"
+  },
+  "rows": [
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 1F",
+      "bind": "[Master],balance"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "80 46",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "80 2E",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "80 2B",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "B0 18",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 19",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "90 2C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "80 2C",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "80 3A",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 1A",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "80 45",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "80 38",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "80 39",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "80 2D",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "80 3B",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel2],pregain"
+    }
+  ],
+  "mixxx_manual": "evolution_x_session"
+}

@@ -4,7 +4,7 @@
   "name": "Reloop Ready",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Ready.midi.xml",
+  "mapping": "Reloop Ready.opendj-mapping",
   "controls": {
     "deck1.fxlevel": {"kind": "knob", "label": "FX LEVEL · TAP", "midi": "B8 00"},
     "deck1.fxlevel.tap": {"kind": "knob", "midi": "98 04", "of": "deck1.fxlevel", "mode": "Tap"},

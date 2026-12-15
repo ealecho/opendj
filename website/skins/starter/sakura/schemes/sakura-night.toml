@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Sakura Night"
+base = "dark"
+
+[base-colors]
+background = "#140c11"
+panel = "#1e131a"
+raised = "#2a1b25"
+line = "#432c3b"
+text = "#f9e9f1"
+muted-text = "#c4a3b6"
+accent = "#ff8fc0"
+selection = "#7a2f55"
+deck-1 = "#ff8fc0"
+deck-2 = "#b99bff"
+deck-3 = "#ffb37a"
+deck-4 = "#7fd8c4"
+waveform-bg = "#0f090d"
+
+[style]
+roundness = 1.6

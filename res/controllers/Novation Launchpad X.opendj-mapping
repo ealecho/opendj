@@ -1,0 +1,1181 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Novation Launchpad X",
+  "author": "openDJ",
+  "description": "Two decks on the Launchpad X in Programmer mode. SESSION shows hot cues (rows 8-7 the left deck's 16, rows 6-5 the right's); NOTE shows loops (a row of loop sizes and a row of rolls for each deck). Rows 4-3 play samplers 1-16. Rows 2-1 are each deck's play, cue, sync, loop, load, headphones, key lock and quantize. Scene buttons 1-2 put deck 1 or 3 on the left, 3-4 deck 2 or 4 on the right. UP and DOWN move through the library; LEFT and RIGHT load the track into the left or right deck.",
+  "device": "Novation Launchpad X",
+  "controller": {
+    "name": "Novation Launchpad X",
+    "category": "pads"
+  },
+  "modifiers": {
+    "left": {
+      "type": "radio",
+      "controls": [
+        "scene1",
+        "scene2"
+      ],
+      "states": [
+        1,
+        3
+      ],
+      "default": 1,
+      "label": "Left deck"
+    },
+    "right": {
+      "type": "radio",
+      "controls": [
+        "scene3",
+        "scene4"
+      ],
+      "states": [
+        2,
+        4
+      ],
+      "default": 2,
+      "label": "Right deck"
+    },
+    "mode": {
+      "type": "radio",
+      "controls": [
+        "session",
+        "note"
+      ],
+      "states": [
+        "cues",
+        "loops"
+      ],
+      "default": "cues",
+      "label": "Pad mode"
+    }
+  },
+  "rows": [
+    {
+      "control": "pad_8_1",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 1"
+    },
+    {
+      "control": "pad_8_2",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 2"
+    },
+    {
+      "control": "pad_8_3",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 3"
+    },
+    {
+      "control": "pad_8_4",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 4"
+    },
+    {
+      "control": "pad_8_5",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 5"
+    },
+    {
+      "control": "pad_8_6",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 6"
+    },
+    {
+      "control": "pad_8_7",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 7"
+    },
+    {
+      "control": "pad_8_8",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 8"
+    },
+    {
+      "control": "pad_7_1",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 9"
+    },
+    {
+      "control": "pad_7_2",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 10"
+    },
+    {
+      "control": "pad_7_3",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 11"
+    },
+    {
+      "control": "pad_7_4",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 12"
+    },
+    {
+      "control": "pad_7_5",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 13"
+    },
+    {
+      "control": "pad_7_6",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 14"
+    },
+    {
+      "control": "pad_7_7",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 15"
+    },
+    {
+      "control": "pad_7_8",
+      "if": "mode == cues",
+      "script": "deck {left} hot_cue 16"
+    },
+    {
+      "control": "pad_6_1",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 1"
+    },
+    {
+      "control": "pad_6_2",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 2"
+    },
+    {
+      "control": "pad_6_3",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 3"
+    },
+    {
+      "control": "pad_6_4",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 4"
+    },
+    {
+      "control": "pad_6_5",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 5"
+    },
+    {
+      "control": "pad_6_6",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 6"
+    },
+    {
+      "control": "pad_6_7",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 7"
+    },
+    {
+      "control": "pad_6_8",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 8"
+    },
+    {
+      "control": "pad_5_1",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 9"
+    },
+    {
+      "control": "pad_5_2",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 10"
+    },
+    {
+      "control": "pad_5_3",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 11"
+    },
+    {
+      "control": "pad_5_4",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 12"
+    },
+    {
+      "control": "pad_5_5",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 13"
+    },
+    {
+      "control": "pad_5_6",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 14"
+    },
+    {
+      "control": "pad_5_7",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 15"
+    },
+    {
+      "control": "pad_5_8",
+      "if": "mode == cues",
+      "script": "deck {right} hot_cue 16"
+    },
+    {
+      "control": "pad_8_1",
+      "if": "mode == loops",
+      "script": "deck {left} loop 0.125"
+    },
+    {
+      "control": "pad_7_1",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_0.125_activate' 1"
+    },
+    {
+      "control": "pad_7_1",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_0.125_activate' 0"
+    },
+    {
+      "control": "pad_8_2",
+      "if": "mode == loops",
+      "script": "deck {left} loop 0.25"
+    },
+    {
+      "control": "pad_7_2",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_0.25_activate' 1"
+    },
+    {
+      "control": "pad_7_2",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_0.25_activate' 0"
+    },
+    {
+      "control": "pad_8_3",
+      "if": "mode == loops",
+      "script": "deck {left} loop 0.5"
+    },
+    {
+      "control": "pad_7_3",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_0.5_activate' 1"
+    },
+    {
+      "control": "pad_7_3",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_0.5_activate' 0"
+    },
+    {
+      "control": "pad_8_4",
+      "if": "mode == loops",
+      "script": "deck {left} loop 1"
+    },
+    {
+      "control": "pad_7_4",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_1_activate' 1"
+    },
+    {
+      "control": "pad_7_4",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_1_activate' 0"
+    },
+    {
+      "control": "pad_8_5",
+      "if": "mode == loops",
+      "script": "deck {left} loop 2"
+    },
+    {
+      "control": "pad_7_5",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_2_activate' 1"
+    },
+    {
+      "control": "pad_7_5",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_2_activate' 0"
+    },
+    {
+      "control": "pad_8_6",
+      "if": "mode == loops",
+      "script": "deck {left} loop 4"
+    },
+    {
+      "control": "pad_7_6",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_4_activate' 1"
+    },
+    {
+      "control": "pad_7_6",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_4_activate' 0"
+    },
+    {
+      "control": "pad_8_7",
+      "if": "mode == loops",
+      "script": "deck {left} loop 8"
+    },
+    {
+      "control": "pad_7_7",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_8_activate' 1"
+    },
+    {
+      "control": "pad_7_7",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_8_activate' 0"
+    },
+    {
+      "control": "pad_8_8",
+      "if": "mode == loops",
+      "script": "deck {left} loop 16"
+    },
+    {
+      "control": "pad_7_8",
+      "if": "mode == loops",
+      "script": "set '[Channel{left}],beatlooproll_16_activate' 1"
+    },
+    {
+      "control": "pad_7_8",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{left}],beatlooproll_16_activate' 0"
+    },
+    {
+      "control": "pad_6_1",
+      "if": "mode == loops",
+      "script": "deck {right} loop 0.125"
+    },
+    {
+      "control": "pad_5_1",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_0.125_activate' 1"
+    },
+    {
+      "control": "pad_5_1",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_0.125_activate' 0"
+    },
+    {
+      "control": "pad_6_2",
+      "if": "mode == loops",
+      "script": "deck {right} loop 0.25"
+    },
+    {
+      "control": "pad_5_2",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_0.25_activate' 1"
+    },
+    {
+      "control": "pad_5_2",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_0.25_activate' 0"
+    },
+    {
+      "control": "pad_6_3",
+      "if": "mode == loops",
+      "script": "deck {right} loop 0.5"
+    },
+    {
+      "control": "pad_5_3",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_0.5_activate' 1"
+    },
+    {
+      "control": "pad_5_3",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_0.5_activate' 0"
+    },
+    {
+      "control": "pad_6_4",
+      "if": "mode == loops",
+      "script": "deck {right} loop 1"
+    },
+    {
+      "control": "pad_5_4",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_1_activate' 1"
+    },
+    {
+      "control": "pad_5_4",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_1_activate' 0"
+    },
+    {
+      "control": "pad_6_5",
+      "if": "mode == loops",
+      "script": "deck {right} loop 2"
+    },
+    {
+      "control": "pad_5_5",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_2_activate' 1"
+    },
+    {
+      "control": "pad_5_5",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_2_activate' 0"
+    },
+    {
+      "control": "pad_6_6",
+      "if": "mode == loops",
+      "script": "deck {right} loop 4"
+    },
+    {
+      "control": "pad_5_6",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_4_activate' 1"
+    },
+    {
+      "control": "pad_5_6",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_4_activate' 0"
+    },
+    {
+      "control": "pad_6_7",
+      "if": "mode == loops",
+      "script": "deck {right} loop 8"
+    },
+    {
+      "control": "pad_5_7",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_8_activate' 1"
+    },
+    {
+      "control": "pad_5_7",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_8_activate' 0"
+    },
+    {
+      "control": "pad_6_8",
+      "if": "mode == loops",
+      "script": "deck {right} loop 16"
+    },
+    {
+      "control": "pad_5_8",
+      "if": "mode == loops",
+      "script": "set '[Channel{right}],beatlooproll_16_activate' 1"
+    },
+    {
+      "control": "pad_5_8",
+      "if": "mode == loops",
+      "when": "release",
+      "script": "set '[Channel{right}],beatlooproll_16_activate' 0"
+    },
+    {
+      "control": "pad_4_1",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_2",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_3",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_4",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_5",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_6",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_7",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_4_8",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_1",
+      "bind": "[Sampler9],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_2",
+      "bind": "[Sampler10],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_3",
+      "bind": "[Sampler11],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_4",
+      "bind": "[Sampler12],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_5",
+      "bind": "[Sampler13],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_6",
+      "bind": "[Sampler14],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_7",
+      "bind": "[Sampler15],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_3_8",
+      "bind": "[Sampler16],cue_gotoandplay",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "pad_2_1",
+      "script": "deck {left} play_pause"
+    },
+    {
+      "control": "pad_2_2",
+      "script": "set '[Channel{left}],cue_default' 1"
+    },
+    {
+      "control": "pad_2_2",
+      "when": "release",
+      "script": "set '[Channel{left}],cue_default' 0"
+    },
+    {
+      "control": "pad_2_3",
+      "script": "deck {left} sync"
+    },
+    {
+      "control": "pad_2_4",
+      "script": "deck {left} reloop"
+    },
+    {
+      "control": "pad_1_1",
+      "script": "deck {left} load"
+    },
+    {
+      "control": "pad_1_2",
+      "script": "deck {left} pfl"
+    },
+    {
+      "control": "pad_1_3",
+      "script": "deck {left} key_lock"
+    },
+    {
+      "control": "pad_1_4",
+      "script": "deck {left} quantize"
+    },
+    {
+      "control": "pad_2_5",
+      "script": "deck {right} play_pause"
+    },
+    {
+      "control": "pad_2_6",
+      "script": "set '[Channel{right}],cue_default' 1"
+    },
+    {
+      "control": "pad_2_6",
+      "when": "release",
+      "script": "set '[Channel{right}],cue_default' 0"
+    },
+    {
+      "control": "pad_2_7",
+      "script": "deck {right} sync"
+    },
+    {
+      "control": "pad_2_8",
+      "script": "deck {right} reloop"
+    },
+    {
+      "control": "pad_1_5",
+      "script": "deck {right} load"
+    },
+    {
+      "control": "pad_1_6",
+      "script": "deck {right} pfl"
+    },
+    {
+      "control": "pad_1_7",
+      "script": "deck {right} key_lock"
+    },
+    {
+      "control": "pad_1_8",
+      "script": "deck {right} quantize"
+    },
+    {
+      "control": "up",
+      "script": "set '[Library],MoveUp' 1",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "down",
+      "script": "set '[Library],MoveDown' 1",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "left",
+      "script": "deck {left} load",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "right",
+      "script": "deck {right} load",
+      "options": [
+        "button"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "control": "pad_8_1",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 1 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_2",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 2 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_3",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 3 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_4",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 4 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_5",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 5 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_6",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 6 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_7",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 7 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_8",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 8 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_1",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 9 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_2",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 10 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_3",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 11 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_4",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 12 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_5",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 13 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_6",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 14 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_7",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 15 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_7_8",
+      "if": "mode == cues",
+      "script": "(deck {left} hot_cue 16 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_1",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 1 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_2",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 2 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_3",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 3 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_4",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 4 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_5",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 5 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_6",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 6 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_7",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 7 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_6_8",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 8 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_1",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 9 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_2",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 10 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_3",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 11 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_4",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 12 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_5",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 13 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_6",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 14 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_7",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 15 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_5_8",
+      "if": "mode == cues",
+      "script": "(deck {right} hot_cue 16 ? color 'purple' : color 'dim')"
+    },
+    {
+      "control": "pad_8_1",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_0.125_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_1",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_0.125_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_2",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_0.25_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_2",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_0.25_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_3",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_0.5_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_3",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_0.5_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_4",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_1_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_4",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_1_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_5",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_2_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_5",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_2_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_6",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_4_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_6",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_4_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_7",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_8_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_7",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_8_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_8_8",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatloop_16_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_7_8",
+      "if": "mode == loops",
+      "script": "(get '[Channel{left}],beatlooproll_16_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_1",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_0.125_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_1",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_0.125_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_2",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_0.25_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_2",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_0.25_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_3",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_0.5_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_3",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_0.5_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_4",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_1_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_4",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_1_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_5",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_2_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_5",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_2_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_6",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_4_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_6",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_4_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_7",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_8_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_7",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_8_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_6_8",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatloop_16_enabled' ? color 'green' : color 'yellow')"
+    },
+    {
+      "control": "pad_5_8",
+      "if": "mode == loops",
+      "script": "(get '[Channel{right}],beatlooproll_16_activate' ? color 'green' : color 'cyan')"
+    },
+    {
+      "control": "pad_4_1",
+      "script": "(get '[Sampler1],play' ? color 'green' : (get '[Sampler1],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_2",
+      "script": "(get '[Sampler2],play' ? color 'green' : (get '[Sampler2],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_3",
+      "script": "(get '[Sampler3],play' ? color 'green' : (get '[Sampler3],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_4",
+      "script": "(get '[Sampler4],play' ? color 'green' : (get '[Sampler4],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_5",
+      "script": "(get '[Sampler5],play' ? color 'green' : (get '[Sampler5],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_6",
+      "script": "(get '[Sampler6],play' ? color 'green' : (get '[Sampler6],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_7",
+      "script": "(get '[Sampler7],play' ? color 'green' : (get '[Sampler7],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_4_8",
+      "script": "(get '[Sampler8],play' ? color 'green' : (get '[Sampler8],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_1",
+      "script": "(get '[Sampler9],play' ? color 'green' : (get '[Sampler9],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_2",
+      "script": "(get '[Sampler10],play' ? color 'green' : (get '[Sampler10],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_3",
+      "script": "(get '[Sampler11],play' ? color 'green' : (get '[Sampler11],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_4",
+      "script": "(get '[Sampler12],play' ? color 'green' : (get '[Sampler12],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_5",
+      "script": "(get '[Sampler13],play' ? color 'green' : (get '[Sampler13],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_6",
+      "script": "(get '[Sampler14],play' ? color 'green' : (get '[Sampler14],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_7",
+      "script": "(get '[Sampler15],play' ? color 'green' : (get '[Sampler15],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_3_8",
+      "script": "(get '[Sampler16],play' ? color 'green' : (get '[Sampler16],track_loaded' ? color 'white' : off))"
+    },
+    {
+      "control": "pad_2_1",
+      "script": "(get '[Channel{left}],play' ? color 'green' : color 'dim')"
+    },
+    {
+      "control": "pad_2_2",
+      "script": "(get '[Channel{left}],cue_default' ? color 'orange' : color 'dim')"
+    },
+    {
+      "control": "pad_2_3",
+      "script": "(get '[Channel{left}],sync_enabled' ? color 'blue' : color 'dim')"
+    },
+    {
+      "control": "pad_2_4",
+      "script": "(get '[Channel{left}],loop_enabled' ? color 'green' : color 'dim')"
+    },
+    {
+      "control": "pad_1_1",
+      "script": "(get '[Channel{left}],track_loaded' ? color 'white' : color 'dim')"
+    },
+    {
+      "control": "pad_1_2",
+      "script": "(get '[Channel{left}],pfl' ? color 'orange' : color 'dim')"
+    },
+    {
+      "control": "pad_1_3",
+      "script": "(get '[Channel{left}],keylock' ? color 'red' : color 'dim')"
+    },
+    {
+      "control": "pad_1_4",
+      "script": "(get '[Channel{left}],quantize' ? color 'yellow' : color 'dim')"
+    },
+    {
+      "control": "pad_2_5",
+      "script": "(get '[Channel{right}],play' ? color 'green' : color 'dim')"
+    },
+    {
+      "control": "pad_2_6",
+      "script": "(get '[Channel{right}],cue_default' ? color 'orange' : color 'dim')"
+    },
+    {
+      "control": "pad_2_7",
+      "script": "(get '[Channel{right}],sync_enabled' ? color 'blue' : color 'dim')"
+    },
+    {
+      "control": "pad_2_8",
+      "script": "(get '[Channel{right}],loop_enabled' ? color 'green' : color 'dim')"
+    },
+    {
+      "control": "pad_1_5",
+      "script": "(get '[Channel{right}],track_loaded' ? color 'white' : color 'dim')"
+    },
+    {
+      "control": "pad_1_6",
+      "script": "(get '[Channel{right}],pfl' ? color 'orange' : color 'dim')"
+    },
+    {
+      "control": "pad_1_7",
+      "script": "(get '[Channel{right}],keylock' ? color 'red' : color 'dim')"
+    },
+    {
+      "control": "pad_1_8",
+      "script": "(get '[Channel{right}],quantize' ? color 'yellow' : color 'dim')"
+    },
+    {
+      "control": "up",
+      "script": "color 'dim'"
+    },
+    {
+      "control": "down",
+      "script": "color 'dim'"
+    },
+    {
+      "control": "left",
+      "script": "color 'dim'"
+    },
+    {
+      "control": "right",
+      "script": "color 'dim'"
+    },
+    {
+      "control": "session",
+      "if": "mode == cues",
+      "script": "color 'purple'"
+    },
+    {
+      "control": "note",
+      "if": "mode == loops",
+      "script": "color 'green'"
+    },
+    {
+      "control": "scene1",
+      "if": "left == 1",
+      "script": "color 'blue'"
+    },
+    {
+      "control": "scene2",
+      "if": "left == 3",
+      "script": "color 'blue'"
+    },
+    {
+      "control": "scene3",
+      "if": "right == 2",
+      "script": "color 'orange'"
+    },
+    {
+      "control": "scene4",
+      "if": "right == 4",
+      "script": "color 'orange'"
+    }
+  ]
+}

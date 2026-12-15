@@ -4,7 +4,7 @@
   "name": "Reloop Jockey 3 ME",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop Jockey 3 ME.midi.xml",
+  "mapping": "Reloop Jockey 3 ME.opendj-mapping",
   "controls": {
     "deck1.knob_1": {"kind": "knob", "label": "EFFECT DRY WET", "midi": "B0 1D"},
     "deck1.knob_1.effect_dry_wet": {"kind": "knob", "midi": "B2 1D", "of": "deck1.knob_1", "mode": "Effect Dry Wet"},

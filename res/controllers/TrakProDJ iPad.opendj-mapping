@@ -1,0 +1,255 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "TrakProDJ iPad",
+  "author": "Ilkka Tuohela <hile@iki.fi>",
+  "description": "TrakProDJ iPad application midi mapping",
+  "controller": {
+    "name": "TrakProDJ iPad",
+    "ports": [
+      "Network"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "TrakProDJ-iPad-scripts.js",
+      "prefix": "TrakProDJ"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 01",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 01",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B7 1F",
+      "js": "TrakProDJ.LoadSelectedTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B7 20",
+      "js": "TrakProDJ.LoadSelectedTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 02",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 02",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B3 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B5 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B6 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B7 1E",
+      "js": "TrakProDJ.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "E0",
+      "js": "TrakProDJ.jog",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "E1",
+      "js": "TrakProDJ.jog",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B1 10",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 11",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 11",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B1 06",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B1 0B",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 19",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 19",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B1 09",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "B0 17",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 17",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B1 0A",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 18",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 18",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 03",
+      "js": "TrakProDJ.button",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 03",
+      "js": "TrakProDJ.button",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "B1 05",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "E2",
+      "js": "TrakProDJ.browse",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "E4",
+      "js": "TrakProDJ.browse",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "E3",
+      "js": "TrakProDJ.browse",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "E5",
+      "js": "TrakProDJ.browse",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 07",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B1 1B",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Microphone],volume"
+    },
+    {
+      "midi": "B0 0F",
+      "bind": "[Flanger],lfoPeriod"
+    },
+    {
+      "midi": "B1 0D",
+      "bind": "[Flanger],lfoDepth"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Flanger],lfoDelay"
+    }
+  ],
+  "mixxx_manual": "trakprodj"
+}

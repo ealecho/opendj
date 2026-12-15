@@ -21,6 +21,17 @@ pub struct Device {
     pub matches: Match,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub channel: Option<u8>,
+    /// Messages sent, in order, when an app opens the controller for a
+    /// mapping (SysEx included, as hex: `"F0 00 20 29 02 0C 0E 01 F7"`).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_connect: Vec<String>,
+    /// Messages sent when the app lets the controller go.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub on_disconnect: Vec<String>,
+    /// 2.1: the controller wants MIDI clock on its output (tempo LEDs, a
+    /// groovebox): apps send it their clock while a mapping runs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub clock: Option<bool>,
     #[serde(default)]
     pub controls: IndexMap<String, Control>,
     #[serde(default, skip_serializing_if = "IndexMap::is_empty")]
@@ -89,6 +100,10 @@ pub struct ControlLight {
     pub palette: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color_notes: Option<bool>,
+    /// For an `rgb` light: the message that sets its colour, as hex bytes
+    /// with `{r}`, `{g}` and `{b}` (each 0-127).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub message: Option<String>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -106,8 +121,8 @@ pub struct Drawing {
 }
 
 pub const CONTROL_KINDS: &[&str] = &[
-    "button", "pad", "knob", "encoder", "fader", "jog", "touch", "switch", "strip", "meter",
-    "screen",
+    "button", "pad", "knob", "encoder", "fader", "jog", "touch", "switch", "strip", "pressure",
+    "meter", "screen", "display",
 ];
 pub const ENCODINGS: &[&str] = &["absolute", "rel64", "twos", "signbit"];
 pub const CATEGORIES: &[&str] = &[
@@ -212,5 +227,138 @@ mod tests {
     fn refuses_newer_versions() {
         let text = r#"{"format":"opendj-device","version":3,"name":"X","controls":{}}"#;
         assert!(Device::from_json(text).unwrap_err().contains("newer"));
+    }
+}
+
+/// A `display` control's screen (spec 2.1): its size, pixels and how a
+/// frame is sent.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Display {
+    pub width: usize,
+    pub height: usize,
+    /// `rgb565`, `rgb565be`, `bgr565`, `rgb888` or `mono`.
+    pub pixels: String,
+    pub via: Via,
+    /// Hex bytes with `{x}`, `{y}`, `{w}`, `{h}` (each two bytes, high first).
+    pub header: String,
+    pub footer: String,
+    pub line_bytes: Option<usize>,
+    pub xor: String,
+    /// It takes part of a frame; else always the whole.
+    pub partial: bool,
+}
+
+/// How a display's frames reach it.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Via {
+    /// A USB bulk endpoint: the device (`vendor:product`, else the device
+    /// file's first `match.usb`), its interface and endpoint.
+    Usb {
+        device: Option<String>,
+        interface: u8,
+        endpoint: u8,
+    },
+    /// HID output reports of `chunk` bytes after the report id.
+    Hid { report: u8, chunk: usize },
+}
+
+pub const PIXEL_FORMATS: &[&str] = &["rgb565", "rgb565be", "bgr565", "bgr565be", "rgb888", "mono"];
+
+impl Control {
+    /// This control's screen, if it is a `display` that says enough to
+    /// draw on; why not otherwise.
+    pub fn display(&self) -> Result<Display, String> {
+        let num = |k: &str| self.extra.get(k).and_then(Value::as_u64);
+        let width = num("width")
+            .filter(|w| (8..=4096).contains(w))
+            .ok_or("needs width (8 to 4096)")?;
+        let height = num("height")
+            .filter(|h| (8..=4096).contains(h))
+            .ok_or("needs height (8 to 4096)")?;
+        let pixels = self
+            .extra
+            .get("pixels")
+            .and_then(Value::as_str)
+            .filter(|p| PIXEL_FORMATS.contains(p))
+            .ok_or_else(|| format!("needs pixels: one of {}", PIXEL_FORMATS.join(", ")))?
+            .to_string();
+        let frame = self
+            .extra
+            .get("frame")
+            .and_then(Value::as_object)
+            .ok_or("needs frame (how a frame is sent)")?;
+        let text = |k: &str| {
+            frame
+                .get(k)
+                .and_then(Value::as_str)
+                .unwrap_or("")
+                .to_string()
+        };
+        let byte = |k: &str| {
+            frame
+                .get(k)
+                .and_then(Value::as_str)
+                .and_then(|t| u8::from_str_radix(t.trim(), 16).ok())
+        };
+        let via = match frame.get("via").and_then(Value::as_str) {
+            Some("usb") => Via::Usb {
+                device: frame.get("usb").and_then(Value::as_str).map(str::to_string),
+                interface: frame
+                    .get("interface")
+                    .and_then(Value::as_u64)
+                    .filter(|i| *i < 256)
+                    .ok_or("frame needs interface")? as u8,
+                endpoint: byte("endpoint").ok_or("frame needs endpoint (hex)")?,
+            },
+            Some("hid") => Via::Hid {
+                report: frame
+                    .get("report")
+                    .and_then(Value::as_u64)
+                    .filter(|r| *r < 256)
+                    .ok_or("frame needs report")? as u8,
+                chunk: frame
+                    .get("chunk")
+                    .and_then(Value::as_u64)
+                    .filter(|c| (1..=65536).contains(c))
+                    .ok_or("frame needs chunk (bytes a report)")? as usize,
+            },
+            _ => return Err("frame needs via: usb or hid".into()),
+        };
+        let header = text("header");
+        let template_ok = |t: &str| {
+            t.split_whitespace().all(|w| {
+                matches!(w, "{x}" | "{y}" | "{w}" | "{h}")
+                    || (w.len() == 2 && u8::from_str_radix(w, 16).is_ok())
+            })
+        };
+        if !template_ok(&header) {
+            return Err("frame header must be hex bytes with {x}, {y}, {w}, {h}".into());
+        }
+        let hex_ok = |t: &str| {
+            t.split_whitespace()
+                .all(|w| w.len() == 2 && u8::from_str_radix(w, 16).is_ok())
+        };
+        let footer = text("footer");
+        let xor = text("xor");
+        if !hex_ok(&footer) || !hex_ok(&xor) {
+            return Err("frame footer and xor must be hex bytes".into());
+        }
+        Ok(Display {
+            width: width as usize,
+            height: height as usize,
+            pixels,
+            via,
+            header,
+            footer,
+            line_bytes: frame
+                .get("line_bytes")
+                .and_then(Value::as_u64)
+                .map(|n| n as usize),
+            xor,
+            partial: frame
+                .get("partial")
+                .and_then(Value::as_bool)
+                .unwrap_or(false),
+        })
     }
 }

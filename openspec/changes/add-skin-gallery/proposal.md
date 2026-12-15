@@ -1,6 +1,6 @@
 # Proposal
 
-Planned for: **v1.0 · Ready for any DJ switching over** (a user request after mockups modelled on Blender Extensions, issue #1427, 2026-12-06). Builds on add-skin-format and the community setup from add-mapping-directory.
+Planned for: **v0.9.8** (moved from later releases 2026-12-12, as it shipped on main) (a user request after mockups modelled on Blender Extensions, issue #1427, 2026-12-06). Builds on add-skin-format and the community setup from add-mapping-directory.
 
 ## Why
 

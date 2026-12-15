@@ -1,0 +1,1680 @@
+{
+  "file": "Pioneer DDJ-SR.opendj-mapping",
+  "parts": {
+    "back": {
+      "SHIFT": [
+        "Big browser"
+      ],
+      "normal": [
+        "Previous panel"
+      ]
+    },
+    "browse": {
+      "SHIFT": [
+        "Add to Automix",
+        "Left / right"
+      ],
+      "normal": [
+        "Open or load item",
+        "Scroll list"
+      ]
+    },
+    "fx1-1": {
+      "SHIFT": [
+        "FX 1 Effect 1 knob",
+        "FX 1 W531"
+      ],
+      "normal": [
+        "FX 1 Effect 1 knob"
+      ]
+    },
+    "fx1-2": {
+      "SHIFT": [
+        "FX 1 Effect 2 knob",
+        "FX 1 W535"
+      ],
+      "normal": [
+        "FX 1 Effect 2 knob"
+      ]
+    },
+    "fx1-3": {
+      "SHIFT": [
+        "FX 1 Effect 3 knob",
+        "FX 1 W539"
+      ],
+      "normal": [
+        "FX 1 Effect 3 knob"
+      ]
+    },
+    "fx1-assign1": {
+      "Deck 3": [
+        "FX 1 Assign to Deck 3"
+      ],
+      "normal": [
+        "FX 1 Assign to Deck 1"
+      ]
+    },
+    "fx1-assign2": {
+      "Deck 4": [
+        "FX 1 Assign to Deck 4"
+      ],
+      "normal": [
+        "FX 1 Assign to Deck 2"
+      ]
+    },
+    "fx1-beats": {
+      "normal": [
+        "FX 1 Wet / dry"
+      ]
+    },
+    "fx1-on1": {
+      "normal": [
+        "FX 1 Effect 1 on"
+      ]
+    },
+    "fx1-on2": {
+      "normal": [
+        "FX 1 Effect 2 on"
+      ]
+    },
+    "fx1-on3": {
+      "normal": [
+        "FX 1 Effect 3 on"
+      ]
+    },
+    "fx1-tap": {
+      "SHIFT": [
+        "FX 1 Show focus",
+        "FX 1 Show parameters"
+      ],
+      "normal": [
+        "FX 1 Show focus",
+        "FX 1 Show parameters"
+      ]
+    },
+    "fx2-1": {
+      "SHIFT": [
+        "FX 2 Effect 1 knob",
+        "FX 2 W549"
+      ],
+      "normal": [
+        "FX 2 Effect 1 knob"
+      ]
+    },
+    "fx2-2": {
+      "SHIFT": [
+        "FX 2 Effect 2 knob",
+        "FX 2 W553"
+      ],
+      "normal": [
+        "FX 2 Effect 2 knob"
+      ]
+    },
+    "fx2-3": {
+      "SHIFT": [
+        "FX 2 Effect 3 knob",
+        "FX 2 W557"
+      ],
+      "normal": [
+        "FX 2 Effect 3 knob"
+      ]
+    },
+    "fx2-assign1": {
+      "Deck 3": [
+        "FX 2 Assign to Deck 3"
+      ],
+      "normal": [
+        "FX 2 Assign to Deck 1"
+      ]
+    },
+    "fx2-assign2": {
+      "Deck 4": [
+        "FX 2 Assign to Deck 4"
+      ],
+      "normal": [
+        "FX 2 Assign to Deck 2"
+      ]
+    },
+    "fx2-beats": {
+      "normal": [
+        "FX 2 Wet / dry"
+      ]
+    },
+    "fx2-on1": {
+      "normal": [
+        "FX 2 Effect 1 on"
+      ]
+    },
+    "fx2-on2": {
+      "normal": [
+        "FX 2 Effect 2 on"
+      ]
+    },
+    "fx2-on3": {
+      "normal": [
+        "FX 2 Effect 3 on"
+      ]
+    },
+    "fx2-tap": {
+      "SHIFT": [
+        "FX 2 Show focus",
+        "FX 2 Show parameters"
+      ],
+      "normal": [
+        "FX 2 Show focus",
+        "FX 2 Show parameters"
+      ]
+    },
+    "l-autoloop": {
+      "Deck 3": [
+        "Loop (current size)"
+      ],
+      "Deck 3 SHIFT": [
+        "Reloop / exit"
+      ],
+      "SHIFT": [
+        "Reloop / exit"
+      ],
+      "normal": [
+        "Loop (current size)"
+      ]
+    },
+    "l-cue": {
+      "Deck 3": [
+        "Cue"
+      ],
+      "Deck 3 SHIFT": [
+        "Back to start and stop"
+      ],
+      "SHIFT": [
+        "Back to start and stop"
+      ],
+      "normal": [
+        "Cue"
+      ]
+    },
+    "l-double": {
+      "Deck 3": [
+        "Double loop",
+        "Loop out"
+      ],
+      "normal": [
+        "Double loop",
+        "Loop out"
+      ]
+    },
+    "l-fader": {
+      "Deck 3": [
+        "Channel fader",
+        "W269"
+      ],
+      "normal": [
+        "Channel fader",
+        "W15"
+      ]
+    },
+    "l-filter": {
+      "Deck 3": [
+        "Filter",
+        "W271"
+      ],
+      "normal": [
+        "Filter",
+        "W17"
+      ]
+    },
+    "l-half": {
+      "Deck 3": [
+        "Halve loop",
+        "Loop in"
+      ],
+      "normal": [
+        "Halve loop",
+        "Loop in"
+      ]
+    },
+    "l-hi": {
+      "Deck 3": [
+        "High EQ",
+        "W277"
+      ],
+      "normal": [
+        "High EQ",
+        "W23"
+      ]
+    },
+    "l-jog": {
+      "Deck 3 SHIFT touch": [
+        "W296"
+      ],
+      "Deck 3 Search": [
+        "Jog nudge"
+      ],
+      "Deck 3 Side": [
+        "Jog nudge"
+      ],
+      "Deck 3 Side search": [
+        "Jog nudge"
+      ],
+      "Deck 3 Top": [
+        "Jog nudge"
+      ],
+      "Deck 3 Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Deck 3 Touch": [
+        "W294",
+        "W295"
+      ],
+      "SHIFT touch": [
+        "W42"
+      ],
+      "Search": [
+        "Jog nudge"
+      ],
+      "Side": [
+        "Jog nudge"
+      ],
+      "Side search": [
+        "Jog nudge"
+      ],
+      "Top": [
+        "Jog nudge"
+      ],
+      "Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Touch": [
+        "W40",
+        "W41"
+      ]
+    },
+    "l-keylock": {
+      "Deck 3": [
+        "Key lock"
+      ],
+      "Deck 3 SHIFT": [
+        "Tempo range"
+      ],
+      "SHIFT": [
+        "Tempo range"
+      ],
+      "normal": [
+        "Key lock"
+      ]
+    },
+    "l-load": {
+      "Deck 3": [
+        "Headphone cue"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "l-low": {
+      "Deck 3": [
+        "Low EQ",
+        "W273"
+      ],
+      "normal": [
+        "Low EQ",
+        "W19"
+      ]
+    },
+    "l-m-hot": {
+      "Deck 3": [
+        "W391"
+      ],
+      "normal": [
+        "W137"
+      ]
+    },
+    "l-m-roll": {
+      "Deck 3": [
+        "W392"
+      ],
+      "Deck 3 SHIFT": [
+        "W395"
+      ],
+      "SHIFT": [
+        "W141"
+      ],
+      "normal": [
+        "W138"
+      ]
+    },
+    "l-m-sampler": {
+      "Deck 3": [
+        "W394"
+      ],
+      "normal": [
+        "W140"
+      ]
+    },
+    "l-m-slicer": {
+      "Deck 3": [
+        "Slip mode"
+      ],
+      "normal": [
+        "Slip mode"
+      ]
+    },
+    "l-mid": {
+      "Deck 3": [
+        "Mid EQ",
+        "W275"
+      ],
+      "normal": [
+        "Mid EQ",
+        "W21"
+      ]
+    },
+    "l-pad1": {
+      "Deck 3 Hot cue": [
+        "Hot cue 1"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 1"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 1/16 beat"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 1/8 beat"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 9 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W361"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W360"
+      ],
+      "Hot cue": [
+        "Hot cue 1"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 1"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/16 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/8 beat"
+      ],
+      "Sampler": [
+        "Sampler 9 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W107"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W106"
+      ]
+    },
+    "l-pad2": {
+      "Deck 3 Hot cue": [
+        "Hot cue 2"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 2"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 1/8 beat"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 1/4 beat"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 10 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W364"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W363"
+      ],
+      "Hot cue": [
+        "Hot cue 2"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 2"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/8 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/4 beat"
+      ],
+      "Sampler": [
+        "Sampler 10 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W110"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W109"
+      ]
+    },
+    "l-pad3": {
+      "Deck 3 Hot cue": [
+        "Hot cue 3"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 3"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 1/4 beat"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 1/2 beat"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 11 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W367"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W366"
+      ],
+      "Hot cue": [
+        "Hot cue 3"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 3"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/4 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/2 beat"
+      ],
+      "Sampler": [
+        "Sampler 11 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W113"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W112"
+      ]
+    },
+    "l-pad4": {
+      "Deck 3 Hot cue": [
+        "Hot cue 4"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 4"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 1/2 beat"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 1 beat"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 12 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W370"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W369"
+      ],
+      "Hot cue": [
+        "Hot cue 4"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 4"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/2 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1 beat"
+      ],
+      "Sampler": [
+        "Sampler 12 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W116"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W115"
+      ]
+    },
+    "l-pad5": {
+      "Deck 3 Hot cue": [
+        "Hot cue 5"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 5"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 1 beat"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 2 beats"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 13 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W373"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W372"
+      ],
+      "Hot cue": [
+        "Hot cue 5"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 5"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 2 beats"
+      ],
+      "Sampler": [
+        "Sampler 13 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W119"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W118"
+      ]
+    },
+    "l-pad6": {
+      "Deck 3 Hot cue": [
+        "Hot cue 6"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 6"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 2 beats"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 4 beats"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 14 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W376"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W375"
+      ],
+      "Hot cue": [
+        "Hot cue 6"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 6"
+      ],
+      "Pad FX 1": [
+        "Loop roll 2 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 4 beats"
+      ],
+      "Sampler": [
+        "Sampler 14 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W122"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W121"
+      ]
+    },
+    "l-pad7": {
+      "Deck 3 Hot cue": [
+        "Hot cue 7"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 7"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 4 beats"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 8 beats"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 15 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W379"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W378"
+      ],
+      "Hot cue": [
+        "Hot cue 7"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 7"
+      ],
+      "Pad FX 1": [
+        "Loop roll 4 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 8 beats"
+      ],
+      "Sampler": [
+        "Sampler 15 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W125"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W124"
+      ]
+    },
+    "l-pad8": {
+      "Deck 3 Hot cue": [
+        "Hot cue 8"
+      ],
+      "Deck 3 Hot cue + SHIFT": [
+        "Clear hot cue 8"
+      ],
+      "Deck 3 Pad FX 1": [
+        "Loop roll 8 beats"
+      ],
+      "Deck 3 Pad FX 2": [
+        "Loop 16 beats"
+      ],
+      "Deck 3 Sampler": [
+        "Sampler 16 Load selected track"
+      ],
+      "Deck 3 Sampler + SHIFT": [
+        "W382"
+      ],
+      "Deck 3 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 3 VelocitySampler+Velocity": [
+        "W381"
+      ],
+      "Hot cue": [
+        "Hot cue 8"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 8"
+      ],
+      "Pad FX 1": [
+        "Loop roll 8 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 16 beats"
+      ],
+      "Sampler": [
+        "Sampler 16 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W128"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W127"
+      ]
+    },
+    "l-param-l": {
+      "Deck 3": [
+        "Beat jump back",
+        "W318",
+        "W320",
+        "W322",
+        "W324",
+        "W326"
+      ],
+      "Deck 3 SHIFT": [
+        "Beat jump size 2"
+      ],
+      "SHIFT": [
+        "Beat jump size 2"
+      ],
+      "normal": [
+        "Beat jump back",
+        "W64",
+        "W66",
+        "W68",
+        "W70",
+        "W72"
+      ]
+    },
+    "l-param-r": {
+      "Deck 3": [
+        "Beat jump forward",
+        "W317",
+        "W319",
+        "W321",
+        "W323",
+        "W325"
+      ],
+      "Deck 3 SHIFT": [
+        "Beat jump size 8"
+      ],
+      "SHIFT": [
+        "Beat jump size 8"
+      ],
+      "normal": [
+        "Beat jump forward",
+        "W63",
+        "W65",
+        "W67",
+        "W69",
+        "W71"
+      ]
+    },
+    "l-pfl": {
+      "Deck 3": [
+        "Headphone cue"
+      ],
+      "Deck 3 SHIFT": [
+        "Tempo"
+      ],
+      "SHIFT": [
+        "W29"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "l-play": {
+      "Deck 3": [
+        "Play / pause"
+      ],
+      "Deck 3 SHIFT": [
+        "W287"
+      ],
+      "SHIFT": [
+        "W33"
+      ],
+      "normal": [
+        "Play / pause"
+      ]
+    },
+    "l-shift": {
+      "normal": [
+        "W39",
+        "W166",
+        "W293",
+        "W420"
+      ]
+    },
+    "l-slip": {
+      "Deck 3": [
+        "Slip mode"
+      ],
+      "normal": [
+        "Slip mode"
+      ]
+    },
+    "l-sync": {
+      "Deck 3": [
+        "Sync"
+      ],
+      "Deck 3 SHIFT": [
+        "Quantize"
+      ],
+      "SHIFT": [
+        "Quantize"
+      ],
+      "normal": [
+        "Sync"
+      ]
+    },
+    "l-tempo": {
+      "Deck 3": [
+        "Tempo",
+        "W290"
+      ],
+      "normal": [
+        "Tempo",
+        "W36"
+      ]
+    },
+    "l-trim": {
+      "Deck 3": [
+        "Gain",
+        "W279"
+      ],
+      "normal": [
+        "Gain",
+        "W25"
+      ]
+    },
+    "l-vinyl": {
+      "Deck 3": [
+        "W292"
+      ],
+      "normal": [
+        "W38"
+      ]
+    },
+    "load-prepare": {
+      "SHIFT": [
+        "Quantize",
+        "Automix on",
+        "W13"
+      ],
+      "normal": [
+        "W14"
+      ]
+    },
+    "r-autoloop": {
+      "Deck 4": [
+        "Loop (current size)"
+      ],
+      "Deck 4 SHIFT": [
+        "Reloop / exit"
+      ],
+      "SHIFT": [
+        "Reloop / exit"
+      ],
+      "normal": [
+        "Loop (current size)"
+      ]
+    },
+    "r-cue": {
+      "Deck 4": [
+        "Cue"
+      ],
+      "Deck 4 SHIFT": [
+        "Back to start and stop"
+      ],
+      "SHIFT": [
+        "Back to start and stop"
+      ],
+      "normal": [
+        "Cue"
+      ]
+    },
+    "r-double": {
+      "Deck 4": [
+        "Double loop",
+        "Loop out"
+      ],
+      "normal": [
+        "Double loop",
+        "Loop out"
+      ]
+    },
+    "r-fader": {
+      "Deck 4": [
+        "Channel fader",
+        "W396"
+      ],
+      "normal": [
+        "Channel fader",
+        "W142"
+      ]
+    },
+    "r-filter": {
+      "Deck 4": [
+        "Filter",
+        "W398"
+      ],
+      "normal": [
+        "Filter",
+        "W144"
+      ]
+    },
+    "r-half": {
+      "Deck 4": [
+        "Halve loop",
+        "Loop in"
+      ],
+      "normal": [
+        "Halve loop",
+        "Loop in"
+      ]
+    },
+    "r-hi": {
+      "Deck 4": [
+        "High EQ",
+        "W404"
+      ],
+      "normal": [
+        "High EQ",
+        "W150"
+      ]
+    },
+    "r-jog": {
+      "Deck 4 SHIFT touch": [
+        "W423"
+      ],
+      "Deck 4 Search": [
+        "Jog nudge"
+      ],
+      "Deck 4 Side": [
+        "Jog nudge"
+      ],
+      "Deck 4 Side search": [
+        "Jog nudge"
+      ],
+      "Deck 4 Top": [
+        "Jog nudge"
+      ],
+      "Deck 4 Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Deck 4 Touch": [
+        "W421",
+        "W422"
+      ],
+      "SHIFT touch": [
+        "W169"
+      ],
+      "Search": [
+        "Jog nudge"
+      ],
+      "Side": [
+        "Jog nudge"
+      ],
+      "Side search": [
+        "Jog nudge"
+      ],
+      "Top": [
+        "Jog nudge"
+      ],
+      "Top, vinyl off": [
+        "Jog nudge"
+      ],
+      "Touch": [
+        "W167",
+        "W168"
+      ]
+    },
+    "r-keylock": {
+      "Deck 4": [
+        "Key lock"
+      ],
+      "Deck 4 SHIFT": [
+        "Tempo range"
+      ],
+      "SHIFT": [
+        "Tempo range"
+      ],
+      "normal": [
+        "Key lock"
+      ]
+    },
+    "r-load": {
+      "Deck 4": [
+        "Headphone cue"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "r-low": {
+      "Deck 4": [
+        "Low EQ",
+        "W400"
+      ],
+      "normal": [
+        "Low EQ",
+        "W146"
+      ]
+    },
+    "r-m-hot": {
+      "Deck 4": [
+        "W518"
+      ],
+      "normal": [
+        "W264"
+      ]
+    },
+    "r-m-roll": {
+      "Deck 4": [
+        "W519"
+      ],
+      "Deck 4 SHIFT": [
+        "W522"
+      ],
+      "SHIFT": [
+        "W268"
+      ],
+      "normal": [
+        "W265"
+      ]
+    },
+    "r-m-sampler": {
+      "Deck 4": [
+        "W521"
+      ],
+      "normal": [
+        "W267"
+      ]
+    },
+    "r-m-slicer": {
+      "Deck 4": [
+        "Slip mode"
+      ],
+      "normal": [
+        "Slip mode"
+      ]
+    },
+    "r-mid": {
+      "Deck 4": [
+        "Mid EQ",
+        "W402"
+      ],
+      "normal": [
+        "Mid EQ",
+        "W148"
+      ]
+    },
+    "r-pad1": {
+      "Deck 4 Hot cue": [
+        "Hot cue 1"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 1"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 1/16 beat"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 1/8 beat"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 9 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W488"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W487"
+      ],
+      "Hot cue": [
+        "Hot cue 1"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 1"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/16 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/8 beat"
+      ],
+      "Sampler": [
+        "Sampler 9 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W234"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W233"
+      ]
+    },
+    "r-pad2": {
+      "Deck 4 Hot cue": [
+        "Hot cue 2"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 2"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 1/8 beat"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 1/4 beat"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 10 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W491"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W490"
+      ],
+      "Hot cue": [
+        "Hot cue 2"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 2"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/8 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/4 beat"
+      ],
+      "Sampler": [
+        "Sampler 10 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W237"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W236"
+      ]
+    },
+    "r-pad3": {
+      "Deck 4 Hot cue": [
+        "Hot cue 3"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 3"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 1/4 beat"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 1/2 beat"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 11 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W494"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W493"
+      ],
+      "Hot cue": [
+        "Hot cue 3"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 3"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/4 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1/2 beat"
+      ],
+      "Sampler": [
+        "Sampler 11 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W240"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W239"
+      ]
+    },
+    "r-pad4": {
+      "Deck 4 Hot cue": [
+        "Hot cue 4"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 4"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 1/2 beat"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 1 beat"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 12 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W497"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W496"
+      ],
+      "Hot cue": [
+        "Hot cue 4"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 4"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1/2 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 1 beat"
+      ],
+      "Sampler": [
+        "Sampler 12 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W243"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W242"
+      ]
+    },
+    "r-pad5": {
+      "Deck 4 Hot cue": [
+        "Hot cue 5"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 5"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 1 beat"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 2 beats"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 13 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W500"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W499"
+      ],
+      "Hot cue": [
+        "Hot cue 5"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 5"
+      ],
+      "Pad FX 1": [
+        "Loop roll 1 beat"
+      ],
+      "Pad FX 2": [
+        "Loop 2 beats"
+      ],
+      "Sampler": [
+        "Sampler 13 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W246"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W245"
+      ]
+    },
+    "r-pad6": {
+      "Deck 4 Hot cue": [
+        "Hot cue 6"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 6"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 2 beats"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 4 beats"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 14 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W503"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W502"
+      ],
+      "Hot cue": [
+        "Hot cue 6"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 6"
+      ],
+      "Pad FX 1": [
+        "Loop roll 2 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 4 beats"
+      ],
+      "Sampler": [
+        "Sampler 14 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W249"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W248"
+      ]
+    },
+    "r-pad7": {
+      "Deck 4 Hot cue": [
+        "Hot cue 7"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 7"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 4 beats"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 8 beats"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 15 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W506"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W505"
+      ],
+      "Hot cue": [
+        "Hot cue 7"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 7"
+      ],
+      "Pad FX 1": [
+        "Loop roll 4 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 8 beats"
+      ],
+      "Sampler": [
+        "Sampler 15 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W252"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W251"
+      ]
+    },
+    "r-pad8": {
+      "Deck 4 Hot cue": [
+        "Hot cue 8"
+      ],
+      "Deck 4 Hot cue + SHIFT": [
+        "Clear hot cue 8"
+      ],
+      "Deck 4 Pad FX 1": [
+        "Loop roll 8 beats"
+      ],
+      "Deck 4 Pad FX 2": [
+        "Loop 16 beats"
+      ],
+      "Deck 4 Sampler": [
+        "Sampler 16 Load selected track"
+      ],
+      "Deck 4 Sampler + SHIFT": [
+        "W509"
+      ],
+      "Deck 4 Slicer": [
+        "Slip mode"
+      ],
+      "Deck 4 VelocitySampler+Velocity": [
+        "W508"
+      ],
+      "Hot cue": [
+        "Hot cue 8"
+      ],
+      "Hot cue + SHIFT": [
+        "Clear hot cue 8"
+      ],
+      "Pad FX 1": [
+        "Loop roll 8 beats"
+      ],
+      "Pad FX 2": [
+        "Loop 16 beats"
+      ],
+      "Sampler": [
+        "Sampler 16 Load selected track"
+      ],
+      "Sampler + SHIFT": [
+        "W255"
+      ],
+      "Slicer": [
+        "Slip mode"
+      ],
+      "VelocitySampler+Velocity": [
+        "W254"
+      ]
+    },
+    "r-param-l": {
+      "Deck 4": [
+        "Beat jump back",
+        "W445",
+        "W447",
+        "W449",
+        "W451",
+        "W453"
+      ],
+      "Deck 4 SHIFT": [
+        "Beat jump size 2"
+      ],
+      "SHIFT": [
+        "Beat jump size 2"
+      ],
+      "normal": [
+        "Beat jump back",
+        "W191",
+        "W193",
+        "W195",
+        "W197",
+        "W199"
+      ]
+    },
+    "r-param-r": {
+      "Deck 4": [
+        "Beat jump forward",
+        "W444",
+        "W446",
+        "W448",
+        "W450",
+        "W452"
+      ],
+      "Deck 4 SHIFT": [
+        "Beat jump size 8"
+      ],
+      "SHIFT": [
+        "Beat jump size 8"
+      ],
+      "normal": [
+        "Beat jump forward",
+        "W190",
+        "W192",
+        "W194",
+        "W196",
+        "W198"
+      ]
+    },
+    "r-pfl": {
+      "Deck 4": [
+        "Headphone cue"
+      ],
+      "Deck 4 SHIFT": [
+        "Tempo"
+      ],
+      "SHIFT": [
+        "Tempo"
+      ],
+      "normal": [
+        "Headphone cue"
+      ]
+    },
+    "r-play": {
+      "Deck 4": [
+        "Play / pause"
+      ],
+      "Deck 4 SHIFT": [
+        "W414"
+      ],
+      "SHIFT": [
+        "W160"
+      ],
+      "normal": [
+        "Play / pause"
+      ]
+    },
+    "r-slip": {
+      "Deck 4": [
+        "Slip mode"
+      ],
+      "normal": [
+        "Slip mode"
+      ]
+    },
+    "r-sync": {
+      "Deck 4": [
+        "Sync"
+      ],
+      "Deck 4 SHIFT": [
+        "Quantize"
+      ],
+      "SHIFT": [
+        "Quantize"
+      ],
+      "normal": [
+        "Sync"
+      ]
+    },
+    "r-tempo": {
+      "Deck 4": [
+        "Tempo",
+        "W417"
+      ],
+      "normal": [
+        "Tempo",
+        "W163"
+      ]
+    },
+    "r-trim": {
+      "Deck 4": [
+        "Gain",
+        "W406"
+      ],
+      "normal": [
+        "Gain",
+        "W152"
+      ]
+    },
+    "r-vinyl": {
+      "Deck 4": [
+        "W419"
+      ],
+      "normal": [
+        "W165"
+      ]
+    },
+    "sampler-vol": {
+      "normal": [
+        "Sampler 1 Channel fader",
+        "Sampler 2 Channel fader",
+        "Sampler 3 Channel fader",
+        "Sampler 4 Channel fader",
+        "Sampler 5 Channel fader",
+        "Sampler 6 Channel fader",
+        "Sampler 7 Channel fader",
+        "Sampler 8 Channel fader",
+        "Sampler 9 Channel fader",
+        "Sampler 10 Channel fader",
+        "Sampler 11 Channel fader",
+        "Sampler 12 Channel fader",
+        "Sampler 13 Channel fader",
+        "Sampler 14 Channel fader",
+        "Sampler 15 Channel fader",
+        "Sampler 16 Channel fader",
+        "Samplers W5"
+      ]
+    },
+    "xfader": {
+      "normal": [
+        "Crossfader",
+        "W2"
+      ]
+    },
+    "xfader-curve": {
+      "normal": [
+        "W0",
+        "W1"
+      ]
+    }
+  }
+}

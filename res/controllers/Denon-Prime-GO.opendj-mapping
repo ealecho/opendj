@@ -1,0 +1,728 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Denon Prime GO - Mixxx Mapping",
+  "author": "Levi \"Whanake\" Williams",
+  "description": "This is a Work-In-Progress mapping to allow the Denon Prime GO to be used with Mixxx, ideally with the same (if not more) functionality than the Prime GO provides as a standalone device.",
+  "device": "Denon Prime GO",
+  "controller": {
+    "name": "Denon Prime GO - Mixxx Mapping",
+    "ports": [
+      "primego"
+    ],
+    "category": "standalone"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Denon-Prime-GO.scripts.js",
+      "prefix": "PrimeGo"
+    }
+  ],
+  "rows": [
+    {
+      "control": "load1",
+      "js": "PrimeGo.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "Deck 1 - Load Button ON"
+    },
+    {
+      "midi": "8F 01",
+      "js": "PrimeGo.leftDeck.deckLoad.input",
+      "group": "",
+      "description": "Deck 1 - Load Button OFF"
+    },
+    {
+      "control": "load2",
+      "js": "PrimeGo.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "Deck 2 - Load Button ON"
+    },
+    {
+      "midi": "8F 02",
+      "js": "PrimeGo.rightDeck.deckLoad.input",
+      "group": "",
+      "description": "Deck 2 - Load Button OFF"
+    },
+    {
+      "control": "browse.back",
+      "js": "PrimeGo.moveBack.input",
+      "group": "",
+      "description": "Back Button ON"
+    },
+    {
+      "midi": "8F 03",
+      "js": "PrimeGo.moveBack.input",
+      "group": "",
+      "description": "Back Button OFF"
+    },
+    {
+      "control": "fwd",
+      "js": "PrimeGo.moveForward.input",
+      "group": "",
+      "description": "Fwd Button ON"
+    },
+    {
+      "midi": "8F 04",
+      "js": "PrimeGo.moveForward.input",
+      "group": "",
+      "description": "Fwd Button OFF"
+    },
+    {
+      "control": "ch1sweep",
+      "js": "PrimeGo.leftDeck.sweepKnob.input",
+      "group": "",
+      "description": "Deck 1 - Sweep FX Knob"
+    },
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "Browse Encoder"
+    },
+    {
+      "control": "browse.knob.press",
+      "js": "PrimeGo.encoderLoad.input",
+      "group": "",
+      "description": "Browse Encoder Button ON"
+    },
+    {
+      "midi": "8F 06",
+      "js": "PrimeGo.encoderLoad.input",
+      "group": "",
+      "description": "Browse Encoder Button OFF"
+    },
+    {
+      "control": "ch1sweepa",
+      "js": "PrimeGo.leftDeck.sweepA.input",
+      "group": "",
+      "description": "Deck 1 - Sweep FX A Button ON"
+    },
+    {
+      "midi": "80 0E",
+      "js": "PrimeGo.leftDeck.sweepA.input",
+      "group": "",
+      "description": "Deck 1 - Sweep FX A Button OFF"
+    },
+    {
+      "control": "ch2sweepa",
+      "js": "PrimeGo.rightDeck.sweepA.input",
+      "group": "",
+      "description": "Deck 2 - Sweep FX A Button ON"
+    },
+    {
+      "midi": "81 0E",
+      "js": "PrimeGo.rightDeck.sweepA.input",
+      "group": "",
+      "description": "Deck 2 - Sweep FX A Button OFF"
+    },
+    {
+      "control": "ch2sweep",
+      "js": "PrimeGo.rightDeck.sweepKnob.input",
+      "group": "",
+      "description": "Deck 2 - Sweep FX Knob"
+    },
+    {
+      "control": "ch1fader",
+      "js": "PrimeGo.leftDeck.volumeFader.input",
+      "group": "",
+      "description": "Deck 1 - Volume Fader"
+    },
+    {
+      "control": "ch2fader",
+      "js": "PrimeGo.rightDeck.volumeFader.input",
+      "group": "",
+      "description": "Deck 2 - Volume Fader"
+    },
+    {
+      "control": "ch1cue",
+      "js": "PrimeGo.leftDeck.headphoneCue.input",
+      "group": "",
+      "description": "Deck 1 - PFL Button On"
+    },
+    {
+      "midi": "80 0D",
+      "js": "PrimeGo.leftDeck.headphoneCue.input",
+      "group": "",
+      "description": "Deck 1 - PFL Button Off"
+    },
+    {
+      "control": "ch2cue",
+      "js": "PrimeGo.rightDeck.headphoneCue.input",
+      "group": "",
+      "description": "Deck 2 - PFL Button On"
+    },
+    {
+      "midi": "81 0D",
+      "js": "PrimeGo.rightDeck.headphoneCue.input",
+      "group": "",
+      "description": "Deck 2 - PFL Button Off"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader"
+    },
+    {
+      "control": "browse.view",
+      "js": "PrimeGo.maxView.input",
+      "group": "",
+      "description": "View Button ON"
+    },
+    {
+      "midi": "8F 07",
+      "js": "PrimeGo.maxView.input",
+      "group": "",
+      "description": "View Button OFF"
+    },
+    {
+      "control": "shift",
+      "js": "PrimeGo.shiftState",
+      "group": "",
+      "description": "Shift Button ON"
+    },
+    {
+      "midi": "8F 08",
+      "js": "PrimeGo.shiftState",
+      "group": "",
+      "description": "Shift Button OFF"
+    },
+    {
+      "control": "ch1level",
+      "js": "PrimeGo.leftDeck.gain.input",
+      "group": "",
+      "description": "Deck 1 Gain Knob"
+    },
+    {
+      "control": "ch1low",
+      "js": "PrimeGo.leftDeck.eqLow.input",
+      "group": "",
+      "description": "Deck 1 Low Knob"
+    },
+    {
+      "control": "ch1mid",
+      "js": "PrimeGo.leftDeck.eqMid.input",
+      "group": "",
+      "description": "Deck 1 Mid Knob"
+    },
+    {
+      "control": "ch1hi",
+      "js": "PrimeGo.leftDeck.eqHigh.input",
+      "group": "",
+      "description": "Deck 1 High Knob"
+    },
+    {
+      "control": "ch2level",
+      "js": "PrimeGo.rightDeck.gain.input",
+      "group": "",
+      "description": "Deck 2 Gain Knob"
+    },
+    {
+      "control": "ch2low",
+      "js": "PrimeGo.rightDeck.eqLow.input",
+      "group": "",
+      "description": "Deck 2 Low Knob"
+    },
+    {
+      "control": "ch2mid",
+      "js": "PrimeGo.rightDeck.eqMid.input",
+      "group": "",
+      "description": "Deck 2 Mid Knob"
+    },
+    {
+      "control": "ch2hi",
+      "js": "PrimeGo.rightDeck.eqHigh.input",
+      "group": "",
+      "description": "Deck 2 High Knob"
+    },
+    {
+      "control": "lcue",
+      "js": "PrimeGo.leftDeck.cueButton.input",
+      "group": "",
+      "description": "Deck 1 Cue Button On"
+    },
+    {
+      "midi": "82 09",
+      "js": "PrimeGo.leftDeck.cueButton.input",
+      "group": "",
+      "description": "Deck 1 Cue Button Off"
+    },
+    {
+      "control": "lplay",
+      "js": "PrimeGo.leftDeck.playButton.input",
+      "group": "",
+      "description": "Deck 1 Play/Stop Button On"
+    },
+    {
+      "midi": "82 0A",
+      "js": "PrimeGo.leftDeck.playButton.input",
+      "group": "",
+      "description": "Deck 1 Play/Stop Button Off"
+    },
+    {
+      "control": "rcue",
+      "js": "PrimeGo.rightDeck.cueButton.input",
+      "group": "",
+      "description": "Deck 2 Cue Button On"
+    },
+    {
+      "midi": "83 09",
+      "js": "PrimeGo.rightDeck.cueButton.input",
+      "group": "",
+      "description": "Deck 2 Cue Button Off"
+    },
+    {
+      "control": "rplay",
+      "js": "PrimeGo.rightDeck.playButton.input",
+      "group": "",
+      "description": "Deck 2 Play/Stop Button On"
+    },
+    {
+      "midi": "83 0A",
+      "js": "PrimeGo.rightDeck.playButton.input",
+      "group": "",
+      "description": "Deck 2 Play/Stop Button Off"
+    },
+    {
+      "control": "lvinyl",
+      "js": "PrimeGo.leftDeck.vinylButton.input",
+      "group": "",
+      "description": "Deck 1 Vinyl / Grid Edit Button On"
+    },
+    {
+      "midi": "82 23",
+      "js": "PrimeGo.leftDeck.vinylButton.input",
+      "group": "",
+      "description": "Deck 1 Vinyl / Grid Edit Button Off"
+    },
+    {
+      "control": "rvinyl",
+      "js": "PrimeGo.rightDeck.vinylButton.input",
+      "group": "",
+      "description": "Deck 2 Vinyl / Grid Edit Button On"
+    },
+    {
+      "midi": "83 23",
+      "js": "PrimeGo.rightDeck.vinylButton.input",
+      "group": "",
+      "description": "Deck 2 Vinyl / Grid Edit Button Off"
+    },
+    {
+      "control": "lbend",
+      "js": "PrimeGo.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Deck 1 Pitch Bend (-) Button On"
+    },
+    {
+      "midi": "82 1D",
+      "js": "PrimeGo.leftDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Deck 1 Pitch Bend (-) Button Off"
+    },
+    {
+      "control": "lbend_2",
+      "js": "PrimeGo.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Deck 1 Pitch Bend (+) Button On"
+    },
+    {
+      "midi": "82 1E",
+      "js": "PrimeGo.leftDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Deck 1 Pitch Bend (+) Button Off"
+    },
+    {
+      "control": "rbend",
+      "js": "PrimeGo.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Deck 2 Pitch Bend (-) Button On"
+    },
+    {
+      "midi": "83 1D",
+      "js": "PrimeGo.rightDeck.pitchBendDown.input",
+      "group": "",
+      "description": "Deck 2 Pitch Bend (-) Button Off"
+    },
+    {
+      "control": "rbend_2",
+      "js": "PrimeGo.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Deck 2 Pitch Bend (+) Button On"
+    },
+    {
+      "midi": "83 1E",
+      "js": "PrimeGo.rightDeck.pitchBendUp.input",
+      "group": "",
+      "description": "Deck 2 Pitch Bend (+) Button Off"
+    },
+    {
+      "control": "lsync",
+      "js": "PrimeGo.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Deck 1 Sync / Key Sync Button On"
+    },
+    {
+      "midi": "82 08",
+      "js": "PrimeGo.leftDeck.syncButton.input",
+      "group": "",
+      "description": "Deck 1 Sync / Key Sync Button Off"
+    },
+    {
+      "control": "rsync",
+      "js": "PrimeGo.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Deck 2 Sync / Key Sync Button On"
+    },
+    {
+      "midi": "83 08",
+      "js": "PrimeGo.rightDeck.syncButton.input",
+      "group": "",
+      "description": "Deck 2 Sync / Key Sync Button Off"
+    },
+    {
+      "control": "lhotcue",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Hot Cue Pad On"
+    },
+    {
+      "midi": "82 0B",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Hot Cue Pad Off"
+    },
+    {
+      "control": "lloop",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Loop Pad On"
+    },
+    {
+      "midi": "82 0C",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Loop Pad Off"
+    },
+    {
+      "control": "lroll",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Roll Pad On"
+    },
+    {
+      "midi": "82 0D",
+      "js": "PrimeGo.leftDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 1 - Roll Pad Off"
+    },
+    {
+      "control": "rhotcue",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Hot Cue Pad On"
+    },
+    {
+      "midi": "83 0B",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Hot Cue Pad Off"
+    },
+    {
+      "control": "rloop",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Loop Pad On"
+    },
+    {
+      "midi": "83 0C",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Loop Pad Off"
+    },
+    {
+      "control": "rroll",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Roll Pad On"
+    },
+    {
+      "midi": "83 0D",
+      "js": "PrimeGo.rightDeck.padGrid.padModeButtonPressed",
+      "group": "",
+      "description": "Deck 2 - Roll Pad Off"
+    },
+    {
+      "control": "lpad1",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 1 On"
+    },
+    {
+      "midi": "82 0F",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 1 Off"
+    },
+    {
+      "control": "lpad2",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 2 On"
+    },
+    {
+      "midi": "82 10",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 2 Off"
+    },
+    {
+      "control": "lpad3",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 3 On"
+    },
+    {
+      "midi": "82 11",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 3 Off"
+    },
+    {
+      "control": "lpad4",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 4 On"
+    },
+    {
+      "midi": "82 12",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 4 Off"
+    },
+    {
+      "control": "lpad1.bank_2",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 5 On"
+    },
+    {
+      "midi": "82 13",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 5 Off"
+    },
+    {
+      "control": "lpad2.bank_2",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 6 On"
+    },
+    {
+      "midi": "82 14",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 6 Off"
+    },
+    {
+      "control": "lpad3.bank_2",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 7 On"
+    },
+    {
+      "midi": "82 15",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 7 Off"
+    },
+    {
+      "control": "lpad4.bank_2",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 8 On"
+    },
+    {
+      "midi": "82 16",
+      "js": "PrimeGo.leftDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 1 - Pad 8 Off"
+    },
+    {
+      "control": "rpad1",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 1 On"
+    },
+    {
+      "midi": "83 0F",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 1 Off"
+    },
+    {
+      "control": "rpad2",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 2 On"
+    },
+    {
+      "midi": "83 10",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 2 Off"
+    },
+    {
+      "control": "rpad3",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 3 On"
+    },
+    {
+      "midi": "83 11",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 3 Off"
+    },
+    {
+      "control": "rpad4",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 4 On"
+    },
+    {
+      "midi": "83 12",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 4 Off"
+    },
+    {
+      "control": "rpad1.bank_2",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 5 On"
+    },
+    {
+      "midi": "83 13",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 5 Off"
+    },
+    {
+      "control": "rpad2.bank_2",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 6 On"
+    },
+    {
+      "midi": "83 14",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 6 Off"
+    },
+    {
+      "control": "rpad3.bank_2",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 7 On"
+    },
+    {
+      "midi": "83 15",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 7 Off"
+    },
+    {
+      "control": "rpad4.bank_2",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 8 On"
+    },
+    {
+      "midi": "83 16",
+      "js": "PrimeGo.rightDeck.padGrid.performancePad",
+      "group": "",
+      "description": "Deck 2 - Pad 8 Off"
+    },
+    {
+      "control": "ljog",
+      "js": "PrimeGo.leftDeck.jogWheel.inputTouch",
+      "group": "",
+      "description": "Deck 1 - Jog Wheel Touch On"
+    },
+    {
+      "midi": "82 21",
+      "js": "PrimeGo.leftDeck.jogWheel.inputTouch",
+      "group": "",
+      "description": "Deck 1 - Jog Wheel Touch Off"
+    },
+    {
+      "control": "rjog",
+      "js": "PrimeGo.rightDeck.jogWheel.inputTouch",
+      "group": "",
+      "description": "Deck 2 - Jog Wheel Touch On"
+    },
+    {
+      "midi": "83 21",
+      "js": "PrimeGo.rightDeck.jogWheel.inputTouch",
+      "group": "",
+      "description": "Deck 2 - Jog Wheel Touch Off"
+    },
+    {
+      "control": "ljog.turn",
+      "js": "PrimeGo.leftDeck.jogWheel.inputWheelMSB",
+      "group": "",
+      "description": "Deck 1 - Jog Wheel MSB"
+    },
+    {
+      "control": "ljog.turn_fine",
+      "js": "PrimeGo.leftDeck.jogWheel.inputWheelLSB",
+      "group": "",
+      "description": "Deck 1 - Jog Wheel LSB"
+    },
+    {
+      "control": "rjog.turn",
+      "js": "PrimeGo.rightDeck.jogWheel.inputWheelMSB",
+      "group": "",
+      "description": "Deck 2 - Jog Wheel MSB"
+    },
+    {
+      "control": "rjog.turn_fine",
+      "js": "PrimeGo.rightDeck.jogWheel.inputWheelLSB",
+      "group": "",
+      "description": "Deck 2 - Jog Wheel LSB"
+    },
+    {
+      "control": "lpitch",
+      "js": "PrimeGo.leftDeck.tempoFader.inputMSB",
+      "group": "",
+      "description": "Deck 1 - Pitch Fader MSB"
+    },
+    {
+      "control": "lpitch.fine",
+      "js": "PrimeGo.leftDeck.tempoFader.inputLSB",
+      "group": "",
+      "description": "Deck 1 - Pitch Fader LSB"
+    },
+    {
+      "control": "rpitch",
+      "js": "PrimeGo.rightDeck.tempoFader.inputMSB",
+      "group": "",
+      "description": "Deck 2 - Pitch Fader MSB"
+    },
+    {
+      "control": "rpitch.fine",
+      "js": "PrimeGo.rightDeck.tempoFader.inputLSB",
+      "group": "",
+      "description": "Deck 2 - Pitch Fader LSB"
+    }
+  ],
+  "mixxx_forums": "Encoded URL to Mixxx discussion forums page for this controller mapping",
+  "mixxx_wiki": "Encoded URL to Mixxx wiki page documenting this controller mapping"
+}

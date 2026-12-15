@@ -1,0 +1,281 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DJM-V10",
+  "author": "openDJ",
+  "description": "openDJ mapping for the Pioneer DJM-V10 as an external mixer: its channel faders, crossfader and crossfader assign and INPUT SELECT tell openDJ which decks are on air, while the mixer does the mixing. Beta: written from the mixer's MIDI messages, not yet tried on the hardware.",
+  "device": "Pioneer DJM-V10",
+  "controller": {
+    "name": "Pioneer DJM-V10",
+    "ports": [
+      "DJM-V10"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DJM-script.js",
+      "prefix": "PioneerDJM"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.usb_b",
+      "js": "PioneerDJM.inputUsbB",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - USB B - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.usb_b",
+      "js": "PioneerDJM.inputUsbB",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - USB B - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.usb_b",
+      "js": "PioneerDJM.inputUsbB",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - USB B - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.usb_b",
+      "js": "PioneerDJM.inputUsbB",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - USB B - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.digital",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - DIGITAL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.return3",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - RETURN3 - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.returnfxint",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - RETURNFXINT - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.returnfxint",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - RETURNFXINT - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.returnfxint",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - RETURNFXINT - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.returnfxint",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - RETURNFXINT - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.returnfxrtn1",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - RETURNFXRTN1 - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.returnfxrtn1",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - RETURNFXRTN1 - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.returnfxrtn2",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - RETURNFXRTN2 - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.returnfxrtn2",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - RETURNFXRTN2 - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.returnfxall",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - RETURNFXALL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.returnfxall",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - RETURNFXALL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.returnfxall",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - RETURNFXALL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.returnfxall",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - RETURNFXALL - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel1]",
+      "description": "CH FADER CH1 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel2]",
+      "description": "CH FADER CH2 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel3]",
+      "description": "CH FADER CH3 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel4]",
+      "description": "CH FADER CH4 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch1.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "CROSSFADER ASSIGN CH1 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch2.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "CROSSFADER ASSIGN CH2 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch3.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "CROSSFADER ASSIGN CH3 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch4.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "CROSSFADER ASSIGN CH4 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "PioneerDJM.crossfader",
+      "group": "[Master]",
+      "description": "CROSSFADER - slide - crossfade"
+    },
+    {
+      "control": "usb",
+      "js": "PioneerDJM.usbPortA",
+      "group": "[Master]",
+      "description": "USB A - connected - this computer is on the mixer's USB A port"
+    },
+    {
+      "control": "usb.usb_b",
+      "js": "PioneerDJM.usbPortB",
+      "group": "[Master]",
+      "description": "USB B - connected - this computer is on the mixer's USB B port"
+    }
+  ]
+}

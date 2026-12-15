@@ -1,0 +1,22 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Mono High Contrast"
+
+[base-colors]
+background = "#000000"
+panel = "#000000"
+raised = "#111111"
+line = "#8a8a8a"
+text = "#ffffff"
+muted-text = "#e6e6e6"
+accent = "#ffffff"
+selection = "#5a5a5a"
+deck-1 = "#ffffff"
+deck-2 = "#d0d0d0"
+deck-3 = "#ffffff"
+deck-4 = "#d0d0d0"
+waveform-bg = "#000000"
+
+[style]
+roundness = 0.2
+ring-width = 1.5
+arc-width = 1.5

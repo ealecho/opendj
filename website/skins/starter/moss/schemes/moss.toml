@@ -1,0 +1,20 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Moss"
+
+[base-colors]
+background = "#0d120e"
+panel = "#151c17"
+raised = "#1e2820"
+line = "#2f3d31"
+text = "#eaf1e6"
+muted-text = "#a3b39f"
+accent = "#9fd36a"
+selection = "#3f5e2a"
+deck-1 = "#c9e27a"
+deck-2 = "#e0a458"
+deck-3 = "#7fc8a9"
+deck-4 = "#d98c6f"
+waveform-bg = "#0a0e0b"
+
+[style]
+roundness = 1.2

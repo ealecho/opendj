@@ -338,27 +338,38 @@ fn lite_ddj_flx4() {
 
 /// openDJ's own mappings Lite leaves out, and why. Any other mapping of
 /// openDJ's own must be on Lite's list, so a new one isn't forgotten.
-const LEFT_OUT: [(&str, &str); 14] = [
+const LEFT_OUT: [(&str, &str); 16] = [
     (
-        "Akai APC Key 25 mk2.midi.xml",
+        "Akai APC Key 25 mk2.opendj-mapping",
         "plays the instrument deck, which Lite hides",
     ),
     (
-        "Akai APC mini mk2.midi.xml",
+        "Akai APC mini mk2.opendj-mapping",
         "plays the instrument deck, which Lite hides",
     ),
-    ("AlphaTheta-OMNIS-DUO.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-DDJ-FLX2.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-DDJ-REV5.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-DDJ-XP1.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-DDJ-XP2.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-AERO.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-AN.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-R1.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-RR.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-RX.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-RX2.midi.xml", "script built on Mixxx's"),
-    ("Pioneer-XDJ-XZ.midi.xml", "script built on Mixxx's"),
+    (
+        "Novation Launch Control XL 3.opendj-mapping",
+        "plays the instrument deck, which Lite hides",
+    ),
+    (
+        "Novation Launchpad X.opendj-mapping",
+        "pads with no crossfader, as Lite's standard mappings have",
+    ),
+    (
+        "AlphaTheta-OMNIS-DUO.opendj-mapping",
+        "script built on Mixxx's",
+    ),
+    ("Pioneer-DDJ-FLX2.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-DDJ-REV5.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-DDJ-XP1.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-DDJ-XP2.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-AERO.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-AN.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-R1.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-RR.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-RX.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-RX2.opendj-mapping", "script built on Mixxx's"),
+    ("Pioneer-XDJ-XZ.opendj-mapping", "script built on Mixxx's"),
 ];
 
 #[test]
@@ -368,7 +379,8 @@ fn every_own_midi_mapping_is_in_lite_or_left_out_on_purpose() {
     for entry in std::fs::read_dir(&dir).unwrap() {
         let path = entry.unwrap().path();
         let file = path.file_name().unwrap().to_string_lossy().into_owned();
-        let midi = file.ends_with(".midi.xml") || file.ends_with(".opendj-mapping");
+        let midi = (file.ends_with(".midi.xml") || file.ends_with(".opendj-mapping"))
+            && !opendj_controllers::mapping::is_hid_file(&path);
         if !midi || listed.contains(&file) || LEFT_OUT.iter().any(|(f, _)| *f == file) {
             continue;
         }

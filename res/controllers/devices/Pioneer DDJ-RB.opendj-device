@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-RB",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-RB.midi.xml",
+  "mapping": "Pioneer-DDJ-RB.opendj-mapping",
   "controls": {
     "deck1.fx_on": {"kind": "button", "label": "FX1 ON", "midi": "94 47"},
     "deck1.fx_on.shift": {"kind": "button", "midi": "94 63", "of": "deck1.fx_on", "mode": "SHIFT"},

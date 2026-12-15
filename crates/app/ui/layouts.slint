@@ -15,6 +15,11 @@ export struct LayoutEntry {
     on: bool,
     // Its switch can't be turned off: the layout in use, or the last on.
     locked: bool,
+    // What picking it shows: a built-in layout, or a skin layout (100 and
+    // up) when the skin has its own version of it.
+    target: int,
+    // One of a skin's versions of the layout above it, indented.
+    sub: bool,
 }
 
 export global LayoutsUi {
@@ -26,10 +31,13 @@ export global LayoutsUi {
     // The layout showing: a built-in layout's number, or a skin layout's
     // (100 and up).
     in property <int> current;
-    // The skin layouts of the skin in use, after the DJ's layouts in the
-    // menu, and the name of the one showing ("" for a built-in layout).
-    in property <[LayoutEntry]> skin-menu;
+    // The name of the skin layout showing ("" for a built-in layout).
     in property <string> current-name;
+    // The skin in use has layouts of its own, and the menu's switch for
+    // them: Skin (false) opens the skin's versions, Standard openDJ's own.
+    in property <bool> has-skin-layouts;
+    in property <bool> standard;
+    callback standard-picked(standard: bool);
     callback pick-skin(layout: int);
     // Switch to a layout.
     callback pick(layout: int);

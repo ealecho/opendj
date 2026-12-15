@@ -5,7 +5,7 @@
   "generated": true,
   "category": "pads",
   "match": {"midi_ports": ["APC mini mk2 Control", "APC mini mk2 Contr", "MIDIIN2 (APC mini mk2)"]},
-  "mapping": "Akai APC mini mk2.midi.xml",
+  "mapping": "Akai APC mini mk2.opendj-mapping",
   "controls": {
     "pad_1_1": {"kind": "pad", "label": "1.1", "midi": "90 38"},
     "pad_1_2": {"kind": "pad", "label": "1.2", "midi": "90 39"},

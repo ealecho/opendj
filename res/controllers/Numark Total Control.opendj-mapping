@@ -1,0 +1,515 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark Total Control",
+  "author": "Smashuu / David Gnedt",
+  "description": "Optimized for Traktor label card",
+  "controller": {
+    "name": "Numark Total Control",
+    "ports": [
+      "TotalTrack Control"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-Total-Control-scripts.js",
+      "prefix": "NumarkTotalControl"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 0F",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 30",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 39",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 3D",
+      "bind": "[Channel2],flanger"
+    },
+    {
+      "midi": "B0 00",
+      "bind": "[Flanger],lfoDepth",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 02",
+      "bind": "[Flanger],lfoDelay",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Flanger],lfoPeriod",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 04",
+      "bind": "[Flanger],lfoDepth",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 06",
+      "bind": "[Flanger],lfoDelay",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 05",
+      "bind": "[Flanger],lfoPeriod",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 48",
+      "js": "NumarkTotalControl.toggleDirectoryMode",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "NumarkTotalControl.selectKnob",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "midi": "90 31",
+      "js": "NumarkTotalControl.toggleSimpleCue",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "NumarkTotalControl.setCue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "js": "NumarkTotalControl.setCue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 33",
+      "js": "NumarkTotalControl.playFromCue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "NumarkTotalControl.playFromCue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 03",
+      "js": "NumarkTotalControl.finePitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 07",
+      "js": "NumarkTotalControl.finePitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "NumarkTotalControl.tap",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3E",
+      "js": "NumarkTotalControl.tap",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 32",
+      "js": "NumarkTotalControl.toggleScratchMode",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "NumarkTotalControl.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "NumarkTotalControl.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "90 55",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "90 54",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "90 35",
+      "js": "NumarkTotalControl.toggleExtendedLooping",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 36",
+      "js": "NumarkTotalControl.toggleQuantize",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 49",
+      "js": "NumarkTotalControl.loopIn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "NumarkTotalControl.loopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4D",
+      "js": "NumarkTotalControl.loopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "NumarkTotalControl.loopOut",
+      "group": "[Channel2]"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 35",
+      "bind": "[Channel1],pfl",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel2],pfl",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],flanger",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],flanger",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel1],playposition",
+      "min": 0.75,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Channel2],playposition",
+      "min": 0.75,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[Channel1],play",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],play",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel1],cue_point",
+      "min": 0.0,
+      "max": 1.0,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],cue_point",
+      "min": 0.0,
+      "max": 1.0,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel1],keylock",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Channel2],keylock",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel1],rate",
+      "min": -0.05,
+      "max": 0.05,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel2],rate",
+      "min": -0.05,
+      "max": 0.05,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel1],beat_active",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel2],beat_active",
+      "min": 0.1,
+      "max": 1.0,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel1],filterLowKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel1],filterMidKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel1],filterHighKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 55",
+      "bind": "[Channel2],filterLowKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 54",
+      "bind": "[Channel2],filterMidKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel2],filterHighKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=1252",
+  "mixxx_manual": "numark_total_control"
+}

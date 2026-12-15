@@ -365,105 +365,7 @@ impl InputControls {
             on
         };
         if instrument_number(input).is_some() {
-            // Which instrument plays: 1 + its place in the plugin host's
-            // instrument list, 0 for none.
-            reg.create(
-                g,
-                "instrument",
-                0.0,
-                0.0,
-                crate::effects::MAX_PLUGINS as f64,
-                Behavior::Linear,
-            );
-            // The instrument's own window, as an effect slot's `show_editor`.
-            reg.toggle(g, "show_editor");
-            // Its first parameters (see `INSTRUMENT_PARAMETERS`), and how
-            // many it has, as an effect slot's.
-            for k in 1..=INSTRUMENT_PARAMETERS {
-                reg.create(g, &format!("parameter{k}"), 0.0, 0.0, 1.0, Behavior::Linear);
-            }
-            reg.indicator(g, "num_parameters", INSTRUMENT_PARAMETERS as f64);
-            fm_readout(reg, g);
-            // The page of eight knobs the instrument deck shows, from 0: a
-            // keyboard's knobs turn the same ones (the app keeps the two in
-            // step).
-            let pages = INSTRUMENT_PARAMETERS.div_ceil(8) as f64;
-            reg.create(g, "knob_page", 0.0, 0.0, pages - 1.0, Behavior::Free);
-            // A controller asks the app for the next or previous preset of
-            // what plays (set to 1), a preset by its place in
-            // `[Instrument1],presets` (1 = first), or an instrument by its
-            // place in the instrument list (1 = first); the app does it and
-            // sets the control back to 0.
-            for key in [
-                "preset_next",
-                "preset_prev",
-                "preset_load",
-                "instrument_load",
-            ] {
-                reg.create(g, key, 0.0, 0.0, 1000.0, Behavior::Free);
-            }
-            // Scale mode (see `crate::scale`): Auto by default.
-            reg.create(g, "scale_mode", 1.0, 0.0, 2.0, Behavior::Free);
-            reg.create(g, "scale_root", 0.0, 0.0, 11.0, Behavior::Free);
-            let types = (crate::scale::SCALES.len() - 1) as f64;
-            reg.create(g, "scale_type", 0.0, 0.0, types, Behavior::Free);
-            reg.indicator(g, "scale_mask", 4095.0);
-            reg.indicator(g, "scale_now", (12 * crate::scale::SCALES.len()) as f64);
-            // Chord mode: off by default; Mine is a major triad until one
-            // is learned.
-            let chords = (crate::scale::CHORDS.len() - 1) as f64;
-            reg.create(g, "chord_mode", 0.0, 0.0, chords, Behavior::Free);
-            let shape = crate::scale::DEFAULT_SHAPE as f64;
-            reg.create(
-                g,
-                "chord_shape",
-                shape,
-                0.0,
-                u32::MAX as f64,
-                Behavior::Free,
-            );
-            reg.create(g, "chord_learn", 0.0, 0.0, 1.0, Behavior::Free);
-            // How chords strum (ms between notes, 0 for none), and what a
-            // key outside the scale does: Snap (0) or Mute (1).
-            let strum = crate::scale::MAX_STRUM_MS;
-            reg.create(g, "chord_strum", 0.0, 0.0, strum, Behavior::Linear);
-            reg.create(
-                g,
-                "chord_crescendo",
-                0.0,
-                -1.0,
-                1.0,
-                Behavior::CenteredOnDefault,
-            );
-            let from = (crate::scale::STRUM_FROM.len() - 1) as f64;
-            reg.create(g, "chord_strum_from", 0.0, 0.0, from, Behavior::Free);
-            reg.create(g, "scale_off", 0.0, 0.0, 1.0, Behavior::Free);
-            // The arpeggiator (see `crate::arp`): off, Up, 1/16, half gate.
-            use crate::arp::{DEFAULT_RATE, MODES, RATES};
-            reg.create(g, "arp", 0.0, 0.0, 1.0, Behavior::Free);
-            reg.create(
-                g,
-                "arp_mode",
-                0.0,
-                0.0,
-                (MODES.len() - 1) as f64,
-                Behavior::Free,
-            );
-            let rate = DEFAULT_RATE as f64;
-            reg.create(
-                g,
-                "arp_rate",
-                rate,
-                0.0,
-                (RATES.len() - 1) as f64,
-                Behavior::Free,
-            );
-            reg.create(g, "arp_gate", 0.5, 0.05, 1.0, Behavior::Linear);
-            reg.create(g, "arp_octaves", 1.0, 1.0, 4.0, Behavior::Free);
-            reg.create(g, "arp_hold", 0.0, 0.0, 1.0, Behavior::Free);
-            // Swing: where every other step lands between its neighbours,
-            // 0.5 straight to 0.75.
-            reg.create(g, "arp_swing", 0.5, 0.5, 0.75, Behavior::Linear);
+            instrument_controls(reg, g);
         }
         // The Mixer deck's strip controls, for the auxiliary inputs (fed by
         // an interface's channels), the microphone and the instrument
@@ -1263,6 +1165,166 @@ impl Ducker {
 pub(crate) fn fm_readout(reg: &ControlRegistry, group: &str) -> Vec<ControlHandle> {
     std::iter::once(reg.indicator(group, "fm_algorithm", 32.0))
         .chain((1..=6).map(|k| reg.indicator(group, &format!("fm_op{k}"), 1.0)))
+        .collect()
+}
+
+/// An instrument slot's controls beside its input's own: which instrument
+/// plays, its window, its first parameters, its knob page, presets, and
+/// the scale, chord and arpeggiator its notes go through.
+fn instrument_controls(reg: &ControlRegistry, g: &str) {
+    // Which instrument plays: 1 + its place in the plugin host's
+    // instrument list, 0 for none.
+    reg.create(
+        g,
+        "instrument",
+        0.0,
+        0.0,
+        crate::effects::MAX_PLUGINS as f64,
+        Behavior::Linear,
+    );
+    // The instrument's own window, as an effect slot's `show_editor`.
+    reg.toggle(g, "show_editor");
+    // Its first parameters (see `INSTRUMENT_PARAMETERS`), and how
+    // many it has, as an effect slot's.
+    for k in 1..=INSTRUMENT_PARAMETERS {
+        reg.create(g, &format!("parameter{k}"), 0.0, 0.0, 1.0, Behavior::Linear);
+    }
+    reg.indicator(g, "num_parameters", INSTRUMENT_PARAMETERS as f64);
+    fm_readout(reg, g);
+    // The page of eight knobs the instrument deck shows, from 0: a
+    // keyboard's knobs turn the same ones (the app keeps the two in
+    // step).
+    let pages = INSTRUMENT_PARAMETERS.div_ceil(8) as f64;
+    reg.create(g, "knob_page", 0.0, 0.0, pages - 1.0, Behavior::Free);
+    // A controller asks the app for the next or previous preset of
+    // what plays (set to 1), a preset by its place in
+    // `[Instrument1],presets` (1 = first), or an instrument by its
+    // place in the instrument list (1 = first); the app does it and
+    // sets the control back to 0.
+    for key in [
+        "preset_next",
+        "preset_prev",
+        "preset_load",
+        "instrument_load",
+    ] {
+        reg.create(g, key, 0.0, 0.0, 1000.0, Behavior::Free);
+    }
+    // Scale mode (see `crate::scale`): Auto by default.
+    reg.create(g, "scale_mode", 1.0, 0.0, 2.0, Behavior::Free);
+    reg.create(g, "scale_root", 0.0, 0.0, 11.0, Behavior::Free);
+    let types = (crate::scale::SCALES.len() - 1) as f64;
+    reg.create(g, "scale_type", 0.0, 0.0, types, Behavior::Free);
+    reg.indicator(g, "scale_mask", 4095.0);
+    reg.indicator(g, "scale_now", (12 * crate::scale::SCALES.len()) as f64);
+    // Chord mode: off by default; Mine is a major triad until one
+    // is learned.
+    let chords = (crate::scale::CHORDS.len() - 1) as f64;
+    reg.create(g, "chord_mode", 0.0, 0.0, chords, Behavior::Free);
+    let shape = crate::scale::DEFAULT_SHAPE as f64;
+    reg.create(
+        g,
+        "chord_shape",
+        shape,
+        0.0,
+        u32::MAX as f64,
+        Behavior::Free,
+    );
+    reg.create(g, "chord_learn", 0.0, 0.0, 1.0, Behavior::Free);
+    // How chords strum (ms between notes, 0 for none), and what a
+    // key outside the scale does: Snap (0) or Mute (1).
+    let strum = crate::scale::MAX_STRUM_MS;
+    reg.create(g, "chord_strum", 0.0, 0.0, strum, Behavior::Linear);
+    reg.create(
+        g,
+        "chord_crescendo",
+        0.0,
+        -1.0,
+        1.0,
+        Behavior::CenteredOnDefault,
+    );
+    let from = (crate::scale::STRUM_FROM.len() - 1) as f64;
+    reg.create(g, "chord_strum_from", 0.0, 0.0, from, Behavior::Free);
+    reg.create(g, "scale_off", 0.0, 0.0, 1.0, Behavior::Free);
+    // The arpeggiator (see `crate::arp`): off, Up, 1/16, half gate.
+    use crate::arp::{DEFAULT_RATE, MODES, RATES};
+    reg.create(g, "arp", 0.0, 0.0, 1.0, Behavior::Free);
+    reg.create(
+        g,
+        "arp_mode",
+        0.0,
+        0.0,
+        (MODES.len() - 1) as f64,
+        Behavior::Free,
+    );
+    let rate = DEFAULT_RATE as f64;
+    reg.create(
+        g,
+        "arp_rate",
+        rate,
+        0.0,
+        (RATES.len() - 1) as f64,
+        Behavior::Free,
+    );
+    reg.create(g, "arp_gate", 0.5, 0.05, 1.0, Behavior::Linear);
+    reg.create(g, "arp_octaves", 1.0, 1.0, 4.0, Behavior::Free);
+    reg.create(g, "arp_hold", 0.0, 0.0, 1.0, Behavior::Free);
+    // Swing: where every other step lands between its neighbours,
+    // 0.5 straight to 0.75.
+    reg.create(g, "arp_swing", 0.5, 0.5, 0.75, Behavior::Linear);
+}
+
+/// The group a deck playing one Session track shows its instrument face
+/// from: the same controls as an instrument slot's, which the app keeps in
+/// step with the track's instrument and its MIDI Effect Rack. Nothing in
+/// the engine plays from them.
+pub fn session_face_group(deck: usize) -> String {
+    format!("[SessionDeck{}]", deck + 1)
+}
+
+/// A deck's [`session_face_group`] scale controls: the engine works out
+/// the scale its SCALE tile shows (`scale_mask`, `scale_now`) as it does an
+/// instrument slot's, Auto following the leading deck's key.
+pub(crate) struct FaceScale([ControlHandle; 5]);
+
+impl FaceScale {
+    pub(crate) fn update(&self, master: Option<crate::key::Key>) {
+        let [mode, root, kind, mask_shown, now_shown] = &self.0;
+        let scale = crate::scale::scale_for(
+            mode.get().round() as u8,
+            root.get().round() as u8,
+            kind.get().round() as usize,
+            master,
+        );
+        let mask = scale.map_or(0, |(r, s)| crate::scale::mask(r, s));
+        mask_shown.set(mask as f64);
+        now_shown.set(scale.map_or(0.0, |(r, s)| (1 + s * 12 + r as usize) as f64));
+    }
+}
+
+/// Makes each deck's [`session_face_group`].
+pub(crate) fn create_session_faces(reg: &ControlRegistry) -> Vec<FaceScale> {
+    (0..crate::NUM_DECKS)
+        .map(|d| {
+            let g = session_face_group(d);
+            instrument_controls(reg, &g);
+            // The tiles start off: a track has no Scale · Chord · Arp rack
+            // until one turns on.
+            if let Some(mode) = reg.get(&g, "scale_mode") {
+                mode.set(0.0);
+            }
+            reg.create(&g, "octave", 0.0, -3.0, 3.0, Behavior::Free);
+            reg.indicator(&g, "input_configured", 1.0).set(1.0);
+            FaceScale(
+                [
+                    "scale_mode",
+                    "scale_root",
+                    "scale_type",
+                    "scale_mask",
+                    "scale_now",
+                ]
+                .map(|k| reg.get(&g, k).expect("the face's scale controls exist")),
+            )
+        })
         .collect()
 }
 

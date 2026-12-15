@@ -1,0 +1,527 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Mixtour",
+  "author": "openDJ",
+  "description": "Reloop Mixtour, written for openDJ from the MIDI notes djay Pro's built-in mapping uses.",
+  "device": "Reloop Mixtour",
+  "controller": {
+    "name": "Reloop Mixtour",
+    "ports": [
+      "MIXTOUR"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Mixtour-scripts.js",
+      "prefix": "ReloopMixtour"
+    }
+  ],
+  "rows": [
+    {
+      "control": "browse.knob",
+      "bind": "[Library],MoveVertical",
+      "options": [
+        "selectknob"
+      ],
+      "description": "BROWSE: turn to move through the list"
+    },
+    {
+      "control": "browse.knob.shift",
+      "bind": "[Playlist],SelectPlaylist",
+      "options": [
+        "selectknob"
+      ],
+      "description": "SHIFT + BROWSE: turn to move through the sidebar"
+    },
+    {
+      "control": "browse.knob.press",
+      "bind": "[Library],GoToItem",
+      "description": "BROWSE press: open the folder or load the track"
+    },
+    {
+      "control": "browse.back",
+      "bind": "[Library],MoveFocusBackward",
+      "description": "BACK"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader"
+    },
+    {
+      "control": "cuemix",
+      "bind": "[Master],headMix",
+      "description": "CUE/MIX: cue or main in the headphones"
+    },
+    {
+      "control": "mixer.master",
+      "bind": "[Master],gain",
+      "description": "MASTER volume"
+    },
+    {
+      "control": "phones",
+      "bind": "[Master],headGain",
+      "description": "Headphone volume"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "Volume fader, deck 1"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain",
+      "description": "GAIN, deck 1"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "HIGH, deck 1"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "MID, deck 1"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "LOW, deck 1"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "js": "ReloopMixtour.filter",
+      "group": "[Channel1]",
+      "description": "FILTER (with FX on, also the effects' amount), deck 1"
+    },
+    {
+      "control": "mixer.ch1.filter.shift",
+      "bind": "[EffectRack1_EffectUnit1],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "SHIFT + FILTER: effects' amount, deck 1"
+    },
+    {
+      "control": "deck1.fx",
+      "js": "ReloopMixtour.fxMode",
+      "group": "[Channel1]",
+      "description": "FX: the deck's effects on or off, deck 1"
+    },
+    {
+      "control": "deck1.fx.shift",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],next_effect",
+      "description": "SHIFT + FX: next effect, deck 1"
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],LoadSelectedTrack",
+      "description": "LOAD, deck 1"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "Headphone cue, deck 1"
+    },
+    {
+      "control": "browse.knob.left_t_held",
+      "js": "ReloopMixtour.seek",
+      "group": "[Channel1]",
+      "description": "T + BROWSE: move through the track a beat at a time, deck 1"
+    },
+    {
+      "control": "deck1.b1",
+      "js": "ReloopMixtour.loop",
+      "group": "[Channel1]",
+      "description": "LOOP: loop on or off, deck 1"
+    },
+    {
+      "control": "deck1.b2",
+      "bind": "[Channel1],sync_enabled",
+      "description": "SYNC, deck 1"
+    },
+    {
+      "control": "deck1.b3",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE, deck 1"
+    },
+    {
+      "control": "deck1.b4",
+      "bind": "[Channel1],play",
+      "description": "PLAY, deck 1"
+    },
+    {
+      "control": "deck1.b1.shift",
+      "bind": "[Channel1],loop_halve",
+      "description": "SHIFT + LOOP: halve the loop, deck 1"
+    },
+    {
+      "control": "deck1.b2.shift",
+      "bind": "[Channel1],loop_double",
+      "description": "SHIFT + SYNC: double the loop, deck 1"
+    },
+    {
+      "control": "deck1.b3.shift",
+      "bind": "[Channel1],beats_translate_curpos",
+      "description": "SHIFT + CUE: set the beat grid here, deck 1"
+    },
+    {
+      "control": "deck1.b4.shift",
+      "bind": "[Channel1],start",
+      "description": "SHIFT + PLAY: go to the start, deck 1"
+    },
+    {
+      "control": "deck1.b1.c_mode",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "C mode, button 1: hot cue 1, deck 1"
+    },
+    {
+      "control": "deck1.b1.c_mode_shift",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "C mode, SHIFT + button 1: delete hot cue 1, deck 1"
+    },
+    {
+      "control": "deck1.b2.c_mode",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "C mode, button 2: hot cue 2, deck 1"
+    },
+    {
+      "control": "deck1.b2.c_mode_shift",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "C mode, SHIFT + button 2: delete hot cue 2, deck 1"
+    },
+    {
+      "control": "deck1.b3.c_mode",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "C mode, button 3: hot cue 3, deck 1"
+    },
+    {
+      "control": "deck1.b3.c_mode_shift",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "C mode, SHIFT + button 3: delete hot cue 3, deck 1"
+    },
+    {
+      "control": "deck1.b4.c_mode",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "C mode, button 4: hot cue 4, deck 1"
+    },
+    {
+      "control": "deck1.b4.c_mode_shift",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "C mode, SHIFT + button 4: delete hot cue 4, deck 1"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "Volume fader, deck 2"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain",
+      "description": "GAIN, deck 2"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "HIGH, deck 2"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "MID, deck 2"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "LOW, deck 2"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "js": "ReloopMixtour.filter",
+      "group": "[Channel2]",
+      "description": "FILTER (with FX on, also the effects' amount), deck 2"
+    },
+    {
+      "control": "mixer.ch2.filter.shift",
+      "bind": "[EffectRack1_EffectUnit2],super1",
+      "options": [
+        "soft-takeover"
+      ],
+      "description": "SHIFT + FILTER: effects' amount, deck 2"
+    },
+    {
+      "control": "deck2.fx",
+      "js": "ReloopMixtour.fxMode",
+      "group": "[Channel2]",
+      "description": "FX: the deck's effects on or off, deck 2"
+    },
+    {
+      "control": "deck2.fx.shift",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],next_effect",
+      "description": "SHIFT + FX: next effect, deck 2"
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],LoadSelectedTrack",
+      "description": "LOAD, deck 2"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "Headphone cue, deck 2"
+    },
+    {
+      "control": "browse.knob.right_t_held",
+      "js": "ReloopMixtour.seek",
+      "group": "[Channel2]",
+      "description": "T + BROWSE: move through the track a beat at a time, deck 2"
+    },
+    {
+      "control": "deck2.b1",
+      "js": "ReloopMixtour.loop",
+      "group": "[Channel2]",
+      "description": "LOOP: loop on or off, deck 2"
+    },
+    {
+      "control": "deck2.b2",
+      "bind": "[Channel2],sync_enabled",
+      "description": "SYNC, deck 2"
+    },
+    {
+      "control": "deck2.b3",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE, deck 2"
+    },
+    {
+      "control": "deck2.b4",
+      "bind": "[Channel2],play",
+      "description": "PLAY, deck 2"
+    },
+    {
+      "control": "deck2.b1.shift",
+      "bind": "[Channel2],loop_halve",
+      "description": "SHIFT + LOOP: halve the loop, deck 2"
+    },
+    {
+      "control": "deck2.b2.shift",
+      "bind": "[Channel2],loop_double",
+      "description": "SHIFT + SYNC: double the loop, deck 2"
+    },
+    {
+      "control": "deck2.b3.shift",
+      "bind": "[Channel2],beats_translate_curpos",
+      "description": "SHIFT + CUE: set the beat grid here, deck 2"
+    },
+    {
+      "control": "deck2.b4.shift",
+      "bind": "[Channel2],start",
+      "description": "SHIFT + PLAY: go to the start, deck 2"
+    },
+    {
+      "control": "deck2.b1.c_mode",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "C mode, button 1: hot cue 1, deck 2"
+    },
+    {
+      "control": "deck2.b1.c_mode_shift",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "C mode, SHIFT + button 1: delete hot cue 1, deck 2"
+    },
+    {
+      "control": "deck2.b2.c_mode",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "C mode, button 2: hot cue 2, deck 2"
+    },
+    {
+      "control": "deck2.b2.c_mode_shift",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "C mode, SHIFT + button 2: delete hot cue 2, deck 2"
+    },
+    {
+      "control": "deck2.b3.c_mode",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "C mode, button 3: hot cue 3, deck 2"
+    },
+    {
+      "control": "deck2.b3.c_mode_shift",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "C mode, SHIFT + button 3: delete hot cue 3, deck 2"
+    },
+    {
+      "control": "deck2.b4.c_mode",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "C mode, button 4: hot cue 4, deck 2"
+    },
+    {
+      "control": "deck2.b4.c_mode_shift",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "C mode, SHIFT + button 4: delete hot cue 4, deck 2"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.b1",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "LOOP LED, deck 1"
+    },
+    {
+      "control": "deck1.b2",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "SYNC LED, deck 1"
+    },
+    {
+      "control": "deck1.b3",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "CUE LED, deck 1"
+    },
+    {
+      "control": "deck1.b4",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "PLAY LED, deck 1"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "Headphone cue LED, deck 1"
+    },
+    {
+      "control": "deck1.b1.c_mode",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 1 LED, deck 1"
+    },
+    {
+      "control": "deck1.b2.c_mode",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 2 LED, deck 1"
+    },
+    {
+      "control": "deck1.b3.c_mode",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 3 LED, deck 1"
+    },
+    {
+      "control": "deck1.b4.c_mode",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 4 LED, deck 1"
+    },
+    {
+      "control": "deck2.b1",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "LOOP LED, deck 2"
+    },
+    {
+      "control": "deck2.b2",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "SYNC LED, deck 2"
+    },
+    {
+      "control": "deck2.b3",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "CUE LED, deck 2"
+    },
+    {
+      "control": "deck2.b4",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 30,
+      "off_value": 0,
+      "note": "PLAY LED, deck 2"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 127,
+      "off_value": 0,
+      "note": "Headphone cue LED, deck 2"
+    },
+    {
+      "control": "deck2.b1.c_mode",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 1 LED, deck 2"
+    },
+    {
+      "control": "deck2.b2.c_mode",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 2 LED, deck 2"
+    },
+    {
+      "control": "deck2.b3.c_mode",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 3 LED, deck 2"
+    },
+    {
+      "control": "deck2.b4.c_mode",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0,
+      "on_value": 43,
+      "off_value": 0,
+      "note": "C mode, button 4 LED, deck 2"
+    }
+  ]
+}

@@ -1,0 +1,3670 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Allen&Heath Xone K1/K2/K3",
+  "author": "Be",
+  "description": "This mapping can be used with one or multiple Xone K1s/K2s/K3s. Multiple Xone K1s/K2s/K3s can be connected to each other via X-Link with one of them connected to the computer via USB. Alternatively, when using 2 K1s/K2s/K3s, they can both be connected with their own USB cable and this same mapping can be loaded for each.\n\nThe layout of the mapping depends on the configured MIDI channel of the controller. Change the MIDI channel of the controller by pressing the bottom right encoder (labeled \"Power On Setup/Scroll/Set\") while plugging in the controller. Scroll with the encoder to select a MIDI channel. The letter in parentheses corresponds to the last lit button when selecting the channel:\nChannel 15 (O, default out of the box): two decks + two effect units with decks in the middle\nChannel 14 (N): two decks + two effect units with effect units in the middle\nChannel 13 (M): two decks + two effect units with decks on left\nChannel 12 (L): two decks + two effect units with decks on right\nChannel 11 (K): four decks ordered 3 1 2 4\nChannel 10 (J): four decks ordered 1 2 3 4\nChannel 9 (I): four effect units ordered 3 1 2 4\nChannel 8 (H): four effect units ordered 1 2 3 4\n\nIf you are using K2s, they must have Latching Layers turned off, which is the default (the K1 does not have Latching Layers). If you are using the Xone K3, update it to firmware v1.0.4 r 93846 before using this mapping. Refer to the Mixxx manual for details.",
+  "device": "Allen & Heath Xone:K2",
+  "controller": {
+    "name": "Allen&Heath Xone K1/K2/K3",
+    "ports": [
+      "XONE:K2"
+    ],
+    "category": "assignable"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Allen-and-Heath-Xone-K2-scripts.js",
+      "prefix": "XoneK2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "enc1",
+      "js": "XoneK2.controllers[0xE].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8E 34",
+      "js": "XoneK2.controllers[0xE].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "enc1.press",
+      "js": "XoneK2.controllers[0xE].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "knob1_1",
+      "js": "XoneK2.controllers[0xE].columns[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "knob2_1",
+      "js": "XoneK2.controllers[0xE].columns[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "knob3_1",
+      "js": "XoneK2.controllers[0xE].columns[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 30",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "btn1_1",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2C",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "btn2_1",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 28",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "btn3_1",
+      "js": "XoneK2.controllers[0xE].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fader1",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "8E 24",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "pad_a",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 20",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "pad_e",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1C",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "pad_i",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 18",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "pad_m",
+      "js": "XoneK2.controllers[0xE].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "enc2",
+      "js": "XoneK2.controllers[0xE].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8E 35",
+      "js": "XoneK2.controllers[0xE].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "enc2.press",
+      "js": "XoneK2.controllers[0xE].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "knob1_2",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "control": "knob2_2",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "control": "knob3_2",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "8E 31",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "btn1_2",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2D",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "btn2_2",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 29",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "btn3_2",
+      "js": "XoneK2.controllers[0xE].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fader2",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "8E 25",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "pad_b",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 21",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "pad_f",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1D",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "pad_j",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 19",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "pad_n",
+      "js": "XoneK2.controllers[0xE].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "enc3",
+      "js": "XoneK2.controllers[0xE].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8E 36",
+      "js": "XoneK2.controllers[0xE].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "enc3.press",
+      "js": "XoneK2.controllers[0xE].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "knob1_3",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "control": "knob2_3",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "control": "knob3_3",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "8E 32",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "btn1_3",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2E",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "btn2_3",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2A",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "btn3_3",
+      "js": "XoneK2.controllers[0xE].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fader3",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "8E 26",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "pad_c",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 22",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "pad_g",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1E",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "pad_k",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1A",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "pad_o",
+      "js": "XoneK2.controllers[0xE].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "enc4",
+      "js": "XoneK2.controllers[0xE].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8E 37",
+      "js": "XoneK2.controllers[0xE].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "enc4.press",
+      "js": "XoneK2.controllers[0xE].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "control": "knob1_4",
+      "js": "XoneK2.controllers[0xE].columns[4].knobs[1].input",
+      "group": ""
+    },
+    {
+      "control": "knob2_4",
+      "js": "XoneK2.controllers[0xE].columns[4].knobs[2].input",
+      "group": ""
+    },
+    {
+      "control": "knob3_4",
+      "js": "XoneK2.controllers[0xE].columns[4].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 33",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "btn1_4",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2F",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "btn2_4",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 2B",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "btn3_4",
+      "js": "XoneK2.controllers[0xE].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "fader4",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "8E 27",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "control": "pad_d",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 23",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "control": "pad_h",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1F",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "control": "pad_l",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 1B",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "control": "pad_p",
+      "js": "XoneK2.controllers[0xE].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "8E 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "control": "layer",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "8E 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "control": "enc_bl.press",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8E 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "control": "enc_br.press",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8E 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "control": "shift",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "control": "enc_bl",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "control": "enc_br",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BD 00",
+      "js": "XoneK2.controllers[0xD].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8D 34",
+      "js": "XoneK2.controllers[0xD].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9D 34",
+      "js": "XoneK2.controllers[0xD].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BD 04",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "BD 08",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "BD 0C",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "8D 30",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 30",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2C",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2C",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 28",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 28",
+      "js": "XoneK2.controllers[0xD].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 10",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "8D 24",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 24",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 20",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 20",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1C",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1C",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 18",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 18",
+      "js": "XoneK2.controllers[0xD].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 01",
+      "js": "XoneK2.controllers[0xD].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8D 35",
+      "js": "XoneK2.controllers[0xD].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9D 35",
+      "js": "XoneK2.controllers[0xD].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BD 05",
+      "js": "XoneK2.controllers[0xD].columns[2].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 09",
+      "js": "XoneK2.controllers[0xD].columns[2].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 0D",
+      "js": "XoneK2.controllers[0xD].columns[2].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 31",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 31",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2D",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2D",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 29",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 29",
+      "js": "XoneK2.controllers[0xD].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 11",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "8D 25",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 25",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 21",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 21",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1D",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1D",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 19",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 19",
+      "js": "XoneK2.controllers[0xD].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 02",
+      "js": "XoneK2.controllers[0xD].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8D 36",
+      "js": "XoneK2.controllers[0xD].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9D 36",
+      "js": "XoneK2.controllers[0xD].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BD 06",
+      "js": "XoneK2.controllers[0xD].columns[3].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 0A",
+      "js": "XoneK2.controllers[0xD].columns[3].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 0E",
+      "js": "XoneK2.controllers[0xD].columns[3].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 32",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 32",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2E",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2E",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2A",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2A",
+      "js": "XoneK2.controllers[0xD].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 12",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "8D 26",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 26",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 22",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 22",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1E",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1E",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1A",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1A",
+      "js": "XoneK2.controllers[0xD].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 03",
+      "js": "XoneK2.controllers[0xD].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8D 37",
+      "js": "XoneK2.controllers[0xD].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9D 37",
+      "js": "XoneK2.controllers[0xD].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BD 07",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "BD 0B",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "BD 0F",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "8D 33",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 33",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2F",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2F",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 2B",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 2B",
+      "js": "XoneK2.controllers[0xD].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BD 13",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "8D 27",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 27",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 23",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 23",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1F",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1F",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 1B",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9D 1B",
+      "js": "XoneK2.controllers[0xD].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "8D 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "9D 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "8D 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9D 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8D 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9D 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8D 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "9D 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "BD 14",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BD 15",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BC 00",
+      "js": "XoneK2.controllers[0xC].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8C 34",
+      "js": "XoneK2.controllers[0xC].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9C 34",
+      "js": "XoneK2.controllers[0xC].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BC 04",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "BC 08",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "BC 0C",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "8C 30",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 30",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2C",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2C",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 28",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 28",
+      "js": "XoneK2.controllers[0xC].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 10",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "8C 24",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 24",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 20",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 20",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1C",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1C",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 18",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 18",
+      "js": "XoneK2.controllers[0xC].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 01",
+      "js": "XoneK2.controllers[0xC].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8C 35",
+      "js": "XoneK2.controllers[0xC].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9C 35",
+      "js": "XoneK2.controllers[0xC].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BC 05",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "BC 09",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "BC 0D",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "8C 31",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 31",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2D",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2D",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 29",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 29",
+      "js": "XoneK2.controllers[0xC].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 11",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "8C 25",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 25",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 21",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 21",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1D",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1D",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 19",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 19",
+      "js": "XoneK2.controllers[0xC].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 02",
+      "js": "XoneK2.controllers[0xC].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8C 36",
+      "js": "XoneK2.controllers[0xC].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9C 36",
+      "js": "XoneK2.controllers[0xC].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BC 06",
+      "js": "XoneK2.controllers[0xC].columns[3].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 0A",
+      "js": "XoneK2.controllers[0xC].columns[3].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 0E",
+      "js": "XoneK2.controllers[0xC].columns[3].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 32",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 32",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2E",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2E",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2A",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2A",
+      "js": "XoneK2.controllers[0xC].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 12",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "8C 26",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 26",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 22",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 22",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1E",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1E",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1A",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1A",
+      "js": "XoneK2.controllers[0xC].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 03",
+      "js": "XoneK2.controllers[0xC].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8C 37",
+      "js": "XoneK2.controllers[0xC].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9C 37",
+      "js": "XoneK2.controllers[0xC].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BC 07",
+      "js": "XoneK2.controllers[0xC].columns[4].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 0B",
+      "js": "XoneK2.controllers[0xC].columns[4].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 0F",
+      "js": "XoneK2.controllers[0xC].columns[4].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 33",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 33",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2F",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2F",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 2B",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 2B",
+      "js": "XoneK2.controllers[0xC].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BC 13",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "8C 27",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 27",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 23",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 23",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1F",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1F",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 1B",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9C 1B",
+      "js": "XoneK2.controllers[0xC].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "8C 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "9C 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "8C 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9C 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8C 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9C 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8C 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "9C 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "BC 14",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BC 15",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BB 00",
+      "js": "XoneK2.controllers[0xB].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8B 34",
+      "js": "XoneK2.controllers[0xB].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9B 34",
+      "js": "XoneK2.controllers[0xB].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BB 04",
+      "js": "XoneK2.controllers[0xB].columns[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 08",
+      "js": "XoneK2.controllers[0xB].columns[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 0C",
+      "js": "XoneK2.controllers[0xB].columns[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 30",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 30",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2C",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2C",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 28",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 28",
+      "js": "XoneK2.controllers[0xB].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 10",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "8B 24",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 24",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 20",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 20",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1C",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1C",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 18",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 18",
+      "js": "XoneK2.controllers[0xB].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 01",
+      "js": "XoneK2.controllers[0xB].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8B 35",
+      "js": "XoneK2.controllers[0xB].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9B 35",
+      "js": "XoneK2.controllers[0xB].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BB 05",
+      "js": "XoneK2.controllers[0xB].columns[2].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 09",
+      "js": "XoneK2.controllers[0xB].columns[2].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 0D",
+      "js": "XoneK2.controllers[0xB].columns[2].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 31",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 31",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2D",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2D",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 29",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 29",
+      "js": "XoneK2.controllers[0xB].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 11",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "8B 25",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 25",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 21",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 21",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1D",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1D",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 19",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 19",
+      "js": "XoneK2.controllers[0xB].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 02",
+      "js": "XoneK2.controllers[0xB].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8B 36",
+      "js": "XoneK2.controllers[0xB].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9B 36",
+      "js": "XoneK2.controllers[0xB].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BB 06",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "BB 0A",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "BB 0E",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "8B 32",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 32",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2E",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2E",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2A",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2A",
+      "js": "XoneK2.controllers[0xB].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 12",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "8B 26",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 26",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 22",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 22",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1E",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1E",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1A",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1A",
+      "js": "XoneK2.controllers[0xB].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 03",
+      "js": "XoneK2.controllers[0xB].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8B 37",
+      "js": "XoneK2.controllers[0xB].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9B 37",
+      "js": "XoneK2.controllers[0xB].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BB 07",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "BB 0B",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "BB 0F",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "8B 33",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 33",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2F",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2F",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 2B",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 2B",
+      "js": "XoneK2.controllers[0xB].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BB 13",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "8B 27",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 27",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 23",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 23",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1F",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1F",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 1B",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9B 1B",
+      "js": "XoneK2.controllers[0xB].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "8B 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "9B 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "8B 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9B 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8B 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9B 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8B 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "9B 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "BB 14",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BB 15",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BA 00",
+      "js": "XoneK2.controllers[0xA].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8A 34",
+      "js": "XoneK2.controllers[0xA].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9A 34",
+      "js": "XoneK2.controllers[0xA].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BA 04",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3"
+    },
+    {
+      "midi": "BA 08",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2"
+    },
+    {
+      "midi": "BA 0C",
+      "bind": "[QuickEffectRack1_[Channel3]],super1"
+    },
+    {
+      "midi": "8A 30",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 30",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2C",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2C",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 28",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 28",
+      "js": "XoneK2.controllers[0xA].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 10",
+      "bind": "[Channel3],volume"
+    },
+    {
+      "midi": "8A 24",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 24",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 20",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 20",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1C",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1C",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 18",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 18",
+      "js": "XoneK2.controllers[0xA].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 01",
+      "js": "XoneK2.controllers[0xA].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8A 35",
+      "js": "XoneK2.controllers[0xA].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9A 35",
+      "js": "XoneK2.controllers[0xA].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BA 05",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "BA 09",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "BA 0D",
+      "bind": "[QuickEffectRack1_[Channel1]],super1"
+    },
+    {
+      "midi": "8A 31",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 31",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2D",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2D",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 29",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 29",
+      "js": "XoneK2.controllers[0xA].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 11",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "8A 25",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 25",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 21",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 21",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1D",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1D",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 19",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 19",
+      "js": "XoneK2.controllers[0xA].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 02",
+      "js": "XoneK2.controllers[0xA].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8A 36",
+      "js": "XoneK2.controllers[0xA].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9A 36",
+      "js": "XoneK2.controllers[0xA].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BA 06",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "BA 0A",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "BA 0E",
+      "bind": "[QuickEffectRack1_[Channel2]],super1"
+    },
+    {
+      "midi": "8A 32",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 32",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2E",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2E",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2A",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2A",
+      "js": "XoneK2.controllers[0xA].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 12",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "8A 26",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 26",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 22",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 22",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1E",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1E",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1A",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1A",
+      "js": "XoneK2.controllers[0xA].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 03",
+      "js": "XoneK2.controllers[0xA].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "8A 37",
+      "js": "XoneK2.controllers[0xA].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "9A 37",
+      "js": "XoneK2.controllers[0xA].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "BA 07",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3"
+    },
+    {
+      "midi": "BA 0B",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2"
+    },
+    {
+      "midi": "BA 0F",
+      "bind": "[QuickEffectRack1_[Channel4]],super1"
+    },
+    {
+      "midi": "8A 33",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 33",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2F",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2F",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 2B",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 2B",
+      "js": "XoneK2.controllers[0xA].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "BA 13",
+      "bind": "[Channel4],volume"
+    },
+    {
+      "midi": "8A 27",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 27",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 23",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 23",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1F",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1F",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 1B",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "9A 1B",
+      "js": "XoneK2.controllers[0xA].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "8A 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "9A 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "8A 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9A 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8A 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "9A 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "8A 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "9A 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "BA 14",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "midi": "BA 15",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "B9 00",
+      "js": "XoneK2.controllers[0x9].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "89 34",
+      "js": "XoneK2.controllers[0x9].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "99 34",
+      "js": "XoneK2.controllers[0x9].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B9 04",
+      "js": "XoneK2.controllers[0x9].columns[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 08",
+      "js": "XoneK2.controllers[0x9].columns[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0C",
+      "js": "XoneK2.controllers[0x9].columns[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 30",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 30",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2C",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2C",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 28",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 28",
+      "js": "XoneK2.controllers[0x9].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 10",
+      "js": "XoneK2.controllers[0x9].columns[1].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "89 24",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 24",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 20",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 20",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1C",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1C",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 18",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "99 18",
+      "js": "XoneK2.controllers[0x9].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 01",
+      "js": "XoneK2.controllers[0x9].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "89 35",
+      "js": "XoneK2.controllers[0x9].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "99 35",
+      "js": "XoneK2.controllers[0x9].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B9 05",
+      "js": "XoneK2.controllers[0x9].columns[2].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 09",
+      "js": "XoneK2.controllers[0x9].columns[2].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0D",
+      "js": "XoneK2.controllers[0x9].columns[2].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 31",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 31",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2D",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2D",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 29",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 29",
+      "js": "XoneK2.controllers[0x9].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 11",
+      "js": "XoneK2.controllers[0x9].columns[2].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "89 25",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 25",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 21",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 21",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1D",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1D",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 19",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "99 19",
+      "js": "XoneK2.controllers[0x9].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 02",
+      "js": "XoneK2.controllers[0x9].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "89 36",
+      "js": "XoneK2.controllers[0x9].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "99 36",
+      "js": "XoneK2.controllers[0x9].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B9 06",
+      "js": "XoneK2.controllers[0x9].columns[3].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0A",
+      "js": "XoneK2.controllers[0x9].columns[3].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0E",
+      "js": "XoneK2.controllers[0x9].columns[3].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 32",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 32",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2E",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2E",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2A",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2A",
+      "js": "XoneK2.controllers[0x9].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 12",
+      "js": "XoneK2.controllers[0x9].columns[3].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "89 26",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 26",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 22",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 22",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1E",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1E",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1A",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1A",
+      "js": "XoneK2.controllers[0x9].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 03",
+      "js": "XoneK2.controllers[0x9].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "89 37",
+      "js": "XoneK2.controllers[0x9].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "99 37",
+      "js": "XoneK2.controllers[0x9].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B9 07",
+      "js": "XoneK2.controllers[0x9].columns[4].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0B",
+      "js": "XoneK2.controllers[0x9].columns[4].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 0F",
+      "js": "XoneK2.controllers[0x9].columns[4].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 33",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 33",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2F",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2F",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 2B",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 2B",
+      "js": "XoneK2.controllers[0x9].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B9 13",
+      "js": "XoneK2.controllers[0x9].columns[4].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "89 27",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "99 27",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "89 23",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "99 23",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1F",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1F",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "89 1B",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "99 1B",
+      "js": "XoneK2.controllers[0x9].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "89 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "99 0C",
+      "js": "XoneK2.decksLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "89 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "99 0D",
+      "js": "XoneK2.decksBottomLeftEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "89 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "99 0E",
+      "js": "XoneK2.decksBottomRightEncoderPress",
+      "group": ""
+    },
+    {
+      "midi": "89 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "99 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "B9 14",
+      "js": "XoneK2.decksBottomLeftEncoder",
+      "group": ""
+    },
+    {
+      "midi": "B9 15",
+      "js": "XoneK2.decksBottomRightEncoder",
+      "group": ""
+    },
+    {
+      "midi": "B8 00",
+      "js": "XoneK2.controllers[0x8].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "88 34",
+      "js": "XoneK2.controllers[0x8].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "98 34",
+      "js": "XoneK2.controllers[0x8].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B8 04",
+      "js": "XoneK2.controllers[0x8].columns[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 08",
+      "js": "XoneK2.controllers[0x8].columns[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0C",
+      "js": "XoneK2.controllers[0x8].columns[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 30",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 30",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2C",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2C",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 28",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 28",
+      "js": "XoneK2.controllers[0x8].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 10",
+      "bind": "[EffectRack1_EffectUnit3],super1"
+    },
+    {
+      "midi": "88 24",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 24",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 20",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 20",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1C",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1C",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 18",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "98 18",
+      "js": "XoneK2.controllers[0x8].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 01",
+      "js": "XoneK2.controllers[0x8].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "88 35",
+      "js": "XoneK2.controllers[0x8].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "98 35",
+      "js": "XoneK2.controllers[0x8].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B8 05",
+      "js": "XoneK2.controllers[0x8].columns[2].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 09",
+      "js": "XoneK2.controllers[0x8].columns[2].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0D",
+      "js": "XoneK2.controllers[0x8].columns[2].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 31",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 31",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2D",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2D",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 29",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 29",
+      "js": "XoneK2.controllers[0x8].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 11",
+      "bind": "[EffectRack1_EffectUnit1],super1"
+    },
+    {
+      "midi": "88 25",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 25",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 21",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 21",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1D",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1D",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 19",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "98 19",
+      "js": "XoneK2.controllers[0x8].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 02",
+      "js": "XoneK2.controllers[0x8].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "88 36",
+      "js": "XoneK2.controllers[0x8].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "98 36",
+      "js": "XoneK2.controllers[0x8].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B8 06",
+      "js": "XoneK2.controllers[0x8].columns[3].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0A",
+      "js": "XoneK2.controllers[0x8].columns[3].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0E",
+      "js": "XoneK2.controllers[0x8].columns[3].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 32",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 32",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2E",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2E",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2A",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2A",
+      "js": "XoneK2.controllers[0x8].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 12",
+      "bind": "[EffectRack1_EffectUnit2],super1"
+    },
+    {
+      "midi": "88 26",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 26",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 22",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 22",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1E",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1E",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1A",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1A",
+      "js": "XoneK2.controllers[0x8].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 03",
+      "js": "XoneK2.controllers[0x8].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "88 37",
+      "js": "XoneK2.controllers[0x8].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "98 37",
+      "js": "XoneK2.controllers[0x8].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B8 07",
+      "js": "XoneK2.controllers[0x8].columns[4].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0B",
+      "js": "XoneK2.controllers[0x8].columns[4].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 0F",
+      "js": "XoneK2.controllers[0x8].columns[4].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 33",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 33",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2F",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2F",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 2B",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 2B",
+      "js": "XoneK2.controllers[0x8].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B8 13",
+      "bind": "[EffectRack1_EffectUnit4],super1"
+    },
+    {
+      "midi": "88 27",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "98 27",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "88 23",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "98 23",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1F",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1F",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "88 1B",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "98 1B",
+      "js": "XoneK2.controllers[0x8].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "88 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "98 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "88 0C",
+      "js": "XoneK2.effectsLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "98 0C",
+      "js": "XoneK2.effectsLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "B7 00",
+      "js": "XoneK2.controllers[0x7].columns[1].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "87 34",
+      "js": "XoneK2.controllers[0x7].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "97 34",
+      "js": "XoneK2.controllers[0x7].columns[1].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B7 04",
+      "js": "XoneK2.controllers[0x7].columns[1].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 08",
+      "js": "XoneK2.controllers[0x7].columns[1].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0C",
+      "js": "XoneK2.controllers[0x7].columns[1].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 30",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 30",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2C",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2C",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 28",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 28",
+      "js": "XoneK2.controllers[0x7].columns[1].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 10",
+      "js": "XoneK2.controllers[0x7].columns[1].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "87 24",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 24",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 20",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 20",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1C",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1C",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 18",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "97 18",
+      "js": "XoneK2.controllers[0x7].columns[1].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 01",
+      "js": "XoneK2.controllers[0x7].columns[2].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "87 35",
+      "js": "XoneK2.controllers[0x7].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "97 35",
+      "js": "XoneK2.controllers[0x7].columns[2].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B7 05",
+      "js": "XoneK2.controllers[0x7].columns[2].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 09",
+      "js": "XoneK2.controllers[0x7].columns[2].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0D",
+      "js": "XoneK2.controllers[0x7].columns[2].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 31",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 31",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2D",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2D",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 29",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 29",
+      "js": "XoneK2.controllers[0x7].columns[2].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 11",
+      "js": "XoneK2.controllers[0x7].columns[2].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "87 25",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 25",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 21",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 21",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1D",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1D",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 19",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "97 19",
+      "js": "XoneK2.controllers[0x7].columns[2].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 02",
+      "js": "XoneK2.controllers[0x7].columns[3].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "87 36",
+      "js": "XoneK2.controllers[0x7].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "97 36",
+      "js": "XoneK2.controllers[0x7].columns[3].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B7 06",
+      "js": "XoneK2.controllers[0x7].columns[3].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0A",
+      "js": "XoneK2.controllers[0x7].columns[3].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0E",
+      "js": "XoneK2.controllers[0x7].columns[3].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 32",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 32",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2E",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2E",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2A",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2A",
+      "js": "XoneK2.controllers[0x7].columns[3].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 12",
+      "js": "XoneK2.controllers[0x7].columns[3].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "87 26",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 26",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 22",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 22",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1E",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1E",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1A",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1A",
+      "js": "XoneK2.controllers[0x7].columns[3].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 03",
+      "js": "XoneK2.controllers[0x7].columns[4].encoder.input",
+      "group": ""
+    },
+    {
+      "midi": "87 37",
+      "js": "XoneK2.controllers[0x7].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "97 37",
+      "js": "XoneK2.controllers[0x7].columns[4].encoderPress.input",
+      "group": ""
+    },
+    {
+      "midi": "B7 07",
+      "js": "XoneK2.controllers[0x7].columns[4].knobs[1].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0B",
+      "js": "XoneK2.controllers[0x7].columns[4].knobs[2].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 0F",
+      "js": "XoneK2.controllers[0x7].columns[4].knobs[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 33",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 33",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2F",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2F",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 2B",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 2B",
+      "js": "XoneK2.controllers[0x7].columns[4].topButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "B7 13",
+      "js": "XoneK2.controllers[0x7].columns[4].fader.input",
+      "group": ""
+    },
+    {
+      "midi": "87 27",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "97 27",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[1].input",
+      "group": ""
+    },
+    {
+      "midi": "87 23",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "97 23",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[2].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1F",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1F",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[3].input",
+      "group": ""
+    },
+    {
+      "midi": "87 1B",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "97 1B",
+      "js": "XoneK2.controllers[0x7].columns[4].bottomButtons[4].input",
+      "group": ""
+    },
+    {
+      "midi": "87 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "97 0F",
+      "js": "XoneK2.shiftButton",
+      "group": ""
+    },
+    {
+      "midi": "87 0C",
+      "js": "XoneK2.effectsLayerButton",
+      "group": ""
+    },
+    {
+      "midi": "97 0C",
+      "js": "XoneK2.effectsLayerButton",
+      "group": ""
+    }
+  ],
+  "mixxx_manual": "allen_heath_xone_k2_k1"
+}

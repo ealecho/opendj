@@ -154,7 +154,7 @@ mod tests {
     #[test]
     fn a_twister_colour_goes_on_the_next_channel() {
         let mut own = OpenDjMapping::default();
-        let p = palette("DJ TechTools MIDI Fighter Twister.midi.xml", None);
+        let p = palette("DJ TechTools MIDI Fighter Twister.opendj-mapping", None);
         let f = Follow::Control("[Channel1],play".into());
         set_look(&mut own, (0xB0, 0x05), &f, Some("red"), &p);
         assert_eq!(own.lights[0].midi.key(), (0xB1, 0x05));

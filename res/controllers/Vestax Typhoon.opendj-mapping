@@ -1,0 +1,318 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Vestax Typhoon",
+  "author": "bestdani",
+  "description": "bestdani's controller capping for Vestax Typhoon in Mixxx 2.0+ and script. The controller reacts as described on the console. Some elements are taken from Bill Good's original mapping.",
+  "controller": {
+    "name": "Vestax Typhoon",
+    "ports": [
+      "Vestax Typhoon"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Vestax-Typhoon-scripts.js",
+      "prefix": "VestaxTyphoon"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B2 51",
+      "bind": "[EffectRack1_EffectUnit1],mix"
+    },
+    {
+      "midi": "B2 52",
+      "bind": "[EffectRack1_EffectUnit2],mix"
+    },
+    {
+      "midi": "92 29",
+      "bind": "[EffectRack1_EffectUnit1],enabled"
+    },
+    {
+      "midi": "92 28",
+      "bind": "[EffectRack1_EffectUnit2],enabled"
+    },
+    {
+      "midi": "92 26",
+      "bind": "[Playlist],SelectNextPlaylist"
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],cue_gotoandplay"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel1],start_stop"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel1],back"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel1],fwd"
+    },
+    {
+      "midi": "91 32",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "91 35",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "91 33",
+      "bind": "[Channel2],cue_gotoandplay"
+    },
+    {
+      "midi": "91 36",
+      "bind": "[Channel2],start_stop"
+    },
+    {
+      "midi": "91 37",
+      "bind": "[Channel2],back"
+    },
+    {
+      "midi": "91 38",
+      "bind": "[Channel2],fwd"
+    },
+    {
+      "midi": "90 24",
+      "js": "VestaxTyphoon.changeModeSimple",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 24",
+      "js": "VestaxTyphoon.changeModeSimple",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert",
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "B1 0E",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert",
+        "soft-takeover"
+      ]
+    },
+    {
+      "midi": "91 22",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "91 23",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "90 2E",
+      "js": "VestaxTyphoon.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "VestaxTyphoon.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 10",
+      "js": "VestaxTyphoon.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "VestaxTyphoon.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2E",
+      "js": "VestaxTyphoon.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 2F",
+      "js": "VestaxTyphoon.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 10",
+      "js": "VestaxTyphoon.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B1 11",
+      "js": "VestaxTyphoon.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 20",
+      "js": "VestaxTyphoon.loops",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel1],loop_double"
+    },
+    {
+      "midi": "91 20",
+      "js": "VestaxTyphoon.loops",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "91 21",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "91 42",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "92 60",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "92 61",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "midi": "B0 16",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "B0 0C",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B1 17",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "midi": "B1 16",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "B1 15",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "B1 14",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "91 25",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "B1 0C",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "91 46",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 5C",
+      "bind": "[Playlist],SelectPrevTrack"
+    },
+    {
+      "midi": "92 5D",
+      "bind": "[Playlist],SelectNextTrack"
+    },
+    {
+      "midi": "B2 08",
+      "bind": "[Master],crossfader"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 20",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 25",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "92 29",
+      "bind": "[EffectRack1_EffectUnit1],enabled",
+      "min": 0.1
+    },
+    {
+      "midi": "92 28",
+      "bind": "[EffectRack1_EffectUnit2],enabled",
+      "min": 0.1
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/vestax-typhoon-mapping-for-mixxx-2-0/12551/1#p14494",
+  "mixxx_manual": "vestax_typhoon"
+}

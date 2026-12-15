@@ -1,0 +1,15 @@
+[package]
+name = "opendj-screens"
+description = "Pixel screens on controllers (mapping spec 2.1 display controls): app-drawn views and the frames controllers take"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[dependencies]
+# Text on the screens, in the app's own font.
+ab_glyph = "0.2"
+
+[dev-dependencies]
+# Writes the views as pictures for a look (OPENDJ_SCREENS_PNG=dir).
+png = "0.18"

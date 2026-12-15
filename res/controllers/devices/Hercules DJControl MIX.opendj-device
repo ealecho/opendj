@@ -4,7 +4,7 @@
   "name": "Hercules DJControl MIX",
   "generated": true,
   "category": "decks",
-  "mapping": "Hercules DJControl MIX.midi.xml",
+  "mapping": "Hercules DJControl MIX.opendj-mapping",
   "controls": {
     "deck1.tempo": {"kind": "fader", "label": "TEMPO", "midi": "B1 08+B1 28"},
     "deck1.jog": {"kind": "touch", "label": "JOG WHEEL", "midi": "91 08", "mode": "Touch"},

@@ -1,0 +1,1158 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Beatpad",
+  "author": "Chloé Avrillon (DJ Chloé)",
+  "description": "Controller mapping for the Reloop Beatpad. Have fun !!!",
+  "device": "Reloop Beatpad",
+  "controller": {
+    "name": "Reloop Beatpad",
+    "ports": [
+      "Reloop"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Beatpad-scripts.js",
+      "prefix": "ReloopBeatpad"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.pad_57",
+      "js": "ReloopBeatpad.FilterMid",
+      "group": "[Channel1]",
+      "description": "FILTER MID 1"
+    },
+    {
+      "control": "deck2.pad_57",
+      "js": "ReloopBeatpad.FilterMid",
+      "group": "[Channel2]",
+      "description": "FILTER MID 2"
+    },
+    {
+      "control": "deck1.button_8",
+      "bind": "[Channel1],cue_gotoandstop",
+      "description": "LEVEL FADER DOWN 1 (fader start)"
+    },
+    {
+      "control": "deck2.button_8",
+      "bind": "[Channel2],cue_gotoandstop",
+      "description": "LEVEL FADER DOWN 2 (fader start)"
+    },
+    {
+      "control": "deck1.pad_56",
+      "js": "ReloopBeatpad.FXSelectPush",
+      "group": "[Channel1]",
+      "description": "FX SELECT PUSH 1"
+    },
+    {
+      "control": "deck2.pad_56",
+      "js": "ReloopBeatpad.FXSelectPush",
+      "group": "[Channel2]",
+      "description": "FX SELECT PUSH 2"
+    },
+    {
+      "control": "deck1.jog.wheel_seek_touch",
+      "js": "ReloopBeatpad.WheelSeekTouch",
+      "group": "[Channel1]",
+      "description": "JOG_SEEK_TOUCH 1"
+    },
+    {
+      "control": "deck2.jog.wheel_scratch_touch",
+      "js": "ReloopBeatpad.WheelScratchTouch",
+      "group": "[Channel2]",
+      "description": "JOG_SCRATCH_TOUCH 2"
+    },
+    {
+      "control": "deck1.jog.wheel_bend_touch",
+      "js": "ReloopBeatpad.WheelBendTouch",
+      "group": "[Channel1]",
+      "description": "JOG_BEND_TOUCH 1"
+    },
+    {
+      "control": "deck2.jog.wheel_bend_touch",
+      "js": "ReloopBeatpad.WheelBendTouch",
+      "group": "[Channel2]",
+      "description": "JOG_BEND_TOUCH 2"
+    },
+    {
+      "control": "deck1.jog.wheel_scratch_touch",
+      "js": "ReloopBeatpad.WheelScratchTouch",
+      "group": "[Channel1]",
+      "description": "JOG_SCRATCH_TOUCH 1"
+    },
+    {
+      "control": "deck2.jog.wheel_seek_touch",
+      "js": "ReloopBeatpad.WheelSeekTouch",
+      "group": "[Channel2]",
+      "description": "JOG_SEEK_TOUCH 2"
+    },
+    {
+      "control": "deck1.pad_55",
+      "js": "ReloopBeatpad.LoadBtn",
+      "group": "[Channel1]",
+      "description": "LOAD 1"
+    },
+    {
+      "control": "deck2.pad_55",
+      "js": "ReloopBeatpad.LoadBtn",
+      "group": "[Channel2]",
+      "description": "LOAD 2"
+    },
+    {
+      "control": "deck1.pad_54",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "PFL 1"
+    },
+    {
+      "control": "deck2.pad_54",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "PFL 2"
+    },
+    {
+      "control": "deck1.pad_53",
+      "js": "ReloopBeatpad.PlayBtn",
+      "group": "[Channel1]",
+      "description": "PLAY 1"
+    },
+    {
+      "control": "deck2.pad_53",
+      "js": "ReloopBeatpad.PlayBtn",
+      "group": "[Channel2]",
+      "description": "PLAY 2"
+    },
+    {
+      "control": "deck1.pad_52",
+      "js": "ReloopBeatpad.JumpBtn",
+      "group": "[Channel1]",
+      "description": "JUMP 1"
+    },
+    {
+      "control": "deck2.pad_52",
+      "js": "ReloopBeatpad.JumpBtn",
+      "group": "[Channel2]",
+      "description": "JUMP 2"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "SET 1"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "SET 2"
+    },
+    {
+      "control": "deck1.pad_51",
+      "js": "ReloopBeatpad.SyncBtn",
+      "group": "[Channel1]",
+      "description": "SYNC 1"
+    },
+    {
+      "control": "deck2.pad_51",
+      "js": "ReloopBeatpad.SyncBtn",
+      "group": "[Channel2]",
+      "description": "SYNC 2"
+    },
+    {
+      "control": "deck1.pad_50",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel1]",
+      "description": "SAMPLERPAD4 1"
+    },
+    {
+      "control": "deck2.pad_50",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel2]",
+      "description": "SAMPLERPAD4 2"
+    },
+    {
+      "control": "deck1.pad_49",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel1]",
+      "description": "SAMPLERPAD3 1"
+    },
+    {
+      "control": "deck1.pad_48",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel1]",
+      "description": "SAMPLERPAD2 1"
+    },
+    {
+      "control": "deck2.pad_49",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel2]",
+      "description": "SAMPLERPAD3 2"
+    },
+    {
+      "control": "deck2.pad_48",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel2]",
+      "description": "SAMPLERPAD2 2"
+    },
+    {
+      "control": "deck1.pad_47",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel1]",
+      "description": "SAMPLERPAD1 1"
+    },
+    {
+      "control": "deck2.pad_47",
+      "js": "ReloopBeatpad.SamplerPad",
+      "group": "[Channel2]",
+      "description": "SAMPLERPAD1 2"
+    },
+    {
+      "control": "deck1.pad_46",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel1]",
+      "description": "INSTANTFXPAD4 1"
+    },
+    {
+      "control": "deck2.pad_46",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel2]",
+      "description": "INSTANTFXPAD4 2"
+    },
+    {
+      "control": "deck1.pad_45",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel1]",
+      "description": "INSTANTFXPAD3 1"
+    },
+    {
+      "control": "deck2.pad_45",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel2]",
+      "description": "INSTANTFXPAD3 2"
+    },
+    {
+      "control": "deck1.pad_44",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel1]",
+      "description": "INSTANTFXPAD2 1"
+    },
+    {
+      "control": "deck2.pad_44",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel2]",
+      "description": "INSTANTFXPAD2 2"
+    },
+    {
+      "control": "deck1.pad_43",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel1]",
+      "description": "INSTANTFXPAD1 1"
+    },
+    {
+      "control": "deck2.pad_43",
+      "js": "ReloopBeatpad.InstantFXPad",
+      "group": "[Channel2]",
+      "description": "INSTANTFXPAD1 2"
+    },
+    {
+      "control": "deck1.pad_42",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel1]",
+      "description": "BOUNCELOOPPAD4 1"
+    },
+    {
+      "control": "deck2.pad_42",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel2]",
+      "description": "BOUNCELOOPPAD4 2"
+    },
+    {
+      "control": "deck1.pad_41",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel1]",
+      "description": "BOUNCELOOPPAD3 1"
+    },
+    {
+      "control": "deck2.pad_41",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel2]",
+      "description": "BOUNCELOOPPAD3 2"
+    },
+    {
+      "control": "deck1.pad_40",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel1]",
+      "description": "BOUNCELOOPPAD2 1"
+    },
+    {
+      "control": "deck2.pad_40",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel2]",
+      "description": "BOUNCELOOPPAD2 2"
+    },
+    {
+      "control": "deck1.pad_39",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel1]",
+      "description": "BOUNCELOOPPAD1 1"
+    },
+    {
+      "control": "deck2.pad_39",
+      "js": "ReloopBeatpad.LoopPad",
+      "group": "[Channel2]",
+      "description": "BOUNCELOOPPAD1 2"
+    },
+    {
+      "control": "deck1.pad_38",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "CUEPAD4 1"
+    },
+    {
+      "control": "deck2.pad_38",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "CUEPAD4 2"
+    },
+    {
+      "control": "deck1.pad_37",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "CUEPAD3 1"
+    },
+    {
+      "control": "deck2.pad_37",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "CUEPAD3 2"
+    },
+    {
+      "control": "deck1.pad_36",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "CUEPAD2 1"
+    },
+    {
+      "control": "deck2.pad_36",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "CUEPAD2 2"
+    },
+    {
+      "control": "deck1.pad_35",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "CUEPAD1 1"
+    },
+    {
+      "control": "deck2.pad_35",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "CUEPAD1 2"
+    },
+    {
+      "control": "deck1.pad_34",
+      "js": "ReloopBeatpad.SamplerBtn",
+      "group": "[Channel1]",
+      "description": "SAMPLER 1"
+    },
+    {
+      "control": "deck2.pad_34",
+      "js": "ReloopBeatpad.SamplerBtn",
+      "group": "[Channel2]",
+      "description": "SAMPLER 2"
+    },
+    {
+      "control": "deck1.pad_33",
+      "js": "ReloopBeatpad.InstantFXBtn",
+      "group": "[Channel1]",
+      "description": "INSTANTFX 1"
+    },
+    {
+      "control": "deck2.pad_33",
+      "js": "ReloopBeatpad.InstantFXBtn",
+      "group": "[Channel2]",
+      "description": "INSTANTFX 2"
+    },
+    {
+      "control": "deck1.pad_32",
+      "js": "ReloopBeatpad.BounceBtn",
+      "group": "[Channel1]",
+      "description": "BOUNCELOOP 1"
+    },
+    {
+      "control": "deck2.pad_32",
+      "js": "ReloopBeatpad.BounceBtn",
+      "group": "[Channel2]",
+      "description": "BOUNCELOOP 2"
+    },
+    {
+      "control": "deck1.pad_31",
+      "js": "ReloopBeatpad.CueBtn",
+      "group": "[Channel1]",
+      "description": "CUE 1 (Hotcues)"
+    },
+    {
+      "control": "deck2.pad_31",
+      "js": "ReloopBeatpad.CueBtn",
+      "group": "[Channel2]",
+      "description": "CUE 2 (Hotcues)"
+    },
+    {
+      "control": "deck1.pad_30",
+      "js": "ReloopBeatpad.FX_ONBtn",
+      "group": "[Channel1]",
+      "description": "FX_ON MODE 1"
+    },
+    {
+      "control": "deck2.pad_30",
+      "js": "ReloopBeatpad.FX_ONBtn",
+      "group": "[Channel2]",
+      "description": "FX_ON MODE 2"
+    },
+    {
+      "control": "deck1.jog.jog_seek_btn",
+      "js": "ReloopBeatpad.JogSeekBtn",
+      "group": "[Channel1]",
+      "description": "JOG SEEK MODE 1"
+    },
+    {
+      "control": "deck1.jog.wheel_seek",
+      "js": "ReloopBeatpad.WheelSeek",
+      "group": "[Channel1]",
+      "description": "JOG_SEEK 1"
+    },
+    {
+      "control": "deck2.jog.jog_seek_btn",
+      "js": "ReloopBeatpad.JogSeekBtn",
+      "group": "[Channel2]",
+      "description": "JOG SEEK MODE 2"
+    },
+    {
+      "control": "deck1.jog.jog_scratch_btn",
+      "js": "ReloopBeatpad.JogScratchBtn",
+      "group": "[Channel1]",
+      "description": "JOG SCRATCH MODE 1"
+    },
+    {
+      "control": "deck2.jog.wheel_scratch_2",
+      "js": "ReloopBeatpad.WheelScratch",
+      "group": "[Channel2]",
+      "description": "JOG_SCRATCH 2"
+    },
+    {
+      "control": "deck1.jog.wheel_bend",
+      "js": "ReloopBeatpad.WheelBend",
+      "group": "[Channel1]",
+      "description": "JOG_BEND 1"
+    },
+    {
+      "control": "deck2.jog.jog_scratch_btn",
+      "js": "ReloopBeatpad.JogScratchBtn",
+      "group": "[Channel2]",
+      "description": "JOG SCRATCH MODE 2"
+    },
+    {
+      "control": "deck1.pad_29",
+      "js": "ReloopBeatpad.LoopBtn",
+      "group": "[Channel1]",
+      "description": "LOOP MODE 1"
+    },
+    {
+      "control": "deck1.pad_28",
+      "js": "ReloopBeatpad.LoopSizeBtn",
+      "group": "[Channel1]",
+      "description": "LOOPSIZEPUSH 1"
+    },
+    {
+      "control": "deck2.jog.wheel_bend",
+      "js": "ReloopBeatpad.WheelBend",
+      "group": "[Channel2]",
+      "description": "JOG_BEND 2"
+    },
+    {
+      "control": "deck1.jog.wheel_scratch_2",
+      "js": "ReloopBeatpad.WheelScratch",
+      "group": "[Channel1]",
+      "description": "JOG_SCRATCH 1"
+    },
+    {
+      "control": "deck2.pad_29",
+      "js": "ReloopBeatpad.LoopBtn",
+      "group": "[Channel2]",
+      "description": "LOOP MODE 2"
+    },
+    {
+      "control": "deck2.pad_28",
+      "js": "ReloopBeatpad.LoopSizeBtn",
+      "group": "[Channel2]",
+      "description": "LOOPSIZEPUSH 2"
+    },
+    {
+      "control": "deck1.button_6",
+      "bind": "[Channel1],rate_perm_up",
+      "description": "PITCHBEND+ 1"
+    },
+    {
+      "control": "deck2.jog.wheel_seek",
+      "js": "ReloopBeatpad.WheelSeek",
+      "group": "[Channel2]",
+      "description": "JOG_SEEK 2"
+    },
+    {
+      "control": "c_button_2",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped",
+      "description": "TRACK_PUSH"
+    },
+    {
+      "control": "deck2.button_6",
+      "bind": "[Channel2],rate_perm_up",
+      "description": "PITCHBEND+ 2"
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down",
+      "description": "PITCHBEND- 1"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down",
+      "description": "PITCHBEND- 2"
+    },
+    {
+      "control": "c_pad_3",
+      "js": "ReloopBeatpad.RecBtn",
+      "group": "[Recording]",
+      "description": "REC Btn"
+    },
+    {
+      "control": "deck1.button_4",
+      "bind": "[Channel1],pitch_set_default",
+      "description": "SHIFT_FILTER_MID 1"
+    },
+    {
+      "control": "deck2.button_4",
+      "bind": "[Channel2],pitch_set_default",
+      "description": "SHIFT_FILTER_MID 2"
+    },
+    {
+      "control": "deck1.pad_27",
+      "js": "ReloopBeatpad.sFXSelectPush",
+      "group": "[Channel1]",
+      "description": "SHIFT_FXSELECT_PUSH 1"
+    },
+    {
+      "control": "deck2.pad_27",
+      "js": "ReloopBeatpad.sFXSelectPush",
+      "group": "[Channel2]",
+      "description": "SHIFT_FXSELECT_PUSH 2"
+    },
+    {
+      "control": "mixer.ch1.volume_2",
+      "bind": "[Channel1],volume",
+      "description": "VOLUME 1 (Level fader)"
+    },
+    {
+      "control": "mixer.ch2.volume_2",
+      "bind": "[Channel2],volume",
+      "description": "VOLUME 2 (Level fader)"
+    },
+    {
+      "control": "deck1.knob_8",
+      "bind": "[Channel1],filterLow",
+      "description": "EQ_LOW 1"
+    },
+    {
+      "control": "deck2.knob_8",
+      "bind": "[Channel2],filterLow",
+      "description": "EQ_LOW 2"
+    },
+    {
+      "control": "deck1.knob_7",
+      "bind": "[Channel1],filterMid",
+      "description": "EQ_MID 1"
+    },
+    {
+      "control": "deck2.knob_7",
+      "bind": "[Channel2],filterMid",
+      "description": "EQ_MID 2"
+    },
+    {
+      "control": "deck1.knob_6",
+      "bind": "[Channel1],filterHigh",
+      "description": "EQ_HIGH 1"
+    },
+    {
+      "control": "deck2.knob_6",
+      "bind": "[Channel2],filterHigh",
+      "description": "EQ_HIGH 2"
+    },
+    {
+      "control": "mixer.ch1.gain_2",
+      "bind": "[Channel1],pregain",
+      "description": "GAIN 1"
+    },
+    {
+      "control": "mixer.ch2.gain_2",
+      "bind": "[Channel2],pregain",
+      "description": "GAIN 2"
+    },
+    {
+      "control": "deck1.encoder_7",
+      "js": "ReloopBeatpad.FXParam",
+      "group": "[Channel1]",
+      "description": "FX PARAM 1"
+    },
+    {
+      "control": "deck1.encoder_6",
+      "js": "ReloopBeatpad.FilterKnob",
+      "group": "[Channel1]",
+      "description": "FILTER 1"
+    },
+    {
+      "control": "deck2.encoder_7",
+      "js": "ReloopBeatpad.FXParam",
+      "group": "[Channel2]",
+      "description": "FX PARAM 2"
+    },
+    {
+      "control": "deck2.encoder_6",
+      "js": "ReloopBeatpad.FilterKnob",
+      "group": "[Channel2]",
+      "description": "FILTER 2"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "ReloopBeatpad.WheelScratchTouch",
+      "group": "[Channel2]",
+      "description": "JOG_iCut_TOUCH 2"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "ReloopBeatpad.WheelScratchTouch",
+      "group": "[Channel1]",
+      "description": "JOG_iCUT_TOUCH 1"
+    },
+    {
+      "control": "deck1.encoder_5",
+      "js": "ReloopBeatpad.FXSelectKnob",
+      "group": "[Channel1]",
+      "description": "FX SELECT 1"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "CROSSFADER"
+    },
+    {
+      "control": "deck2.encoder_5",
+      "js": "ReloopBeatpad.FXSelectKnob",
+      "group": "[Channel2]",
+      "description": "FX SELECT 2"
+    },
+    {
+      "control": "deck1.encoder_4",
+      "js": "ReloopBeatpad.LoopSizeKnob",
+      "group": "[Channel1]",
+      "description": "LOOPSIZE 1"
+    },
+    {
+      "control": "deck1.pad_26",
+      "js": "ReloopBeatpad.spflBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT+PFL 1"
+    },
+    {
+      "control": "deck2.encoder_4",
+      "js": "ReloopBeatpad.LoopSizeKnob",
+      "group": "[Channel2]",
+      "description": "LOOPSIZE 2"
+    },
+    {
+      "control": "deck2.pad_26",
+      "js": "ReloopBeatpad.spflBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT+PFL 2"
+    },
+    {
+      "control": "deck1.pad_25",
+      "js": "ReloopBeatpad.ReverseRoll",
+      "group": "[Channel1]",
+      "description": "CENSOR 1"
+    },
+    {
+      "control": "c_knob_2",
+      "bind": "[Master],headGain",
+      "description": "CUE_MIX"
+    },
+    {
+      "control": "deck2.pad_25",
+      "js": "ReloopBeatpad.ReverseRoll",
+      "group": "[Channel2]",
+      "description": "CENSOR 2"
+    },
+    {
+      "control": "deck1.pad_24",
+      "js": "ReloopBeatpad.Brake",
+      "group": "[Channel1]",
+      "description": "SHIFT_JUMP 1 (BRAKE 1)"
+    },
+    {
+      "control": "c_encoder_2",
+      "bind": "[Playlist],SelectTrackKnob",
+      "options": [
+        "spread64"
+      ],
+      "description": "BROWSER_ENC"
+    },
+    {
+      "control": "deck2.pad_24",
+      "js": "ReloopBeatpad.Brake",
+      "group": "[Channel2]",
+      "description": "SHIFT_JUMP 2 (BRAKE 2)"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock",
+      "description": "KEYLOCK 1"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock",
+      "description": "KEYLOCK 2"
+    },
+    {
+      "control": "deck1.pad_23",
+      "js": "ReloopBeatpad.StartBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_SYNC 1"
+    },
+    {
+      "control": "deck2.pad_23",
+      "js": "ReloopBeatpad.StartBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_SYNC 2"
+    },
+    {
+      "control": "deck1.pad_22",
+      "js": "ReloopBeatpad.ShiftBtn",
+      "group": "(Channel1]",
+      "description": "L_SHIFT"
+    },
+    {
+      "control": "deck2.pad_22",
+      "js": "ReloopBeatpad.ShiftBtn",
+      "group": "(Channel2]",
+      "description": "R_SHIFT"
+    },
+    {
+      "control": "deck1.pad_21",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_SAMPLERPAD4 1"
+    },
+    {
+      "control": "deck2.pad_21",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_SAMPLERPAD4 2"
+    },
+    {
+      "control": "deck1.pad_20",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_SAMPLERPAD3 1"
+    },
+    {
+      "control": "deck2.pad_20",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_SAMPLERPAD3 2"
+    },
+    {
+      "control": "deck1.pad_19",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_SAMPLERPAD2 1"
+    },
+    {
+      "control": "deck1.pad_18",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_SAMPLERPAD1 1"
+    },
+    {
+      "control": "deck2.pad_19",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_SAMPLERPAD2 2"
+    },
+    {
+      "control": "deck2.pad_18",
+      "js": "ReloopBeatpad.sSamplerPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_SAMPLERPAD1 2"
+    },
+    {
+      "control": "deck1.pad_17",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_INSTANTFXPAD4 1"
+    },
+    {
+      "control": "deck2.pad_17",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_INSTANTFXPAD4 2"
+    },
+    {
+      "control": "deck1.pad_16",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_INSTANTFXPAD3 1"
+    },
+    {
+      "control": "deck2.pad_16",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_INSTANTFXPAD3 2"
+    },
+    {
+      "control": "deck1.pad_15",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_INSTANTFXPAD2 1"
+    },
+    {
+      "control": "deck2.pad_15",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_INSTANTFXPAD2 2"
+    },
+    {
+      "control": "deck1.pad_14",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_INSTANTFXPAD1 1"
+    },
+    {
+      "control": "deck2.pad_14",
+      "js": "ReloopBeatpad.sInstantFXPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_INSTANTFXPAD1 2"
+    },
+    {
+      "control": "deck1.pad_13",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_BOUNCELOOPPAD4 1"
+    },
+    {
+      "control": "deck2.pad_13",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_BOUNCELOOPPAD4 2"
+    },
+    {
+      "control": "deck1.pad_12",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_BOUNCELOOPPAD3 1"
+    },
+    {
+      "control": "deck2.pad_12",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_BOUNCELOOPPAD3 2"
+    },
+    {
+      "control": "deck1.pad_11",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_BOUNCELOOPPAD2 1"
+    },
+    {
+      "control": "deck2.pad_11",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_BOUNCELOOPPAD2 2"
+    },
+    {
+      "control": "deck1.pad_10",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel1]",
+      "description": "SHIFT_BOUNCELOOPPAD1 1"
+    },
+    {
+      "control": "deck2.pad_10",
+      "js": "ReloopBeatpad.sLoopPad",
+      "group": "[Channel2]",
+      "description": "SHIFT_BOUNCELOOPPAD1 2"
+    },
+    {
+      "control": "deck1.pad_9",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "SHIFT_CUEPAD4 1"
+    },
+    {
+      "control": "deck2.pad_9",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "SHIFT_CUEPAD4 2"
+    },
+    {
+      "control": "deck1.pad_8",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "SHIFT_CUEPAD3 1"
+    },
+    {
+      "control": "deck2.pad_8",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "SHIFT_CUEPAD3 2"
+    },
+    {
+      "control": "deck1.pad_7",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "SHIFT_CUEPAD2 1"
+    },
+    {
+      "control": "deck2.pad_7",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "SHIFT_CUEPAD2 2"
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "SHIFT_CUEPAD1 1"
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "SHIFT_CUEPAD1 2"
+    },
+    {
+      "control": "deck1.pad_5",
+      "js": "ReloopBeatpad.SamplerBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_SAMPLER 1"
+    },
+    {
+      "control": "deck2.pad_5",
+      "js": "ReloopBeatpad.SamplerBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_SAMPLER 2"
+    },
+    {
+      "control": "deck1.pad_4",
+      "js": "ReloopBeatpad.InstantFXBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_INSTANTFX 1"
+    },
+    {
+      "control": "deck2.pad_4",
+      "js": "ReloopBeatpad.InstantFXBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_INSTANTFX 2"
+    },
+    {
+      "control": "deck1.pad_3",
+      "js": "ReloopBeatpad.BounceBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_BOUNCELOOP 1"
+    },
+    {
+      "control": "deck2.pad_3",
+      "js": "ReloopBeatpad.BounceBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_BOUNCELOOP 2"
+    },
+    {
+      "control": "deck1.pad_2",
+      "js": "ReloopBeatpad.CueBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_CUE 1 (Hotcues)"
+    },
+    {
+      "control": "deck2.pad_2",
+      "js": "ReloopBeatpad.CueBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_CUE 2 (Hotcues)"
+    },
+    {
+      "control": "deck2.jog.wheel_scratch",
+      "js": "ReloopBeatpad.WheelScratch",
+      "group": "[Channel2]",
+      "description": "JOG_iCUT 2"
+    },
+    {
+      "control": "deck1.jog.wheel_scratch",
+      "js": "ReloopBeatpad.WheelScratch",
+      "group": "[Channel1]",
+      "description": "JOG_iCUT 1"
+    },
+    {
+      "control": "deck1.pad_1",
+      "js": "ReloopBeatpad.sLoopSizeBtn",
+      "group": "[Channel1]",
+      "description": "SHIFT_LOOPSIZEPUSH 1"
+    },
+    {
+      "control": "deck1.button_2",
+      "bind": "[Channel1],beatjump_1_forward",
+      "description": "SHIFT_PITCHBEND+ 1"
+    },
+    {
+      "control": "c_button_1",
+      "bind": "[Playlist],ToggleSelectedSidebarItem",
+      "description": "SHIFT_TRACK_PUSH"
+    },
+    {
+      "control": "deck2.pad_1",
+      "js": "ReloopBeatpad.sLoopSizeBtn",
+      "group": "[Channel2]",
+      "description": "SHIFT_LOOPSIZEPUSH 2"
+    },
+    {
+      "control": "deck2.button_2",
+      "bind": "[Channel2],beatjump_1_forward",
+      "description": "SHIFT_PITCHBEND+ 2"
+    },
+    {
+      "control": "deck1.button_1",
+      "bind": "[Channel1],beatjump_1_backward",
+      "description": "SHIFT_PITCHBEND- 1"
+    },
+    {
+      "control": "deck2.button_1",
+      "bind": "[Channel2],beatjump_1_backward",
+      "description": "SHIFT_PITCHBEND- 2"
+    },
+    {
+      "control": "c_pad_2",
+      "js": "ReloopBeatpad.sRecBtn",
+      "group": "[Recording]",
+      "description": "REC Btn"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "SHIFT_VOLUME 1 (Level fader)"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "SHIFT_VOLUME 2 (Level fader)"
+    },
+    {
+      "control": "deck1.knob_4",
+      "bind": "[Channel1],filterLow",
+      "description": "SHIFT_EQ_LOW 1"
+    },
+    {
+      "control": "deck2.knob_4",
+      "bind": "[Channel2],filterLow",
+      "description": "SHIFT_EQ_LOW 2"
+    },
+    {
+      "control": "deck1.knob_3",
+      "bind": "[Channel1],filterMid",
+      "description": "SHIFT_EQ_MID 1"
+    },
+    {
+      "control": "deck2.knob_3",
+      "bind": "[Channel2],filterMid",
+      "description": "SHIFT_EQ_MID 2"
+    },
+    {
+      "control": "deck1.knob_2",
+      "bind": "[Channel1],filterHigh",
+      "description": "SHIFT_EQ_HIGH 1"
+    },
+    {
+      "control": "deck2.knob_2",
+      "bind": "[Channel2],filterHigh",
+      "description": "SHIFT_EQ_HIGH 2"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain",
+      "description": "SHIFT_GAIN 1"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain",
+      "description": "SHIFT_GAIN 2"
+    },
+    {
+      "control": "deck1.encoder_3",
+      "js": "ReloopBeatpad.FXParamShift",
+      "group": "[Channel1]",
+      "description": "SHIFT_FXPARAM 1"
+    },
+    {
+      "control": "deck2.encoder_3",
+      "js": "ReloopBeatpad.FXParamShift",
+      "group": "[Channel2]",
+      "description": "SHIFT_FXPARAM 2"
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],pitch",
+      "description": "SHIFT_FILTER 1"
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],pitch",
+      "description": "SHIFT_FILTER 2"
+    },
+    {
+      "control": "deck1.encoder_2",
+      "js": "ReloopBeatpad.sFXSelectKnob",
+      "group": "[Channel1]",
+      "description": "SHIFT_FXSELECT 1"
+    },
+    {
+      "control": "deck2.encoder_2",
+      "js": "ReloopBeatpad.sFXSelectKnob",
+      "group": "[Channel2]",
+      "description": "SHIFT_FXSELECT 2"
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "ReloopBeatpad.LoopSizeKnob",
+      "group": "[Channel1]",
+      "description": "SHIFT_LOOPSIZE 1"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "ReloopBeatpad.LoopSizeKnob",
+      "group": "[Channel2]",
+      "description": "SHIFT_LOOPSIZE 2"
+    },
+    {
+      "control": "c_knob_1",
+      "bind": "[Master],headGain",
+      "description": "SHIFT_CUE_MIX"
+    },
+    {
+      "control": "c_encoder_1",
+      "js": "ReloopBeatpad.SelectPlayList",
+      "group": "[Playlist]",
+      "description": "SHIFT_BROWSER_ENC"
+    },
+    {
+      "control": "deck1.tempo_2",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert"
+      ],
+      "description": "PITCH 1"
+    },
+    {
+      "control": "deck2.tempo_2",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ],
+      "description": "PITCH 2"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=7581",
+  "mixxx_manual": "reloop_beatpad"
+}

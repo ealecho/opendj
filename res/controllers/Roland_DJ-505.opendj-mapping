@@ -1,0 +1,2282 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Roland DJ-505",
+  "author": "Jan Holthuis",
+  "description": "4-deck mapping for Roland DJ-505 controller",
+  "controller": {
+    "name": "Roland DJ-505",
+    "ports": [
+      "DJ-505"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Roland_DJ-505-scripts.js",
+      "prefix": "DJ505"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 00",
+      "js": "DJ505.deck[0].play.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 PLAY/PAUSE"
+    },
+    {
+      "midi": "90 01",
+      "js": "DJ505.deck[0].cue.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 CUE"
+    },
+    {
+      "midi": "90 02",
+      "js": "DJ505.deck[0].sync.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 SYNC"
+    },
+    {
+      "midi": "90 03",
+      "js": "DJ505.deck[0].sync.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 SYNC OFF"
+    },
+    {
+      "midi": "90 04",
+      "js": "DJ505.deck[0].play.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 STUTTER"
+    },
+    {
+      "midi": "90 05",
+      "js": "DJ505.deck[0].cue.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 CUE REWIND"
+    },
+    {
+      "midi": "B0 09",
+      "js": "DJ505.deck[0].tempoFader.inputMSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 TEMPO FADER (MSB)"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "DJ505.deck[0].tempoFader.inputLSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 TEMPO FADER (LSB)"
+    },
+    {
+      "midi": "90 0D",
+      "js": "DJ505.deck[0].keylock.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 KEY LOCK"
+    },
+    {
+      "midi": "90 0E",
+      "js": "DJ505.deck[0].keylock.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 TEMPO RANGE"
+    },
+    {
+      "midi": "94 00",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - HOT CUE"
+    },
+    {
+      "midi": "94 02",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - FLIP"
+    },
+    {
+      "midi": "94 03",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - CUE LOOP"
+    },
+    {
+      "midi": "94 08",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - ROLL"
+    },
+    {
+      "midi": "94 0D",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - LOOP"
+    },
+    {
+      "midi": "94 09",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - SLICER"
+    },
+    {
+      "midi": "94 0A",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - SLICER LOOP"
+    },
+    {
+      "midi": "94 04",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - TR"
+    },
+    {
+      "midi": "94 06",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - TR VELOCITY"
+    },
+    {
+      "midi": "94 05",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - PATTERN"
+    },
+    {
+      "midi": "94 0B",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - SAMPLER"
+    },
+    {
+      "midi": "94 0F",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - PITCH PLAY"
+    },
+    {
+      "midi": "94 0C",
+      "js": "DJ505.deck[0].padSection.padModeButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PADS - VELOCITY"
+    },
+    {
+      "midi": "94 14",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 1"
+    },
+    {
+      "midi": "94 15",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 2"
+    },
+    {
+      "midi": "94 16",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 3"
+    },
+    {
+      "midi": "94 17",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 4"
+    },
+    {
+      "midi": "94 18",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 5"
+    },
+    {
+      "midi": "94 19",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 6"
+    },
+    {
+      "midi": "94 1A",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 7"
+    },
+    {
+      "midi": "94 1B",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 8"
+    },
+    {
+      "midi": "94 1C",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 1 (shifted)"
+    },
+    {
+      "midi": "94 1D",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 2 (shifted)"
+    },
+    {
+      "midi": "94 1E",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 3 (shifted)"
+    },
+    {
+      "midi": "94 1F",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 4 (shifted)"
+    },
+    {
+      "midi": "94 20",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 5 (shifted)"
+    },
+    {
+      "midi": "94 21",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 6 (shifted)"
+    },
+    {
+      "midi": "94 22",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 7 (shifted)"
+    },
+    {
+      "midi": "94 23",
+      "js": "DJ505.deck[0].padSection.padPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PAD 8 (shifted)"
+    },
+    {
+      "midi": "94 32",
+      "bind": "[Channel1],loop_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP ACTIVE"
+    },
+    {
+      "midi": "94 33",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 RELOOP/EXIT"
+    },
+    {
+      "midi": "94 34",
+      "bind": "[Channel1],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP 1/2X"
+    },
+    {
+      "midi": "94 35",
+      "bind": "[Channel1],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP 2X"
+    },
+    {
+      "midi": "94 36",
+      "bind": "[Channel1],beatjump_backward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP SHIFT 1/2X"
+    },
+    {
+      "midi": "94 37",
+      "bind": "[Channel1],beatjump_forward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP SHIFT 2X"
+    },
+    {
+      "midi": "94 38",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP IN"
+    },
+    {
+      "midi": "94 39",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 LOOP OUT"
+    },
+    {
+      "midi": "94 3B",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 SLOT SELECT"
+    },
+    {
+      "midi": "94 40",
+      "bind": "[Channel1],beatloop_activate",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 AUTO LOOP"
+    },
+    {
+      "midi": "90 06",
+      "js": "DJ505.deck[0].wheelTouch",
+      "group": "[Channel1]",
+      "description": "DECK 1 JOG WHEEL TOUCH"
+    },
+    {
+      "midi": "B0 06",
+      "js": "DJ505.deck[0].wheelTurn",
+      "group": "[Channel1]",
+      "description": "DECK 1 JOG WHEEL TURN"
+    },
+    {
+      "midi": "90 07",
+      "js": "DJ505.deck[0].slipModeButton.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 VINYL MODE"
+    },
+    {
+      "midi": "90 0F",
+      "js": "DJ505.deck[0].slipModeButton.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 SLIP MODE"
+    },
+    {
+      "midi": "B0 16",
+      "js": "DJ505.deck[0].pregain.inputMSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 TRIM (MSB)"
+    },
+    {
+      "midi": "B0 34",
+      "js": "DJ505.deck[0].pregain.inputLSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 TRIM (LSB)"
+    },
+    {
+      "midi": "B0 17",
+      "js": "DJ505.deck[0].eqKnob[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ HI (MSB)"
+    },
+    {
+      "midi": "B0 35",
+      "js": "DJ505.deck[0].eqKnob[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ HI (LSB)"
+    },
+    {
+      "midi": "B0 18",
+      "js": "DJ505.deck[0].eqKnob[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ MID (MSB)"
+    },
+    {
+      "midi": "B0 36",
+      "js": "DJ505.deck[0].eqKnob[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ MID (LSB)"
+    },
+    {
+      "midi": "B0 19",
+      "js": "DJ505.deck[0].eqKnob[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ LOW (MSB)"
+    },
+    {
+      "midi": "B0 37",
+      "js": "DJ505.deck[0].eqKnob[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "DECK 1 EQ LOW (LSB)"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "DJ505.deck[0].filter.input",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "DECK 1 FILTER"
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 1 CUE/PFL"
+    },
+    {
+      "midi": "94 28",
+      "js": "DJ505.deck[0].padSection.paramButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PARAMETER 1 MINUS"
+    },
+    {
+      "midi": "94 29",
+      "js": "DJ505.deck[0].padSection.paramButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PARAMETER 1 PLUS"
+    },
+    {
+      "midi": "94 2A",
+      "js": "DJ505.deck[0].padSection.paramButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PARAMETER 2 MINUS"
+    },
+    {
+      "midi": "94 2B",
+      "js": "DJ505.deck[0].padSection.paramButtonPressed",
+      "group": "[Channel1]",
+      "description": "DECK 1 PARAMETER 2 PLUS"
+    },
+    {
+      "midi": "90 12",
+      "js": "DJ505.deck[0].tapBPM.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 TAP"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "DJ505.deck[0].volume.inputMSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 VOLUME (MSB)"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "DJ505.deck[0].volume.inputLSB",
+      "group": "[Channel1]",
+      "description": "DECK 1 VOLUME (MSB)"
+    },
+    {
+      "midi": "92 00",
+      "js": "DJ505.deck[2].play.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 PLAY/PAUSE"
+    },
+    {
+      "midi": "92 01",
+      "js": "DJ505.deck[2].cue.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 CUE"
+    },
+    {
+      "midi": "92 02",
+      "js": "DJ505.deck[2].sync.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 SYNC"
+    },
+    {
+      "midi": "92 03",
+      "js": "DJ505.deck[2].sync.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 SYNC OFF"
+    },
+    {
+      "midi": "92 04",
+      "js": "DJ505.deck[2].play.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 STUTTER"
+    },
+    {
+      "midi": "92 05",
+      "js": "DJ505.deck[2].cue.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 CUE REWIND"
+    },
+    {
+      "midi": "B2 09",
+      "js": "DJ505.deck[2].tempoFader.inputMSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 TEMPO FADER (MSB)"
+    },
+    {
+      "midi": "B2 3B",
+      "js": "DJ505.deck[2].tempoFader.inputLSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 TEMPO FADER (LSB)"
+    },
+    {
+      "midi": "92 0D",
+      "js": "DJ505.deck[2].keylock.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 KEY LOCK"
+    },
+    {
+      "midi": "92 0E",
+      "js": "DJ505.deck[2].keylock.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 TEMPO RANGE"
+    },
+    {
+      "midi": "96 00",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - HOT CUE"
+    },
+    {
+      "midi": "96 02",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - FLIP"
+    },
+    {
+      "midi": "96 03",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - CUE LOOP"
+    },
+    {
+      "midi": "96 08",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - ROLL"
+    },
+    {
+      "midi": "96 0D",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - LOOP"
+    },
+    {
+      "midi": "96 09",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - SLICER"
+    },
+    {
+      "midi": "96 0A",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - SLICER LOOP"
+    },
+    {
+      "midi": "96 04",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - TR"
+    },
+    {
+      "midi": "96 06",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - TR VELOCITY"
+    },
+    {
+      "midi": "96 05",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - PATTERN"
+    },
+    {
+      "midi": "96 0B",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - SAMPLER"
+    },
+    {
+      "midi": "96 0F",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - PITCH PLAY"
+    },
+    {
+      "midi": "96 0C",
+      "js": "DJ505.deck[2].padSection.padModeButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PADS - VELOCITY"
+    },
+    {
+      "midi": "96 14",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 1"
+    },
+    {
+      "midi": "96 15",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 2"
+    },
+    {
+      "midi": "96 16",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 3"
+    },
+    {
+      "midi": "96 17",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 4"
+    },
+    {
+      "midi": "96 18",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 5"
+    },
+    {
+      "midi": "96 19",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 6"
+    },
+    {
+      "midi": "96 1A",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 7"
+    },
+    {
+      "midi": "96 1B",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 8"
+    },
+    {
+      "midi": "96 1C",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 1 (shifted)"
+    },
+    {
+      "midi": "96 1D",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 2 (shifted)"
+    },
+    {
+      "midi": "96 1E",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 3 (shifted)"
+    },
+    {
+      "midi": "96 1F",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 4 (shifted)"
+    },
+    {
+      "midi": "96 20",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 5 (shifted)"
+    },
+    {
+      "midi": "96 21",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 6 (shifted)"
+    },
+    {
+      "midi": "96 22",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 7 (shifted)"
+    },
+    {
+      "midi": "96 23",
+      "js": "DJ505.deck[2].padSection.padPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PAD 8 (shifted)"
+    },
+    {
+      "midi": "96 32",
+      "bind": "[Channel3],loop_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP ACTIVE"
+    },
+    {
+      "midi": "96 33",
+      "bind": "[Channel3],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 RELOOP/EXIT"
+    },
+    {
+      "midi": "96 34",
+      "bind": "[Channel3],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP 1/2X"
+    },
+    {
+      "midi": "96 35",
+      "bind": "[Channel3],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP 2X"
+    },
+    {
+      "midi": "96 36",
+      "bind": "[Channel3],beatjump_backward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP SHIFT 1/2X"
+    },
+    {
+      "midi": "96 37",
+      "bind": "[Channel3],beatjump_forward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP SHIFT 2X"
+    },
+    {
+      "midi": "96 38",
+      "bind": "[Channel3],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP IN"
+    },
+    {
+      "midi": "96 39",
+      "bind": "[Channel3],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 LOOP OUT"
+    },
+    {
+      "midi": "96 3B",
+      "bind": "[Channel3],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 SLOT SELECT"
+    },
+    {
+      "midi": "96 40",
+      "bind": "[Channel3],beatloop_activate",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 AUTO LOOP"
+    },
+    {
+      "midi": "92 06",
+      "js": "DJ505.deck[2].wheelTouch",
+      "group": "[Channel3]",
+      "description": "DECK 3 JOG WHEEL TOUCH"
+    },
+    {
+      "midi": "B2 06",
+      "js": "DJ505.deck[2].wheelTurn",
+      "group": "[Channel3]",
+      "description": "DECK 3 JOG WHEEL TURN"
+    },
+    {
+      "midi": "92 07",
+      "js": "DJ505.deck[2].slipModeButton.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 VINYL MODE"
+    },
+    {
+      "midi": "92 0F",
+      "js": "DJ505.deck[2].slipModeButton.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 SLIP MODE"
+    },
+    {
+      "midi": "B2 16",
+      "js": "DJ505.deck[2].pregain.inputMSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 TRIM (MSB)"
+    },
+    {
+      "midi": "B2 34",
+      "js": "DJ505.deck[2].pregain.inputLSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 TRIM (LSB)"
+    },
+    {
+      "midi": "B2 17",
+      "js": "DJ505.deck[2].eqKnob[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ HI (MSB)"
+    },
+    {
+      "midi": "B2 35",
+      "js": "DJ505.deck[2].eqKnob[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ HI (LSB)"
+    },
+    {
+      "midi": "B2 18",
+      "js": "DJ505.deck[2].eqKnob[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ MID (MSB)"
+    },
+    {
+      "midi": "B2 36",
+      "js": "DJ505.deck[2].eqKnob[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ MID (LSB)"
+    },
+    {
+      "midi": "B2 19",
+      "js": "DJ505.deck[2].eqKnob[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ LOW (MSB)"
+    },
+    {
+      "midi": "B2 37",
+      "js": "DJ505.deck[2].eqKnob[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "DECK 3 EQ LOW (LSB)"
+    },
+    {
+      "midi": "B2 1A",
+      "js": "DJ505.deck[2].filter.input",
+      "group": "[QuickEffectRack1_[Channel3]]",
+      "description": "DECK 3 FILTER"
+    },
+    {
+      "midi": "92 1B",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 3 CUE/PFL"
+    },
+    {
+      "midi": "96 28",
+      "js": "DJ505.deck[2].padSection.paramButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PARAMETER 1 MINUS"
+    },
+    {
+      "midi": "96 29",
+      "js": "DJ505.deck[2].padSection.paramButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PARAMETER 1 PLUS"
+    },
+    {
+      "midi": "96 2A",
+      "js": "DJ505.deck[2].padSection.paramButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PARAMETER 2 MINUS"
+    },
+    {
+      "midi": "96 2B",
+      "js": "DJ505.deck[2].padSection.paramButtonPressed",
+      "group": "[Channel3]",
+      "description": "DECK 3 PARAMETER 2 PLUS"
+    },
+    {
+      "midi": "92 12",
+      "js": "DJ505.deck[2].tapBPM.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 TAP"
+    },
+    {
+      "midi": "B2 1C",
+      "js": "DJ505.deck[2].volume.inputMSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 VOLUME (MSB)"
+    },
+    {
+      "midi": "B2 3A",
+      "js": "DJ505.deck[2].volume.inputLSB",
+      "group": "[Channel3]",
+      "description": "DECK 3 VOLUME (MSB)"
+    },
+    {
+      "midi": "91 00",
+      "js": "DJ505.deck[1].play.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 PLAY/PAUSE"
+    },
+    {
+      "midi": "91 01",
+      "js": "DJ505.deck[1].cue.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 CUE"
+    },
+    {
+      "midi": "91 02",
+      "js": "DJ505.deck[1].sync.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 SYNC"
+    },
+    {
+      "midi": "91 03",
+      "js": "DJ505.deck[1].sync.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 SYNC OFF"
+    },
+    {
+      "midi": "91 04",
+      "js": "DJ505.deck[1].play.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 STUTTER"
+    },
+    {
+      "midi": "91 05",
+      "js": "DJ505.deck[1].cue.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 CUE REWIND"
+    },
+    {
+      "midi": "B1 09",
+      "js": "DJ505.deck[1].tempoFader.inputMSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 TEMPO FADER (MSB)"
+    },
+    {
+      "midi": "B1 3B",
+      "js": "DJ505.deck[1].tempoFader.inputLSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 TEMPO FADER (LSB)"
+    },
+    {
+      "midi": "91 0D",
+      "js": "DJ505.deck[1].keylock.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 KEY LOCK"
+    },
+    {
+      "midi": "91 0E",
+      "js": "DJ505.deck[1].keylock.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 TEMPO RANGE"
+    },
+    {
+      "midi": "95 00",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - HOT CUE"
+    },
+    {
+      "midi": "95 02",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - FLIP"
+    },
+    {
+      "midi": "95 03",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - CUE LOOP"
+    },
+    {
+      "midi": "95 08",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - ROLL"
+    },
+    {
+      "midi": "95 0D",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - LOOP"
+    },
+    {
+      "midi": "95 09",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - SLICER"
+    },
+    {
+      "midi": "95 0A",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - SLICER LOOP"
+    },
+    {
+      "midi": "95 04",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - TR"
+    },
+    {
+      "midi": "95 06",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - TR VELOCITY"
+    },
+    {
+      "midi": "95 05",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - PATTERN"
+    },
+    {
+      "midi": "95 0B",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - SAMPLER"
+    },
+    {
+      "midi": "95 0F",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - PITCH PLAY"
+    },
+    {
+      "midi": "95 0C",
+      "js": "DJ505.deck[1].padSection.padModeButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PADS - VELOCITY"
+    },
+    {
+      "midi": "95 14",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 1"
+    },
+    {
+      "midi": "95 15",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 2"
+    },
+    {
+      "midi": "95 16",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 3"
+    },
+    {
+      "midi": "95 17",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 4"
+    },
+    {
+      "midi": "95 18",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 5"
+    },
+    {
+      "midi": "95 19",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 6"
+    },
+    {
+      "midi": "95 1A",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 7"
+    },
+    {
+      "midi": "95 1B",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 8"
+    },
+    {
+      "midi": "95 1C",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 1 (shifted)"
+    },
+    {
+      "midi": "95 1D",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 2 (shifted)"
+    },
+    {
+      "midi": "95 1E",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 3 (shifted)"
+    },
+    {
+      "midi": "95 1F",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 4 (shifted)"
+    },
+    {
+      "midi": "95 20",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 5 (shifted)"
+    },
+    {
+      "midi": "95 21",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 6 (shifted)"
+    },
+    {
+      "midi": "95 22",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 7 (shifted)"
+    },
+    {
+      "midi": "95 23",
+      "js": "DJ505.deck[1].padSection.padPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PAD 8 (shifted)"
+    },
+    {
+      "midi": "95 32",
+      "bind": "[Channel2],loop_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP ACTIVE"
+    },
+    {
+      "midi": "95 33",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 RELOOP/EXIT"
+    },
+    {
+      "midi": "95 34",
+      "bind": "[Channel2],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP 1/2X"
+    },
+    {
+      "midi": "95 35",
+      "bind": "[Channel2],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP 2X"
+    },
+    {
+      "midi": "95 36",
+      "bind": "[Channel2],beatjump_backward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP SHIFT 1/2X"
+    },
+    {
+      "midi": "95 37",
+      "bind": "[Channel2],beatjump_forward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP SHIFT 2X"
+    },
+    {
+      "midi": "95 38",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP IN"
+    },
+    {
+      "midi": "95 39",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 LOOP OUT"
+    },
+    {
+      "midi": "95 3B",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 SLOT SELECT"
+    },
+    {
+      "midi": "95 40",
+      "bind": "[Channel2],beatloop_activate",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 AUTO LOOP"
+    },
+    {
+      "midi": "91 06",
+      "js": "DJ505.deck[1].wheelTouch",
+      "group": "[Channel2]",
+      "description": "DECK 2 JOG WHEEL TOUCH"
+    },
+    {
+      "midi": "B1 06",
+      "js": "DJ505.deck[1].wheelTurn",
+      "group": "[Channel2]",
+      "description": "DECK 2 JOG WHEEL TURN"
+    },
+    {
+      "midi": "91 07",
+      "js": "DJ505.deck[1].slipModeButton.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 VINYL MODE"
+    },
+    {
+      "midi": "91 0F",
+      "js": "DJ505.deck[1].slipModeButton.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 SLIP MODE"
+    },
+    {
+      "midi": "B1 16",
+      "js": "DJ505.deck[1].pregain.inputMSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 TRIM (MSB)"
+    },
+    {
+      "midi": "B1 34",
+      "js": "DJ505.deck[1].pregain.inputLSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 TRIM (LSB)"
+    },
+    {
+      "midi": "B1 17",
+      "js": "DJ505.deck[1].eqKnob[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ HI (MSB)"
+    },
+    {
+      "midi": "B1 35",
+      "js": "DJ505.deck[1].eqKnob[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ HI (LSB)"
+    },
+    {
+      "midi": "B1 18",
+      "js": "DJ505.deck[1].eqKnob[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ MID (MSB)"
+    },
+    {
+      "midi": "B1 36",
+      "js": "DJ505.deck[1].eqKnob[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ MID (LSB)"
+    },
+    {
+      "midi": "B1 19",
+      "js": "DJ505.deck[1].eqKnob[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ LOW (MSB)"
+    },
+    {
+      "midi": "B1 37",
+      "js": "DJ505.deck[1].eqKnob[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "DECK 2 EQ LOW (LSB)"
+    },
+    {
+      "midi": "B1 1A",
+      "js": "DJ505.deck[1].filter.input",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "DECK 2 FILTER"
+    },
+    {
+      "midi": "91 1B",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 2 CUE/PFL"
+    },
+    {
+      "midi": "95 28",
+      "js": "DJ505.deck[1].padSection.paramButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PARAMETER 1 MINUS"
+    },
+    {
+      "midi": "95 29",
+      "js": "DJ505.deck[1].padSection.paramButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PARAMETER 1 PLUS"
+    },
+    {
+      "midi": "95 2A",
+      "js": "DJ505.deck[1].padSection.paramButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PARAMETER 2 MINUS"
+    },
+    {
+      "midi": "95 2B",
+      "js": "DJ505.deck[1].padSection.paramButtonPressed",
+      "group": "[Channel2]",
+      "description": "DECK 2 PARAMETER 2 PLUS"
+    },
+    {
+      "midi": "91 12",
+      "js": "DJ505.deck[1].tapBPM.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 TAP"
+    },
+    {
+      "midi": "B1 1C",
+      "js": "DJ505.deck[1].volume.inputMSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 VOLUME (MSB)"
+    },
+    {
+      "midi": "B1 3A",
+      "js": "DJ505.deck[1].volume.inputLSB",
+      "group": "[Channel2]",
+      "description": "DECK 2 VOLUME (MSB)"
+    },
+    {
+      "midi": "93 00",
+      "js": "DJ505.deck[3].play.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 PLAY/PAUSE"
+    },
+    {
+      "midi": "93 01",
+      "js": "DJ505.deck[3].cue.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 CUE"
+    },
+    {
+      "midi": "93 02",
+      "js": "DJ505.deck[3].sync.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 SYNC"
+    },
+    {
+      "midi": "93 03",
+      "js": "DJ505.deck[3].sync.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 SYNC OFF"
+    },
+    {
+      "midi": "93 04",
+      "js": "DJ505.deck[3].play.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 STUTTER"
+    },
+    {
+      "midi": "93 05",
+      "js": "DJ505.deck[3].cue.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 CUE REWIND"
+    },
+    {
+      "midi": "B3 09",
+      "js": "DJ505.deck[3].tempoFader.inputMSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 TEMPO FADER (MSB)"
+    },
+    {
+      "midi": "B3 3B",
+      "js": "DJ505.deck[3].tempoFader.inputLSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 TEMPO FADER (LSB)"
+    },
+    {
+      "midi": "93 0D",
+      "js": "DJ505.deck[3].keylock.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 KEY LOCK"
+    },
+    {
+      "midi": "93 0E",
+      "js": "DJ505.deck[3].keylock.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 TEMPO RANGE"
+    },
+    {
+      "midi": "97 00",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - HOT CUE"
+    },
+    {
+      "midi": "97 02",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - FLIP"
+    },
+    {
+      "midi": "97 03",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - CUE LOOP"
+    },
+    {
+      "midi": "97 08",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - ROLL"
+    },
+    {
+      "midi": "97 0D",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - LOOP"
+    },
+    {
+      "midi": "97 09",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - SLICER"
+    },
+    {
+      "midi": "97 0A",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - SLICER LOOP"
+    },
+    {
+      "midi": "97 04",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - TR"
+    },
+    {
+      "midi": "97 06",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - TR VELOCITY"
+    },
+    {
+      "midi": "97 05",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - PATTERN"
+    },
+    {
+      "midi": "97 0B",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - SAMPLER"
+    },
+    {
+      "midi": "97 0F",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - PITCH PLAY"
+    },
+    {
+      "midi": "97 0C",
+      "js": "DJ505.deck[3].padSection.padModeButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PADS - VELOCITY"
+    },
+    {
+      "midi": "97 14",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 1"
+    },
+    {
+      "midi": "97 15",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 2"
+    },
+    {
+      "midi": "97 16",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 3"
+    },
+    {
+      "midi": "97 17",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 4"
+    },
+    {
+      "midi": "97 18",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 5"
+    },
+    {
+      "midi": "97 19",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 6"
+    },
+    {
+      "midi": "97 1A",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 7"
+    },
+    {
+      "midi": "97 1B",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 8"
+    },
+    {
+      "midi": "97 1C",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 1 (shifted)"
+    },
+    {
+      "midi": "97 1D",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 2 (shifted)"
+    },
+    {
+      "midi": "97 1E",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 3 (shifted)"
+    },
+    {
+      "midi": "97 1F",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 4 (shifted)"
+    },
+    {
+      "midi": "97 20",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 5 (shifted)"
+    },
+    {
+      "midi": "97 21",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 6 (shifted)"
+    },
+    {
+      "midi": "97 22",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 7 (shifted)"
+    },
+    {
+      "midi": "97 23",
+      "js": "DJ505.deck[3].padSection.padPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PAD 8 (shifted)"
+    },
+    {
+      "midi": "97 32",
+      "bind": "[Channel4],loop_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP ACTIVE"
+    },
+    {
+      "midi": "97 33",
+      "bind": "[Channel4],reloop_toggle",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 RELOOP/EXIT"
+    },
+    {
+      "midi": "97 34",
+      "bind": "[Channel4],loop_halve",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP 1/2X"
+    },
+    {
+      "midi": "97 35",
+      "bind": "[Channel4],loop_double",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP 2X"
+    },
+    {
+      "midi": "97 36",
+      "bind": "[Channel4],beatjump_backward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP SHIFT 1/2X"
+    },
+    {
+      "midi": "97 37",
+      "bind": "[Channel4],beatjump_forward",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP SHIFT 2X"
+    },
+    {
+      "midi": "97 38",
+      "bind": "[Channel4],loop_in",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP IN"
+    },
+    {
+      "midi": "97 39",
+      "bind": "[Channel4],loop_out",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 LOOP OUT"
+    },
+    {
+      "midi": "97 3B",
+      "bind": "[Channel4],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 SLOT SELECT"
+    },
+    {
+      "midi": "97 40",
+      "bind": "[Channel4],beatloop_activate",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 AUTO LOOP"
+    },
+    {
+      "midi": "93 06",
+      "js": "DJ505.deck[3].wheelTouch",
+      "group": "[Channel4]",
+      "description": "DECK 4 JOG WHEEL TOUCH"
+    },
+    {
+      "midi": "B3 06",
+      "js": "DJ505.deck[3].wheelTurn",
+      "group": "[Channel4]",
+      "description": "DECK 4 JOG WHEEL TURN"
+    },
+    {
+      "midi": "93 07",
+      "js": "DJ505.deck[3].slipModeButton.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 VINYL MODE"
+    },
+    {
+      "midi": "93 0F",
+      "js": "DJ505.deck[3].slipModeButton.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 SLIP MODE"
+    },
+    {
+      "midi": "B3 16",
+      "js": "DJ505.deck[3].pregain.inputMSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 TRIM (MSB)"
+    },
+    {
+      "midi": "B3 34",
+      "js": "DJ505.deck[3].pregain.inputLSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 TRIM (LSB)"
+    },
+    {
+      "midi": "B3 17",
+      "js": "DJ505.deck[3].eqKnob[3].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ HI (MSB)"
+    },
+    {
+      "midi": "B3 35",
+      "js": "DJ505.deck[3].eqKnob[3].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ HI (LSB)"
+    },
+    {
+      "midi": "B3 18",
+      "js": "DJ505.deck[3].eqKnob[2].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ MID (MSB)"
+    },
+    {
+      "midi": "B3 36",
+      "js": "DJ505.deck[3].eqKnob[2].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ MID (LSB)"
+    },
+    {
+      "midi": "B3 19",
+      "js": "DJ505.deck[3].eqKnob[1].inputMSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ LOW (MSB)"
+    },
+    {
+      "midi": "B3 37",
+      "js": "DJ505.deck[3].eqKnob[1].inputLSB",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "DECK 4 EQ LOW (LSB)"
+    },
+    {
+      "midi": "B3 1A",
+      "js": "DJ505.deck[3].filter.input",
+      "group": "[QuickEffectRack1_[Channel4]]",
+      "description": "DECK 4 FILTER"
+    },
+    {
+      "midi": "93 1B",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "DECK 4 CUE/PFL"
+    },
+    {
+      "midi": "97 28",
+      "js": "DJ505.deck[3].padSection.paramButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PARAMETER 1 MINUS"
+    },
+    {
+      "midi": "97 29",
+      "js": "DJ505.deck[3].padSection.paramButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PARAMETER 1 PLUS"
+    },
+    {
+      "midi": "97 2A",
+      "js": "DJ505.deck[3].padSection.paramButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PARAMETER 2 MINUS"
+    },
+    {
+      "midi": "97 2B",
+      "js": "DJ505.deck[3].padSection.paramButtonPressed",
+      "group": "[Channel4]",
+      "description": "DECK 4 PARAMETER 2 PLUS"
+    },
+    {
+      "midi": "93 12",
+      "js": "DJ505.deck[3].tapBPM.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 TAP"
+    },
+    {
+      "midi": "B3 1C",
+      "js": "DJ505.deck[3].volume.inputMSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 VOLUME (MSB)"
+    },
+    {
+      "midi": "B3 3A",
+      "js": "DJ505.deck[3].volume.inputLSB",
+      "group": "[Channel4]",
+      "description": "DECK 4 VOLUME (LSB)"
+    },
+    {
+      "midi": "90 08",
+      "js": "DJ505.deck3Button.input",
+      "group": "[Channel1]",
+      "description": "DECK 3 ENABLE"
+    },
+    {
+      "midi": "91 08",
+      "js": "DJ505.deck4Button.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 ENABLE"
+    },
+    {
+      "midi": "98 00",
+      "js": "DJ505.effectUnit[0].enableButtons[1].input",
+      "group": "[Master]",
+      "description": "FX 1 ON 1"
+    },
+    {
+      "midi": "98 01",
+      "js": "DJ505.effectUnit[0].enableButtons[2].input",
+      "group": "[Master]",
+      "description": "FX 1 ON 2"
+    },
+    {
+      "midi": "98 02",
+      "js": "DJ505.effectUnit[0].enableButtons[3].input",
+      "group": "[Master]",
+      "description": "FX 1 ON 3"
+    },
+    {
+      "midi": "98 04",
+      "js": "DJ505.effectUnit[0].effectFocusButton.input",
+      "group": "[Master]",
+      "description": "FX 1 TAP"
+    },
+    {
+      "midi": "98 0B",
+      "js": "DJ505.effectUnit[0].enableButtons[1].input",
+      "group": "[Master]",
+      "description": "FX 1 FX SELECT 1"
+    },
+    {
+      "midi": "98 0C",
+      "js": "DJ505.effectUnit[0].enableButtons[2].input",
+      "group": "[Master]",
+      "description": "FX 1 FX SELECT 2"
+    },
+    {
+      "midi": "98 0D",
+      "js": "DJ505.effectUnit[0].enableButtons[3].input",
+      "group": "[Master]",
+      "description": "FX 1 FX SELECT 3"
+    },
+    {
+      "midi": "98 0A",
+      "js": "DJ505.effectUnit[0].effectFocusButton.input",
+      "group": "[Master]",
+      "description": "FX 1 FX MODE"
+    },
+    {
+      "midi": "B8 00",
+      "js": "DJ505.effectUnit[0].knobs[1].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 1"
+    },
+    {
+      "midi": "B8 01",
+      "js": "DJ505.effectUnit[0].knobs[2].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 2"
+    },
+    {
+      "midi": "B8 02",
+      "js": "DJ505.effectUnit[0].knobs[3].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 3"
+    },
+    {
+      "midi": "B8 0B",
+      "js": "DJ505.effectUnit[0].knobs[1].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 1 (shifted)"
+    },
+    {
+      "midi": "B8 0C",
+      "js": "DJ505.effectUnit[0].knobs[2].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 2 (shifted)"
+    },
+    {
+      "midi": "B8 0D",
+      "js": "DJ505.effectUnit[0].knobs[3].input",
+      "group": "[Master]",
+      "description": "FX 1 KNOB 3 (shifted)"
+    },
+    {
+      "midi": "B8 03",
+      "js": "DJ505.effectUnit[0].dryWetKnob.input",
+      "group": "[Master]",
+      "description": "FX 1 BEATS KNOB"
+    },
+    {
+      "midi": "98 03",
+      "js": "DJ505.effectUnit[0].dryWetKnob.input",
+      "group": "[Master]",
+      "description": "FX 1 BEATS KNOB PRESS"
+    },
+    {
+      "midi": "98 05",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 1 CH ASSIGN 1"
+    },
+    {
+      "midi": "98 06",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 1 CH ASSIGN 2"
+    },
+    {
+      "midi": "98 07",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 1 CH ASSIGN 3"
+    },
+    {
+      "midi": "98 08",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 1 CH ASSIGN 4"
+    },
+    {
+      "midi": "98 09",
+      "bind": "[EffectRack1_EffectUnit1],group_[Auxiliary1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN TR/SAMPLER"
+    },
+    {
+      "midi": "99 00",
+      "js": "DJ505.effectUnit[1].enableButtons[1].input",
+      "group": "[Master]",
+      "description": "FX 2 ON 1"
+    },
+    {
+      "midi": "99 01",
+      "js": "DJ505.effectUnit[1].enableButtons[2].input",
+      "group": "[Master]",
+      "description": "FX 2 ON 2"
+    },
+    {
+      "midi": "99 02",
+      "js": "DJ505.effectUnit[1].enableButtons[3].input",
+      "group": "[Master]",
+      "description": "FX 2 ON 3"
+    },
+    {
+      "midi": "99 04",
+      "js": "DJ505.effectUnit[1].effectFocusButton.input",
+      "group": "[Master]",
+      "description": "FX 2 TAP"
+    },
+    {
+      "midi": "99 0B",
+      "js": "DJ505.effectUnit[1].enableButtons[1].input",
+      "group": "[Master]",
+      "description": "FX 2 FX SELECT 1"
+    },
+    {
+      "midi": "99 0C",
+      "js": "DJ505.effectUnit[1].enableButtons[2].input",
+      "group": "[Master]",
+      "description": "FX 2 FX SELECT 2"
+    },
+    {
+      "midi": "99 0D",
+      "js": "DJ505.effectUnit[1].enableButtons[3].input",
+      "group": "[Master]",
+      "description": "FX 2 FX SELECT 3"
+    },
+    {
+      "midi": "99 0A",
+      "js": "DJ505.effectUnit[1].effectFocusButton.input",
+      "group": "[Master]",
+      "description": "FX 2 FX MODE"
+    },
+    {
+      "midi": "B9 00",
+      "js": "DJ505.effectUnit[1].knobs[1].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 1"
+    },
+    {
+      "midi": "B9 01",
+      "js": "DJ505.effectUnit[1].knobs[2].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 2"
+    },
+    {
+      "midi": "B9 02",
+      "js": "DJ505.effectUnit[1].knobs[3].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 3"
+    },
+    {
+      "midi": "B9 0B",
+      "js": "DJ505.effectUnit[1].knobs[1].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 1 (shifted)"
+    },
+    {
+      "midi": "B9 0C",
+      "js": "DJ505.effectUnit[1].knobs[2].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 2 (shifted)"
+    },
+    {
+      "midi": "B9 0D",
+      "js": "DJ505.effectUnit[1].knobs[3].input",
+      "group": "[Master]",
+      "description": "FX 2 KNOB 3 (shifted)"
+    },
+    {
+      "midi": "B9 03",
+      "js": "DJ505.effectUnit[1].dryWetKnob.input",
+      "group": "[Master]",
+      "description": "FX 2 BEATS KNOB"
+    },
+    {
+      "midi": "99 03",
+      "js": "DJ505.effectUnit[1].dryWetKnob.input",
+      "group": "[Master]",
+      "description": "FX 2 BEATS KNOB PRESS"
+    },
+    {
+      "midi": "99 05",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN 1"
+    },
+    {
+      "midi": "99 06",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN 2"
+    },
+    {
+      "midi": "99 07",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN 3"
+    },
+    {
+      "midi": "99 08",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN 4"
+    },
+    {
+      "midi": "99 09",
+      "bind": "[EffectRack1_EffectUnit2],group_[Auxiliary1]_enable",
+      "options": [
+        "button"
+      ],
+      "description": "FX 2 CH ASSIGN TR/SAMPLER"
+    },
+    {
+      "midi": "9F 00",
+      "js": "DJ505.shiftButton",
+      "group": "[Master]",
+      "description": "SHIFT"
+    },
+    {
+      "midi": "9F 02",
+      "js": "DJ505.leftLoadTrackButton.input",
+      "group": "[Channel1]",
+      "description": "DECK 1 LOAD"
+    },
+    {
+      "midi": "9F 04",
+      "js": "DJ505.leftLoadTrackButton.input",
+      "group": "[Channel3]",
+      "description": "DECK 3 LOAD"
+    },
+    {
+      "midi": "9F 03",
+      "js": "DJ505.rightLoadTrackButton.input",
+      "group": "[Channel2]",
+      "description": "DECK 2 LOAD"
+    },
+    {
+      "midi": "9F 05",
+      "js": "DJ505.rightLoadTrackButton.input",
+      "group": "[Channel4]",
+      "description": "DECK 4 LOAD"
+    },
+    {
+      "midi": "9F 13",
+      "js": "DJ505.sortLibrary",
+      "group": "[Library]",
+      "description": "BPM"
+    },
+    {
+      "midi": "9F 1E",
+      "js": "DJ505.sortLibrary",
+      "group": "[Library]",
+      "description": "KEY"
+    },
+    {
+      "midi": "BF 00",
+      "js": "DJ505.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB"
+    },
+    {
+      "midi": "BF 01",
+      "js": "DJ505.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB (shifted)"
+    },
+    {
+      "midi": "9F 06",
+      "js": "DJ505.browseEncoder.input",
+      "group": "[Library]",
+      "description": "BROWSER KNOB PRESS"
+    },
+    {
+      "midi": "9F 07",
+      "js": "DJ505.backButton.input",
+      "group": "[Library]",
+      "description": "BACK"
+    },
+    {
+      "midi": "9F 12",
+      "js": "DJ505.sortLibrary",
+      "group": "[Library]",
+      "description": "SONG"
+    },
+    {
+      "midi": "9F 1B",
+      "js": "DJ505.addPrepareButton.input",
+      "group": "[Library]",
+      "description": "ADD PREPARE"
+    },
+    {
+      "midi": "9F 14",
+      "js": "DJ505.sortLibrary",
+      "group": "[Library]",
+      "description": "ARTIST"
+    },
+    {
+      "midi": "BF 08",
+      "js": "DJ505.crossfader.inputMSB",
+      "group": "[Master]",
+      "description": "CROSS FADER (MSB)"
+    },
+    {
+      "midi": "BF 58",
+      "js": "DJ505.crossfader.inputLSB",
+      "group": "[Master]",
+      "description": "CROSS FADER (LSB)"
+    },
+    {
+      "midi": "BF 1A",
+      "js": "DJ505.sampler.levelKnob.input",
+      "group": "[Master]",
+      "description": "TR/SAMPLER LEVEL"
+    },
+    {
+      "midi": "9F 1D",
+      "bind": "[Auxiliary1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "TR/SAMPLER CUE/PFL"
+    },
+    {
+      "midi": "BF 09",
+      "js": "DJ505.crossfader.setCurve",
+      "group": "[Mixer Profile]",
+      "description": "CROSS FADER CURVE"
+    },
+    {
+      "midi": "9F 09",
+      "js": "DJ505.crossfader.setReverse",
+      "group": "[Mixer Profile]",
+      "description": "CROSS FADER REVERSE ON/OFF"
+    },
+    {
+      "midi": "B0 22",
+      "js": "DJ505.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 1 PC/LINE/PHONO"
+    },
+    {
+      "midi": "B1 22",
+      "js": "DJ505.setChannelInput",
+      "group": "[Master]",
+      "description": "CH 2 PC/LINE/PHONO"
+    },
+    {
+      "midi": "EF",
+      "js": "DJ505.sampler.bpmKnobTurned",
+      "group": "[Master]",
+      "description": "TR-S VALUE"
+    },
+    {
+      "midi": "9F 53",
+      "js": "DJ505.sampler.syncButtonPressed",
+      "group": "[Master]",
+      "description": "TR-S SYNC"
+    },
+    {
+      "midi": "9F 55",
+      "js": "DJ505.sampler.syncButtonPressed",
+      "group": "[Master]",
+      "description": "TR-S SYNC OFF"
+    },
+    {
+      "midi": "9F 21",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler1]",
+      "description": "SERATO SAMPLER S1 PLAYBACK"
+    },
+    {
+      "midi": "9F 22",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler2]",
+      "description": "SERATO SAMPLER S2 PLAYBACK"
+    },
+    {
+      "midi": "9F 23",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler3]",
+      "description": "SERATO SAMPLER S3 PLAYBACK"
+    },
+    {
+      "midi": "9F 24",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler4]",
+      "description": "SERATO SAMPLER S4 PLAYBACK"
+    },
+    {
+      "midi": "9F 25",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler5]",
+      "description": "SERATO SAMPLER S5 PLAYBACK"
+    },
+    {
+      "midi": "9F 26",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler6]",
+      "description": "SERATO SAMPLER S6 PLAYBACK"
+    },
+    {
+      "midi": "9F 2E",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler7]",
+      "description": "SERATO SAMPLER S7 PLAYBACK"
+    },
+    {
+      "midi": "9F 2F",
+      "js": "DJ505.sampler.customSamplePlayback",
+      "group": "[Sampler8]",
+      "description": "SERATO SAMPLER S8 PLAYBACK"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/roland-dj-505/17916",
+  "mixxx_manual": "roland_dj_505"
+}

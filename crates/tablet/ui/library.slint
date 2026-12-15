@@ -13,6 +13,8 @@ import { Folder, SideRow, TrackRow } from "../../app/ui/library_state.slint";
 export component TabletLibrary inherits Rectangle {
     in property <[Folder]> folders;
     in property <int> current-folder;
+    // The Mac's library is here: the tree is headed Library, not Folders.
+    in property <bool> shared;
     in property <[TrackRow]> rows;
     in-out property <int> selected;
     in property <string> folder-name;
@@ -53,8 +55,10 @@ export component TabletLibrary inherits Rectangle {
             width: 200px;
             folders: root.folders;
             current: root.current-folder;
-            // As Files: the folders, without the library's Lists and History.
-            source: 1;
+            // With the Mac's library, as the desktop's Library (its refresh
+            // button reads the newest backup again); else as Files.
+            source: root.shared ? 0 : 1;
+            show-tabs: false;
             select(i) => {
                 root.select-folder(i);
             }

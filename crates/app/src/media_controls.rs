@@ -158,7 +158,8 @@ impl State {
                 if info.has_cover {
                     shown.cover = self.cover_url(&shown, &info.cover);
                 }
-                let position = (info.progress.clamp(0.0, 1.0) * info.duration.max(0.0)) as f64;
+                let progress = transport::clock(app, d).progress;
+                let position = (progress.clamp(0.0, 1.0) * info.duration.max(0.0)) as f64;
                 (shown, transport::playing(app), position)
             }
             None => (Shown::default(), false, 0.0),
@@ -296,10 +297,7 @@ fn act(app: &AppWindow, event: MediaControlEvent) {
         .row_data(d)
         .filter(|i| i.loaded)
         .map_or(0.0, |i| i.duration.max(0.0) as f64);
-    let progress = app
-        .get_decks()
-        .row_data(d)
-        .map_or(0.0, |i| i.progress as f64);
+    let progress = transport::clock(app, d).progress as f64;
     let seek_by = |seconds: f64| {
         if length > 0.0 {
             transport::seek(app, ((progress * length + seconds) / length) as f32);

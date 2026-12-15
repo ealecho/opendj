@@ -17,7 +17,7 @@ use opendj_library::stages::Stage;
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 
 use super::{
-    file_path, is_browsed, Browser, Contents, Node, Undo, KIND_AREA, KIND_HEALTH,
+    file_path, is_browsed, staging, Browser, Contents, Node, Undo, KIND_AREA, KIND_HEALTH,
     KIND_HEALTH_SECTION, KIND_IGNORED,
 };
 use crate::cover_scan;
@@ -73,7 +73,7 @@ impl Fix {
             Fix::Locate => "Find file…",
             Fix::ToWanted => "Move to Wanted",
             Fix::FindInFolder => "Look in a folder…",
-            Fix::ToTriage => "Move to In Prep",
+            Fix::ToTriage => "To Prep",
             Fix::FillFromName => "Fill from file name…",
             Fix::TagMix => "Tag as #mix",
             Fix::KeepBest => "Keep the best copies",
@@ -329,6 +329,33 @@ fn steps(check: Check) -> Vec<(Step, &'static str, &'static str)> {
 
 /// Library Health's tree: the Overview, then each section's heading
 /// with a node per check under it, then Ignored.
+/// The stages Intake lists, in the order of their pages' cards (after
+/// the checks', Ignored's and Quarantine's).
+const INTAKE: [Stage; 2] = [Stage::Inbox, Stage::Triage];
+
+fn intake_page(stage: Stage) -> usize {
+    INTAKE.iter().position(|&s| s == stage).unwrap_or(0)
+}
+
+/// Where an Intake page's buttons send the tracks listed, the usual next
+/// step first.
+fn stage_moves(stage: Stage) -> &'static [Stage] {
+    match stage {
+        Stage::Inbox => &[Stage::Triage, Stage::Collection],
+        Stage::Triage => &[Stage::Collection, Stage::Inbox],
+        Stage::Collection => &[Stage::Triage, Stage::Inbox],
+    }
+}
+
+/// What an Intake page says about its tracks.
+fn intake_about(stage: Stage) -> &'static str {
+    match stage {
+        Stage::Inbox => "New music from your downloads and watched folders. Send what you want to play To Prep: it's analyzed in the background.",
+        Stage::Triage => "Tracks you're preparing: tags, cover, rating, tempo and key. Send them To Play Ready when they're done.",
+        Stage::Collection => "Tracks ready to play.",
+    }
+}
+
 pub(super) fn health_nodes() -> Vec<Node> {
     let mut nodes = vec![Node::new(
         "Overview",
@@ -475,6 +502,14 @@ impl Browser {
                 if matches!(b.current_shown(), Some(Contents::Ignored)) {
                     let indices = b.picked_rows(first, last);
                     b.bring_back(&indices);
+                    return;
+                }
+                if let Some(stage) = b.intake_stage() {
+                    let Some(&to) = stage_moves(stage).get(action.max(0) as usize) else {
+                        return;
+                    };
+                    let indices = b.picked_rows(first, last);
+                    b.change_stage(&indices, to);
                     return;
                 }
                 if b.shows_quarantine() {
@@ -753,14 +788,12 @@ impl Browser {
                 "Find a better copy".into(),
             ),
             Check::NotMusic => s("Audiobook or podcast", "Remove from library"),
-            Check::Stray if self.folders.is_set() => {
-                s("Outside the stage folders", "Move to In Prep")
-            }
+            Check::Stray if self.folders.is_set() => s("Outside the stage folders", "To Prep"),
             Check::Stray => s("Outside the stage folders", "Remove from library"),
             Check::Outside => s(
                 "Outside your music folders",
                 if self.folders.is_set() {
-                    "Move to In Prep"
+                    "To Prep"
                 } else {
                     "Remove from library"
                 },
@@ -871,6 +904,14 @@ impl Browser {
         let start = starts.entry(check).or_insert(now);
         *start = (*start).max(now);
         (*start - now, *start)
+    }
+
+    /// The Intake stage listed in Library Health, if one is.
+    pub(super) fn intake_stage(&self) -> Option<Stage> {
+        match self.current_shown()? {
+            Contents::Stage(stage) if self.health_view => Some(stage),
+            _ => None,
+        }
     }
 
     /// The check whose tracks are listed: a case of copies is Duplicates'.
@@ -1614,9 +1655,11 @@ impl Browser {
         // The Ignored node's bar is the card after the checks'.
         let ignored = on && matches!(current, Some(Contents::Ignored));
         let quarantine = on && matches!(current, Some(Contents::Quarantine));
+        let intake = self.intake_stage().filter(|_| on);
         let check = check
             .or(ignored.then_some(Check::ALL.len()))
-            .or(quarantine.then_some(Check::ALL.len() + 1));
+            .or(quarantine.then_some(Check::ALL.len() + 1))
+            .or(intake.map(|s| Check::ALL.len() + 2 + intake_page(s)));
         ui.set_check(check.map_or(-1, |c| c as i32));
         let case = self.dupe_view().flatten();
         let mut cards: Vec<HealthCard> = Check::ALL
@@ -1690,7 +1733,28 @@ impl Browser {
             counts: ModelRc::new(VecModel::from(counts)),
             menu_fixes: ModelRc::new(VecModel::from(vec![0])),
         });
+        for stage in INTAKE {
+            let fixes: Vec<SharedString> = stage_moves(stage)
+                .iter()
+                .map(|&to| staging::change_label(to).into())
+                .collect();
+            cards.push(HealthCard {
+                title: stage.title().into(),
+                about: intake_about(stage).into(),
+                count: self
+                    .library
+                    .iter()
+                    .filter(|t| !t.info.missing && self.at_stage(t, stage))
+                    .count() as i32,
+                detail: SharedString::new(),
+                fixes: ModelRc::new(VecModel::from(fixes)),
+                counts: ModelRc::default(),
+                // The track menu has the stage lines already.
+                menu_fixes: ModelRc::default(),
+            });
+        }
         ui.set_cards(ModelRc::new(VecModel::from(cards)));
+        ui.set_checks(Check::ALL.len() as i32);
         ui.set_status(self.health_status.clone().into());
         ui.set_removed(self.removed as i32);
         ui.set_copies(on && self.dupe_view().is_some());
@@ -2176,7 +2240,7 @@ impl Browser {
                 format!("{} kept as music.", tracks(indices.len()))
             }
             Fix::ToTriage => {
-                self.change_stage(indices, Stage::Triage, None);
+                self.change_stage(indices, Stage::Triage);
                 format!("{} moved to In Prep.", tracks(indices.len()))
             }
             Fix::FillFromName => self.review_file_names(indices),
@@ -2393,7 +2457,7 @@ impl Browser {
                     .filter_map(|id| self.library.iter().position(|t| t.id == *id))
                     .collect();
                 if !indices.is_empty() {
-                    self.change_stage(&indices, Stage::Triage, None);
+                    self.change_stage(&indices, Stage::Triage);
                 }
                 match indices.len() {
                     0 => format!("{} back in your library.", tracks(n)),

@@ -1,0 +1,462 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Korg nanoPAD2",
+  "author": "Rob K",
+  "description": "This is a mapping for a Korg nanoPAD2. It provides 16 hotcue controls for deck 1, 14 for deck 2, with the ability to clear each hotcue. Also provides loop controls, kill frequency switches, mute button, reverse play, etc.",
+  "controller": {
+    "name": "Korg nanoPAD2",
+    "ports": [
+      "NANOPAD2"
+    ],
+    "category": "pads"
+  },
+  "scripts": [
+    {
+      "file": "Korg-nanoPAD2-scripts.js",
+      "prefix": "NANOPAD2RK"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 25",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 27",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 29",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 31",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 33",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 24",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 26",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 28",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 30",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 32",
+      "js": "NANOPAD2RK.clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 32",
+      "js": "NANOPAD2RK.noclear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 35",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 37",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 39",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3D",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3F",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 41",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 43",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 36",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 38",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3E",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 40",
+      "js": "NANOPAD2RK.hotcueButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 42",
+      "js": "NANOPAD2RK.clear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 42",
+      "js": "NANOPAD2RK.noclear",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 45",
+      "js": "NANOPAD2RK.loopminus",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 47",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 47",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 49",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 49",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 4B",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4D",
+      "js": "NANOPAD2RK.loopplus",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Channel1],loop_in"
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel1],loop_out"
+    },
+    {
+      "midi": "90 53",
+      "js": "NANOPAD2RK.reloopButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 53",
+      "js": "NANOPAD2RK.reloopButtonRelease",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "js": "NANOPAD2RK.loopminus",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 46",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 46",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 48",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 48",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "NANOPAD2RK.loopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 4A",
+      "js": "NANOPAD2RK.loopButtonRelease",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "NANOPAD2RK.loopplus",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],loop_in"
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel2],loop_out"
+    },
+    {
+      "midi": "90 52",
+      "js": "NANOPAD2RK.reloopButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 52",
+      "js": "NANOPAD2RK.reloopButtonRelease",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 55",
+      "js": "NANOPAD2RK.muteOn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "80 55",
+      "js": "NANOPAD2RK.muteOff",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 57",
+      "bind": "[Channel1],filterLowKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 57",
+      "bind": "[Channel1],filterLowKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 59",
+      "bind": "[Channel1],filterMidKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 59",
+      "bind": "[Channel1],filterMidKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 5B",
+      "bind": "[Channel1],filterHighKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 5B",
+      "bind": "[Channel1],filterHighKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 5D",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "80 5D",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "midi": "90 5F",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "80 5F",
+      "bind": "[Channel1],reverse"
+    },
+    {
+      "midi": "90 61",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 63",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 54",
+      "js": "NANOPAD2RK.muteOn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "80 54",
+      "js": "NANOPAD2RK.muteOff",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 56",
+      "bind": "[Channel2],filterLowKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 56",
+      "bind": "[Channel2],filterLowKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 58",
+      "bind": "[Channel2],filterMidKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 58",
+      "bind": "[Channel2],filterMidKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 5A",
+      "bind": "[Channel2],filterHighKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "80 5A",
+      "bind": "[Channel2],filterHighKill",
+      "options": [
+        "switch"
+      ]
+    },
+    {
+      "midi": "90 5C",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "80 5C",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "midi": "90 5E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "80 5E",
+      "bind": "[Channel2],reverse"
+    },
+    {
+      "midi": "90 60",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 62",
+      "bind": "[Channel2],flanger"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/akai-lpd8-mapping-4-decks-30-hotcues-loops-etc-v2/13064",
+  "mixxx_manual": "korg_nanopad2"
+}

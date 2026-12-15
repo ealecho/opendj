@@ -1,0 +1,469 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Numark MIXTRACK",
+  "author": "Matteo (matteo@magm3.com), RAWRR, and uncleeugene",
+  "description": "Numark MixTrack Mapping v1.0b",
+  "controller": {
+    "name": "Numark MIXTRACK",
+    "ports": [
+      "Numark Mix Track MIDI 1"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Numark-MixTrack-scripts.js",
+      "prefix": "NumarkMixTrack"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 0C",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "B0 17",
+      "bind": "[Master],volume"
+    },
+    {
+      "midi": "B0 0B",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "midi": "B0 0A",
+      "bind": "[Master],crossfader",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "B0 1A",
+      "js": "NumarkMixTrack.selectKnob",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 69",
+      "js": "NumarkMixTrack.toggleDirectoryMode",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Playlist],LoadSelectedIntoFirstStopped"
+    },
+    {
+      "midi": "B0 1C",
+      "bind": "[Flanger],lfoDepth",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 1B",
+      "bind": "[Flanger],lfoPeriod",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "B0 1D",
+      "bind": "[Flanger],lfoDelay",
+      "options": [
+        "diff"
+      ]
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[Channel1],play"
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],cue_goto"
+    },
+    {
+      "midi": "90 59",
+      "bind": "[Channel1],cue_set"
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "midi": "90 51",
+      "js": "NumarkMixTrack.ToggleKeylock",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 65",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "midi": "90 5C",
+      "bind": "[Channel1],filterHighKill"
+    },
+    {
+      "midi": "90 5B",
+      "bind": "[Channel1],filterMidKill"
+    },
+    {
+      "midi": "90 5A",
+      "bind": "[Channel1],filterLowKill"
+    },
+    {
+      "midi": "B0 10",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "B0 12",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "B0 14",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "90 61",
+      "js": "NumarkMixTrack.toggleManualLooping",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 53",
+      "js": "NumarkMixTrack.loopIn",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 54",
+      "js": "NumarkMixTrack.loopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 55",
+      "js": "NumarkMixTrack.reLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 08",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 0D",
+      "bind": "[Channel1],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "midi": "90 48",
+      "js": "NumarkMixTrack.toggleScratchMode",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4E",
+      "js": "NumarkMixTrack.WheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "NumarkMixTrack.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 63",
+      "bind": "[Channel1],flanger"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel2],play"
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],cue_goto"
+    },
+    {
+      "midi": "90 5D",
+      "bind": "[Channel2],cue_set"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "midi": "90 52",
+      "js": "NumarkMixTrack.ToggleKeylock",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 66",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "midi": "90 60",
+      "bind": "[Channel2],filterHighKill"
+    },
+    {
+      "midi": "90 5F",
+      "bind": "[Channel2],filterMidKill"
+    },
+    {
+      "midi": "90 5E",
+      "bind": "[Channel2],filterLowKill"
+    },
+    {
+      "midi": "B0 11",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 13",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 15",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "90 62",
+      "js": "NumarkMixTrack.toggleManualLooping",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 56",
+      "js": "NumarkMixTrack.loopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 57",
+      "js": "NumarkMixTrack.loopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 58",
+      "js": "NumarkMixTrack.reLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "midi": "B0 09",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 0E",
+      "bind": "[Channel2],rate",
+      "options": [
+        "invert"
+      ]
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "midi": "90 50",
+      "js": "NumarkMixTrack.toggleScratchMode",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4D",
+      "js": "NumarkMixTrack.WheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "NumarkMixTrack.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 64",
+      "bind": "[Channel2],flanger"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 3B",
+      "bind": "[Channel1],play",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel1],cue_default",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel1],cue_goto",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 40",
+      "bind": "[Channel1],beatsync",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 5A",
+      "bind": "[Channel1],filterLowKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 65",
+      "bind": "[Channel1],pfl",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 5B",
+      "bind": "[Channel1],filterMidKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 5C",
+      "bind": "[Channel1],filterHighKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 63",
+      "bind": "[Channel1],flanger",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 70",
+      "bind": "[Channel1],rate",
+      "min": -0.1,
+      "max": 0.1,
+      "on_value": 100,
+      "off_value": 0
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Channel2],play",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[Channel2],cue_default",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],cue_goto",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Channel2],beatsync",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 66",
+      "bind": "[Channel2],pfl",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 5E",
+      "bind": "[Channel2],filterLowKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 5F",
+      "bind": "[Channel2],filterMidKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 60",
+      "bind": "[Channel2],filterHighKill",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 64",
+      "bind": "[Channel2],flanger",
+      "min": 0.0,
+      "max": 0.1,
+      "on_value": 0,
+      "off_value": 100
+    },
+    {
+      "midi": "90 71",
+      "bind": "[Channel2],rate",
+      "min": -0.1,
+      "max": 0.1,
+      "on_value": 100,
+      "off_value": 0
+    }
+  ],
+  "mixxx_manual": "numark_mixtrack"
+}

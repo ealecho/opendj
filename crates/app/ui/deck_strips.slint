@@ -1,5 +1,6 @@
 // Mixer strips for the Mixer deck: meters, inputs, on and solo.
 import { Theme } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 import { ControlButton, ControlKnob, Controls, VuMeter } from "controls.slint";
 import { MapMark } from "mapmark.slint";
 import { MenuTitle } from "pills.slint";
@@ -403,6 +404,7 @@ component MixerStrip inherits Rectangle {
                 out := TouchArea { clicked => { Controls.set-value(Controls.resolve(group, "mixer"), 0); } }
             }
             if root.renaming: Rectangle {
+                clip: true;
                 x: 3px;
                 y: 2px;
                 width: parent.width - 6px;
@@ -411,15 +413,14 @@ component MixerStrip inherits Rectangle {
                 background: Theme.f-ffffff;
                 border-width: 1px;
                 border-color: Theme.f-101112;
-                name-input := TextInput {
-                    x: 3px;
-                    width: parent.width - 6px;
+                name-input := FieldInput {
+                    inset: 3px;
+                    room: parent.width - 6px;
                     text: info.name;
                     color: Theme.f-101112;
                     font-size: 11px;
                     font-weight: 700;
                     vertical-alignment: center;
-                    single-line: true;
                     init => { self.focus(); self.select-all(); }
                     accepted => {
                         InstrumentsUi.rename-strip(info.number, self.text);

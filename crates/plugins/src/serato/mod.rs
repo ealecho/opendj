@@ -24,6 +24,7 @@ use crate::{ImportedLibrary, LibraryImport, ListGroup};
 pub mod autotags;
 pub mod beatgrid;
 mod colours;
+pub mod dbv2;
 pub mod library;
 pub mod markers2;
 pub mod tags;
@@ -50,7 +51,10 @@ impl LibraryImport for Serato {
     }
 
     fn database(&self) -> Option<std::path::PathBuf> {
-        library::default_database()
+        library::default_database().or_else(|| {
+            let old = home_serato()?.join("database V2");
+            old.is_file().then_some(old)
+        })
     }
 
     fn missing_hint(&self) -> &str {
@@ -96,11 +100,27 @@ impl LibraryImport for Serato {
     }
 
     fn preview(&self, database: &Path) -> Result<String, String> {
-        library::preview(database)
+        match older_files(database) {
+            Some(dirs) => dbv2::preview(&dirs),
+            None => library::preview(database).or_else(|e| match fallback() {
+                Some(dirs) => dbv2::preview(&dirs),
+                None => Err(e),
+            }),
+        }
     }
 
     fn read(&self, database: &Path, groups: &[&str]) -> Result<ImportedLibrary, String> {
-        let lib = library::read(database, groups, Path::exists)?;
+        let lib = match older_files(database) {
+            Some(dirs) => dbv2::read(&dirs, groups, Path::exists)?,
+            None => match library::read(database, groups, Path::exists) {
+                Ok(lib) => lib,
+                Err(e) => {
+                    let dirs = fallback().ok_or(e.clone())?;
+                    eprintln!("{e}; reading Serato's older library files instead");
+                    dbv2::read(&dirs, groups, Path::exists)?
+                }
+            },
+        };
         eprintln!(
             "Serato library: {} tracks here, {} lists",
             lib.tracks.len(),
@@ -108,6 +128,28 @@ impl LibraryImport for Serato {
         );
         Ok(lib)
     }
+}
+
+/// `~/Music/_Serato_`, where Serato keeps its older library files.
+fn home_serato() -> Option<std::path::PathBuf> {
+    Some(opendj_engine::paths::home_dir()?.join("Music/_Serato_"))
+}
+
+/// The `_Serato_` folders to read when the DJ chose a `database V2`
+/// rather than `master.sqlite`.
+fn older_files(database: &Path) -> Option<Vec<std::path::PathBuf>> {
+    if database.file_name()? != "database V2" {
+        return None;
+    }
+    Some(dbv2::folders(database.parent()?))
+}
+
+/// The `_Serato_` folders to read when `master.sqlite` can't be.
+fn fallback() -> Option<Vec<std::path::PathBuf>> {
+    let home = home_serato()?;
+    home.join("database V2")
+        .is_file()
+        .then(|| dbv2::folders(&home))
 }
 
 /// What Serato keeps in one file's tags, on Serato's timeline.

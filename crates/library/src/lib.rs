@@ -860,6 +860,7 @@ impl Library {
                         grid_from: grid_source.unwrap_or_default(),
                         grid_locked: r.get(33)?,
                         grid_unsure: r.get(34)?,
+                        grid_open: false,
                         grid_mode: opendj_engine::GridMode::from_name(&r.get::<_, String>(35)?),
                         added: r.get(16)?,
                         missing: false,
@@ -1375,7 +1376,7 @@ impl Library {
                 match &t.source {
                     // The tags were just written, so a scan needn't read them again.
                     Source::File(path) => mtime(path),
-                    Source::Synth { .. } => 0,
+                    Source::Synth { .. } | Source::Stream { .. } => 0,
                 },
                 t.info.label,
                 t.info.composer,
@@ -2491,7 +2492,8 @@ fn import_tracks(
          WHERE id = ?1",
     )?;
     let mut set_grid = tx.prepare(
-        "UPDATE tracks SET grid = ?2, bpm = ?3, grid_source = ?4, grid_locked = 1
+        "UPDATE tracks SET grid = ?2, bpm = ?3, grid_source = ?4,
+                grid_locked = CASE WHEN ?6 THEN grid_locked ELSE 1 END
          WHERE id = ?1 AND (grid_source IS NULL OR grid_source != 'user')
            AND (grid_locked = 0 OR grid_source = ?4)
            AND (NOT ?5 OR grid IS NULL OR grid = '' OR grid_source = ?4)",
@@ -2607,7 +2609,14 @@ fn import_tracks(
             let from: Option<String> = grid_source.query_row([id], |r| r.get(0))?;
             let taken = from.is_some_and(|f| f != source && others.contains(&f));
             if !(guest && taken) {
-                set_grid.execute(params![id, grid.to_text(), t.bpm, source, grid_mine])?;
+                set_grid.execute(params![
+                    id,
+                    grid.to_text(),
+                    t.bpm,
+                    source,
+                    grid_mine,
+                    t.info.grid_open
+                ])?;
             }
         }
         let cues: Vec<&Hotcue> = t
@@ -3347,6 +3356,43 @@ mod tests {
             &[prepped_track("/m/a.mp3")],
         );
         assert_eq!(names(&lib), ["Drop", "Loop", "Intro"]);
+    }
+
+    #[test]
+    fn grids_left_unlocked_in_the_other_app_come_in_unlocked() {
+        let mut lib = Library::in_memory().unwrap();
+        let mut open = imported_track("/m/a.mp3");
+        open.info.grid_open = true;
+        open.title = "a".into();
+        let mut shut = imported_track("/m/b.mp3");
+        shut.title = "b".into();
+        let other = vec![open, shut];
+        let read = || {
+            Ok(ImportedLibrary {
+                tracks: other.clone(),
+                lists: Vec::new(),
+            })
+        };
+        lib.import("other", "Other", "1", read).unwrap().unwrap();
+        let tracks = lib.tracks(|_| true).unwrap();
+        let locked = |title: &str| {
+            let t = tracks.iter().find(|t| t.title == title).unwrap();
+            assert!(t.info.fixed_grid);
+            t.info.grid_locked
+        };
+        assert!(!locked("a"));
+        assert!(locked("b"));
+        // The DJ locks it here: the next sync keeps the lock.
+        let a = tracks.iter().find(|t| t.title == "a").unwrap();
+        lib.set_grid_locked(a.id, true).unwrap();
+        lib.import("other", "Other", "2", read).unwrap();
+        let a = lib
+            .tracks(|_| true)
+            .unwrap()
+            .into_iter()
+            .find(|t| t.title == "a")
+            .unwrap();
+        assert!(a.info.grid_locked);
     }
 
     #[test]

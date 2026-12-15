@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-WeGO2",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-WeGO2.midi.xml",
+  "mapping": "Pioneer-DDJ-WeGO2.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "jog", "label": "JOG WHEEL", "midi": "B0 21", "mode": "Side"},
     "deck1.jog.side_deck_3": {"kind": "jog", "midi": "B2 21", "of": "deck1.jog", "mode": "Side|Deck 3"},

@@ -18,6 +18,10 @@ pub enum GridEdit {
     BeatHere,
     /// Moves the grid by this many seconds (`beats_translate_earlier`/`_later`).
     Shift(f64),
+    /// Moves the grid half a beat later (the tempo's at the play line),
+    /// bar lines too (`beats_translate_half`, not in Mixxx): for a grid on
+    /// the off-beat hats instead of the kick.
+    HalfBeat,
     /// Moves the grid by this many seconds as a drag of the waveform
     /// (`beats_translate_by`): one drag is one undo step.
     Drag(f64),
@@ -64,6 +68,7 @@ impl BeatGrid {
             GridEdit::ShiftBar(beats) => self.with_bar_shifted(beats),
             GridEdit::MoveAnchor(by) => self.with_anchor_moved(seconds, by),
             GridEdit::Shift(by) | GridEdit::Drag(by) => self.shifted(by),
+            GridEdit::HalfBeat => self.shifted(30.0 / self.bpm_at(seconds)),
             GridEdit::Tempo(by) => self.with_bpm_at(seconds, self.bpm_at(seconds) + by),
             GridEdit::SetTempo(bpm) => self.with_bpm_at(seconds, bpm),
             GridEdit::AddSection => self.with_marker(seconds, self.bpm_at(seconds)),
@@ -108,6 +113,11 @@ pub const LABEL_MIN_BEATS: f64 = 64.0;
 /// Least change of tempo, in BPM, that gets a new label: a tempo wavering
 /// either side of a half doesn't flip its label back and forth.
 pub const LABEL_MIN_CHANGE: f64 = 0.6;
+/// How far (as a fraction) a section's tempo may be from the average of the
+/// part around it and still belong to it (see [`BeatGrid::parts`]): a live
+/// drummer wanders a few percent either side of one tempo; an edit or a
+/// song that changes tempo jumps further.
+pub const DRIFT: f64 = 0.03;
 
 impl BeatGrid {
     /// A grid through `markers` (in any order). Markers with no usable tempo
@@ -198,9 +208,78 @@ impl BeatGrid {
         self.markers[self.section(seconds)].bpm
     }
 
-    /// The tempo that runs longest within `duration` seconds: the one to show
-    /// in the library and sort by.
+    /// The track's tempo to show in the library and sort by: the average
+    /// of the longest [part](Self::parts) within `duration` seconds.
     pub fn main_bpm(&self, duration: f64) -> f64 {
+        let mut best = (f64::NEG_INFINITY, 0.0);
+        for (start, end, bpm) in self.parts(duration) {
+            let span = end.min(duration) - start.max(0.0);
+            if span > best.0 {
+                best = (span, bpm);
+            }
+        }
+        best.1
+    }
+
+    /// The tempo to show at `seconds`: the average of the part it falls in,
+    /// so a drummer's drift doesn't move the readout, while a real change
+    /// of tempo does.
+    pub fn shown_bpm_at(&self, seconds: f64, duration: f64) -> f64 {
+        let parts = self.parts(duration);
+        let k = parts.partition_point(|p| p.0 <= seconds).saturating_sub(1);
+        parts.get(k).map_or(0.0, |p| p.2)
+    }
+
+    /// The grid's sections gathered into parts of one tempo as a listener
+    /// hears it: `(start, end, average BPM)` in seconds, the last ending at
+    /// `duration`. A new part starts where a section's tempo is more than
+    /// [`DRIFT`] away from the average of the part so far; sections that
+    /// only drift either side of it stay in one part.
+    pub fn parts(&self, duration: f64) -> Vec<(f64, f64, f64)> {
+        let Some(first) = self.markers.first() else {
+            return Vec::new();
+        };
+        let last = self.markers.last().unwrap().seconds;
+        // An unknown length: the last section counts as a short one.
+        let end = if duration.is_finite() && duration < last + 1e6 {
+            duration.max(last)
+        } else {
+            last + 60.0
+        };
+        let average = |from: usize, to: f64| {
+            let start = self.markers[from].seconds;
+            // One section: its own tempo, exactly.
+            let one = self
+                .markers
+                .get(from + 1)
+                .is_none_or(|n| n.seconds >= to - 1e-9);
+            if one || to - start < 1e-9 {
+                self.markers[from].bpm
+            } else {
+                (self.beat_at(to) - self.index[from]) * 60.0 / (to - start)
+            }
+        };
+        let mut out = Vec::new();
+        let mut from = 0;
+        for (k, m) in self.markers.iter().enumerate().skip(1) {
+            if (m.bpm / average(from, m.seconds) - 1.0).abs() > DRIFT {
+                let start = self.markers[from].seconds;
+                out.push((start, m.seconds, average(from, m.seconds)));
+                from = k;
+            }
+        }
+        let start = if from == 0 {
+            first.seconds
+        } else {
+            self.markers[from].seconds
+        };
+        out.push((start, end, average(from, end)));
+        out
+    }
+
+    /// The tempo of the section that runs longest within `duration`
+    /// seconds.
+    pub fn longest_section_bpm(&self, duration: f64) -> f64 {
         let mut best = (0.0, 0.0);
         for (k, m) in self.markers.iter().enumerate() {
             let end = self.markers.get(k + 1).map_or(duration, |n| n.seconds);
@@ -408,27 +487,32 @@ impl BeatGrid {
                 .map(|m| (m.seconds, m.bpm))
                 .collect();
         }
-        let Some(first) = self.markers.first() else {
+        let parts = self.parts(duration);
+        if parts.len() < 2 {
             return Vec::new();
-        };
-        let mut out = Vec::new();
-        let (mut beat, mut bpm) = (self.index[0], first.bpm);
-        for k in 1..self.markers.len() {
-            let m = self.markers[k];
-            if m.bpm.round() == bpm.round() || (m.bpm - bpm).abs() < LABEL_MIN_CHANGE {
-                continue;
-            }
-            let at = self.index[k].max(beat + LABEL_MIN_BEATS);
-            let next = self.index.get(k + 1).copied().unwrap_or(f64::INFINITY);
-            let seconds = self.seconds_at(at);
-            if at >= next || seconds >= duration {
-                continue;
-            }
-            out.push((seconds, m.bpm));
-            (beat, bpm) = (at, m.bpm);
         }
-        if !out.is_empty() {
-            out.insert(0, (first.seconds.max(self.first_beat()), first.bpm));
+        let mut out: Vec<(f64, f64)> = Vec::new();
+        let mut beat = f64::NEG_INFINITY;
+        for (k, &(start, end, bpm)) in parts.iter().enumerate() {
+            if let Some(&(_, shown)) = out.last() {
+                if bpm.round() == shown.round() || (bpm - shown).abs() < LABEL_MIN_CHANGE {
+                    continue;
+                }
+            }
+            let at = if k == 0 {
+                self.beat_at(start.max(self.first_beat()))
+            } else {
+                self.beat_at(start).max(beat + LABEL_MIN_BEATS)
+            };
+            let seconds = self.seconds_at(at);
+            if seconds >= end || seconds >= duration {
+                continue;
+            }
+            out.push((seconds, bpm));
+            beat = at;
+        }
+        if out.len() < 2 {
+            return Vec::new();
         }
         out
     }
@@ -535,6 +619,14 @@ mod tests {
     fn clearing_leaves_no_grid() {
         let g = BeatGrid::constant(120.0, 0.5);
         assert!(g.edited(GridEdit::Clear, 3.0).is_empty());
+    }
+
+    #[test]
+    fn half_beat_moves_the_grid_onto_the_off_beats() {
+        let grid = BeatGrid::constant(120.0, 0.1);
+        let half = grid.edited(GridEdit::HalfBeat, 10.0);
+        assert!((half.first_beat() - 0.35).abs() < 1e-9);
+        assert!((half.bpm_at(10.0) - 120.0).abs() < 1e-9);
     }
 
     #[test]
@@ -656,6 +748,35 @@ mod tests {
     }
 
     #[test]
+    fn a_drummers_drift_is_one_part_and_a_jump_starts_another() {
+        // Live band: sections wandering between 101.4 and 105.1.
+        let live = stepped(
+            8.0,
+            &[
+                101.7, 101.5, 102.7, 103.0, 102.4, 101.4, 103.6, 105.1, 104.0, 102.4,
+            ],
+        );
+        let parts = live.parts(400.0);
+        assert_eq!(parts.len(), 1, "{parts:?}");
+        let main = live.main_bpm(400.0);
+        assert!((main - 102.7).abs() < 0.6, "{main}");
+        assert!(close(live.shown_bpm_at(200.0, 400.0), main));
+        assert!(live.tempo_labels(400.0, false).is_empty());
+        // An edit: 128, then 100 from bar 25; drift within each.
+        let edit = stepped(8.0, &[128.0, 128.4, 127.8, 100.0, 100.3, 99.8, 100.1]);
+        let parts = edit.parts(400.0);
+        assert_eq!(parts.len(), 2, "{parts:?}");
+        assert!((parts[0].2 - 128.0).abs() < 0.3 && (parts[1].2 - 100.0).abs() < 0.3);
+        assert!((edit.shown_bpm_at(10.0, 400.0) - 128.0).abs() < 0.3);
+        assert!((edit.shown_bpm_at(100.0, 400.0) - 100.0).abs() < 0.3);
+        assert_eq!(edit.tempo_labels(400.0, false).len(), 2);
+        // One tempo: its own.
+        let steady = BeatGrid::constant(124.0, 0.1);
+        assert!(close(steady.main_bpm(300.0), 124.0));
+        assert!(close(steady.shown_bpm_at(30.0, 300.0), 124.0));
+    }
+
+    #[test]
     fn a_steady_grid_has_no_tempo_labels() {
         let g = BeatGrid::constant(124.0, 0.1);
         assert!(g.tempo_labels(300.0, false).is_empty());
@@ -675,13 +796,15 @@ mod tests {
         let labels = g.tempo_labels(600.0, false);
         assert_eq!(label_tempos(&labels), vec![120.0, 128.0]);
         assert!(close(labels[1].0, g.markers()[1].seconds));
-        // A drummer drifting a little every 2 bars: a label every 16 bars
-        // at most, never for a change of under a whole BPM.
+        // A drummer speeding up from 118 to 130.6 a little every 2 bars:
+        // a new label only once the tempo has moved past the drift a part
+        // allows, never closer than 16 bars, never for under a whole BPM.
         let drift: Vec<f64> = (0..64).map(|i| 118.0 + 0.2 * i as f64).collect();
         let g = stepped(2.0, &drift);
-        let labels = g.tempo_labels(1e4, false);
+        let end = g.markers().last().unwrap().seconds + 8.0 * 60.0 / 130.6;
+        let labels = g.tempo_labels(end, false);
         assert!(
-            labels.len() > 2 && labels.len() <= 64 * 2 / 16 + 1,
+            labels.len() >= 2 && labels.len() <= 64 * 2 / 16 + 1,
             "{labels:?}"
         );
         for w in labels.windows(2) {
@@ -711,7 +834,9 @@ mod tests {
             },
         ]);
         let labels = g.tempo_labels(600.0, false);
-        assert_eq!(label_tempos(&labels), vec![120.0, 126.0]);
+        // The second part's average: 126 and 126.2 together.
+        assert_eq!(labels.len(), 2, "{labels:?}");
+        assert!(close(labels[0].1, 120.0) && (labels[1].1 - 126.0).abs() < 0.3);
         assert!(close(g.beat_at(labels[1].0), 64.0));
         // A change that is over before the gap passes gets no label.
         let g = BeatGrid::new(vec![

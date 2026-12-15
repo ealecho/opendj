@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-FLX4",
   "generated": false,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-FLX4.midi.xml",
+  "mapping": "Pioneer-DDJ-FLX4.opendj-mapping",
   "controls": {
     "deck1.loop.in": {"kind": "button", "label": "IN", "midi": "90 10"},
     "deck1.loop.in.shift": {"kind": "button", "midi": "90 4C", "of": "deck1.loop.in", "mode": "SHIFT"},

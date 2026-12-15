@@ -6,6 +6,7 @@
 // selected row is edited in the panel under the list; changing the original
 // mapping first makes the DJ's own copy of it.
 import { Theme } from "theme.slint";
+import { FieldInput } from "line_edit.slint";
 import { SegmentBar } from "pills.slint";
 import { MenuField } from "mixer.slint";
 import { SearchField, CloseButton, Switch } from "preferences.slint";
@@ -267,6 +268,7 @@ export global ControllerEditor {
 
 // A one-line text box in the row editor; Enter (or leaving it) is done.
 component EditBox inherits Rectangle {
+    clip: true;
     in-out property <string> text;
     in property <string> placeholder;
     in property <bool> mono;
@@ -280,16 +282,15 @@ component EditBox inherits Rectangle {
     border-width: 1px;
     border-color: wrong ? Theme.f-ff9f0a : ti.has-focus ? Theme.lilac : Theme.border;
     if root.text == "": Text { x: 8px; text: root.placeholder; color: Theme.n-5f5f65; font-size: 12px; vertical-alignment: center; height: parent.height; }
-    ti := TextInput {
-        x: 8px;
-        width: parent.width - 16px;
+    ti := FieldInput {
+        inset: 8px;
+        room: parent.width - 16px;
         height: parent.height;
         text <=> root.text;
         color: Theme.text;
         font-size: 12px;
         font-family: root.mono ? "Menlo" : "";
         vertical-alignment: center;
-        single-line: true;
         edited => { root.edited(); }
         accepted => { root.done(); }
     }
@@ -1232,19 +1233,19 @@ component EditorDialog inherits Rectangle {
             Text { text: ControllerEditor.dialog-title; color: Theme.text; font-size: 16px; font-weight: 700; }
             if ControllerEditor.dialog-detail != "": Text { text: ControllerEditor.dialog-detail; color: Theme.text-dim; font-size: 12px; wrap: word-wrap; }
             if ControllerEditor.dialog == 1: Rectangle {
+                clip: true;
                 height: 30px;
                 border-radius: Theme.corner(6px);
                 background: Theme.well;
                 border-width: 1px;
                 border-color: Theme.accent;
-                name := TextInput {
-                    x: 10px;
-                    width: parent.width - 20px;
+                name := FieldInput {
+                    inset: 10px;
+                    room: parent.width - 20px;
                     text <=> ControllerEditor.dialog-text;
                     color: Theme.text;
                     font-size: 13px;
                     vertical-alignment: center;
-                    single-line: true;
                     accepted => { ControllerEditor.dialog-done(true); }
                     init => { self.focus(); self.select-all(); }
                 }

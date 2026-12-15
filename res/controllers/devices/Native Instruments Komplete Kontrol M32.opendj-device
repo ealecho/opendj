@@ -4,7 +4,7 @@
   "name": "Native Instruments Komplete Kontrol M32",
   "generated": true,
   "category": "keys",
-  "mapping": "Native Instruments Komplete Kontrol M32.hid.xml",
+  "mapping": "Native Instruments Komplete Kontrol M32.opendj-mapping",
   "controls": {
     "shift": {"kind": "button", "label": "SHIFT", "hid": {"report": 1, "byte": 1, "bit": 0}},
     "scale": {"kind": "button", "label": "SCALE", "hid": {"report": 1, "byte": 1, "bit": 1}},

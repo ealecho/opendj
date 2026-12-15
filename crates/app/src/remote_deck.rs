@@ -9,16 +9,17 @@
 //!   second, stamped with the app's clock; the page moves its waveform on its
 //!   own clock in between, steered by the stamps rather than by when each
 //!   update happened to arrive over Wi-Fi.
-//! - `wave_look`: the waveform colour scheme picked in the app, so the page
-//!   draws the same colours.
+//! - `wave_look`: the waveform colour scheme and quality picked in the app,
+//!   so the page draws the same colours.
 //! - `track1` to `track4`: the track on each deck (title, cover, beats, hot
-//!   cue names), only when it changes, with the id of its waveform, which the
+//!   cue names, phrases and key changes), only when it changes, with the id of its waveform, which the
 //!   page fetches once from `/wave/<id>`. While a track is still being
 //!   analysed its waveform grows; it is sent again at most every
 //!   [`GROWING_EVERY`], since encoding it is the heaviest thing here.
 //!
-//! A phone may only set the controls in [`DECK_KEYS`] and the EQ and filter
-//! knobs: the things on the Deck page, nothing that edits the collection.
+//! A phone may only set the controls in [`DECK_KEYS`], the EQ and filter
+//! knobs and the Acapella and Instrumental stem buttons: the things on the
+//! Deck page, nothing that edits the collection.
 
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -36,6 +37,9 @@ use crate::browser::Browser;
 const DECKS_EVERY: Duration = Duration::from_millis(100);
 const POS_EVERY: Duration = Duration::from_millis(50);
 const GROWING_EVERY: Duration = Duration::from_secs(2);
+/// Stems a deck can have; the vocals are the fourth.
+const STEMS: usize = 5;
+const VOCALS: usize = 3;
 
 /// The deck controls a phone may set, by their Mixxx names.
 const DECK_KEYS: &[&str] = &[
@@ -66,6 +70,9 @@ const DECK_KEYS: &[&str] = &[
     "pitch_down",
     "reset_key",
     "sync_key",
+    "key_match",
+    "pitch_adjust",
+    "hotcue_page",
 ];
 
 /// Knobs a phone sets by a short name: the EQ's three bands and the filter.
@@ -94,6 +101,11 @@ struct Deck {
     vu: ControlHandle,
     /// The key the deck plays in now (shifted or sped up), as Mixxx's number.
     key: ControlHandle,
+    /// How many stems the track has (0 without), and each stem's mute,
+    /// vocals fourth.
+    stem_count: ControlHandle,
+    stem_mutes: Vec<ControlHandle>,
+    key_matched: ControlHandle,
     /// Per hot cue: status (0 empty, 1 set, 2 held), position in seconds,
     /// and its type (1 cue, 4 loop).
     hotcues: Vec<(ControlHandle, ControlHandle, ControlHandle)>,
@@ -149,6 +161,11 @@ impl DeckRemote {
                     loop_end: get(&g, "loop_end_position"),
                     vu: get(&g, "vu_meter"),
                     key: get(&g, "key"),
+                    stem_count: get(&g, "stem_count"),
+                    stem_mutes: (1..=STEMS)
+                        .map(|n| get(&format!("[Channel{}_Stem{n}]", d + 1), "mute"))
+                        .collect(),
+                    key_matched: get(&g, "key_matched"),
                     hotcues: (1..=NUM_HOTCUES)
                         .map(|n| {
                             (
@@ -199,6 +216,26 @@ impl DeckRemote {
                 self.last_decks = Instant::now() - DECKS_EVERY;
                 Ok(Value::Bool(true))
             }),
+            // Acapella plays the vocals alone, Instrumental everything but;
+            // pressed again, every stem comes back, as the deck's stem pads.
+            "deck.stems" => deck().and_then(|d| {
+                let deck = &self.decks[d];
+                if deck.stem_count.get() < 4.0 {
+                    return Err("This track has no stems yet.".into());
+                }
+                let (acapella, instrumental) = stem_modes(deck);
+                let (vocals, rest) = match params["mode"].as_str() {
+                    Some("acapella") => (true, acapella),
+                    Some("instrumental") => (instrumental, true),
+                    _ => return Err("No such stem mode".into()),
+                };
+                for (i, m) in deck.stem_mutes.iter().enumerate() {
+                    let on = if i == VOCALS { vocals } else { rest };
+                    m.set(if on { 0.0 } else { 1.0 });
+                }
+                self.last_decks = Instant::now() - DECKS_EVERY;
+                Ok(Value::Bool(true))
+            }),
             "deck.load" => deck().and_then(|d| {
                 let id = params["id"].as_u64().ok_or("Missing track")? as usize;
                 // A deck that plays to the room asks once more; one that's
@@ -226,6 +263,19 @@ impl DeckRemote {
         tracks: &[Option<Arc<Track>>; NUM_DECKS],
         camelot: bool,
         art: &dyn Fn(&Track) -> Option<String>,
+    ) {
+        self.publish_with(server, tracks, camelot, art, &|t| {
+            phrases_json(&crate::beat_counter::track_phrases(t), t.duration)
+        });
+    }
+
+    fn publish_with(
+        &mut self,
+        server: &Server,
+        tracks: &[Option<Arc<Track>>; NUM_DECKS],
+        camelot: bool,
+        art: &dyn Fn(&Track) -> Option<String>,
+        phrases: &dyn Fn(&Track) -> Value,
     ) {
         let now = Instant::now();
         let mut waves_changed = false;
@@ -257,6 +307,7 @@ impl DeckRemote {
             );
             if let Some(t) = track.as_deref() {
                 json["art"] = json!(art(t));
+                json["phrases"] = phrases(t);
             }
             server.publish(&format!("track{}", d + 1), json);
             self.waves[d] = wave;
@@ -329,9 +380,16 @@ fn wave_look() -> Value {
             let p = crate::wave_look::palette();
             ("bands", [p.low, p.mid, p.high])
         }
-        _ => {
+        // Mono: one tint, dim where the lows lead, near white where the
+        // highs do.
+        Style::Tone => {
+            let v = crate::wave_look::mono_tint();
+            let c = |shift: u32| ((v >> shift) & 0xFF) as f32 / 255.0;
+            ("mono", [[c(16), c(8), c(0), 1.0]; 3])
+        }
+        other => {
             let p = crate::wave_look::palette();
-            let rgb = if matches!(crate::wave_look::style(), Style::Rgb) {
+            let rgb = if matches!(other, Style::Rgb) {
                 [p.low, p.mid, p.high]
             } else {
                 RGB_PALETTES[0]
@@ -339,18 +397,27 @@ fn wave_look() -> Value {
             ("rgb", rgb)
         }
     };
+    let quality = ["auto", "high", "low"][crate::wave_quality::choice().min(2)];
     json!({
         "style": style,
         "colors": colors.map(hex),
         "half": crate::wave_look::half(),
+        "quality": quality,
     })
 }
 
 fn deck_json(d: &Deck, camelot: bool) -> Value {
     let k = |key: &str| d.keys[key].get();
     let key = Key::from_mixxx_number(d.key.get()).map(|k| k.label(camelot));
+    let (acapella, instrumental) = stem_modes(d);
     json!({
         "key": key,
+        "shift": k("pitch_adjust").round(),
+        "key_matched": d.key_matched.get_bool(),
+        "page": k("hotcue_page").round(),
+        "stems": d.stem_count.get().round(),
+        "acapella": acapella,
+        "instrumental": instrumental,
         "play": k("play") > 0.0,
         "sync": k("sync_enabled") > 0.0,
         "keylock": k("keylock") > 0.0,
@@ -382,8 +449,49 @@ fn deck_json(d: &Deck, camelot: bool) -> Value {
     })
 }
 
+/// Whether a deck plays its vocals alone (Acapella) or everything but
+/// (Instrumental), as the deck's stem pads light.
+fn stem_modes(d: &Deck) -> (bool, bool) {
+    let n = d.stem_count.get().round() as usize;
+    if n < 4 {
+        return (false, false);
+    }
+    let on = |i: usize| i >= n || d.stem_mutes[i].get() <= 0.0;
+    let vocals = on(VOCALS);
+    let others: Vec<bool> = (0..STEMS).filter(|&i| i != VOCALS).map(on).collect();
+    (
+        vocals && others.iter().all(|o| !o),
+        !vocals && others.iter().all(|&o| o),
+    )
+}
+
+/// A track's phrases for the page: start and end in seconds, the name the
+/// phrase bar shows, the block's colour and the colour the counter names it
+/// in.
+fn phrases_json(phrases: &[(f64, opendj_waveform::PhraseKind)], duration: f64) -> Value {
+    use crate::beat_counter::{bar_color, kind_color, kind_name};
+    let hex = |c: u32| format!("#{c:06x}");
+    Value::Array(
+        phrases
+            .iter()
+            .enumerate()
+            .map(|(i, &(start, kind))| {
+                let end = phrases.get(i + 1).map_or(duration, |p| p.0);
+                json!([
+                    round3(start),
+                    round3(end),
+                    kind_name(kind),
+                    hex(bar_color(kind)),
+                    hex(kind_color(kind))
+                ])
+            })
+            .collect(),
+    )
+}
+
 /// The track on a deck for the page: what it is, its beats (and which one
-/// starts the first bar), and its hot cues' names and colours.
+/// starts the first bar), its hot cues' names and colours, and where its
+/// key changes.
 fn track_json(t: Option<&Track>, wave: Option<&str>, camelot: bool) -> Value {
     let Some(t) = t else {
         return Value::Null;
@@ -409,6 +517,17 @@ fn track_json(t: Option<&Track>, wave: Option<&str>, camelot: bool) -> Value {
         .filter(|c| c.number < NUM_HOTCUES)
         .map(|c| json!({"n": c.number, "name": c.name, "color": c.color.map(|c| format!("#{c:06x}"))}))
         .collect();
+    let keys: Vec<Value> = opendj_engine::key_changes::stored(t)
+        .into_iter()
+        .skip(1)
+        .map(|p| {
+            json!([
+                round3(p.start),
+                p.key.label(camelot),
+                p.key.camelot_number()
+            ])
+        })
+        .collect();
     json!({
         "id": t.id,
         "title": t.title,
@@ -420,6 +539,7 @@ fn track_json(t: Option<&Track>, wave: Option<&str>, camelot: bool) -> Value {
         "beats": beats,
         "downbeat": downbeat,
         "cues": cues,
+        "keys": keys,
     })
 }
 
@@ -509,5 +629,36 @@ mod tests {
         assert_eq!(v["downbeat"], json!(0));
         assert_eq!(v["wave"], json!("1a"));
         assert_eq!(track_json(None, None, true), Value::Null);
+    }
+
+    #[test]
+    fn phrases_run_to_the_next_and_the_last_to_the_end() {
+        use opendj_waveform::PhraseKind;
+        let v = phrases_json(&[(0.0, PhraseKind::Intro), (30.0, PhraseKind::Drop)], 90.0);
+        assert_eq!(v[0], json!([0.0, 30.0, "INTRO", "#245a78", "#5b9cc2"]));
+        assert_eq!(v[1], json!([30.0, 90.0, "DROP", "#ca4b68", "#e0607d"]));
+        assert_eq!(phrases_json(&[], 90.0), json!([]));
+    }
+
+    #[test]
+    fn tracks_list_their_key_changes_after_the_first_key() {
+        use opendj_engine::key_changes::{to_markers, KeyPart};
+        let parts = [
+            KeyPart {
+                start: 0.0,
+                key: Key::parse("8A").unwrap(),
+            },
+            KeyPart {
+                start: 120.5,
+                key: Key::parse("3B").unwrap(),
+            },
+        ];
+        let mut t = Track {
+            duration: 200.0,
+            ..blank()
+        };
+        t.info.markers = to_markers(&parts, 200.0);
+        let v = track_json(Some(&t), None, true);
+        assert_eq!(v["keys"], json!([[120.5, "3B", 3]]));
     }
 }

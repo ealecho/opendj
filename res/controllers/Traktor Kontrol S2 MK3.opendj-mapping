@@ -1,0 +1,33 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Traktor Kontrol S2 MK3",
+  "author": "Michael Schmidt",
+  "description": "HID Mapping for Traktor Kontrol S2 MK3",
+  "controller": {
+    "name": "Traktor Kontrol S2 MK3",
+    "ports": [
+      "Traktor"
+    ],
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "17cc:1710",
+        "usage_page": "ff01",
+        "usage": "1",
+        "interface": 3
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "common-hid-packet-parser.js"
+    },
+    {
+      "file": "Traktor-Kontrol-S2-MK3-hid-scripts.js",
+      "prefix": "TraktorS2MK3"
+    }
+  ],
+  "mixxx_forums": "https://www.mixxx.org/forums/viewtopic.php?f=7&t=12999",
+  "mixxx_manual": "native_instruments_traktor_kontrol_s2_mk3"
+}

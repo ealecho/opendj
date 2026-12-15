@@ -278,11 +278,7 @@ impl Browser {
 
     /// Whether tree row `at` (an index into `nodes`) is under Crates.
     pub(super) fn on_crate_side(&self, at: usize) -> bool {
-        self.nodes[..at]
-            .iter()
-            .rev()
-            .find(|n| n.kind == KIND_SECTION)
-            .is_some_and(|n| n.name == "Crates")
+        on_crate_side(&self.nodes, at)
     }
 
     /// The lists a move from tree row `row` takes: all the picked ones
@@ -570,5 +566,156 @@ impl Browser {
             self.library[index] = Arc::new(t);
         }
         self.refresh_rows();
+    }
+}
+
+/// What tracks dropped on a row of the library tree do.
+#[derive(Debug, PartialEq)]
+pub(super) enum TrackTarget {
+    /// Join the DJ's playlist or crate.
+    List(i64),
+    /// Go into a new playlist (or crate, under Crates) made in the folder.
+    NewIn { folder: i64, crates: bool },
+    /// Can't go there; the row says why.
+    Refused(&'static str),
+}
+
+/// Where tracks dropped on `nodes[at]` go; None for a row that takes
+/// nothing and says nothing (a heading, a source, history).
+pub(super) fn track_target(nodes: &[Node], at: usize) -> Option<TrackTarget> {
+    let n = nodes.get(at)?;
+    let id = n.playlist.filter(|_| !n.history)?;
+    if n.locked {
+        return Some(TrackTarget::Refused("Read-only"));
+    }
+    Some(match n.kind {
+        KIND_LIST | KIND_CRATE => TrackTarget::List(id),
+        KIND_FOLDER => TrackTarget::NewIn {
+            folder: id,
+            crates: on_crate_side(nodes, at),
+        },
+        KIND_SMART => TrackTarget::Refused("Smart: rules fill it"),
+        _ => return None,
+    })
+}
+
+/// Whether `nodes[at]` is under the Crates heading.
+fn on_crate_side(nodes: &[Node], at: usize) -> bool {
+    nodes[..at]
+        .iter()
+        .rev()
+        .find(|n| n.kind == KIND_SECTION)
+        .is_some_and(|n| n.name == "Crates")
+}
+
+impl Browser {
+    /// Where tracks dropped on visible tree row `row` go.
+    pub(super) fn track_target_at(&self, row: usize) -> Option<TrackTarget> {
+        if self.tree != COLLECTION || self.history_tab {
+            return None;
+        }
+        track_target(&self.nodes, *self.visible_nodes.get(row)?)
+    }
+
+    /// Tracks dropped on tree row `row`: into its list, or a new list made
+    /// in its folder. Returns the new list's row, to name it there, or -1.
+    pub(super) fn drop_tracks_at(&mut self, row: usize, data: &DataTransfer, moving: bool) -> i32 {
+        match self.track_target_at(row) {
+            Some(TrackTarget::List(list)) => {
+                self.drop_tracks_on_list(data, list, moving);
+                -1
+            }
+            Some(TrackTarget::NewIn { folder, crates }) => {
+                let Some(list) = self.new_list_in(folder, crates) else {
+                    return -1;
+                };
+                self.drop_tracks_on_list(data, list, moving);
+                self.reload_tree(Some(list));
+                self.visible_nodes
+                    .iter()
+                    .position(|&n| self.nodes[n].playlist == Some(list))
+                    .map_or(-1, |p| p as i32)
+            }
+            _ => -1,
+        }
+    }
+
+    /// Makes an empty playlist (or crate) first in `folder`.
+    fn new_list_in(&mut self, folder: i64, crates: bool) -> Option<i64> {
+        let db = self.db.as_ref()?;
+        let taken: Vec<&str> = self
+            .nodes
+            .iter()
+            .filter(|n| n.playlist.is_some())
+            .map(|n| n.name.as_str())
+            .collect();
+        let made = if crates {
+            db.create_crate(&untaken_name("New crate", &taken), Some(folder))
+        } else {
+            db.create_playlist(
+                &untaken_name("New playlist", &taken),
+                Some(folder),
+                PlaylistKind::List,
+            )
+        };
+        match made.and_then(|id| db.put_first(id).map(|_| id)) {
+            Ok(id) => Some(id),
+            Err(e) => {
+                eprintln!("can't make a list: {e}");
+                None
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn node(name: &str, depth: i32, kind: i32, id: Option<i64>) -> Node {
+        let mut n = Node::new(name, depth, kind, Contents::Folder);
+        n.playlist = id;
+        n
+    }
+
+    #[test]
+    fn tracks_dropped_on_a_folder_make_a_list_in_it() {
+        let mut imported = node("Imported list", 1, KIND_LIST, Some(9));
+        imported.locked = true;
+        let nodes = vec![
+            node("Crates", 0, KIND_SECTION, None),
+            node("Crate folder", 1, KIND_FOLDER, Some(1)),
+            node("Warmup", 2, KIND_CRATE, Some(2)),
+            node("Playlists", 0, KIND_SECTION, None),
+            node("New folder", 1, KIND_FOLDER, Some(3)),
+            node("MBW", 2, KIND_LIST, Some(4)),
+            node("Deep", 1, KIND_SMART, Some(5)),
+            imported,
+        ];
+        assert_eq!(track_target(&nodes, 0), None);
+        assert_eq!(
+            track_target(&nodes, 1),
+            Some(TrackTarget::NewIn {
+                folder: 1,
+                crates: true
+            })
+        );
+        assert_eq!(track_target(&nodes, 2), Some(TrackTarget::List(2)));
+        assert_eq!(
+            track_target(&nodes, 4),
+            Some(TrackTarget::NewIn {
+                folder: 3,
+                crates: false
+            })
+        );
+        assert_eq!(track_target(&nodes, 5), Some(TrackTarget::List(4)));
+        assert!(matches!(
+            track_target(&nodes, 6),
+            Some(TrackTarget::Refused(_))
+        ));
+        assert!(matches!(
+            track_target(&nodes, 7),
+            Some(TrackTarget::Refused(_))
+        ));
     }
 }

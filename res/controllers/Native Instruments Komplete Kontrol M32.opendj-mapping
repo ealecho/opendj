@@ -1,0 +1,29 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Komplete Kontrol M32",
+  "author": "openDJ",
+  "description": "Plays openDJ's instrument deck: the keys play it over the keyboard's MIDI port; the knobs turn its macros, the transport runs its sequencer, and the 4-D encoder browses instruments and presets, with the screen.",
+  "controller": {
+    "name": "Native Instruments Komplete Kontrol M32",
+    "ports": [
+      "KompleteKontrolM32"
+    ],
+    "category": "keys",
+    "hid": [
+      {
+        "usb": "17cc:1860",
+        "keys": "midi"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "Keyboard-Instrument.js"
+    },
+    {
+      "file": "Native-Instruments-Komplete-Kontrol-M32.js",
+      "prefix": "KompleteKontrolM32"
+    }
+  ]
+}

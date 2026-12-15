@@ -4,7 +4,7 @@
   "name": "Pioneer DJM-T1",
   "generated": true,
   "category": "mixers",
-  "mapping": "Pioneer-DJM-T1.midi.xml",
+  "mapping": "Pioneer-DJM-T1.opendj-mapping",
   "controls": {
     "browse.knob": {"kind": "encoder", "label": "BROWSE", "midi": "B0 00"},
     "browse.knob.shift": {"kind": "encoder", "midi": "B0 40", "of": "browse.knob", "mode": "SHIFT"},

@@ -1,0 +1,417 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "M-Vave SMC-Mixer",
+  "author": "Sam Whited",
+  "description": "MIDI mapping for the M-Vave SMC-Mixer.",
+  "controller": {
+    "name": "M-Vave SMC-Mixer",
+    "ports": [
+      "mvave-smc-mixer"
+    ],
+    "category": "surfaces"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "MVave-SMC-Mixer-scripts.js",
+      "prefix": "SMCMixer"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 08",
+      "js": "SMCMixer.controller.eqButtons[0].midKillButton.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "First S button."
+    },
+    {
+      "midi": "90 00",
+      "js": "SMCMixer.controller.eqButtons[0].lowKillButton.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "First R button."
+    },
+    {
+      "midi": "90 10",
+      "js": "SMCMixer.controller.eqButtons[0].highKillButton.input",
+      "group": "[EqualizerRack1_[Channel3]_Effect1]",
+      "description": "First M button."
+    },
+    {
+      "midi": "90 18",
+      "js": "SMCMixer.controller.eqButtons[0].quickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel3]]",
+      "description": "First square button."
+    },
+    {
+      "midi": "90 09",
+      "js": "SMCMixer.controller.eqButtons[1].midKillButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Second S button."
+    },
+    {
+      "midi": "90 01",
+      "js": "SMCMixer.controller.eqButtons[1].lowKillButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Second R button."
+    },
+    {
+      "midi": "90 11",
+      "js": "SMCMixer.controller.eqButtons[1].highKillButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Second M button."
+    },
+    {
+      "midi": "90 19",
+      "js": "SMCMixer.controller.eqButtons[1].quickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Second square button."
+    },
+    {
+      "midi": "90 0A",
+      "js": "SMCMixer.controller.eqButtons[2].midKillButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Third S button."
+    },
+    {
+      "midi": "90 02",
+      "js": "SMCMixer.controller.eqButtons[2].lowKillButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Third R button."
+    },
+    {
+      "midi": "90 12",
+      "js": "SMCMixer.controller.eqButtons[2].highKillButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Third M button."
+    },
+    {
+      "midi": "90 1A",
+      "js": "SMCMixer.controller.eqButtons[2].quickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Third square button."
+    },
+    {
+      "midi": "90 0B",
+      "js": "SMCMixer.controller.eqButtons[3].midKillButton.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Fourth S button."
+    },
+    {
+      "midi": "90 03",
+      "js": "SMCMixer.controller.eqButtons[3].lowKillButton.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Third R button."
+    },
+    {
+      "midi": "90 13",
+      "js": "SMCMixer.controller.eqButtons[3].highKillButton.input",
+      "group": "[EqualizerRack1_[Channel4]_Effect1]",
+      "description": "Fourth M button."
+    },
+    {
+      "midi": "90 1B",
+      "js": "SMCMixer.controller.eqButtons[3].quickEffectButton.input",
+      "group": "[QuickEffectRack1_[Channel4]]",
+      "description": "Fourth square button."
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Channel3],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Fifth M button."
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel1],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Sixth M button."
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel2],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Seventh M button."
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel4],slip_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "Eighth M button."
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel3],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Fifth S button."
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Sixth S button."
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Seventh S button."
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel4],quantize",
+      "options": [
+        "button"
+      ],
+      "description": "Eighth S button."
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel3],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "Fifth R button."
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "Sixth R button."
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "Seventh R button."
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel4],keylock",
+      "options": [
+        "button"
+      ],
+      "description": "Eighth R button."
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel3],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Fifth square button."
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Sixth square button."
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Seventh square button."
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel4],pfl",
+      "options": [
+        "button"
+      ],
+      "description": "Eighth square button."
+    },
+    {
+      "midi": "B0 10",
+      "js": "SMCMixer.controller.eqButtons[0].knob.input",
+      "group": "[Channel3]",
+      "description": "Knob 1."
+    },
+    {
+      "midi": "B0 11",
+      "js": "SMCMixer.controller.eqButtons[1].knob.input",
+      "group": "[Channel1]",
+      "description": "Knob 2."
+    },
+    {
+      "midi": "B0 12",
+      "js": "SMCMixer.controller.eqButtons[2].knob.input",
+      "group": "[Channel2]",
+      "description": "Knob 3."
+    },
+    {
+      "midi": "B0 13",
+      "js": "SMCMixer.controller.eqButtons[3].knob.input",
+      "group": "[Channel4]",
+      "description": "Knob 3."
+    },
+    {
+      "midi": "B0 14",
+      "js": "SMCMixer.controller.gainKnob.input",
+      "group": "[Master]",
+      "description": "Knob 4."
+    },
+    {
+      "midi": "B0 15",
+      "js": "SMCMixer.controller.balanceKnob.input",
+      "group": "[Master]",
+      "description": "Knob 5."
+    },
+    {
+      "midi": "B0 16",
+      "js": "SMCMixer.controller.headGainKnob.input",
+      "group": "[Master]",
+      "description": "Knob 6."
+    },
+    {
+      "midi": "B0 17",
+      "js": "SMCMixer.controller.headMixKnob.input",
+      "group": "[Master]",
+      "description": "Knob 7."
+    },
+    {
+      "midi": "90 2E",
+      "js": "SMCMixer.controller.deckLeftButton.input",
+      "group": "[Channel1]",
+      "description": "Channel Left button."
+    },
+    {
+      "midi": "90 2F",
+      "js": "SMCMixer.controller.deckRightButton.input",
+      "group": "[Channel1]",
+      "description": "Channel Right button."
+    },
+    {
+      "midi": "90 5B",
+      "js": "SMCMixer.controller.activeDeck.backButton.input",
+      "group": "[Channel1]",
+      "description": "Rewind transport button."
+    },
+    {
+      "midi": "90 5C",
+      "js": "SMCMixer.controller.activeDeck.forwardButton.input",
+      "group": "[Channel1]",
+      "description": "Fast forward transport button."
+    },
+    {
+      "midi": "90 5D",
+      "js": "SMCMixer.controller.activeDeck.cueButton.input",
+      "group": "[Channel1]",
+      "description": "Pause transport button (used for Cue)."
+    },
+    {
+      "midi": "90 5E",
+      "js": "SMCMixer.controller.activeDeck.playButton.input",
+      "group": "[Channel1]",
+      "description": "Play transport button."
+    },
+    {
+      "midi": "90 5F",
+      "js": "SMCMixer.controller.recordButton.input",
+      "group": "[Recording]",
+      "description": "Record transport button."
+    },
+    {
+      "midi": "90 61",
+      "bind": "[Library],MoveDown",
+      "options": [
+        "button"
+      ],
+      "description": "Down button."
+    },
+    {
+      "midi": "90 60",
+      "bind": "[Library],MoveUp",
+      "options": [
+        "button"
+      ],
+      "description": "Down button."
+    },
+    {
+      "midi": "90 62",
+      "js": "SMCMixer.controller.leftButton.input",
+      "group": "[Channel1]",
+      "description": "Left button."
+    },
+    {
+      "midi": "90 63",
+      "js": "SMCMixer.controller.rightButton.input",
+      "group": "[Channel1]",
+      "description": "Right button."
+    },
+    {
+      "midi": "E0",
+      "js": "SMCMixer.controller.faders[0].input",
+      "group": "[Channel3]",
+      "description": "Fader 1."
+    },
+    {
+      "midi": "E1",
+      "js": "SMCMixer.controller.faders[1].input",
+      "group": "[Channel1]",
+      "description": "Fader 2."
+    },
+    {
+      "midi": "E2",
+      "js": "SMCMixer.controller.faders[2].input",
+      "group": "[Channel2]",
+      "description": "Fader 3."
+    },
+    {
+      "midi": "E3",
+      "js": "SMCMixer.controller.faders[3].input",
+      "group": "[Channel4]",
+      "description": "Fader 4."
+    },
+    {
+      "midi": "E4",
+      "js": "SMCMixer.controller.faders[4].input",
+      "group": "[Channel3]",
+      "description": "Fader 5."
+    },
+    {
+      "midi": "E5",
+      "js": "SMCMixer.controller.faders[5].input",
+      "group": "[Channel1]",
+      "description": "Fader 6."
+    },
+    {
+      "midi": "E6",
+      "js": "SMCMixer.controller.faders[6].input",
+      "group": "[Channel2]",
+      "description": "Fader 7."
+    },
+    {
+      "midi": "E7",
+      "js": "SMCMixer.controller.faders[7].input",
+      "group": "[Channel4]",
+      "description": "Fader 8."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/m-wave-sinco-smc-mixer-radio-broadcast-mapping/30366",
+  "mixxx_manual": "mvave_smc_mixer"
+}

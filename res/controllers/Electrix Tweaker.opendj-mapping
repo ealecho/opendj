@@ -1,0 +1,393 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Electrix Tweaker",
+  "author": "Be",
+  "description": "4-deck mapping for Electrix Tweaker with EQ and loop modes",
+  "controller": {
+    "name": "Electrix Tweaker",
+    "ports": [
+      "Tweaker"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Electrix-Tweaker-scripts.js",
+      "prefix": "ElectrixTweaker"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 02",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 03",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 04",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 05",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 06",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 07",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 08",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 09",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0A",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0E",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0F",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 10",
+      "js": "ElectrixTweaker.hotcue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 11",
+      "js": "ElectrixTweaker.forward",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 12",
+      "js": "ElectrixTweaker.slipButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 13",
+      "js": "ElectrixTweaker.deckShiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 14",
+      "js": "ElectrixTweaker.deckToggle",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 15",
+      "js": "ElectrixTweaker.forward",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 16",
+      "js": "ElectrixTweaker.slipButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 17",
+      "js": "ElectrixTweaker.deckShiftButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 18",
+      "js": "ElectrixTweaker.deckToggle",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 19",
+      "js": "ElectrixTweaker.back",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],quantize",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1D",
+      "js": "ElectrixTweaker.back",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel2],quantize",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 21",
+      "js": "ElectrixTweaker.modeButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 24",
+      "js": "ElectrixTweaker.modeButton",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 27",
+      "js": "ElectrixTweaker.arrowUp",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 28",
+      "js": "ElectrixTweaker.topShiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 29",
+      "js": "ElectrixTweaker.arrowDown",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 2A",
+      "js": "ElectrixTweaker.arrowSide",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "ElectrixTweaker.arrowSide",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "ElectrixTweaker.bigEncoderButton",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2D",
+      "js": "ElectrixTweaker.highEncoderPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "ElectrixTweaker.midEncoderPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "ElectrixTweaker.lowEncoderPress",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 30",
+      "js": "ElectrixTweaker.highEncoderPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 31",
+      "js": "ElectrixTweaker.midEncoderPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 32",
+      "js": "ElectrixTweaker.lowEncoderPress",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "ElectrixTweaker.leftKnob",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 34",
+      "js": "ElectrixTweaker.rightKnob",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 35",
+      "js": "ElectrixTweaker.fader",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 36",
+      "js": "ElectrixTweaker.fader",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 37",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "B0 38",
+      "js": "ElectrixTweaker.bigEncoder",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 39",
+      "js": "ElectrixTweaker.highEncoder",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3A",
+      "js": "ElectrixTweaker.midEncoder",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3B",
+      "js": "ElectrixTweaker.lowEncoder",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 3C",
+      "js": "ElectrixTweaker.highEncoder",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3D",
+      "js": "ElectrixTweaker.midEncoder",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 3E",
+      "js": "ElectrixTweaker.lowEncoder",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3F",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler1]"
+    },
+    {
+      "midi": "90 40",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler2]"
+    },
+    {
+      "midi": "90 41",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler3]"
+    },
+    {
+      "midi": "90 42",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler4]"
+    },
+    {
+      "midi": "90 43",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler5]"
+    },
+    {
+      "midi": "90 44",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler6]"
+    },
+    {
+      "midi": "90 45",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler7]"
+    },
+    {
+      "midi": "90 46",
+      "js": "ElectrixTweaker.oneShot",
+      "group": "[Sampler8]"
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/electrix-tweaker-mapping/15071",
+  "mixxx_manual": "electrix_tweaker"
+}

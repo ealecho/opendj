@@ -4,7 +4,7 @@
   "name": "Traktor Kontrol X1 MK3",
   "generated": true,
   "category": "decks",
-  "mapping": "Traktor Kontrol X1 MK3.hid.xml",
+  "mapping": "Traktor Kontrol X1 MK3.opendj-mapping",
   "controls": {
     "mode": {"kind": "button", "label": "MODE", "hid": {"report": 1, "byte": 1, "bit": 1}},
     "shift": {"kind": "button", "label": "SHIFT", "hid": {"report": 1, "byte": 1, "bit": 0}},

@@ -1,12 +1,12 @@
 // The jog wheel and its section: jog, grid mode picker, PLAY and CUE.
 import { Faces } from "faces.slint";
 import { Theme } from "theme.slint";
-import { ControlButton, Controls, HoverTip, Switch, TipChip, TipWatch } from "controls.slint";
+import { ControlButton, Controls, Switch, TipWatch } from "controls.slint";
 import { TourMark } from "tourmark.slint";
 import { MapMark } from "mapmark.slint";
-import { TitledList } from "pills.slint";
 import { DeckAuto } from "deck_auto.slint";
-import { DeckInfo } from "deck_state.slint";
+import { DeckClock, DeckClocks, DeckInfo } from "deck_state.slint";
+import { BpmEditor } from "deck_tempo.slint";
 import { PlayButton } from "deck_widgets.slint";
 import { LayoutStyle } from "layout_bands.slint";
 import { Pitch } from "deck_tempo.slint";
@@ -55,38 +55,25 @@ export component GridModePicker inherits HorizontalLayout {
     }
 }
 
-// The jog: a black platter with the progress ring on its rim,
-// a colored sticker that turns with the record, and a grey centre with the
-// rate, tempo, and elapsed and remaining time.
-// A switch row in the jog's right-click panel.
-component JogMenuSwitch inherits Rectangle {
+// Vinyl or Slip in the jog's menu: lit (accent text on a faint tint)
+// while on, as the deck's other on/off keys.
+component JogChip inherits Rectangle {
     in property <string> group;
     in property <string> key;
     in property <string> text;
-    // What it does, in the menu's tooltip.
-    in property <string> detail;
-    out property <bool> hovered: hover.has-hover;
     property <int> index: Controls.resolve(group, key);
     property <bool> on: Controls.value(index, Controls.tick) > 0;
-    height: 30px;
-    border-radius: Theme.corner(6px);
-    background: hover.has-hover ? Theme.pill-hover : transparent;
-    hover := TouchArea { clicked => { Controls.set-value(root.index, root.on ? 0 : 1); } }
-    HorizontalLayout {
-        padding-left: 8px;
-        padding-right: 4px;
-        spacing: 8px;
-        Text { text: root.text; color: on ? Theme.lilac-text : Theme.text; font-size: 12px; font-weight: 500; vertical-alignment: center; horizontal-stretch: 1; }
-        VerticalLayout {
-            alignment: center;
-            Switch { on: root.on; toggled(v) => { Controls.set-value(root.index, v ? 1 : 0); } }
-        }
-    }
+    horizontal-stretch: 1;
+    height: 26px;
+    border-radius: Theme.small-radius;
+    background: on ? (ta.has-hover ? Theme.lit-fill-hover : Theme.lit-fill) : ta.pressed ? Theme.control-pressed : ta.has-hover ? Theme.pill-hover : Theme.pill;
+    Text { text: root.text; color: on ? Theme.lilac-text : ta.has-hover ? Theme.text : Theme.text-dim; font-size: 12px; font-weight: 600; }
+    ta := TouchArea { mouse-cursor: pointer; clicked => { Controls.set-value(root.index, root.on ? 0 : 1); } }
 }
 
-// A line of the jog menu's Matching: one automatic helper, switched for
+// A line of Matching in the pads' ☰ menu: one automatic helper, switched for
 // every deck (Settings › Decks has the same).
-component DeckAutoSwitch inherits Rectangle {
+export component DeckAutoSwitch inherits Rectangle {
     in property <string> id;
     in property <string> text;
     in property <string> detail;
@@ -117,6 +104,7 @@ export component Jog inherits Rectangle {
     // Just the platter, progress ring and sticker, with no text (the
     // Player layout's small jogs).
     in property <bool> plain: false;
+    property <DeckClock> clock: DeckClocks.of(group);
     // Sized by the deck: it fills the space above the transport buttons.
     width: 104px;
     height: 104px;
@@ -320,13 +308,13 @@ export component Jog inherits Rectangle {
     // A thin track round a matte centre, as on the mixer's knobs: the
     // progress lilac, the sticker a short tick across the track.
     Arc { width: parent.width; height: parent.height; r: 45; from: 0deg; to: 359.9deg; stroke: Theme.n-3a3a3f; stroke-width: max(2px, 2px * scale); }
-    if (info.progress > 0.002 || info.end-flash-ring): Arc {
+    if (clock.progress > 0.002 || clock.end-flash-ring): Arc {
         width: parent.width;
         height: parent.height;
         r: 45;
         from: 0deg;
-        to: info.end-flash-ring ? 359.9deg : info.progress * 359.9deg;
-        stroke: info.end-flash-ring ? tint : Theme.accent;
+        to: clock.end-flash-ring ? 359.9deg : clock.progress * 359.9deg;
+        stroke: clock.end-flash-ring ? tint : Theme.accent;
         stroke-width: max(2.5px, 2.8px * scale);
         stroke-line-cap: round;
     }
@@ -401,56 +389,31 @@ export component Jog inherits Rectangle {
         border-radius: Theme.corner(2px) * scale;
         background: tint;
     }
-    // Right-click: how the jog behaves, then Matching (the automatic
-    // helpers, for every deck). One line each; a tooltip says what each
-    // does.
+    // Right-click: Vinyl and Slip, then a quick Edit BPM (the tempo
+    // panel's, compact). Matching is on the pads' ☰.
     jog-menu := PopupWindow {
-        x: (parent.width - 200px) / 2;
+        x: (parent.width - 176px) / 2;
         y: parent.height / 2;
-        width: 200px;
+        width: 176px;
         close-policy: close-on-click-outside;
-        list := TitledList {
-            title: "Jog";
-            j1 := JogMenuSwitch { group: group; key: "vinyl_mode"; text: "Vinyl"; detail: "Jog top holds the track"; }
-            j2 := JogMenuSwitch { group: group; key: "slip_enabled"; text: "Slip"; detail: "Track plays on underneath"; }
-            Rectangle { height: 9px; Rectangle { height: 1px; background: Theme.border; } }
-            Text { text: "Matching"; color: Theme.text; font-size: 13px; font-weight: 700; height: 24px; vertical-alignment: top; x: 8px; }
-            m1 := DeckAutoSwitch { id: "bpm_match_on_load"; text: "Match BPM"; detail: "Loads at the playing tempo"; on: DeckAuto.bpm; }
-            m2 := DeckAutoSwitch { id: "key_match_on_load"; text: "Match Key"; detail: "Loads in a matching key"; on: DeckAuto.key; }
-            m3 := DeckAutoSwitch { id: "sync_on_play"; text: "Sync on Play"; detail: "Play syncs the beats once"; on: DeckAuto.sync; }
-            m4 := DeckAutoSwitch { id: "keylock_default"; text: "Key Lock"; detail: "Loads with key lock on"; on: DeckAuto.pitch; }
+        Rectangle {
+            background: Theme.pill-list;
+            border-radius: Theme.small-radius + Theme.corner(2px);
+            border-width: 1px;
+            border-color: Theme.border;
+            drop-shadow-blur: 14px;
+            drop-shadow-color: Theme.s-000000a0;
         }
-        // The window's tooltip layer sits under popups, so the menu draws
-        // its own tooltip under the hovered line, after the usual pause.
-        property <int> hovered: j1.hovered ? 1 : j2.hovered ? 2 : m1.hovered ? 3 : m2.hovered ? 4 : m3.hovered ? 5 : m4.hovered ? 6 : 0;
-        property <bool> tip-shown;
-        changed hovered => { self.tip-shown = false; }
-        Timer {
-            interval: HoverTip.delay;
-            running: jog-menu.hovered > 0 && !jog-menu.tip-shown;
-            triggered => { jog-menu.tip-shown = true; }
-        }
-        if tip-shown && hovered > 0: Rectangle {
-            property <length> row-bottom: (hovered == 1 ? j1.absolute-position.y + j1.height
-                : hovered == 2 ? j2.absolute-position.y + j2.height
-                : hovered == 3 ? m1.absolute-position.y + m1.height
-                : hovered == 4 ? m2.absolute-position.y + m2.height
-                : hovered == 5 ? m3.absolute-position.y + m3.height
-                : m4.absolute-position.y + m4.height) - list.absolute-position.y;
-            x: 16px;
-            y: row-bottom + 6px;
-            width: tip.preferred-width;
-            height: 24px;
-            TipChip { tip := HorizontalLayout {
-                padding-left: 9px;
-                padding-right: 9px;
-                Text {
-                    text: hovered == 1 ? j1.detail : hovered == 2 ? j2.detail : hovered == 3 ? m1.detail : hovered == 4 ? m2.detail : hovered == 5 ? m3.detail : m4.detail;
-                    color: Theme.text;
-                    font-size: 12px;
-                    vertical-alignment: center;
-                }
-            } }
+        VerticalLayout {
+            padding: 8px;
+            spacing: 8px;
+            HorizontalLayout {
+                spacing: 6px;
+                JogChip { group: group; key: "vinyl_mode"; text: "Vinyl"; }
+                JogChip { group: group; key: "slip_enabled"; text: "Slip"; }
+            }
+            Rectangle { height: 1px; background: Theme.border; }
+            BpmEditor { group: group; compact: true; }
         }
     }
     // Elapsed over remaining, right-aligned to each other so the digits
@@ -461,7 +424,7 @@ export component Jog inherits Rectangle {
         width: self.preferred-width;
         Text {
             height: 12px * scale;
-            text: info.loaded ? info.elapsed : "00:00.0";
+            text: info.loaded ? clock.elapsed : "00:00.0";
             color: Theme.n-9e9ea3;
             font-size: 10px * scale;
             font-family: Theme.number-font;
@@ -471,7 +434,7 @@ export component Jog inherits Rectangle {
         }
         Text {
             height: 12px * scale;
-            text: "-" + (info.loaded ? info.remaining : "00:00.0");
+            text: "-" + (info.loaded ? clock.remaining : "00:00.0");
             color: Theme.text;
             font-size: 10px * scale;
             font-family: Theme.number-font;

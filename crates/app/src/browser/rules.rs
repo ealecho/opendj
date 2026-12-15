@@ -76,7 +76,6 @@ fn is_field(field: &Field, name: &str, names: &query::FieldNames) -> bool {
     match (field.kind, name) {
         (Kind::Crates, "crates") | (Kind::Lists, "lists" | "playlist") => true,
         (Kind::Tags(id), _) => names.group(id).is_some_and(|g| keyword(&g.name) == name),
-        (_, _) if field.id == "grouping" => keyword(&names.grouping) == name,
         _ => false,
     }
 }

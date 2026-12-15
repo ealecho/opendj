@@ -9,7 +9,7 @@ import { Controls } from "controls.slint";
 import { DisplayView } from "plugin_display.slint";
 import { SegmentBar } from "pills.slint";
 import { InstrumentsUi, JamColumn, ParamRow } from "instruments.slint";
-import { SessionUi, SessionGrid, SessionEmpty, SessionMenu, DeviceBar } from "session.slint";
+import { SessionUi, SessionGrid, SessionEmpty, SessionBar, DeviceBar } from "session.slint";
 import { LineEdit } from "line_edit.slint";
 import { ListView } from "scroll.slint";
 import { GrooveMenuBackground, GrooveMenuItem } from "deck_widgets.slint";
@@ -29,9 +29,9 @@ component Grip inherits Text {
     vertical-alignment: center;
 }
 
-// One row of the list: grip, name, its value (while a macro knob turns
-// it: the plugin shares only those live), and the knob, P · M. Dragged
-// onto a slot above, it goes on that knob.
+// One row of the list: grip, name, its value (live from the knob a macro
+// turns, else as the plugin last reported it while the row is on screen),
+// and the knob, P · M. Dragged onto a slot above, it goes on that knob.
 component ParamListRow inherits Rectangle {
     in property <ParamRow> param;
     // Dragged: where the pointer is, in the window; let go.
@@ -39,7 +39,8 @@ component ParamListRow inherits Rectangle {
     callback drop();
     property <bool> on: param.knob >= 0;
     property <int> control: Controls.resolve(InstrumentsUi.group-of(InstrumentsUi.panel-slot), "parameter" + (param.knob + 1));
-    property <float> value: on ? Controls.parameter(control, Controls.tick) : 0;
+    property <bool> known: on || param.value >= 0;
+    property <float> value: on ? Controls.parameter(control, Controls.tick) : max(0, param.value);
     property <bool> dragging;
     height: 20px;
     border-radius: Theme.corner(3px);
@@ -67,15 +68,15 @@ component ParamListRow inherits Rectangle {
                 background: Theme.n-26262a;
                 Rectangle {
                     x: 0;
-                    width: parent.width * clamp(root.value, 0, 1);
+                    width: root.known ? parent.width * clamp(root.value, 0, 1) : 0;
                     border-radius: Theme.corner(3px);
-                    background: Theme.accent;
+                    background: root.on ? Theme.accent : Theme.accent.with-alpha(0.6);
                 }
             }
         }
         Text {
             width: 34px;
-            text: root.on ? round(clamp(root.value, 0, 1) * 100) + "%" : "";
+            text: root.known ? round(clamp(root.value, 0, 1) * 100) + "%" : "";
             color: Theme.text-dim;
             font-size: 10px;
             horizontal-alignment: right;
@@ -392,7 +393,14 @@ export component DeckParams inherits Rectangle {
             background: Theme.n-111114.with-alpha(0.8);
             border-width: root.over-list && root.from-slot >= 0 ? 1px : 0px;
             border-color: Theme.accent;
-            if InstrumentsUi.all-params-total > 0: ListView {
+            if InstrumentsUi.all-params-total > 0: list := ListView {
+                // The rows on screen (20 px each): their values are
+                // followed.
+                property <int> first: max(0, floor(-self.content-y / 20px));
+                property <int> shown: ceil(self.visible-height / 20px) + 1;
+                property <int> watched: first * 1000 + shown + InstrumentsUi.all-params.length * 1000000;
+                changed watched => { InstrumentsUi.watch-rows(root.inst, first, shown); }
+                init => { InstrumentsUi.watch-rows(root.inst, first, shown); }
                 for r in InstrumentsUi.all-params: ParamListRow {
                     param: r;
                     drag(x, y) => {
@@ -427,10 +435,11 @@ export component DeckParams inherits Rectangle {
     }
 }
 
-// The Jam source's page: across the top, the Session's header (its name,
-// a menu with New Session, Open… and the sets opened lately); under it the
-// column, and beside it the Session deck, always there: the Session's
-// clips and mixer.
+// The Jam source's page: across the top, the Session bar (its name,
+// a menu with New Session, Open… and the sets opened lately, its tempo,
+// key, quantize, transport and Session | Arrange); under it the column,
+// and beside it the Session deck, always there: the Session's clips and
+// mixer.
 export component InstrumentsPanel inherits VerticalLayout {
     in property <int> decks: 2;
     // The Jam tree shows (the footer's Hide Lists button hides it).
@@ -438,15 +447,11 @@ export component InstrumentsPanel inherits VerticalLayout {
     Rectangle {
         height: 36px;
         background: Theme.browser;
-        HorizontalLayout {
+        // The Session bar: set menu, tempo, key, quantize, transport and
+        // the Session | Arrange switch.
+        SessionBar {
             padding-left: 10px;
             padding-right: 10px;
-            spacing: 10px;
-            alignment: start;
-            VerticalLayout {
-                alignment: center;
-                SessionMenu {}
-            }
         }
         Rectangle { y: parent.height - 1px; height: 1px; background: Theme.separator; }
     }

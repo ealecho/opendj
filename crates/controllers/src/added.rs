@@ -22,7 +22,7 @@ fn wanted(name: &str) -> bool {
     !name.contains('/')
         && !name.contains('\\')
         && !name.starts_with('.')
-        && (is_mapping(name) || name.ends_with(".js"))
+        && (is_mapping(name) || name.ends_with(".js") || name.ends_with(".opendj-device"))
 }
 
 fn is_mapping(name: &str) -> bool {

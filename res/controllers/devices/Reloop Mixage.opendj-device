@@ -4,7 +4,7 @@
   "name": "Reloop Mixage",
   "generated": true,
   "category": "decks",
-  "mapping": "Reloop-Mixage.midi.xml",
+  "mapping": "Reloop-Mixage.opendj-mapping",
   "controls": {
     "deck1.knob_1": {"kind": "knob", "label": "HANDLE EFFECT DRY WET", "midi": "B0 21"},
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 33"},

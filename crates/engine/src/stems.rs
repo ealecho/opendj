@@ -38,6 +38,10 @@ const FILE_STEMS: usize = 4;
 /// snares and claps).
 pub(crate) const KICK_SPLIT_HZ: f64 = 150.0;
 
+/// The stem (from 0) the hi-hats split from the drums go to, and its name.
+pub const HIHAT_STEM: usize = 4;
+const HIHAT_NAME: &str = "HiHat";
+
 /// A stem's name and colour (0xRRGGBB).
 #[derive(Clone, Debug, PartialEq)]
 pub struct StemInfo {
@@ -229,6 +233,12 @@ impl Stems {
 
     pub fn count(&self) -> usize {
         self.info.len().min(MAX_STEMS)
+    }
+
+    /// Whether the drums play as kick (first) and hi-hats (fifth, at
+    /// [`HIHAT_STEM`]), as [`split_drums`] makes them.
+    pub fn drums_split(&self) -> bool {
+        self.info.len() == MAX_STEMS && self.info[HIHAT_STEM].name == HIHAT_NAME
     }
 
     pub fn decoded(&self) -> usize {
@@ -711,7 +721,7 @@ pub(crate) fn split_drums(info: &mut Vec<StemInfo>) -> bool {
     }
     info[0].name = "Kick".into();
     info.push(StemInfo {
-        name: "HiHat".into(),
+        name: HIHAT_NAME.into(),
         color: HIHAT_COLOR,
     });
     true

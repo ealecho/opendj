@@ -33,17 +33,34 @@ fn path() -> Option<PathBuf> {
 }
 
 pub fn load() -> Value {
-    path().map_or_else(|| json!({}), |p| cached(&p))
+    read(Value::clone)
+}
+
+/// Looks at the settings without copying them: UI timers ask for single
+/// settings many times a frame, and a copy of the whole tree each time
+/// (see [`load`]) cost the main thread milliseconds a frame.
+pub fn read<R>(f: impl FnOnce(&Value) -> R) -> R {
+    match path() {
+        Some(p) => f(&cached(&p)),
+        None => f(&json!({})),
+    }
 }
 
 /// The file as last read, with the size and change time it had then.
 struct Cached {
     path: PathBuf,
     stamp: Option<(std::time::SystemTime, u64)>,
-    value: Value,
+    /// When the stamp was last looked at.
+    checked: std::time::Instant,
+    value: std::sync::Arc<Value>,
 }
 
 static CACHE: std::sync::Mutex<Option<Cached>> = std::sync::Mutex::new(None);
+
+/// How long a read trusts the file not to have changed without looking.
+/// openDJ's own saves are seen at once ([`save`] forgets the copy); this
+/// only delays an edit made by another program.
+const RECHECK: std::time::Duration = std::time::Duration::from_millis(500);
 
 /// The file's change time and size, which tell whether it changed since it
 /// was last read.
@@ -52,21 +69,26 @@ fn stamp(path: &std::path::Path) -> Option<(std::time::SystemTime, u64)> {
     Some((m.modified().ok()?, m.len()))
 }
 
-/// The settings in `path`, read again only when the file has changed: UI
-/// timers ask for settings many times a second, and reading and parsing
-/// the file each time cost the main thread frames.
-fn cached(path: &std::path::Path) -> Value {
-    let now = stamp(path);
+/// The settings in `path`, read again only when the file has changed, and
+/// looked at on disk at most every [`RECHECK`].
+fn cached(path: &std::path::Path) -> std::sync::Arc<Value> {
     let mut cache = CACHE.lock().unwrap_or_else(|e| e.into_inner());
-    if let Some(c) = cache.as_ref() {
-        if c.path == path && now.is_some() && c.stamp == now {
+    if let Some(c) = cache.as_mut().filter(|c| c.path == path) {
+        if c.checked.elapsed() < RECHECK {
+            return c.value.clone();
+        }
+        let now = stamp(path);
+        if now.is_some() && c.stamp == now {
+            c.checked = std::time::Instant::now();
             return c.value.clone();
         }
     }
-    let value = load_from(path);
+    let now = stamp(path);
+    let value = std::sync::Arc::new(load_from(path));
     *cache = Some(Cached {
         path: path.to_path_buf(),
         stamp: now,
+        checked: std::time::Instant::now(),
         value: value.clone(),
     });
     value
@@ -87,7 +109,7 @@ pub fn load_from(path: &std::path::Path) -> Value {
 
 /// Whether keys are shown in Camelot notation (the default) or as notes.
 pub fn camelot_keys() -> bool {
-    load()["camelot_keys"].as_bool().unwrap_or(true)
+    read(|v| v["camelot_keys"].as_bool().unwrap_or(true))
 }
 
 pub fn set_camelot_keys(on: bool) {
@@ -181,7 +203,7 @@ pub fn set_automix_style(i: usize) {
 
 /// Automix puts each track back at the end of its list once played.
 pub fn automix_repeat() -> bool {
-    load()["automix_repeat"].as_bool().unwrap_or(false)
+    read(|v| v["automix_repeat"].as_bool().unwrap_or(false))
 }
 
 pub fn set_automix_repeat(on: bool) {
@@ -427,7 +449,7 @@ pub fn set_mixer_name(n: usize, name: &str) {
 
 /// A saved number, or `default`.
 pub fn number(key: &str, default: f64) -> f64 {
-    load()[key].as_f64().unwrap_or(default)
+    read(|v| v[key].as_f64().unwrap_or(default))
 }
 
 /// The folders open in the collection's tree (see `Browser::node_key`):
@@ -450,7 +472,7 @@ pub fn set_open_folders(keys: &[String]) {
 /// The DJ's Discogs personal access token, which lets the cover search
 /// look on Discogs; empty for none.
 pub fn discogs_token() -> String {
-    load()["discogs_token"].as_str().unwrap_or("").to_string()
+    read(|v| v["discogs_token"].as_str().unwrap_or("").to_string())
 }
 
 pub fn set_discogs_token(token: &str) {
@@ -460,7 +482,7 @@ pub fn set_discogs_token(token: &str) {
 /// The DJ's AcoustID application key, which lets the online lookup
 /// recognise tracks by their sound; empty for none.
 pub fn acoustid_key() -> String {
-    load()["acoustid_key"].as_str().unwrap_or("").to_string()
+    read(|v| v["acoustid_key"].as_str().unwrap_or("").to_string())
 }
 
 pub fn set_acoustid_key(key: &str) {
@@ -469,12 +491,12 @@ pub fn set_acoustid_key(key: &str) {
 
 /// A saved switch, or `default`.
 pub fn flag(key: &str, default: bool) -> bool {
-    load()[key].as_bool().unwrap_or(default)
+    read(|v| v[key].as_bool().unwrap_or(default))
 }
 
 /// A saved text, or "".
 pub fn string(key: &str) -> String {
-    load()[key].as_str().unwrap_or_default().to_string()
+    read(|v| v[key].as_str().unwrap_or_default().to_string())
 }
 
 /// The setting that says whether an importer runs at all; off until the DJ
@@ -911,9 +933,11 @@ pub fn own_mappings_dir() -> Option<PathBuf> {
 /// The DJ's own mapping used in place of a Mixxx mapping (by its file
 /// name), if one was picked.
 pub fn controller_version(based_on: &str) -> Option<String> {
-    load()["controller_versions"][based_on]
-        .as_str()
-        .map(String::from)
+    let v = load();
+    let old = opendj_controllers::mapping::old_name(based_on);
+    std::iter::once(based_on)
+        .chain(old.as_deref())
+        .find_map(|f| v["controller_versions"][f].as_str().map(String::from))
 }
 
 /// Every own mapping picked in place of a Mixxx mapping: the Mixxx
@@ -940,6 +964,10 @@ pub fn set_controller_version(based_on: &str, id: Option<&str>) {
             v["controller_versions"] = json!({});
         }
         let versions = v["controller_versions"].as_object_mut().unwrap();
+        // Saved under the name the mapping had before it moved to version 2.
+        if let Some(old) = opendj_controllers::mapping::old_name(based_on) {
+            versions.remove(&old);
+        }
         match id {
             Some(id) => {
                 versions.insert(based_on.to_string(), json!(id));
@@ -1195,28 +1223,10 @@ fn strings(v: &Value) -> Option<Vec<String>> {
     })
 }
 
-/// What the DJ calls grouping ("Trip Stage"; Grouping until they choose),
-/// with their tag groups as the library has them (see
+/// The DJ's tag groups as the library has them (see
 /// [`publish_tag_groups`]).
 pub fn field_names() -> FieldNames {
-    let v = load();
-    FieldNames {
-        grouping: v["grouping_name"]
-            .as_str()
-            .filter(|s| !s.trim().is_empty())
-            .map_or_else(|| FieldNames::default().grouping, String::from),
-        ..opendj_library::query::field_names()
-    }
-}
-
-pub fn set_grouping_name(name: &str) {
-    save(|v| v["grouping_name"] = json!(name));
-    publish_grouping_name();
-}
-
-/// Makes searches, chips and columns know the grouping by its name.
-fn publish_grouping_name() {
-    opendj_library::query::set_field_names(field_names());
+    opendj_library::query::field_names()
 }
 
 /// What the DJ called the numbered tag fields before tag groups, for
@@ -1259,6 +1269,20 @@ pub fn filter_pinned() -> Vec<String> {
             });
             pinned
         }
+        // The Stage chip took the stages' place in the tree: a bar saved
+        // before gets it once, when the stages are set up.
+        Some(mut pinned)
+            if !v["filter_stage_added"].as_bool().unwrap_or(false) && stage_folders().is_set() =>
+        {
+            if !pinned.iter().any(|p| p == "stage") {
+                pinned.push("stage".into());
+            }
+            save(|v| {
+                v["filter_pinned"] = json!(pinned);
+                v["filter_stage_added"] = json!(true);
+            });
+            pinned
+        }
         Some(pinned) => pinned,
         None => crate::browser::DEFAULT_PINNED
             .iter()
@@ -1267,10 +1291,28 @@ pub fn filter_pinned() -> Vec<String> {
     }
 }
 
+/// What the Stage chip is set to, kept between runs (a gig set to Play
+/// Ready stays so): the stages' searches, and whether they're left out.
+pub fn filter_stage() -> (Vec<String>, bool) {
+    let v = load();
+    (
+        strings(&v["filter_stage"]).unwrap_or_default(),
+        v["filter_stage_not"].as_bool().unwrap_or(false),
+    )
+}
+
+pub fn set_filter_stage(terms: &[String], not: bool) {
+    save(|v| {
+        v["filter_stage"] = json!(terms);
+        v["filter_stage_not"] = json!(not);
+    });
+}
+
 pub fn set_filter_pinned(pinned: &[String]) {
     save(|v| {
         v["filter_pinned"] = json!(pinned);
         v["filter_crates_added"] = json!(true);
+        v["filter_stage_added"] = json!(true);
     });
 }
 
@@ -1298,11 +1340,32 @@ pub fn set_filter_key_match(i: usize) {
 /// column (the default), 1 a strip at the row's edge, 2 the row tinted,
 /// 3 not at all. `None` before it was ever set.
 pub fn track_color() -> Option<u8> {
-    load()["track_color"].as_u64().map(|m| m.min(3) as u8)
+    read(|v| v["track_color"].as_u64().map(|m| m.min(3) as u8))
 }
 
 pub fn set_track_color(mode: u8) {
     save(|v| v["track_color"] = json!(mode.min(3)));
+}
+
+/// Whether the track list shows each track's album art at the left of
+/// its row (on until the DJ hides it from the header's menu).
+pub fn show_artwork() -> bool {
+    read(|v| v["show_artwork"].as_bool().unwrap_or(true))
+}
+
+pub fn set_show_artwork(on: bool) {
+    save(|v| v["show_artwork"] = json!(on));
+}
+
+/// How keys are coloured in the track lists: 0 Accent (white, the ones
+/// that mix with the track playing now in the accent), 1 Camelot (each in
+/// its wheel colour).
+pub fn key_colors() -> u8 {
+    read(|v| v["key_colors"].as_u64().map_or(0, |m| m.min(1) as u8))
+}
+
+pub fn set_key_colors(mode: u8) {
+    save(|v| v["key_colors"] = json!(mode.min(1)));
 }
 
 /// The track list's columns, in order, as (column id, width); empty for
@@ -1587,7 +1650,7 @@ pub fn show_key(key: &str, camelot: bool) -> String {
 
 /// Whether the phone remote was on when openDJ last quit; off at first.
 pub fn remote_on() -> bool {
-    load()["remote_on"].as_bool().unwrap_or(false)
+    read(|v| v["remote_on"].as_bool().unwrap_or(false))
 }
 
 pub fn set_remote_on(on: bool) {
@@ -1690,12 +1753,17 @@ mod cache_tests {
         assert_eq!(cached(&path)["a"], 1);
         // Read from memory while the file stays as it was.
         assert_eq!(cached(&path)["a"], 1);
-        // Another program (or a restored backup) changes the file.
+        // Another program changes the file: seen once the copy is
+        // RECHECK old (a restored backup calls `forget` to be seen at once).
         std::fs::write(&path, r#"{"a":22}"#).unwrap();
+        std::thread::sleep(RECHECK + std::time::Duration::from_millis(20));
         assert_eq!(cached(&path)["a"], 22);
         // A missing file reads as empty, never as the old settings.
         std::fs::remove_file(&path).unwrap();
-        assert_eq!(cached(&path), json!({}));
+        std::thread::sleep(RECHECK + std::time::Duration::from_millis(20));
+        assert_eq!(*cached(&path), json!({}));
+        // Looked at without a copy.
+        assert!(read(|v| v.is_object()));
         let _ = std::fs::remove_dir_all(&dir);
     }
 }

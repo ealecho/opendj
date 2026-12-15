@@ -7,6 +7,7 @@ use std::collections::HashSet;
 use slint::{ComponentHandle, DataTransfer};
 
 use super::health::tracks;
+use super::lists_edit::TrackTarget;
 use super::sidelist::{is_list_tab, save_scratch, SIDELIST_TAB};
 use super::{columns, dragged, Browser, Dragged, Undo, KIND_CRATE, KIND_LIST};
 use crate::LibraryEdit;
@@ -463,11 +464,18 @@ impl Browser {
         );
     }
 
-    /// What a track drag would do on tree row `row`: "Add 3" or "Move 3",
-    /// or nothing when it can't go there.
+    /// What a track drag would do on tree row `row`: "Add 3", "Move 3",
+    /// "New playlist" on a folder, why it can't go there on one of the DJ's
+    /// rows that takes no tracks, or nothing.
     pub(super) fn drop_badge(&self, row: usize, data: &DataTransfer, moving: bool) -> String {
-        let Some(list) = self.own_list_at(row) else {
-            return String::new();
+        let list = match self.track_target_at(row) {
+            _ if dragged(data).is_none() => return String::new(),
+            Some(TrackTarget::List(list)) => list,
+            Some(TrackTarget::NewIn { crates, .. }) => {
+                return if crates { "New crate" } else { "New playlist" }.to_string();
+            }
+            Some(TrackTarget::Refused(why)) => return why.to_string(),
+            None => return String::new(),
         };
         let n = match dragged(data) {
             Some(Dragged::Rows(first, last)) => self.chosen_rows(first, last).len(),

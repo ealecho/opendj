@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-FLX6",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-FLX6.midi.xml",
+  "mapping": "Pioneer-DDJ-FLX6.opendj-mapping",
   "controls": {
     "deck1.merge": {"kind": "encoder", "label": "MERGE FX", "midi": "B4 08"},
     "deck1.merge.shift": {"kind": "encoder", "midi": "B4 28", "of": "deck1.merge", "mode": "SHIFT"},

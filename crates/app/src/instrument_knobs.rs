@@ -4,10 +4,12 @@
 //! sound to take it, and keeps the pick (beside its kept sound, and in a
 //! preset saved from it).
 
+use std::cell::RefCell;
 use std::rc::Rc;
+use std::time::Duration;
 
 use opendj_engine::AudioEngine;
-use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
+use slint::{ComponentHandle, Model, ModelRc, SharedString, VecModel};
 
 use crate::{AppWindow, InstrumentsUi, KnobLabel, ParamMatch, ParamRow};
 
@@ -108,6 +110,27 @@ fn swapped(picks: &[(usize, u32)], ids: &[u32], a: usize, b: usize) -> Option<Ve
     Some(out)
 }
 
+/// The Map Macros list shown: the instrument slot, its rows, and which
+/// rows are on screen (the first and how many), whose values are followed.
+struct Listed {
+    inst: usize,
+    rows: Rc<VecModel<ParamRow>>,
+    first: usize,
+    count: usize,
+}
+
+thread_local! {
+    static LISTED: RefCell<Option<Listed>> = const { RefCell::new(None) };
+    static VALUES: RefCell<Option<slint::Timer>> = const { RefCell::new(None) };
+}
+
+/// The most parameters a plugin helper follows the values of at once
+/// (`opendj_plugin_host::shm::MAX_WATCH`).
+const MOST_FOLLOWED: usize = 32;
+
+/// How often the followed rows' values are shown.
+const VALUES_EVERY: Duration = Duration::from_millis(100);
+
 /// Lists instrument `inst`'s parameters matching `text` in the plugin
 /// panel.
 fn list(app: &AppWindow, engine: &AudioEngine, inst: usize, text: &str) {
@@ -118,11 +141,79 @@ fn list(app: &AppWindow, engine: &AudioEngine, inst: usize, text: &str) {
             id: id as i32,
             name: SharedString::from(name),
             knob,
+            value: -1.0,
         })
         .collect();
+    let model = Rc::new(VecModel::from(found));
     let ui = app.global::<InstrumentsUi>();
     ui.set_all_params_total(all.len() as i32);
-    ui.set_all_params(ModelRc::new(VecModel::from(found)));
+    ui.set_all_params(ModelRc::from(model.clone()));
+    LISTED.with(|l| {
+        let (first, count) = l
+            .borrow()
+            .as_ref()
+            .filter(|l| l.inst == inst)
+            .map_or((0, 0), |l| (l.first, l.count));
+        *l.borrow_mut() = Some(Listed {
+            inst,
+            rows: model,
+            first,
+            count,
+        });
+    });
+}
+
+/// The ids of `rows` `first` to `first + count - 1`, up to the most a
+/// helper follows.
+fn on_screen(rows: &[u32], first: usize, count: usize) -> Vec<u32> {
+    rows.iter()
+        .skip(first)
+        .take(count.min(MOST_FOLLOWED))
+        .copied()
+        .collect()
+}
+
+/// Shows the followed rows' latest values, keeps the engine following the
+/// rows on screen, and stops once the list is gone.
+fn show_values(app: &AppWindow, engine: &AudioEngine) {
+    let ui = app.global::<InstrumentsUi>();
+    let open = ui.get_panel_shown() && !(ui.get_has_display() && !ui.get_panel_controls());
+    LISTED.with(|l| {
+        let mut l = l.borrow_mut();
+        let Some(listed) = l.as_mut() else {
+            return;
+        };
+        let want = if open && ui.get_panel_slot().max(0) as usize == listed.inst {
+            let ids: Vec<u32> = listed.rows.iter().map(|r| r.id as u32).collect();
+            on_screen(&ids, listed.first, listed.count)
+        } else {
+            Vec::new()
+        };
+        let (ids, values) = engine.instrument_watched(listed.inst);
+        if ids != want {
+            engine.watch_instrument(listed.inst, want.clone());
+        }
+        if want.is_empty() {
+            if !open {
+                *l = None;
+            }
+            return;
+        }
+        for i in 0..listed.rows.row_count() {
+            let Some(mut row) = listed.rows.row_data(i) else {
+                continue;
+            };
+            let v = ids
+                .iter()
+                .position(|&id| id as i32 == row.id)
+                .and_then(|k| values.get(k).copied())
+                .unwrap_or(-1.0);
+            if row.value != v {
+                row.value = v;
+                listed.rows.set_row_data(i, row);
+            }
+        }
+    });
 }
 
 pub fn install(app: &AppWindow, engine: Rc<AudioEngine>) {
@@ -138,6 +229,10 @@ pub fn install(app: &AppWindow, engine: Rc<AudioEngine>) {
     let weak = app.as_weak();
     let e = engine.clone();
     ui.on_search_params(move |inst, text| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         let Some(app) = weak.upgrade() else {
             return;
         };
@@ -155,12 +250,40 @@ pub fn install(app: &AppWindow, engine: Rc<AudioEngine>) {
     let weak = app.as_weak();
     let e = engine.clone();
     ui.on_list_params(move |inst, text| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         if let Some(app) = weak.upgrade() {
             list(&app, &e, inst.max(0) as usize, &text);
         }
     });
+    ui.on_watch_rows(|inst, first, count| {
+        LISTED.with(|l| {
+            if let Some(listed) = l.borrow_mut().as_mut() {
+                if listed.inst != inst.max(0) as usize {
+                    return;
+                }
+                listed.first = first.max(0) as usize;
+                listed.count = count.max(0) as usize;
+            }
+        });
+    });
+    let weak = app.as_weak();
+    let e = engine.clone();
+    let timer = slint::Timer::default();
+    timer.start(slint::TimerMode::Repeated, VALUES_EVERY, move || {
+        if let Some(app) = weak.upgrade() {
+            show_values(&app, &e);
+        }
+    });
+    VALUES.with(|v| *v.borrow_mut() = Some(timer));
     let e = engine.clone();
     ui.on_swap_knobs(move |inst, a, b| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         let n = inst.max(0) as usize;
         if a == b || a < 0 || b < 0 {
             return;
@@ -179,12 +302,20 @@ pub fn install(app: &AppWindow, engine: Rc<AudioEngine>) {
     });
     let e = engine.clone();
     ui.on_reset_knobs(move |inst| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         if let Err(err) = e.repick_instrument(inst.max(0) as usize, Vec::new()) {
             eprintln!("instrument knobs back to the plugin's own: {err}");
         }
     });
     let e = engine.clone();
     ui.on_recommend_knobs(move |inst| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         let n = inst.max(0) as usize;
         // A plugin whose maker laid out pages has them as its own order.
         let picks = if e.instrument_pages(n).is_empty() {
@@ -197,6 +328,10 @@ pub fn install(app: &AppWindow, engine: Rc<AudioEngine>) {
         }
     });
     ui.on_pick_knob(move |inst, knob, id| {
+        // Not a Session track's face: its knobs follow the track's own.
+        if inst < 0 || inst as usize >= crate::instrument_slots::SLOTS {
+            return;
+        }
         let id = u32::try_from(id).ok();
         if let Err(e) = engine.pick_instrument_knob(inst.max(0) as usize, knob.max(0) as usize, id)
         {
@@ -291,6 +426,14 @@ mod tests {
             Some(vec![(0, 20), (1, 10), (2, 30)])
         );
         assert_eq!(swapped(&picks, &ids, 0, 5), None);
+    }
+
+    #[test]
+    fn the_rows_on_screen_are_followed_up_to_the_helpers_most() {
+        let ids: Vec<u32> = (0..100).collect();
+        assert_eq!(on_screen(&ids, 10, 3), [10, 11, 12]);
+        assert_eq!(on_screen(&ids, 98, 10), [98, 99]);
+        assert_eq!(on_screen(&ids, 0, 80).len(), MOST_FOLLOWED);
     }
 
     #[test]

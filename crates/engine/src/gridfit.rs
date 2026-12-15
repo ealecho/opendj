@@ -51,6 +51,12 @@ const STEADY_SPAN: f64 = 0.1;
 /// don't put clearly more beats on the grid are the tracker wandering (on
 /// swung, sparse or rubato music), not the tempo moving.
 const STEADY_SLACK: f64 = 0.03;
+/// How far (seconds) from the grid a beat may be for the steady grid and
+/// one with tempo sections to be compared.
+const SECTIONS_TOLERANCE: f64 = 0.06;
+/// How near (as a fraction) the sections' main tempo must be to the
+/// steady one for that wider comparison.
+const SECTIONS_SAME_TEMPO: f64 = 0.0005;
 /// A one-tempo grid that at least this share of the beats fall on is kept
 /// as it is.
 const WELL_FITTED: f64 = 0.75;
@@ -200,15 +206,54 @@ pub fn fit_mode(
             bpm: 60.0 / line.period,
         }]
     });
-    let (on_steady, on_fitted) = (share_on(beats, &steady.grid), share_on(beats, &fitted.grid));
     // A grid of one tempo that most beats already fall on stays: the scan
     // only rescues a fit whose numbering went astray.
+    let (on_steady, on_fitted) = (share_on(beats, &steady.grid), share_on(beats, &fitted.grid));
     let take = if fitted.grid.markers().len() > 1 {
+        // Sections whose main tempo is the steady one, compared within a
+        // wider window: a tracker that wobbles a little either side of a
+        // steady kick puts more of its beats on sections that follow the
+        // wobble, though the tempo never moves. A real tempo change soon
+        // takes the steady grid far further off.
+        // The sections' typical tempo: the one the middle of the track's
+        // time runs at. Wobble around a steady tempo centres on it, and a
+        // slip (a few stray beats) is too short to move it; a steady line
+        // a little off the music doesn't match it.
+        let main = median_section_bpm(&fitted.grid, beats[0], beats[beats.len() - 1]);
+        let same_tempo = (main * line.period / 60.0 - 1.0).abs() < SECTIONS_SAME_TEMPO;
         on_steady + STEADY_SLACK >= on_fitted
+            || same_tempo
+                && share_within(beats, &steady.grid, SECTIONS_TOLERANCE) + STEADY_SLACK
+                    >= share_within(beats, &fitted.grid, SECTIONS_TOLERANCE)
     } else {
         on_fitted < WELL_FITTED && on_steady > on_fitted + STEADY_SLACK
     };
     Some(if take { steady } else { fitted })
+}
+
+/// The tempo of the section that the middle moment of `from..to`, by
+/// time, falls in when the sections are sorted by tempo: a median weighted
+/// by how long each runs.
+fn median_section_bpm(grid: &BeatGrid, from: f64, to: f64) -> f64 {
+    let markers = grid.markers();
+    let mut spans: Vec<(f64, f64)> = markers
+        .iter()
+        .enumerate()
+        .map(|(k, m)| {
+            let end = markers.get(k + 1).map_or(to, |n| n.seconds).min(to);
+            (m.bpm, (end - m.seconds.max(from)).max(0.0))
+        })
+        .collect();
+    spans.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let half = spans.iter().map(|s| s.1).sum::<f64>() / 2.0;
+    let mut sum = 0.0;
+    for (bpm, span) in &spans {
+        sum += span;
+        if sum >= half {
+            return *bpm;
+        }
+    }
+    spans.last().map_or(0.0, |s| s.0)
 }
 
 /// The grid from numbered beats, with bar 1 on the beat number most of
@@ -375,9 +420,14 @@ fn renumber(beats: &[f64], line: Line) -> Vec<(f64, f64)> {
 /// section allows. It doesn't depend on counting the beats, so a stretch
 /// where a tracker followed the off-beats can't throw it.
 pub fn share_on(beats: &[f64], grid: &BeatGrid) -> f64 {
+    share_within(beats, grid, TOLERANCE)
+}
+
+/// The share of `beats` within `tolerance` seconds of `grid`'s beats.
+fn share_within(beats: &[f64], grid: &BeatGrid, tolerance: f64) -> f64 {
     let on = beats
         .iter()
-        .filter(|&&t| (t - grid.snap(t, false)).abs() < TOLERANCE)
+        .filter(|&&t| (t - grid.snap(t, false)).abs() < tolerance)
         .count();
     on as f64 / beats.len().max(1) as f64
 }
@@ -811,6 +861,21 @@ mod tests {
         let f = fit(&beats, None, 120.9).unwrap();
         assert!(!f.grid.is_dynamic(), "{:?}", f.grid);
         assert!((f.grid.bpm_at(10.0) - 120.9).abs() < 0.05, "{:?}", f.grid);
+    }
+
+    #[test]
+    fn a_tracker_wobbling_around_a_steady_kick_stays_steady() {
+        // A beat tracker's beats on a track whose kick keeps 146 BPM to a
+        // few milliseconds: the beats sit up to 40 ms early or late for
+        // stretches, and in the breaks the tracker took stray onsets for
+        // beats or missed some.
+        let beats: Vec<f64> = include_str!("testdata/beats-steady-146.txt")
+            .lines()
+            .map(|l| l.parse().unwrap())
+            .collect();
+        let f = fit(&beats, None, 146.0).unwrap();
+        assert!(!f.grid.is_dynamic(), "{:?}", f.grid);
+        assert!((f.grid.bpm_at(100.0) - 146.0).abs() < 0.05, "{:?}", f.grid);
     }
 
     #[test]

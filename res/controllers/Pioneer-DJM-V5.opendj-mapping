@@ -1,0 +1,101 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DJM-V5",
+  "author": "openDJ",
+  "description": "openDJ mapping for the Pioneer DJM-V5 as an external mixer: its channel faders and INPUT SELECT tell openDJ which decks are on air, while the mixer does the mixing. Beta: written from the mixer's MIDI messages, not yet tried on the hardware.",
+  "device": "Pioneer DJM-V5",
+  "controller": {
+    "name": "Pioneer DJM-V5",
+    "ports": [
+      "DJM-V5"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DJM-script.js",
+      "prefix": "PioneerDJM"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel1]",
+      "description": "CH FADER CH1 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel2]",
+      "description": "CH FADER CH2 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel3]",
+      "description": "CH FADER CH3 - slide - channel volume"
+    },
+    {
+      "control": "usb",
+      "js": "PioneerDJM.usbPortA",
+      "group": "[Master]",
+      "description": "USB A - connected - this computer is on the mixer's USB A port"
+    }
+  ]
+}

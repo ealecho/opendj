@@ -71,12 +71,12 @@ class R2 {
 }
 
 const devices = here("../../res/controllers/devices/");
-const GEAR = [{ slug: "pioneer-ddj-flx4", official: "/gear/official/pioneer-ddj-flx4.midi.xml" }];
+const GEAR = [{ slug: "pioneer-ddj-flx4", official: "/gear/official/pioneer-ddj-flx4.opendj-mapping" }];
 const ASSETS = {
   async fetch(url) {
     const path0 = new URL(url).pathname;
     if (path0 === "/gear/gear.json") return Response.json(GEAR);
-    if (path0 === GEAR[0].official) return new Response(readFileSync(here("../../res/controllers/Pioneer-DDJ-FLX4.midi.xml"), "utf8"));
+    if (path0 === GEAR[0].official) return new Response(readFileSync(here("../../res/controllers/Pioneer-DDJ-FLX4.opendj-mapping"), "utf8"));
     const name = decodeURIComponent(new URL(url).pathname.replace("/gear/devices/", ""));
     const path = devices + name;
     return existsSync(path) ? new Response(readFileSync(path, "utf8")) : new Response("", { status: 404 });

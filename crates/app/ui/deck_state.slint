@@ -12,6 +12,9 @@ export struct PhraseTip {
 export struct DeckInfo {
     loaded: bool,
     title: string,
+    // The streaming service a protected track is lent by ("" for any other
+    // track): it plays from memory and stays out of recordings and the air.
+    streamed: string,
     artist: string,
     initials: string,
     // album art, when the track has any
@@ -24,10 +27,6 @@ export struct DeckInfo {
     // The key's number on the Camelot wheel (1 to 12), for its colour; 0
     // when the track has no key.
     key-wheel: int,
-    elapsed: string,
-    remaining: string,
-    // Remaining time in whole seconds, for the deck header.
-    remaining-seconds: string,
     // The key shift in semitones, e.g. "-1"; empty when not shifted.
     key-shift: string,
     total: string,
@@ -54,13 +53,6 @@ export struct DeckInfo {
     // Whether high-quality stems can be prepared (a file without them,
     // nothing preparing).
     can-prepare-hq: bool,
-    // 0..1 through the track
-    progress: float,
-    // The track is about to end while it plays (Settings › Decks › Track end
-    // warning) and its blink is lit this instant: the header's remaining time
-    // in red, and the jog's ring in the deck color, as the warning type picks.
-    end-flash-time: bool,
-    end-flash-ring: bool,
     // The stretch of the track Automix's next (or current) mix covers, from
     // 0 to 1 through the track; equal (both 0) when there is none.
     automix-from: float,
@@ -81,6 +73,33 @@ export struct DeckInfo {
 }
 
 // One deck's beat counter, filled in by the app as the waveforms draw.
+// What moves on a deck as it plays, apart from DeckInfo: a new value each
+// frame. Kept out of DeckInfo, as everything that reads a DeckInfo (titles,
+// keys, buttons) would otherwise lay out again each frame, and with it the
+// whole window.
+export struct DeckClock {
+    elapsed: string,
+    remaining: string,
+    // Remaining time in whole seconds, for the deck header.
+    remaining-seconds: string,
+    // 0..1 through the track
+    progress: float,
+    // The track is about to end while it plays (Settings › Decks › Track end
+    // warning) and its blink is lit this instant: the header's remaining time
+    // in red, and the jog's ring in the deck color, as the warning type picks.
+    end-flash-time: bool,
+    end-flash-ring: bool,
+}
+
+// Each deck's DeckClock, by deck number or by group ("[Channel1]").
+export global DeckClocks {
+    in-out property <[DeckClock]> decks;
+    public pure function of(group: string) -> DeckClock {
+        group == "[Channel1]" ? decks[0] : group == "[Channel2]" ? decks[1]
+            : group == "[Channel3]" ? decks[2] : group == "[Channel4]" ? decks[3] : { }
+    }
+}
+
 export struct BeatCount {
     // A track with a tempo is loaded and the counter is on.
     shown: bool,
@@ -304,7 +323,7 @@ export global EffectList {
     // Instrument input (`[Instrument1],instrument` 1 and up).
     in property <[string]> instruments;
     // The Color FX the filter knobs can play, `loaded_chain_preset` 1 and up.
-    in property <[string]> color-fx: ["Filter", "Space", "Dub Echo", "Noise", "Crush", "Pitch"];
+    in property <[string]> color-fx: ["Filter", "Space", "Dub Echo", "Noise", "Crush", "Pitch", "Jet"];
     // The microphone's effect unit, from 0 (MIC_FX_UNIT).
     in property <int> mic-unit: 5;
     // The parameter (from 0) each effect's slider in the FX bar sets, in

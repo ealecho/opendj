@@ -1,0 +1,636 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Akai APC Key 25 mk2",
+  "author": "openDJ",
+  "description": "Plays openDJ's instrument deck and Groove Box: the keys play the instrument, the 8 knobs turn its knobs, the top grid rows are the Groove Box's pads and the bottom two the instrument's step sequencer.",
+  "device": "Akai APC Key 25 mk2",
+  "controller": {
+    "name": "Akai APC Key 25 mk2",
+    "ports": [
+      "APCKey25mk2"
+    ],
+    "category": "keys"
+  },
+  "scripts": [
+    {
+      "file": "Keyboard-Instrument.js"
+    },
+    {
+      "file": "Akai-APC-mk2-scripts.js",
+      "prefix": "APCKey25mk2"
+    }
+  ],
+  "rows": [
+    {
+      "control": "pad_5_1",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 00",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_2",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 01",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_3",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 02",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_4",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 03",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_5",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 04",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_6",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 05",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_7",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 06",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_5_8",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 07",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_1",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 08",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_2",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 09",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_3",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0A",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_4",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0B",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_5",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0C",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_6",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0D",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_7",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0E",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_4_8",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 0F",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_1",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 10",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_2",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 11",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_3",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 12",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_4",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 13",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_5",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 14",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_6",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 15",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_7",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 16",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_3_8",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 17",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_1",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 18",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_2",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 19",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_3",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1A",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_4",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1B",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_5",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1C",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_6",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1D",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_7",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1E",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_2_8",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 1F",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_1",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 20",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_2",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 21",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_3",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 22",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_4",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 23",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_5",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 24",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_6",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 25",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_7",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 26",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "pad_1_8",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "midi": "80 27",
+      "js": "APCKey25mk2.pad",
+      "group": ""
+    },
+    {
+      "control": "track1",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 40",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track2",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 41",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track3",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 42",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track4",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 43",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track5",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 44",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track6",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 45",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track7",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 46",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "track8",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 47",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "stop_all",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 51",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene1",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 52",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene2",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 53",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene3",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 54",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene4",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 55",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "scene5",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 56",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "play",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 5B",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "rec",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 5D",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "shift",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "midi": "80 62",
+      "js": "APCKey25mk2.button",
+      "group": ""
+    },
+    {
+      "control": "knob1",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob2",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob3",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob4",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob5",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob6",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob7",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    },
+    {
+      "control": "knob8",
+      "js": "APCKey25mk2.knob",
+      "group": ""
+    }
+  ]
+}

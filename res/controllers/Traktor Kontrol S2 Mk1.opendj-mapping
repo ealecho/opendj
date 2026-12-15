@@ -1,0 +1,26 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Traktor Kontrol S2 Mk1",
+  "author": "leifhelm",
+  "description": "Native Instruments Traktor Kontrol S2 MK1",
+  "controller": {
+    "name": "Native Instruments Traktor Kontrol S2 Mk1",
+    "category": "decks",
+    "hid": [
+      {
+        "usb": "17cc:1101"
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "common-hid-packet-parser.js"
+    },
+    {
+      "file": "Traktor-Kontrol-S2-MK1-hid-scripts.js",
+      "prefix": "TraktorS2MK1"
+    }
+  ],
+  "mixxx_manual": "native_instruments_traktor_kontrol_s2_mk1"
+}

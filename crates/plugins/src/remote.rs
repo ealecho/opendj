@@ -20,10 +20,16 @@ use std::time::{Duration, Instant};
 
 use serde_json::{json, Value};
 
+use base64::Engine as _;
+
 use crate::source::{
     DownloadUpdate, Found, Prefer, Progress, QueryKind, SearchSource, Snapshot, SourceInfo,
-    SourceQuery, StatusPage, StatusSection,
+    SourceQuery, StatusPage, StatusSection, Streamed,
 };
+
+/// Bytes of a stream sent in one answer, so other questions to the add-on
+/// don't wait long behind a big track.
+const STREAM_CHUNK: usize = 1 << 20;
 use crate::{Manifest, Plugin, PluginConfig, PluginError, Setting, SettingKind};
 
 /// Bumped when a message changes shape; an add-on that answers with
@@ -38,6 +44,7 @@ pub const PROTOCOL: u64 = 1;
 pub fn serve(mut plugin: Box<dyn Plugin>) {
     let stdin = std::io::stdin();
     let mut out = std::io::stdout().lock();
+    let mut streams = Streams::default();
     for line in stdin.lock().lines() {
         let Ok(line) = line else { break };
         if line.trim().is_empty() {
@@ -48,17 +55,68 @@ pub fn serve(mut plugin: Box<dyn Plugin>) {
             continue;
         };
         let id = msg["id"].clone();
-        let reply = match answer(
-            plugin.as_mut(),
-            msg["method"].as_str().unwrap_or(""),
-            &msg["params"],
-        ) {
+        let method = msg["method"].as_str().unwrap_or("");
+        let answered = match streams.answer(plugin.as_mut(), method, &msg["params"]) {
+            Some(a) => a,
+            None => answer(plugin.as_mut(), method, &msg["params"]),
+        };
+        let reply = match answered {
             Ok(result) => json!({ "id": id, "result": result }),
             Err(e) => json!({ "id": id, "error": error_json(&e) }),
         };
         if writeln!(out, "{reply}").and_then(|_| out.flush()).is_err() {
             break;
         }
+    }
+}
+
+/// The streams an add-on has open, by handle, until openDJ closes them.
+#[derive(Default)]
+struct Streams {
+    open: HashMap<u64, Streamed>,
+    next: u64,
+}
+
+impl Streams {
+    /// Answers the stream messages; `None` for any other.
+    fn answer(
+        &mut self,
+        plugin: &mut dyn Plugin,
+        method: &str,
+        p: &Value,
+    ) -> Option<Result<Value, PluginError>> {
+        Some(match method {
+            "source.open_stream" => (|| {
+                let source = plugin.source().ok_or(PluginError::NotSupported)?;
+                let s = source.stream(str_of(&p["id"]))?;
+                self.next += 1;
+                let reply = json!({
+                    "handle": self.next, "size": s.bytes.len(), "extension": s.extension,
+                });
+                self.open.insert(self.next, s);
+                Ok(reply)
+            })(),
+            "source.read_stream" => {
+                let s = p["handle"].as_u64().and_then(|h| self.open.get(&h));
+                match s {
+                    Some(s) => {
+                        let from = (p["offset"].as_u64().unwrap_or(0) as usize).min(s.bytes.len());
+                        let to = (from + STREAM_CHUNK).min(s.bytes.len());
+                        Ok(json!(
+                            base64::engine::general_purpose::STANDARD.encode(&s.bytes[from..to])
+                        ))
+                    }
+                    None => Err(PluginError::Format("no such stream".into())),
+                }
+            }
+            "source.close_stream" => {
+                if let Some(h) = p["handle"].as_u64() {
+                    self.open.remove(&h);
+                }
+                Ok(Value::Null)
+            }
+            _ => return None,
+        })
     }
 }
 
@@ -74,6 +132,7 @@ fn answer(plugin: &mut dyn Plugin, method: &str, p: &Value) -> Result<Value, Plu
                 info["plays"] = json!(s.plays());
                 info["rail"] = json!(s.in_rail());
                 info["catalog"] = json!(s.catalog());
+                info["protected"] = json!(s.protected());
                 info
             });
             Ok(json!({
@@ -164,6 +223,8 @@ struct Described {
     rail: bool,
     /// The service it browses for (see [`SearchSource::catalog`]).
     catalog: Option<&'static str>,
+    /// Its tracks are lent to be heard only (see [`SearchSource::protected`]).
+    protected: bool,
 }
 
 fn described() -> &'static Mutex<HashMap<PathBuf, Described>> {
@@ -434,6 +495,37 @@ impl SearchSource for RemotePlugin {
     fn catalog(&self) -> Option<&'static str> {
         self.described.catalog
     }
+    fn protected(&self) -> bool {
+        self.described.protected
+    }
+    fn stream(&mut self, id: &str) -> Result<Streamed, PluginError> {
+        let opened = self.call("source.open_stream", json!({ "id": id }))?;
+        let handle = opened["handle"].clone();
+        let size = opened["size"].as_u64().unwrap_or(0) as usize;
+        let mut bytes = Vec::with_capacity(size);
+        let read = (|| {
+            while bytes.len() < size {
+                let chunk = self.call(
+                    "source.read_stream",
+                    json!({ "handle": handle, "offset": bytes.len() }),
+                )?;
+                let chunk = base64::engine::general_purpose::STANDARD
+                    .decode(str_of(&chunk))
+                    .map_err(|e| PluginError::Format(e.to_string()))?;
+                if chunk.is_empty() {
+                    return Err(PluginError::Format("the stream ended early".into()));
+                }
+                bytes.extend_from_slice(&chunk);
+            }
+            Ok(())
+        })();
+        let _ = self.call("source.close_stream", json!({ "handle": handle }));
+        read?;
+        Ok(Streamed {
+            bytes,
+            extension: string(&opened["extension"]),
+        })
+    }
     fn browse(&mut self, ask: &Value) -> Result<Value, PluginError> {
         self.call("source.browse", json!({ "ask": ask }))
     }
@@ -562,6 +654,8 @@ fn described_from(hello: &Value) -> Result<Described, PluginError> {
         // Nor from before playing add-ons: it doesn't play.
         plays: hello["source"]["plays"].as_bool().unwrap_or(false),
         rail: hello["source"]["rail"].as_bool().unwrap_or(true),
+        // An add-on from before protected sources streams nothing.
+        protected: hello["source"]["protected"].as_bool().unwrap_or(false),
         catalog: hello["source"]["catalog"]
             .as_str()
             .filter(|c| !c.is_empty())
@@ -784,6 +878,107 @@ fn update_from(v: &Value) -> DownloadUpdate {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A protected source that streams `bytes` for track "1".
+    struct Lender {
+        manifest: Manifest,
+        bytes: Vec<u8>,
+    }
+
+    impl Plugin for Lender {
+        fn manifest(&self) -> &Manifest {
+            &self.manifest
+        }
+        fn source(&mut self) -> Option<&mut dyn SearchSource> {
+            Some(self)
+        }
+    }
+
+    impl SearchSource for Lender {
+        fn info(&self) -> SourceInfo {
+            SourceInfo {
+                name: "Lender",
+                icon_svg: b"",
+                hint: "",
+            }
+        }
+        fn describe(&self, _: &SourceQuery) -> Vec<String> {
+            Vec::new()
+        }
+        fn start(&mut self, _: &SourceQuery) -> Result<String, PluginError> {
+            Err(PluginError::NotSupported)
+        }
+        fn results(&mut self, _: &str) -> Result<Snapshot, PluginError> {
+            Err(PluginError::NotSupported)
+        }
+        fn download(&mut self, _: &str, _: &[Found], _: &Path) -> Result<(), PluginError> {
+            Err(PluginError::NotSupported)
+        }
+        fn progress(&mut self) -> Vec<DownloadUpdate> {
+            Vec::new()
+        }
+        fn protected(&self) -> bool {
+            true
+        }
+        fn stream(&mut self, id: &str) -> Result<Streamed, PluginError> {
+            match id {
+                "1" => Ok(Streamed {
+                    bytes: self.bytes.clone(),
+                    extension: "flac".into(),
+                }),
+                _ => Err(PluginError::Network("not found".into())),
+            }
+        }
+    }
+
+    /// A protected source says so, and a stream bigger than one answer
+    /// comes across whole, in chunks, until it is closed.
+    #[test]
+    fn protected_streams_come_across_in_chunks() {
+        let bytes: Vec<u8> = (0..STREAM_CHUNK * 2 + 123).map(|i| i as u8).collect();
+        let mut lender = Lender {
+            manifest: Manifest {
+                id: "lender",
+                name: "Lender",
+                hosts: &[],
+                downloads: false,
+            },
+            bytes: bytes.clone(),
+        };
+        let hello = answer(&mut lender, "initialize", &Value::Null).unwrap();
+        assert_eq!(hello["source"]["protected"], true);
+        assert!(described_from(&hello).unwrap().protected);
+
+        let mut streams = Streams::default();
+        let mut ask = |method: &str, p: Value| streams.answer(&mut lender, method, &p).unwrap();
+        let opened = ask("source.open_stream", json!({ "id": "1" })).unwrap();
+        assert_eq!(opened["size"], bytes.len());
+        assert_eq!(opened["extension"], "flac");
+        let mut got = Vec::new();
+        while got.len() < bytes.len() {
+            let chunk = ask(
+                "source.read_stream",
+                json!({ "handle": opened["handle"], "offset": got.len() }),
+            )
+            .unwrap();
+            let chunk = base64::engine::general_purpose::STANDARD
+                .decode(chunk.as_str().unwrap())
+                .unwrap();
+            assert!(!chunk.is_empty() && chunk.len() <= STREAM_CHUNK);
+            got.extend(chunk);
+        }
+        assert_eq!(got, bytes);
+        ask("source.close_stream", json!({ "handle": opened["handle"] })).unwrap();
+        assert!(ask(
+            "source.read_stream",
+            json!({ "handle": opened["handle"], "offset": 0 })
+        )
+        .is_err());
+        assert!(ask("source.open_stream", json!({ "id": "2" })).is_err());
+        assert!(streams
+            .answer(&mut lender, "source.results", &Value::Null)
+            .is_none());
+    }
 
     #[test]
     fn found_round_trips() {

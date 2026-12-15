@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Tape Light"
+base = "light"
+
+[base-colors]
+background = "#efe4cf"
+panel = "#f8efdd"
+raised = "#fffaf0"
+line = "#dccbaa"
+text = "#2b1f14"
+muted-text = "#6f5b43"
+accent = "#b2471f"
+selection = "#b2471f"
+deck-1 = "#a06a0c"
+deck-2 = "#b2471f"
+deck-3 = "#3e7a57"
+deck-4 = "#8a4b7c"
+waveform-bg = "#e8dcc3"
+
+[style]
+roundness = 0.15

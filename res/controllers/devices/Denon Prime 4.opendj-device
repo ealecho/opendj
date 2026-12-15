@@ -4,7 +4,7 @@
   "name": "Denon Prime 4",
   "generated": true,
   "category": "standalone",
-  "mapping": "Denon-Prime-4.midi.xml",
+  "mapping": "Denon-Prime-4.opendj-mapping",
   "controls": {
     "browse.back": {"kind": "button", "label": "BACK", "midi": "9F 03"},
     "fwd": {"kind": "button", "label": "FWD", "midi": "9F 04"},

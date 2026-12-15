@@ -76,6 +76,8 @@ pub enum Action {
     SaveSession,
     /// Saves the Session under a new name.
     SaveSessionAs,
+    /// About openDJ: the splash card with the version and credits.
+    About,
 }
 
 /// The tour's parts and the tutorials, in Help's order.
@@ -107,7 +109,7 @@ const EXIT_FULL_SCREEN: &str = "Exit Full Screen";
 const USER_GUIDE: &str = "https://opendj.app/docs";
 
 impl Action {
-    const ALL: [Action; 43] = [
+    const ALL: [Action; 44] = [
         Action::Settings,
         Action::Quit,
         Action::Undo,
@@ -152,6 +154,7 @@ impl Action {
         Action::NewSession,
         Action::SaveSession,
         Action::SaveSessionAs,
+        Action::About,
     ];
 
     /// Its number, as the ☰ menu and the macOS menu items carry it.
@@ -187,6 +190,7 @@ impl Action {
                 | Action::ReportProblem
                 | Action::SuggestFeature
                 | Action::ShowLogs
+                | Action::About
                 | Action::CheckForUpdates
                 | Action::OpenLiveSet
                 | Action::NewSession
@@ -487,6 +491,12 @@ pub const MENUS: &[Menu] = &[
                 title: "Show Logs and Crash Reports",
                 key: None,
             },
+            Entry::Separator,
+            Entry::Item {
+                action: Action::About,
+                title: "About openDJ",
+                key: None,
+            },
         ],
     },
 ];
@@ -539,9 +549,10 @@ pub fn shown(entries: &'static [Entry]) -> Vec<&'static Entry> {
         match e {
             Entry::Submenu { entries, .. } if shown(entries).is_empty() => {}
             Entry::Item { action, .. } if !in_edition(*action) => {}
-            // macOS adds Enter Full Screen to View itself (⌃⌘F).
+            // macOS adds Enter Full Screen to View itself (⌃⌘F), and
+            // About openDJ is in its app menu.
             Entry::Item {
-                action: Action::FullScreen,
+                action: Action::FullScreen | Action::About,
                 ..
             } if cfg!(target_os = "macos") => {}
             Entry::Separator if out.last().is_none_or(|l| matches!(l, Entry::Separator)) => {}
@@ -776,6 +787,7 @@ pub fn run(app: &AppWindow, action: Action) {
         Action::SuggestFeature => {
             crate::spotify::open_in_browser(&crate::diagnostics::issue_url("feature_request.yml"));
         }
+        Action::About => crate::splash::show_about(),
         Action::ShowLogs => {
             if let Some(dir) = crate::diagnostics::logs_dir() {
                 let _ = std::fs::create_dir_all(&dir);
@@ -867,7 +879,7 @@ pub fn set_item(action: Action, title: Option<&str>, enabled: bool) {
     crate::mac_menu::set_item(action, &title, enabled);
 }
 
-/// Names Edit › Undo for what it would take back ("Undo Send to In Prep
+/// Names Edit › Undo for what it would take back ("Undo To Prep
 /// (3 tracks)"), or greys it out when `text` is empty.
 pub fn set_undo_text(text: &str) {
     if text.is_empty() {

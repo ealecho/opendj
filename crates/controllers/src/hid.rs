@@ -39,6 +39,34 @@ fn hex(s: &str) -> Option<i64> {
 }
 
 impl Product {
+    /// From a version 2 mapping's `controller.hid`.
+    pub fn from_v2(p: &opendj_mapping::mapping::HidProduct) -> Option<Self> {
+        let (vendor, product) = p.usb.split_once(':')?;
+        let n = |s: &str| u16::from_str_radix(s, 16).ok();
+        Some(Product {
+            vendor_id: n(vendor)?,
+            product_id: n(product)?,
+            usage_page: p.usage_page.as_deref().and_then(n),
+            usage: p.usage.as_deref().and_then(n),
+            interface: p.interface.map(i32::from),
+            keys: p
+                .keys
+                .as_deref()
+                .is_some_and(|k| k.eq_ignore_ascii_case("midi")),
+        })
+    }
+
+    /// As a version 2 mapping's `controller.hid` names it.
+    pub fn to_v2(&self) -> opendj_mapping::mapping::HidProduct {
+        opendj_mapping::mapping::HidProduct {
+            usb: format!("{:04x}:{:04x}", self.vendor_id, self.product_id),
+            usage_page: self.usage_page.map(|v| format!("{v:x}")),
+            usage: self.usage.map(|v| format!("{v:x}")),
+            interface: self.interface.and_then(|v| u8::try_from(v).ok()),
+            keys: self.keys.then(|| "midi".to_string()),
+        }
+    }
+
     /// Reads a `<product>` element's attributes; `None` unless it is an HID
     /// product with a vendor and product id.
     pub fn from_attributes<'a>(attr: impl Fn(&str) -> Option<&'a str>) -> Option<Self> {
@@ -175,7 +203,8 @@ impl Repeats {
 /// An HID mapping: its name, file and the devices it is for.
 pub type HidMapping = (String, std::path::PathBuf, Vec<Product>);
 
-/// The HID mappings in `dir` (`*.hid.xml`).
+/// The HID mappings in `dir` (`*.hid.xml`, and version 2 files naming HID
+/// devices).
 pub fn list_mappings(dir: &std::path::Path) -> Vec<HidMapping> {
     let Ok(entries) = std::fs::read_dir(dir) else {
         return Vec::new();
@@ -183,7 +212,7 @@ pub fn list_mappings(dir: &std::path::Path) -> Vec<HidMapping> {
     let mut v: Vec<_> = entries
         .flatten()
         .map(|e| e.path())
-        .filter(|p| p.to_string_lossy().ends_with(".hid.xml"))
+        .filter(|p| crate::mapping::is_hid_file(p))
         .filter_map(|p| {
             let m = crate::Mapping::load(&p).ok()?;
             (!m.products.is_empty()).then_some((m.name, p, m.products))

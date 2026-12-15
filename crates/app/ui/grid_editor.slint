@@ -388,7 +388,8 @@ export component GridEditorSide inherits HorizontalLayout {
         }
     }
     VLine { }
-    // Grid: a beat at the play line, and the whole grid nudged.
+    // Grid: a beat at the play line, and the whole grid nudged or moved
+    // half a beat (a grid on the off-beats).
     VerticalLayout {
         horizontal-stretch: 1;
         min-width: 0px;
@@ -406,6 +407,8 @@ export component GridEditorSide inherits HorizontalLayout {
         HorizontalLayout {
             vertical-stretch: 1;
             GridCell { group: group; key: "beats_translate_earlier"; enabled: live; tip: "Nudge grid earlier"; tip-key: "["; NudgeIcon { dir: -1; y: round((parent.height - self.height) / 1px / 2) * 1px; } }
+            VLine { }
+            GridCell { group: group; key: "beats_translate_half"; enabled: live; tip: "Move grid half a beat"; CellText { text: "½"; } }
             VLine { }
             GridCell { group: group; key: "beats_translate_later"; enabled: live; tip: "Nudge grid later"; tip-key: "]"; NudgeIcon { dir: 1; y: round((parent.height - self.height) / 1px / 2) * 1px; } }
         }

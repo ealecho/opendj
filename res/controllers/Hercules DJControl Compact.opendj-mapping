@@ -1,0 +1,770 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJControl Compact",
+  "author": "Owen Williams",
+  "description": "Controller mapping for Hercules DJControl Compact.  Users\nwho want the labeled \"mid\" knob to adjust high eq instead may use the MIDI\nwizard to remap it, or edit the controller XML file directly to change this\nsetting.",
+  "controller": {
+    "name": "Hercules DJControl Compact",
+    "ports": [
+      "DJControl"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules-DJControl-Compact-scripts.js",
+      "prefix": "HercDJCompact"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 3B",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 3F",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Channel2],beatlooproll_0.5_activate",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "B0 30",
+      "js": "HercDJCompact.jog_wheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],cue_default",
+      "description": "MIDI Learned from 18 messages."
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel2],reloop_exit"
+    },
+    {
+      "midi": "90 2D",
+      "js": "HercDJCompact.scratch",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[AutoDJ],enabled"
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Sampler1],cue_gotoandplay",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],loop_double"
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Sampler7],cue_gotoandplay",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "B0 40",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "MIDI Learned from 950 messages."
+    },
+    {
+      "midi": "90 4E",
+      "bind": "[Channel2],beatlooproll_0.25_activate",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],play",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],start_stop"
+    },
+    {
+      "midi": "90 54",
+      "bind": "[Channel2],start_stop"
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel2],sync_enabled",
+      "description": "MIDI Learned from 26 messages."
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],loop_halve"
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Sampler6],cue_gotoandplay",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 4D",
+      "bind": "[Channel2],beatlooproll_0.125_activate",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "B0 39",
+      "bind": "[Channel1],pregain",
+      "description": "MIDI Learned from 264 messages."
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],beatlooproll_1_activate",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "90 2B",
+      "bind": "[Recording],toggle_recording"
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel2],cue_default",
+      "description": "MIDI Learned from 24 messages."
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel1],beatloop_8_activate"
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Sampler5],cue_gotoandplay",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],loop_double"
+    },
+    {
+      "midi": "90 09",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 14",
+      "bind": "[Sampler4],cue_gotoandplay",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "description": "MIDI Learned from 14 messages."
+    },
+    {
+      "midi": "B0 38",
+      "js": "HercDJCompact.pitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel1],beatlooproll_0.5_activate",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel2],play",
+      "description": "MIDI Learned from 22 messages."
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],reloop_exit"
+    },
+    {
+      "midi": "B0 3D",
+      "bind": "[Channel2],pregain",
+      "description": "MIDI Learned from 474 messages."
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel2],loop_halve"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Sampler3],cue_gotoandplay",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "description": "MIDI Learned from 12 messages."
+    },
+    {
+      "midi": "B0 37",
+      "js": "HercDJCompact.pitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1E",
+      "bind": "[Channel1],beatlooproll_0.25_activate",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "MIDI Learned from 4 messages."
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel2],beatlooproll_1_activate",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "B0 31",
+      "js": "HercDJCompact.jog_wheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],sync_enabled",
+      "description": "MIDI Learned from 20 messages."
+    },
+    {
+      "midi": "B0 3C",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "MIDI Learned from 376 messages."
+    },
+    {
+      "midi": "90 4A",
+      "bind": "[Channel2],beatloop_8_activate"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Sampler2],cue_gotoandplay",
+      "description": "MIDI Learned from 6 messages."
+    },
+    {
+      "midi": "90 39",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "description": "MIDI Learned from 10 messages."
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],beatlooproll_0.125_activate",
+      "description": "MIDI Learned from 8 messages."
+    },
+    {
+      "midi": "B0 36",
+      "bind": "[Master],crossfader",
+      "description": "MIDI Learned from 1239 messages."
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "MIDI Learned from 2 messages."
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_clear"
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_clear"
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_clear"
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_clear"
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel2],hotcue_1_clear"
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],hotcue_2_clear"
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel2],hotcue_3_clear"
+    },
+    {
+      "midi": "90 38",
+      "bind": "[Channel2],hotcue_4_clear"
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Sampler8],cue_gotoandplay",
+      "description": "MIDI Learned from 16 messages."
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Sampler1],cue_gotoandstop"
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Sampler2],cue_gotoandstop"
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Sampler3],cue_gotoandstop"
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Sampler4],cue_gotoandstop"
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Sampler5],cue_gotoandstop"
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Sampler6],cue_gotoandstop"
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Sampler7],cue_gotoandstop"
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Sampler8],cue_gotoandstop"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 14",
+      "bind": "[Sampler4],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 44",
+      "bind": "[Sampler8],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Sampler4],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 48",
+      "bind": "[Sampler8],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3A",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3E",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 56",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3B",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3C",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 40",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 11",
+      "bind": "[Sampler1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 41",
+      "bind": "[Sampler5],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Sampler1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 45",
+      "bind": "[Sampler5],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 22",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 25",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 31",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 35",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 49",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 4D",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Sampler2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 42",
+      "bind": "[Sampler6],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Sampler2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 46",
+      "bind": "[Sampler6],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 52",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 55",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 2D",
+      "bind": "[AutoDJ],enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 2E",
+      "bind": "[AutoDJ],enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1D",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 32",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 36",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel1],loop_double",
+      "min": 0.5
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel1],loop_double",
+      "min": 0.5
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 33",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 37",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 4C",
+      "bind": "[Channel2],loop_double",
+      "min": 0.5
+    },
+    {
+      "midi": "90 50",
+      "bind": "[Channel2],loop_double",
+      "min": 0.5
+    },
+    {
+      "midi": "90 51",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 54",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 09",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel1],loop_halve",
+      "min": 0.5
+    },
+    {
+      "midi": "90 1F",
+      "bind": "[Channel1],loop_halve",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0A",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0E",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Sampler3],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 43",
+      "bind": "[Sampler7],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Sampler3],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 47",
+      "bind": "[Sampler7],play_indicator",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0B",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 4B",
+      "bind": "[Channel2],loop_halve",
+      "min": 0.5
+    },
+    {
+      "midi": "90 4F",
+      "bind": "[Channel2],loop_halve",
+      "min": 0.5
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 10",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 34",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5
+    },
+    {
+      "midi": "90 39",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "min": 0.5
+    },
+    {
+      "midi": "90 3D",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "min": 0.5
+    }
+  ],
+  "mixxx_manual": "hercules_djcontrol_compact"
+}

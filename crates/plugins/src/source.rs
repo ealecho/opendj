@@ -10,6 +10,15 @@ use std::path::{Path, PathBuf};
 
 use crate::PluginError;
 
+/// A streamed track's encoded audio from a protected source (see
+/// [`SearchSource::stream`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Streamed {
+    pub bytes: Vec<u8>,
+    /// What the bytes are: "flac", "m4a" or "mp3".
+    pub extension: String,
+}
+
 /// How the source appears in the rail.
 #[derive(Clone, Debug, PartialEq)]
 pub struct SourceInfo {
@@ -241,6 +250,21 @@ pub trait SearchSource: Send {
     /// source fills in [`Found::file`].
     fn plays(&self) -> bool {
         false
+    }
+
+    /// Whether its tracks are lent by a streaming service to be heard only:
+    /// they play from [`Self::stream`] in memory, and openDJ keeps them out
+    /// of recordings, the air, the sampler, exports and the disk. The
+    /// service's keys and any decryption stay in the add-on.
+    fn protected(&self) -> bool {
+        false
+    }
+
+    /// The encoded audio of the track `id` (an id or link from
+    /// [`Self::browse`]), for a [`Self::protected`] source. openDJ decodes
+    /// it in memory and never writes it to disk.
+    fn stream(&mut self, _id: &str) -> Result<Streamed, PluginError> {
+        Err(PluginError::NotSupported)
     }
 
     /// Whether it has a place in the rail. A source that only plays other

@@ -37,6 +37,8 @@ impl SmoothClock {
     /// `speed` (track seconds per second) for that moment.
     pub fn next(&mut self, position: f64, speed: f64, now: Instant) -> f64 {
         let shown = match self.last {
+            // The same moment again (a frame between paced ones): the same place.
+            Some((shown, last_speed, at)) if at == now && speed == last_speed => return shown,
             Some((shown, last_speed, at)) if speed != 0.0 && (speed - last_speed).abs() < 0.02 => {
                 let dt = now.saturating_duration_since(at).as_secs_f64();
                 let predicted = shown + speed * dt;

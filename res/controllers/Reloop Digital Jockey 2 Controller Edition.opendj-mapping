@@ -1,0 +1,348 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Digital Jockey 2 Controller",
+  "author": "Tobias Rafreider and Sandor Ivicsics",
+  "description": "This is a complete mapping for a Reloop Digital Jockey 2 Controller Edition or Reloop Digital Jockey 2 Interface Editiion",
+  "device": "Reloop Digital Jockey 2 Controller",
+  "controller": {
+    "name": "Reloop Digital Jockey 2 Controller",
+    "ports": [
+      "DIGITAL JOCKEY"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Digital-Jockey2-Controller-scripts.js",
+      "prefix": "DigitalJockey2Controller"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],beatsync"
+    },
+    {
+      "control": "deck2.pad_2",
+      "bind": "[Channel2],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],beatsync"
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "control": "deck1.pad_2",
+      "bind": "[Channel1],pfl",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.loop.in",
+      "js": "DigitalJockey2Controller.LoopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.loop.out",
+      "js": "DigitalJockey2Controller.LoopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad_7",
+      "js": "DigitalJockey2Controller.ReloopExit",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.padmode.beatloop",
+      "js": "DigitalJockey2Controller.BeatLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.padmode.beatloop",
+      "js": "DigitalJockey2Controller.BeatLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "deck2.load",
+      "bind": "[Channel2],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "control": "deck2.pad_9",
+      "js": "DigitalJockey2Controller.HighKillChannel2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_2",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "control": "deck2.pad_10",
+      "js": "DigitalJockey2Controller.MidKillChannel2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_3",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "control": "deck2.pad_11",
+      "js": "DigitalJockey2Controller.BassKillChannel2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.loop.in",
+      "js": "DigitalJockey2Controller.LoopIn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.knob_4",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "control": "deck1.pad_16",
+      "js": "DigitalJockey2Controller.CuePlayButton2",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.loop.out",
+      "js": "DigitalJockey2Controller.LoopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "deck2.pad_12",
+      "js": "DigitalJockey2Controller.CueButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad_13",
+      "js": "DigitalJockey2Controller.playButton2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad_7",
+      "js": "DigitalJockey2Controller.ReloopExit",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.load",
+      "bind": "[Channel1],LoadSelectedTrack"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "DigitalJockey2Controller.Scratch2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "control": "deck1.pad_9",
+      "js": "DigitalJockey2Controller.HighKillChannel1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_2",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "control": "deck1.pad_10",
+      "js": "DigitalJockey2Controller.MidKillChannel1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.jog_wheel_2",
+      "js": "DigitalJockey2Controller.JogWheel2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.jog_wheel_2_hold",
+      "js": "DigitalJockey2Controller.JogWheel2_Hold",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.knob_3",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "control": "deck1.pad_11",
+      "js": "DigitalJockey2Controller.BassKillChannel1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_4",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "control": "deck1.pad_12",
+      "js": "DigitalJockey2Controller.CuePlayButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "deck1.pad_13",
+      "js": "DigitalJockey2Controller.CueButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad_14",
+      "js": "DigitalJockey2Controller.playButton1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "DigitalJockey2Controller.Scratch1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.jog_wheel_1_hold",
+      "js": "DigitalJockey2Controller.JogWheel1_Hold",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.jog_wheel_1",
+      "js": "DigitalJockey2Controller.JogWheel1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "c_fader_1",
+      "bind": "[Master],volume"
+    },
+    {
+      "control": "c_fader_2",
+      "bind": "[Master],headVolume"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "control": "c_encoder_1",
+      "js": "DigitalJockey2Controller.SelectNextTrack_or_prevTrack",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "deck1.pad_15",
+      "js": "DigitalJockey2Controller.Search1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.pad_14",
+      "js": "DigitalJockey2Controller.Search2",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.load",
+      "js": "DigitalJockey2Controller.LoadSelectedTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.load",
+      "js": "DigitalJockey2Controller.LoadSelectedTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.jog.jog_wheel_1_hold",
+      "js": "DigitalJockey2Controller.JogWheelHelper",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.jog.jog_wheel_2_hold",
+      "js": "DigitalJockey2Controller.JogWheelHelper",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.tempo",
+      "js": "DigitalJockey2Controller.PitchControl",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.tempo",
+      "js": "DigitalJockey2Controller.PitchControl",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck1.pad_1",
+      "bind": "[Channel1],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck2.pad_1",
+      "bind": "[Channel2],keylock",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "DigitalJockey2Controller.LoopPlusMinusChannel1",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "DigitalJockey2Controller.LoopPlusMinusChannel2",
+      "group": "[Channel2]"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=1226",
+  "mixxx_manual": "reloop_digital_jockey_2_controller_edition"
+}

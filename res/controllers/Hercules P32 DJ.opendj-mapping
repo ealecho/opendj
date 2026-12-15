@@ -1,0 +1,1446 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules P32 DJ",
+  "author": "Be",
+  "description": "4-deck mapping for Hercules P32 controller",
+  "controller": {
+    "name": "Hercules P32 DJ",
+    "ports": [
+      "Hercules"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "lodash.mixxx.js"
+    },
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "Hercules-P32-scripts.js",
+      "prefix": "P32"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "90 01",
+      "bind": "[Skin],show_maximized_library"
+    },
+    {
+      "midi": "93 01",
+      "bind": "[Master],headSplit"
+    },
+    {
+      "midi": "B3 02",
+      "js": "P32.headMixEncoder",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B1 0A",
+      "js": "P32.leftDeck.leftEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 0A",
+      "js": "P32.leftDeck.leftEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 01",
+      "js": "P32.leftDeck.leftEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 01",
+      "js": "P32.leftDeck.leftEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 05",
+      "js": "P32.leftDeck.rightEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 05",
+      "js": "P32.leftDeck.rightEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 02",
+      "js": "P32.leftDeck.rightEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 02",
+      "js": "P32.leftDeck.rightEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 50",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 51",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 52",
+      "js": "P32.leftDeck.reloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 50",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 51",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 52",
+      "js": "P32.leftDeck.reloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 60",
+      "js": "P32.leftDeck.hotcueButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 61",
+      "js": "P32.leftDeck.hotcueButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 62",
+      "js": "P32.leftDeck.hotcueButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 63",
+      "js": "P32.leftDeck.hotcueButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5C",
+      "js": "P32.leftDeck.hotcueButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5D",
+      "js": "P32.leftDeck.hotcueButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5E",
+      "js": "P32.leftDeck.hotcueButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5F",
+      "js": "P32.leftDeck.hotcueButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 58",
+      "js": "P32.leftDeck.hotcueButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 59",
+      "js": "P32.leftDeck.hotcueButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5A",
+      "js": "P32.leftDeck.hotcueButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 5B",
+      "js": "P32.leftDeck.hotcueButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 54",
+      "js": "P32.leftDeck.hotcueButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 55",
+      "js": "P32.leftDeck.hotcueButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 56",
+      "js": "P32.leftDeck.hotcueButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 57",
+      "js": "P32.leftDeck.hotcueButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 60",
+      "js": "P32.leftDeck.hotcueButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 61",
+      "js": "P32.leftDeck.hotcueButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 62",
+      "js": "P32.leftDeck.hotcueButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 63",
+      "js": "P32.leftDeck.hotcueButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5C",
+      "js": "P32.leftDeck.hotcueButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5D",
+      "js": "P32.leftDeck.hotcueButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5E",
+      "js": "P32.leftDeck.hotcueButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5F",
+      "js": "P32.leftDeck.hotcueButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 58",
+      "js": "P32.leftDeck.hotcueButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 59",
+      "js": "P32.leftDeck.hotcueButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5A",
+      "js": "P32.leftDeck.hotcueButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 5B",
+      "js": "P32.leftDeck.hotcueButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 54",
+      "js": "P32.leftDeck.hotcueButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 55",
+      "js": "P32.leftDeck.hotcueButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 56",
+      "js": "P32.leftDeck.hotcueButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 57",
+      "js": "P32.leftDeck.hotcueButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 06",
+      "js": "P32.leftDeck.effectUnit.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 07",
+      "js": "P32.leftDeck.effectUnit.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 08",
+      "js": "P32.leftDeck.effectUnit.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 06",
+      "js": "P32.leftDeck.effectUnit.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 07",
+      "js": "P32.leftDeck.effectUnit.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 08",
+      "js": "P32.leftDeck.effectUnit.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 09",
+      "js": "P32.leftDeck.dryWetKnobOrPregain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 09",
+      "js": "P32.leftDeck.dryWetKnobOrPregain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 03",
+      "js": "P32.leftDeck.effectUnit.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 04",
+      "js": "P32.leftDeck.effectUnit.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 05",
+      "js": "P32.leftDeck.effectUnit.enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 06",
+      "js": "P32.leftDeck.effectUnit.effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 03",
+      "js": "P32.leftDeck.effectUnit.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 04",
+      "js": "P32.leftDeck.effectUnit.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 05",
+      "js": "P32.leftDeck.effectUnit.enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 06",
+      "js": "P32.leftDeck.effectUnit.effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 0A",
+      "js": "P32.leftDeck.play.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 09",
+      "js": "P32.leftDeck.cue.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 09",
+      "js": "P32.leftDeck.cue.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 0A",
+      "js": "P32.leftDeck.play.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 08",
+      "js": "P32.leftDeck.sync.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 08",
+      "js": "P32.leftDeck.sync.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 44",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 44",
+      "bind": "[Channel1],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 45",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 45",
+      "bind": "[Channel1],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 46",
+      "bind": "[Channel1],beats_translate_curpos",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 46",
+      "bind": "[Channel1],beats_translate_curpos",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 53",
+      "bind": "[Channel1],sync_key",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 4F",
+      "bind": "[Channel1],pitch_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 4B",
+      "bind": "[Channel1],pitch_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 47",
+      "bind": "[Channel1],reset_key",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 40",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 40",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 41",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 41",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 3C",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 3C",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 3D",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "94 3D",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel1]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "91 07",
+      "js": "P32.leftDeck.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 04",
+      "js": "P32.leftDeck.eqKnob[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 03",
+      "js": "P32.leftDeck.eqKnob[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 04",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "midi": "B0 02",
+      "js": "P32.browseEncoder",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "91 10",
+      "js": "P32.leftDeck.pfl.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 02",
+      "js": "P32.leftDeck.eqKnob[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 03",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "91 0F",
+      "js": "P32.leftDeck.loadTrack.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 0F",
+      "js": "P32.leftDeck.loadTrack.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B1 01",
+      "js": "P32.leftDeck.volume.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B4 02",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "midi": "90 02",
+      "js": "P32.recordButton.input",
+      "group": "[Recording]"
+    },
+    {
+      "midi": "B2 05",
+      "js": "P32.rightDeck.leftEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 05",
+      "js": "P32.rightDeck.leftEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 02",
+      "js": "P32.rightDeck.leftEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 02",
+      "js": "P32.rightDeck.leftEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 0A",
+      "js": "P32.rightDeck.rightEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 0A",
+      "js": "P32.rightDeck.rightEncoder.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 01",
+      "js": "P32.rightDeck.rightEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 01",
+      "js": "P32.rightDeck.rightEncoderPress.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 03",
+      "js": "P32.slipButton.input",
+      "group": "[Recording]"
+    },
+    {
+      "midi": "B4 01",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "92 0A",
+      "js": "P32.rightDeck.play.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 09",
+      "js": "P32.rightDeck.cue.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 09",
+      "js": "P32.rightDeck.cue.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 0A",
+      "js": "P32.rightDeck.play.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 08",
+      "js": "P32.rightDeck.sync.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 08",
+      "js": "P32.rightDeck.sync.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 07",
+      "js": "P32.rightDeck.shiftButton",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 04",
+      "js": "P32.rightDeck.eqKnob[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 03",
+      "js": "P32.rightDeck.eqKnob[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 04",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "midi": "92 10",
+      "js": "P32.rightDeck.pfl.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 02",
+      "js": "P32.rightDeck.eqKnob[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 03",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "midi": "B0 01",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "92 0F",
+      "js": "P32.rightDeck.loadTrack.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 0F",
+      "js": "P32.rightDeck.loadTrack.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 01",
+      "js": "P32.rightDeck.volume.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 02",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "midi": "B5 01",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "92 60",
+      "js": "P32.rightDeck.hotcueButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 61",
+      "js": "P32.rightDeck.hotcueButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 62",
+      "js": "P32.rightDeck.hotcueButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 63",
+      "js": "P32.rightDeck.hotcueButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5C",
+      "js": "P32.rightDeck.hotcueButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5D",
+      "js": "P32.rightDeck.hotcueButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5E",
+      "js": "P32.rightDeck.hotcueButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5F",
+      "js": "P32.rightDeck.hotcueButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 58",
+      "js": "P32.rightDeck.hotcueButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 59",
+      "js": "P32.rightDeck.hotcueButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5A",
+      "js": "P32.rightDeck.hotcueButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 5B",
+      "js": "P32.rightDeck.hotcueButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 54",
+      "js": "P32.rightDeck.hotcueButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 55",
+      "js": "P32.rightDeck.hotcueButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 56",
+      "js": "P32.rightDeck.hotcueButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 57",
+      "js": "P32.rightDeck.hotcueButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 60",
+      "js": "P32.rightDeck.hotcueButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 61",
+      "js": "P32.rightDeck.hotcueButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 62",
+      "js": "P32.rightDeck.hotcueButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 63",
+      "js": "P32.rightDeck.hotcueButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5C",
+      "js": "P32.rightDeck.hotcueButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5D",
+      "js": "P32.rightDeck.hotcueButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5E",
+      "js": "P32.rightDeck.hotcueButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5F",
+      "js": "P32.rightDeck.hotcueButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 58",
+      "js": "P32.rightDeck.hotcueButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 59",
+      "js": "P32.rightDeck.hotcueButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5A",
+      "js": "P32.rightDeck.hotcueButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 5B",
+      "js": "P32.rightDeck.hotcueButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 54",
+      "js": "P32.rightDeck.hotcueButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 55",
+      "js": "P32.rightDeck.hotcueButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 56",
+      "js": "P32.rightDeck.hotcueButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 57",
+      "js": "P32.rightDeck.hotcueButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 06",
+      "js": "P32.rightDeck.effectUnit.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 07",
+      "js": "P32.rightDeck.effectUnit.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 08",
+      "js": "P32.rightDeck.effectUnit.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 06",
+      "js": "P32.rightDeck.effectUnit.knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 07",
+      "js": "P32.rightDeck.effectUnit.knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 08",
+      "js": "P32.rightDeck.effectUnit.knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B2 09",
+      "js": "P32.rightDeck.dryWetKnobOrPregain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B5 09",
+      "js": "P32.rightDeck.dryWetKnobOrPregain.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 03",
+      "js": "P32.rightDeck.effectUnit.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 04",
+      "js": "P32.rightDeck.effectUnit.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 05",
+      "js": "P32.rightDeck.effectUnit.enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 06",
+      "js": "P32.rightDeck.effectUnit.effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 03",
+      "js": "P32.rightDeck.effectUnit.enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 04",
+      "js": "P32.rightDeck.effectUnit.enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 05",
+      "js": "P32.rightDeck.effectUnit.enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 06",
+      "js": "P32.rightDeck.effectUnit.effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 30",
+      "js": "P32.leftDeck.samplerButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 31",
+      "js": "P32.leftDeck.samplerButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 32",
+      "js": "P32.leftDeck.samplerButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 33",
+      "js": "P32.leftDeck.samplerButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2C",
+      "js": "P32.leftDeck.samplerButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2D",
+      "js": "P32.leftDeck.samplerButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2E",
+      "js": "P32.leftDeck.samplerButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2F",
+      "js": "P32.leftDeck.samplerButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 28",
+      "js": "P32.leftDeck.samplerButton[17].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 29",
+      "js": "P32.leftDeck.samplerButton[18].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2A",
+      "js": "P32.leftDeck.samplerButton[19].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 2B",
+      "js": "P32.leftDeck.samplerButton[20].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 24",
+      "js": "P32.leftDeck.samplerButton[25].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 25",
+      "js": "P32.leftDeck.samplerButton[26].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 26",
+      "js": "P32.leftDeck.samplerButton[27].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "91 27",
+      "js": "P32.leftDeck.samplerButton[28].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 30",
+      "js": "P32.leftDeck.samplerButton[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 31",
+      "js": "P32.leftDeck.samplerButton[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 32",
+      "js": "P32.leftDeck.samplerButton[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 33",
+      "js": "P32.leftDeck.samplerButton[4].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2C",
+      "js": "P32.leftDeck.samplerButton[9].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2D",
+      "js": "P32.leftDeck.samplerButton[10].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2E",
+      "js": "P32.leftDeck.samplerButton[11].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2F",
+      "js": "P32.leftDeck.samplerButton[12].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 28",
+      "js": "P32.leftDeck.samplerButton[17].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 29",
+      "js": "P32.leftDeck.samplerButton[18].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2A",
+      "js": "P32.leftDeck.samplerButton[19].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 2B",
+      "js": "P32.leftDeck.samplerButton[20].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 24",
+      "js": "P32.leftDeck.samplerButton[25].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 25",
+      "js": "P32.leftDeck.samplerButton[26].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 26",
+      "js": "P32.leftDeck.samplerButton[27].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "94 27",
+      "js": "P32.leftDeck.samplerButton[28].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 30",
+      "js": "P32.rightDeck.samplerButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 31",
+      "js": "P32.rightDeck.samplerButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 32",
+      "js": "P32.rightDeck.samplerButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 33",
+      "js": "P32.rightDeck.samplerButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2C",
+      "js": "P32.rightDeck.samplerButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2D",
+      "js": "P32.rightDeck.samplerButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2E",
+      "js": "P32.rightDeck.samplerButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2F",
+      "js": "P32.rightDeck.samplerButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 28",
+      "js": "P32.rightDeck.samplerButton[21].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 29",
+      "js": "P32.rightDeck.samplerButton[22].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2A",
+      "js": "P32.rightDeck.samplerButton[23].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 2B",
+      "js": "P32.rightDeck.samplerButton[24].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 24",
+      "js": "P32.rightDeck.samplerButton[29].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 25",
+      "js": "P32.rightDeck.samplerButton[30].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 26",
+      "js": "P32.rightDeck.samplerButton[31].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 27",
+      "js": "P32.rightDeck.samplerButton[32].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 30",
+      "js": "P32.rightDeck.samplerButton[5].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 31",
+      "js": "P32.rightDeck.samplerButton[6].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 32",
+      "js": "P32.rightDeck.samplerButton[7].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 33",
+      "js": "P32.rightDeck.samplerButton[8].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2C",
+      "js": "P32.rightDeck.samplerButton[13].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2D",
+      "js": "P32.rightDeck.samplerButton[14].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2E",
+      "js": "P32.rightDeck.samplerButton[15].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2F",
+      "js": "P32.rightDeck.samplerButton[16].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 28",
+      "js": "P32.rightDeck.samplerButton[21].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 29",
+      "js": "P32.rightDeck.samplerButton[22].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2A",
+      "js": "P32.rightDeck.samplerButton[23].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 2B",
+      "js": "P32.rightDeck.samplerButton[24].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 24",
+      "js": "P32.rightDeck.samplerButton[29].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 25",
+      "js": "P32.rightDeck.samplerButton[30].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 26",
+      "js": "P32.rightDeck.samplerButton[31].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 27",
+      "js": "P32.rightDeck.samplerButton[32].input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 50",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 51",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 52",
+      "js": "P32.rightDeck.reloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "95 50",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 51",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 52",
+      "js": "P32.rightDeck.reloop.input",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "92 44",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 44",
+      "bind": "[Channel2],rate_temp_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 45",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 45",
+      "bind": "[Channel2],rate_temp_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 46",
+      "bind": "[Channel2],beats_translate_curpos",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 46",
+      "bind": "[Channel2],beats_translate_curpos",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 53",
+      "bind": "[Channel2],sync_key",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 4F",
+      "bind": "[Channel2],pitch_up",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 4B",
+      "bind": "[Channel2],pitch_down",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 47",
+      "bind": "[Channel2],reset_key",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 40",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 40",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 41",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 41",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 3C",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 3C",
+      "bind": "[EffectRack1_EffectUnit3],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "92 3D",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "95 3D",
+      "bind": "[EffectRack1_EffectUnit4],group_[Channel2]_enable",
+      "options": [
+        "button"
+      ]
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/hercules-p32-dj-controller-mapping/15804",
+  "mixxx_manual": "hercules_p32_dj"
+}

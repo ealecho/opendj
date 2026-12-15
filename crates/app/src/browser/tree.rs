@@ -4,6 +4,34 @@
 use super::*;
 
 impl Browser {
+    /// Library Health's Intake: the Wanted list, then the stages (or,
+    /// without stage folders, the Inbox list downloads go into), with the
+    /// albums downloaded whole under the Inbox.
+    fn intake_nodes(&self) -> Vec<Node> {
+        let mut nodes = vec![
+            Node::new("Intake", 0, KIND_HEALTH_SECTION, Contents::Folder),
+            Node::new("Wanted", 0, KIND_WANTED, Contents::Wanted),
+        ];
+        if self.folders.is_set() {
+            for n in staging::stage_nodes() {
+                let inbox = matches!(n.contents, Contents::Stage(Stage::Inbox));
+                nodes.push(n);
+                if inbox {
+                    nodes.extend(self.inbox_album_nodes(1));
+                }
+            }
+        } else if let Some(p) = self.db.as_ref().and_then(|db| {
+            let id = db.inbox_list_id()?;
+            db.playlists().ok()?.into_iter().find(|p| p.id == id)
+        }) {
+            let mut n = Node::new(p.name.clone(), 0, KIND_INBOX, Contents::Playlist(p.id));
+            n.playlist = Some(p.id);
+            nodes.push(n);
+            nodes.extend(self.inbox_album_nodes(1));
+        }
+        nodes
+    }
+
     /// Whether the collection is the saved library rather than the samples.
     pub(super) fn saved(&self) -> bool {
         self.db.is_some()
@@ -43,7 +71,10 @@ impl Browser {
             return tree;
         }
         if self.health_view {
-            return health::health_nodes();
+            let mut tree = health::health_nodes();
+            // Intake: what's still to get and to prepare, after Overview.
+            tree.splice(1..1, self.intake_nodes());
+            return tree;
         }
         let playlists = self
             .db
@@ -51,32 +82,9 @@ impl Browser {
             .and_then(|db| db.playlists().ok())
             .unwrap_or_default();
         let inbox = self.db.as_ref().and_then(|db| db.inbox_list_id());
-        let stages = self.folders.is_set();
-        let mut tree = vec![
-            Node::new("All Tracks", 0, 0, Contents::All),
-            Node::new("Wanted", 1, KIND_WANTED, Contents::Wanted),
-        ];
-        if stages {
-            for mut n in staging::stage_nodes(&self.folders) {
-                n.depth += 1;
-                let inbox = matches!(n.contents, Contents::Stage(Stage::Inbox, None));
-                tree.push(n);
-                // Albums downloaded whole, under the Inbox.
-                if inbox {
-                    tree.extend(self.inbox_album_nodes(2));
-                }
-            }
-        }
-        // Without stages, the Inbox list downloads go into stands in for one.
+        // Wanted and the stages are under Library Health's Intake.
+        let mut tree = vec![Node::new("All Tracks", 0, 0, Contents::All)];
         let mut sections = Vec::new();
-        for p in playlists.iter().filter(|p| Some(p.id) == inbox) {
-            if !stages {
-                let mut n = Node::new(p.name.clone(), 1, KIND_INBOX, Contents::Playlist(p.id));
-                n.playlist = Some(p.id);
-                tree.push(n);
-                tree.extend(self.inbox_album_nodes(2));
-            }
-        }
         let mut crates = Node::new("Crates", 0, KIND_SECTION, Contents::Folder);
         crates.separator = true;
         sections.push(crates);
@@ -535,10 +543,10 @@ impl Browser {
                         Contents::Wanted if self.tree == COLLECTION => {
                             self.store.wanted.len() as i32
                         }
-                        Contents::Stage(stage, dir) => self
+                        Contents::Stage(stage) => self
                             .library
                             .iter()
-                            .filter(|t| !t.info.missing && self.at_stage(t, *stage, dir.as_deref()))
+                            .filter(|t| !t.info.missing && self.at_stage(t, *stage))
                             .count() as i32,
                         Contents::Health(Some(check)) => self.health_count(*check) as i32,
                         Contents::Dupes(case) => self.dupe_tracks(Some(*case)).len() as i32,

@@ -1,0 +1,596 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Elite",
+  "author": "openDJ",
+  "description": "openDJ's own mapping, from the control list djay Pro's mapping uses.",
+  "device": "Reloop Elite",
+  "controller": {
+    "name": "Reloop Elite",
+    "ports": [
+      "Reloop ELITE"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-djay-scripts.js"
+    },
+    {
+      "file": "Reloop-Elite-scripts.js",
+      "prefix": "ReloopElite"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.eq.high",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ high"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ mid"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: EQ low"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ high"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ mid"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: EQ low"
+    },
+    {
+      "control": "browse",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Browse the list"
+    },
+    {
+      "control": "browse.press",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Open the selected list"
+    },
+    {
+      "control": "browse.sidebar",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Browse the sidebar"
+    },
+    {
+      "control": "browse.back",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Back"
+    },
+    {
+      "control": "deck1.load",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 1"
+    },
+    {
+      "control": "deck2.load",
+      "js": "ReloopElite.input",
+      "group": "[Library]",
+      "description": "Load the selected track to deck 2"
+    },
+    {
+      "control": "sampler",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Sampler level"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Crossfader"
+    },
+    {
+      "control": "deck1.tap",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Tap tempo"
+    },
+    {
+      "control": "fx1",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Effect 1: next"
+    },
+    {
+      "control": "fx2",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Effect 2: next"
+    },
+    {
+      "control": "fx3",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Effect 3: next"
+    },
+    {
+      "control": "deck1.wet",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effects dry/wet"
+    },
+    {
+      "control": "deck1.amount",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Effect 1 amount"
+    },
+    {
+      "control": "deck2.tap",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Tap tempo"
+    },
+    {
+      "control": "deck2.wet",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effects dry/wet"
+    },
+    {
+      "control": "deck2.amount",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Effect 1 amount"
+    },
+    {
+      "control": "deck1.loop",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop size"
+    },
+    {
+      "control": "deck1.loop.press",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop on/off"
+    },
+    {
+      "control": "deck1.match",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Match key"
+    },
+    {
+      "control": "deck1.loop.out",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Loop out"
+    },
+    {
+      "control": "deck1.pad1",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 1 | Pitch play 1 | Loop roll 1/16 beats | Slice 1 | ..."
+    },
+    {
+      "control": "deck1.pad2",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 2 | Pitch play 2 | Loop roll 1/8 beats | Slice 2 | ..."
+    },
+    {
+      "control": "deck1.pad3",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 3 | Pitch play 3 | Loop roll 1/4 beats | Slice 3 | ..."
+    },
+    {
+      "control": "deck1.pad4",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 4 | Pitch play 4 | Loop roll 1/2 beats | Slice 4 | ..."
+    },
+    {
+      "control": "deck1.pad5",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 5 | Pitch play 5 | Loop roll 1 beat | Slice 5 | ..."
+    },
+    {
+      "control": "deck1.pad6",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 6 | Pitch play 6 | Loop roll 2 beats | Slice 6 | ..."
+    },
+    {
+      "control": "deck1.pad7",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 7 | Pitch play 7 | Loop roll 4 beats | Slice 7 | ..."
+    },
+    {
+      "control": "deck1.pad8",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Hot cue 8 | Pitch play 8 | Loop roll 8 beats | Slice 8 | ..."
+    },
+    {
+      "control": "deck1.pad1.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 1 | Pitch play: hot cue 1 | Loop 1/16 beats | Sampler 1 stop"
+    },
+    {
+      "control": "deck1.pad2.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 2 | Pitch play: hot cue 2 | Loop 1/8 beats | Sampler 2 stop"
+    },
+    {
+      "control": "deck1.pad3.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 3 | Pitch play: hot cue 3 | Loop 1/4 beats | Sampler 3 stop"
+    },
+    {
+      "control": "deck1.pad4.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 4 | Pitch play: hot cue 4 | Loop 1/2 beats | Sampler 4 stop"
+    },
+    {
+      "control": "deck1.pad5.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 5 | Pitch play: hot cue 5 | Loop 1 beat | Sampler 5 stop"
+    },
+    {
+      "control": "deck1.pad6.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 6 | Pitch play: hot cue 6 | Loop 2 beats | Sampler 6 stop"
+    },
+    {
+      "control": "deck1.pad7.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 7 | Pitch play: hot cue 7 | Loop 4 beats | Sampler 7 stop"
+    },
+    {
+      "control": "deck1.pad8.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Delete hot cue 8 | Pitch play: hot cue 8 | Loop 8 beats | Sampler 8 stop"
+    },
+    {
+      "control": "deck1.pad1.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 1 level"
+    },
+    {
+      "control": "deck1.pad2.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 2 level"
+    },
+    {
+      "control": "deck1.pad3.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 3 level"
+    },
+    {
+      "control": "deck1.pad4.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 4 level"
+    },
+    {
+      "control": "deck1.pad5.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 5 level"
+    },
+    {
+      "control": "deck1.pad6.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 6 level"
+    },
+    {
+      "control": "deck1.pad7.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 7 level"
+    },
+    {
+      "control": "deck1.pad8.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel1]",
+      "description": "Deck 1: Sampler 8 level"
+    },
+    {
+      "control": "deck2.loop",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop size"
+    },
+    {
+      "control": "deck2.loop.press",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop on/off"
+    },
+    {
+      "control": "deck2.match",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Match key"
+    },
+    {
+      "control": "deck2.loop.out",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Loop out"
+    },
+    {
+      "control": "deck2.pad1",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 1 | Pitch play 1 | Loop roll 1/16 beats | Slice 1 | ..."
+    },
+    {
+      "control": "deck2.pad2",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 2 | Pitch play 2 | Loop roll 1/8 beats | Slice 2 | ..."
+    },
+    {
+      "control": "deck2.pad3",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 3 | Pitch play 3 | Loop roll 1/4 beats | Slice 3 | ..."
+    },
+    {
+      "control": "deck2.pad4",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 4 | Pitch play 4 | Loop roll 1/2 beats | Slice 4 | ..."
+    },
+    {
+      "control": "deck2.pad5",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 5 | Pitch play 5 | Loop roll 1 beat | Slice 5 | ..."
+    },
+    {
+      "control": "deck2.pad6",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 6 | Pitch play 6 | Loop roll 2 beats | Slice 6 | ..."
+    },
+    {
+      "control": "deck2.pad7",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 7 | Pitch play 7 | Loop roll 4 beats | Slice 7 | ..."
+    },
+    {
+      "control": "deck2.pad8",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Hot cue 8 | Pitch play 8 | Loop roll 8 beats | Slice 8 | ..."
+    },
+    {
+      "control": "deck2.pad1.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 1 | Pitch play: hot cue 1 | Loop 1/16 beats | Sampler 1 stop"
+    },
+    {
+      "control": "deck2.pad2.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 2 | Pitch play: hot cue 2 | Loop 1/8 beats | Sampler 2 stop"
+    },
+    {
+      "control": "deck2.pad3.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 3 | Pitch play: hot cue 3 | Loop 1/4 beats | Sampler 3 stop"
+    },
+    {
+      "control": "deck2.pad4.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 4 | Pitch play: hot cue 4 | Loop 1/2 beats | Sampler 4 stop"
+    },
+    {
+      "control": "deck2.pad5.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 5 | Pitch play: hot cue 5 | Loop 1 beat | Sampler 5 stop"
+    },
+    {
+      "control": "deck2.pad6.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 6 | Pitch play: hot cue 6 | Loop 2 beats | Sampler 6 stop"
+    },
+    {
+      "control": "deck2.pad7.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 7 | Pitch play: hot cue 7 | Loop 4 beats | Sampler 7 stop"
+    },
+    {
+      "control": "deck2.pad8.shift",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Delete hot cue 8 | Pitch play: hot cue 8 | Loop 8 beats | Sampler 8 stop"
+    },
+    {
+      "control": "deck2.pad1.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 1 level"
+    },
+    {
+      "control": "deck2.pad2.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 2 level"
+    },
+    {
+      "control": "deck2.pad3.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 3 level"
+    },
+    {
+      "control": "deck2.pad4.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 4 level"
+    },
+    {
+      "control": "deck2.pad5.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 5 level"
+    },
+    {
+      "control": "deck2.pad6.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 6 level"
+    },
+    {
+      "control": "deck2.pad7.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 7 level"
+    },
+    {
+      "control": "deck2.pad8.sampler_level",
+      "js": "ReloopElite.input",
+      "group": "[Channel2]",
+      "description": "Deck 2: Sampler 8 level"
+    },
+    {
+      "control": "deck1.padmode.hotcue",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck1.mode6",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck1.padmode.slicer",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck1.padmode.sampler",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck1.mode1",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck1.mode2",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck1.mode3",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck1.mode4",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    },
+    {
+      "control": "deck2.padmode.hotcue",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: hot cue"
+    },
+    {
+      "control": "deck2.mode6",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: bounce loop"
+    },
+    {
+      "control": "deck2.padmode.slicer",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer"
+    },
+    {
+      "control": "deck2.padmode.sampler",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: sampler"
+    },
+    {
+      "control": "deck2.mode1",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: pitch play"
+    },
+    {
+      "control": "deck2.mode2",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: saved loop"
+    },
+    {
+      "control": "deck2.mode3",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: slicer loop"
+    },
+    {
+      "control": "deck2.mode4",
+      "js": "ReloopElite.input",
+      "group": "[Master]",
+      "description": "Pad mode: unmixer"
+    }
+  ]
+}

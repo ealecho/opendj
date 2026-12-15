@@ -1,0 +1,21 @@
+#:schema https://opendj.app/schema/skin/1/scheme.json
+name = "Phosphor Paper"
+base = "light"
+
+[base-colors]
+background = "#e8f0e6"
+panel = "#f3f8f1"
+raised = "#ffffff"
+line = "#c6d6c3"
+text = "#0c2412"
+muted-text = "#486650"
+accent = "#0f7a34"
+selection = "#0f7a34"
+deck-1 = "#0f7a34"
+deck-2 = "#946400"
+deck-3 = "#00708f"
+deck-4 = "#a8325a"
+waveform-bg = "#e1ebde"
+
+[style]
+roundness = 0.0

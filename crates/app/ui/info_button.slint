@@ -1,6 +1,22 @@
 import { Theme } from "theme.slint";
 
-// An ⓘ beside a setting's name: a click shows what it means.
+// The explanation box shared by the hover tooltip and the click popup.
+component InfoText inherits Rectangle {
+    in property <string> text;
+    background: Theme.panel-raised;
+    border-radius: Theme.radius;
+    border-width: 1px;
+    border-color: Theme.border;
+    drop-shadow-blur: 10px;
+    drop-shadow-color: Theme.s-00000090;
+    body := VerticalLayout {
+        padding: 10px;
+        Text { text: root.text; color: Theme.text; font-size: 12px; wrap: word-wrap; }
+    }
+}
+
+// An ⓘ beside a setting's name: hovering shows what it means. A click
+// (or a tap on a touch screen) pins the same box until the next click.
 export component InfoButton inherits Rectangle {
     in property <string> text;
     width: 16px;
@@ -17,22 +33,17 @@ export component InfoButton inherits Rectangle {
         vertical-alignment: center;
     }
     ita := TouchArea { mouse-cursor: pointer; clicked => { tip.show(); } }
+    // The hover box, gone while the clicked one is open so they don't stack.
+    if !tip.is-open: Tooltip {
+        VerticalLayout {
+            padding: 10px;
+            Text { width: 280px; text: root.text; color: Theme.text; font-size: 12px; wrap: word-wrap; }
+        }
+    }
     tip := PopupWindow {
         x: 0;
         y: root.height + 6px;
         width: 300px;
-        Rectangle {
-            background: Theme.panel-raised;
-            border-radius: Theme.radius;
-            border-width: 1px;
-            border-color: Theme.border;
-            drop-shadow-blur: 10px;
-            drop-shadow-color: Theme.s-00000090;
-        }
-        VerticalLayout {
-            padding: 10px;
-            Text { text: root.text; color: Theme.text; font-size: 12px; wrap: word-wrap; }
-        }
+        InfoText { text: root.text; }
     }
 }
-

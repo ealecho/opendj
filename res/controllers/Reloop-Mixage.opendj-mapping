@@ -1,0 +1,592 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Mixage",
+  "author": "HorstBaerbel & gqzomer",
+  "description": "Mapping for the Reloop Mixage Interface Edition MK1, Interface Edition MK2 and Controller Edition.",
+  "device": "Reloop Mixage",
+  "controller": {
+    "name": "Reloop Mixage",
+    "ports": [
+      "Reloop Mixage"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Mixage.scripts.js",
+      "prefix": "Mixage"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down"
+    },
+    {
+      "control": "deck1.button_17",
+      "bind": "[Channel1],pitch_down"
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up"
+    },
+    {
+      "control": "deck1.button_18",
+      "bind": "[Channel1],pitch_up"
+    },
+    {
+      "control": "deck1.button_15",
+      "js": "Mixage.handleShift",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_3",
+      "js": "Mixage.handleLoop",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_19",
+      "js": "Mixage.handleLoopIn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "Mixage.handleLoopLength",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.encoder_2",
+      "js": "Mixage.handleBeatMove",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_13",
+      "js": "Mixage.handleLoopLengthPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad_7",
+      "js": "Mixage.handleBeatLoopPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "control": "mixer.ch1.gain_2",
+      "bind": "[Channel1],pregain"
+    },
+    {
+      "control": "deck1.tempo",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "deck1.tempo.pitch",
+      "bind": "[Channel1],rate"
+    },
+    {
+      "control": "deck1.button_4",
+      "js": "Mixage.handleReloop",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_20",
+      "js": "Mixage.handleLoopOut",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_5",
+      "js": "Mixage.nextEffect",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_21",
+      "bind": "[Channel1],sync_leader"
+    },
+    {
+      "control": "deck1.knob_1",
+      "js": "Mixage.handleEffectDryWet",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.encoder_3",
+      "bind": "[QuickEffectRack1_[Channel1]],chain_preset_selector",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "control": "deck1.button_14",
+      "js": "Mixage.handleDryWetPressed",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_23",
+      "bind": "[QuickEffectRack1_[Channel1]],enabled"
+    },
+    {
+      "control": "deck1.knob_3",
+      "js": "Mixage.handleFxAmount",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.knob_8",
+      "js": "Mixage.handleFilter",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.button_6",
+      "js": "Mixage.handleFxPress",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.keylock",
+      "bind": "[Channel1],keylock"
+    },
+    {
+      "control": "deck1.pad_1",
+      "js": "Mixage.scrollToggle",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad_2",
+      "js": "Mixage.scrollToggle",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "Mixage.scratchToggle",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.scratch_toggle",
+      "js": "Mixage.scratchToggle",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_touch",
+      "js": "Mixage.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_touch_2",
+      "js": "Mixage.wheelTouch",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_turn",
+      "js": "Mixage.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.jog.wheel_turn_2",
+      "js": "Mixage.wheelTurn",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled"
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],hotcue_1_activate"
+    },
+    {
+      "control": "deck1.button_8",
+      "bind": "[Channel1],cue_play"
+    },
+    {
+      "control": "deck1.pad_4",
+      "bind": "[Channel1],hotcue_2_activate"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default"
+    },
+    {
+      "control": "deck1.pad_5",
+      "bind": "[Channel1],hotcue_3_activate"
+    },
+    {
+      "control": "deck1.button_10",
+      "js": "Mixage.handlePlay",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],hotcue_4_activate"
+    },
+    {
+      "control": "deck1.button_11",
+      "js": "Mixage.handleTrackLoading",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "c_button_2",
+      "bind": "[Library],MoveLeft"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch1.eq.high_2",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "control": "mixer.ch1.eq.mid_2",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "control": "mixer.ch1.eq.low_2",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl"
+    },
+    {
+      "control": "c_button_3",
+      "bind": "[PreviewDeck1],LoadSelectedTrackAndPlay"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "mixer.ch1.volume_2",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down"
+    },
+    {
+      "control": "deck2.button_17",
+      "bind": "[Channel2],pitch_down"
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up"
+    },
+    {
+      "control": "deck2.button_18",
+      "bind": "[Channel2],pitch_up"
+    },
+    {
+      "control": "deck2.button_15",
+      "js": "Mixage.handleShift",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_3",
+      "js": "Mixage.handleLoop",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_19",
+      "js": "Mixage.handleLoopIn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "Mixage.handleLoopLength",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.encoder_2",
+      "js": "Mixage.handleBeatMove",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_13",
+      "js": "Mixage.handleLoopLengthPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad_7",
+      "js": "Mixage.handleBeatLoopPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "control": "mixer.ch2.gain_2",
+      "bind": "[Channel2],pregain"
+    },
+    {
+      "control": "deck2.tempo",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "deck2.tempo.pitch",
+      "bind": "[Channel2],rate"
+    },
+    {
+      "control": "deck2.button_4",
+      "js": "Mixage.handleReloop",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_20",
+      "js": "Mixage.handleLoopOut",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_5",
+      "js": "Mixage.nextEffect",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_21",
+      "bind": "[Channel2],sync_leader"
+    },
+    {
+      "control": "deck2.knob_1",
+      "js": "Mixage.handleEffectDryWet",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.encoder_3",
+      "bind": "[QuickEffectRack1_[Channel2]],chain_preset_selector",
+      "options": [
+        "selectknob"
+      ]
+    },
+    {
+      "control": "deck2.button_14",
+      "js": "Mixage.handleDryWetPressed",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_23",
+      "bind": "[QuickEffectRack1_[Channel2]],enabled"
+    },
+    {
+      "control": "deck2.knob_3",
+      "js": "Mixage.handleFxAmount",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.knob_8",
+      "js": "Mixage.handleFilter",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.button_6",
+      "js": "Mixage.handleFxPress",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.keylock",
+      "bind": "[Channel2],keylock"
+    },
+    {
+      "control": "deck2.pad_1",
+      "js": "Mixage.scrollToggle",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad_2",
+      "js": "Mixage.scrollToggle",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "Mixage.scratchToggle",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.scratch_toggle",
+      "js": "Mixage.scratchToggle",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.wheel_touch",
+      "js": "Mixage.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.wheel_touch_2",
+      "js": "Mixage.wheelTouch",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.wheel_turn",
+      "js": "Mixage.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.jog.wheel_turn_2",
+      "js": "Mixage.wheelTurn",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled"
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],hotcue_1_activate"
+    },
+    {
+      "control": "deck2.button_8",
+      "bind": "[Channel2],cue_play"
+    },
+    {
+      "control": "deck2.pad_4",
+      "bind": "[Channel2],hotcue_2_activate"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default"
+    },
+    {
+      "control": "deck2.pad_5",
+      "bind": "[Channel2],hotcue_3_activate"
+    },
+    {
+      "control": "deck2.button_10",
+      "js": "Mixage.handlePlay",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],hotcue_4_activate"
+    },
+    {
+      "control": "deck2.button_11",
+      "js": "Mixage.handleTrackLoading",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "c_button_4",
+      "bind": "[Library],MoveRight"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch2.eq.high_2",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "control": "mixer.ch2.eq.mid_2",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "control": "mixer.ch2.eq.low_2",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl"
+    },
+    {
+      "control": "c_button_5",
+      "bind": "[PreviewDeck1],stop"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "mixer.ch2.volume_2",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "control": "c_button_1",
+      "js": "Mixage.handleTraxPress",
+      "group": "[Master]"
+    },
+    {
+      "control": "c_button_6",
+      "js": "Mixage.handleTraxPress",
+      "group": "[Master]"
+    },
+    {
+      "control": "c_encoder_1",
+      "js": "Mixage.selectTrack",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "c_encoder_2",
+      "js": "Mixage.selectPlaylist",
+      "group": "[Playlist]"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader"
+    }
+  ],
+  "lights": [
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],pitch_down",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],pitch_up",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down",
+      "min": 0.5
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],pitch_down",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],pitch_up",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down",
+      "min": 0.5
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up",
+      "min": 0.5
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/reloop-mixage-mapping/14779",
+  "mixxx_manual": "reloop_mixage",
+  "mixxx_wiki": "https://github.com/mixxxdj/mixxx/wiki/Reloop%20Mixage"
+}

@@ -4,7 +4,7 @@
   "name": "Numark Scratch",
   "generated": true,
   "category": "decks",
-  "mapping": "Numark-Scratch.midi.xml",
+  "mapping": "Numark-Scratch.opendj-mapping",
   "controls": {
     "deck1.input": {"kind": "switch", "label": "PC / LINE-PHONO", "midi": "9F 57"},
     "mixer.ch1.gain": {"kind": "knob", "label": "GAIN", "midi": "B0 16"},

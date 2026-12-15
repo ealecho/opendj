@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-SB3",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-SB3.midi.xml",
+  "mapping": "Pioneer-DDJ-SB3.opendj-mapping",
   "controls": {
     "deck1.fx1": {"kind": "button", "label": "FX 1", "midi": "94 47"},
     "deck1.fx1.shift": {"kind": "button", "midi": "94 63", "of": "deck1.fx1", "mode": "SHIFT"},

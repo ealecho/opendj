@@ -9,9 +9,9 @@
 
 ## 2. Bundled mappings
 
-- [ ] 2.1 Supported controllers moved to version 2, each checked against its original
-- [ ] 2.2 Beta controllers moved
-- [ ] 2.3 The rest of the MIDI mappings moved; HID mappings get version 2 files that name their scripts
+- [x] 2.1 Supported controllers moved to version 2, each checked against its original
+- [x] 2.2 Beta controllers moved
+- [x] 2.3 The rest of the MIDI mappings moved; HID mappings get version 2 files that name their scripts
 
 ## 3. Fewer scripts
 

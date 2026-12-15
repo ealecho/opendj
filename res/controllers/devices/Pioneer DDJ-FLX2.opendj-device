@@ -4,7 +4,7 @@
   "name": "Pioneer DDJ-FLX2",
   "generated": true,
   "category": "decks",
-  "mapping": "Pioneer-DDJ-FLX2.midi.xml",
+  "mapping": "Pioneer-DDJ-FLX2.opendj-mapping",
   "controls": {
     "deck1.jog": {"kind": "jog", "label": "JOG WHEEL", "midi": "B0 21", "mode": "Side"},
     "deck1.jog.top": {"kind": "jog", "midi": "B0 22", "of": "deck1.jog", "mode": "Top"},

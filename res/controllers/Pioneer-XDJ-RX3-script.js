@@ -22,8 +22,16 @@
 //
 //  The jog displays show the playhead going round and the cue point.
 //
-//  Not mapped yet: CUE/LOOP MEMORY/DELETE, TIME MODE, BEAT FX TIME, X-PAD,
-//  PARAMETER, MASTER CUE, LINK CUE, crossfader assign, AUX, TRACK FILTER.
+//  CUE/LOOP CALL calls memory cues (or halves and doubles a playing loop),
+//  MEMORY saves one and DELETE removes the one the playhead is on, as in
+//  rekordbox. SEARCH searches while held. BEAT FX TIME fine-tunes the effect's
+//  length and the screen's X-PAD sets it (Beat mode) or its level (Slider
+//  mode). MASTER CUE puts the main mix in the headphones. AUX SELECT and AUX
+//  TRIM work openDJ's first Aux input.
+//
+//  Not mapped: TIME MODE (openDJ's decks show both times), PARAMETER (Color
+//  FX have no parameter), LINK CUE (Pro DJ Link), TRACK FILTER and the
+//  crossfader assign switch.
 
 var PioneerXDJRX3 = {};
 
@@ -263,6 +271,18 @@ PioneerXDJRX3.quickJumpBack = function(_channel, _control, value, _status, group
     }
 };
 
+// SEARCH: searches forward or back while held.
+PioneerXDJRX3.searchSpeed = 4;
+
+PioneerXDJRX3.search = function(direction) {
+    return function(_channel, _control, value, _status, group) {
+        engine.setValue(group, "rateSearch", value ? direction * PioneerXDJRX3.searchSpeed : 0);
+    };
+};
+
+PioneerXDJRX3.searchForward = PioneerXDJRX3.search(1);
+PioneerXDJRX3.searchBack = PioneerXDJRX3.search(-1);
+
 // NEEDLE POSITION: touching the strip on the waveform jumps there.
 PioneerXDJRX3.needleSearch = function(_channel, _control, value, _status, group) {
     if (value > 0 && !engine.getValue(group, "play")) {
@@ -366,12 +386,32 @@ PioneerXDJRX3.loopToggle = function(value, group, control) {
     }
 };
 
+// CUE/LOOP CALL: as in rekordbox, changes a playing loop's length, else
+// calls the memory cue before or after the playhead.
+PioneerXDJRX3.cueLoopCall = function(group, direction) {
+    if (engine.getValue(group, "loop_enabled")) {
+        engine.setValue(group, "loop_scale", direction > 0 ? 2.0 : 0.5);
+    } else {
+        engine.setValue(group, direction > 0 ? "memory_next" : "memory_prev", 1);
+    }
+};
+
 PioneerXDJRX3.cueLoopCallLeft = function(_channel, _control, value, _status, group) {
-    engine.setValue(group, "loop_halve", value ? 1 : 0);
+    if (value) { PioneerXDJRX3.cueLoopCall(group, -1); }
 };
 
 PioneerXDJRX3.cueLoopCallRight = function(_channel, _control, value, _status, group) {
-    engine.setValue(group, "loop_double", value ? 1 : 0);
+    if (value) { PioneerXDJRX3.cueLoopCall(group, 1); }
+};
+
+// CUE/LOOP MEMORY saves a memory cue at the playhead (the playing loop as a
+// saved loop); DELETE removes the one the playhead is on.
+PioneerXDJRX3.memoryPressed = function(_channel, _control, value, _status, group) {
+    if (value) { engine.setValue(group, "memory_set", 1); }
+};
+
+PioneerXDJRX3.memoryDeletePressed = function(_channel, _control, value, _status, group) {
+    if (value) { engine.setValue(group, "memory_delete", 1); }
 };
 
 //
@@ -382,6 +422,32 @@ PioneerXDJRX3.pflPressed = function(_channel, control, value) {
     if (value) {
         script.toggleControl(PioneerXDJRX3.decks[control - 0x46], "pfl");
     }
+};
+
+// MASTER CUE: the headphones hear the main mix; again goes back to where
+// HEADPHONES MIXING was.
+PioneerXDJRX3.headMixBefore = null;
+
+PioneerXDJRX3.masterCuePressed = function(_channel, _control, value) {
+    if (!value) { return; }
+    if (PioneerXDJRX3.headMixBefore === null) {
+        PioneerXDJRX3.headMixBefore = engine.getValue("[Master]", "headMix");
+        engine.setValue("[Master]", "headMix", 1);
+    } else {
+        engine.setValue("[Master]", "headMix", PioneerXDJRX3.headMixBefore);
+        PioneerXDJRX3.headMixBefore = null;
+    }
+};
+
+// HEADPHONES MIXING turned while MASTER CUE is on ends MASTER CUE.
+PioneerXDJRX3.headMixTurn = function(_channel, _control, value) {
+    PioneerXDJRX3.headMixBefore = null;
+    engine.setParameter("[Master]", "headMix", value / 0x7F);
+};
+
+// AUX SELECT: OFF mutes openDJ's first Aux input, LINE and PORTABLE play it.
+PioneerXDJRX3.auxSelect = function(_channel, control, value) {
+    if (value) { engine.setValue("[Auxiliary1]", "mute", control === 0x77 ? 1 : 0); }
 };
 
 // COLOR FX buttons: each picks the Color FX the COLOR knobs play; pressing
@@ -451,6 +517,28 @@ PioneerXDJRX3.changeBeatFxBeats = function(direction) {
     const key = direction > 0 ? "beats_double" : "beats_halve";
     engine.setValue(PioneerXDJRX3.beatFxSlot, key, 1);
     engine.setValue(PioneerXDJRX3.beatFxSlot, key, 0);
+};
+
+// BEAT FX TIME: each step clockwise (1-30) or back (98-127) moves the
+// effect's length by a 32nd of a beat.
+PioneerXDJRX3.beatFxTimeTurn = function(_channel, _control, value) {
+    const steps = value < 0x40 ? value : value - 0x80;
+    const beats = engine.getValue(PioneerXDJRX3.beatFxSlot, "beats");
+    engine.setValue(PioneerXDJRX3.beatFxSlot, "beats", Math.max(1 / 32, Math.min(64, beats + steps / 32)));
+};
+
+// X-PAD on the screen. Beat mode: left to right picks the effect's length;
+// Slider mode: sets LEVEL/DEPTH while touched.
+PioneerXDJRX3.xPadBeats = [1 / 4, 1 / 2, 1, 2, 4, 8, 16];
+
+PioneerXDJRX3.xPadBeat = function(_channel, _control, value) {
+    const beats = PioneerXDJRX3.xPadBeats;
+    const i = Math.min(beats.length - 1, Math.floor(value * beats.length / 0x80));
+    engine.setValue(PioneerXDJRX3.beatFxSlot, "beats", beats[i]);
+};
+
+PioneerXDJRX3.xPadSlider = function(_channel, _control, value) {
+    engine.setParameter(PioneerXDJRX3.beatFxSlot, "meta", value / 0x7F);
 };
 
 PioneerXDJRX3.pushBeatFxUnit = function(key) {

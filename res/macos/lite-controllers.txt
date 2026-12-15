@@ -13,40 +13,40 @@
 # crates/controllers/tests/lite.rs checks this list.
 Allen and Heath Xone K2 - 2 Decks.opendj-mapping
 Allen and Heath Xone K2 - Mixer.opendj-mapping
-AlphaTheta-euphonia.midi.xml
-Hercules DJControl Mix Ultra.midi.xml
+AlphaTheta-euphonia.opendj-mapping
+Hercules DJControl Mix Ultra.opendj-mapping
 Hercules-DJControl-Mix-Ultra-scripts.js
-Pioneer-DDJ-ERGO.midi.xml
+Pioneer-DDJ-ERGO.opendj-mapping
 Pioneer-DDJ-WeGO-script.js
-Pioneer-DDJ-WeGO.midi.xml
-Pioneer-DDJ-WeGO2.midi.xml
-Pioneer-DDJ-WeGO3.midi.xml
-Pioneer-DDJ-WeGO4.midi.xml
-Pioneer-DJM-250MK2.midi.xml
-Pioneer-DJM-450.midi.xml
-Pioneer-DJM-750MK2.midi.xml
-Pioneer-DJM-900NXS2.midi.xml
-Pioneer-DJM-A9.midi.xml
-Pioneer-DJM-S11.midi.xml
-Pioneer-DJM-S7.midi.xml
-Pioneer-DJM-S9.midi.xml
-Pioneer-DJM-T1.midi.xml
-Pioneer-DJM-TOUR1.midi.xml
-Pioneer-DJM-V10.midi.xml
-Pioneer-DJM-V5.midi.xml
+Pioneer-DDJ-WeGO.opendj-mapping
+Pioneer-DDJ-WeGO2.opendj-mapping
+Pioneer-DDJ-WeGO3.opendj-mapping
+Pioneer-DDJ-WeGO4.opendj-mapping
+Pioneer-DJM-250MK2.opendj-mapping
+Pioneer-DJM-450.opendj-mapping
+Pioneer-DJM-750MK2.opendj-mapping
+Pioneer-DJM-900NXS2.opendj-mapping
+Pioneer-DJM-A9.opendj-mapping
+Pioneer-DJM-S11.opendj-mapping
+Pioneer-DJM-S7.opendj-mapping
+Pioneer-DJM-S9.opendj-mapping
+Pioneer-DJM-T1.opendj-mapping
+Pioneer-DJM-TOUR1.opendj-mapping
+Pioneer-DJM-V10.opendj-mapping
+Pioneer-DJM-V5.opendj-mapping
 Pioneer-DJM-script.js
-Pioneer-PLX-CRSS12.midi.xml
-Reloop Beatmix.midi.xml
-Reloop Beatpad 2.midi.xml
-Reloop Buddy.midi.xml
-Reloop Elite.midi.xml
-Reloop Mixon 4.midi.xml
-Reloop Mixon 8 Pro.midi.xml
-Reloop Mixtour Pro.midi.xml
-Reloop Mixtour.midi.xml
-Reloop RP-8000 MK2.midi.xml
-Reloop RP-8000.midi.xml
-Reloop Ready.midi.xml
+Pioneer-PLX-CRSS12.opendj-mapping
+Reloop Beatmix.opendj-mapping
+Reloop Beatpad 2.opendj-mapping
+Reloop Buddy.opendj-mapping
+Reloop Elite.opendj-mapping
+Reloop Mixon 4.opendj-mapping
+Reloop Mixon 8 Pro.opendj-mapping
+Reloop Mixtour Pro.opendj-mapping
+Reloop Mixtour.opendj-mapping
+Reloop RP-8000 MK2.opendj-mapping
+Reloop RP-8000.opendj-mapping
+Reloop Ready.opendj-mapping
 Reloop-Beatmix-scripts.js
 Reloop-Beatpad-2-scripts.js
 Reloop-Buddy-scripts.js

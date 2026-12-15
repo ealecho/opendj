@@ -55,6 +55,9 @@ pub enum Kind {
     Light,
     /// Done by the app, not a control: see [`crate::Host`].
     App,
+    /// `wait 200 ms` between `&`-chained actions: the rest of the chain
+    /// runs later (see [`crate::Host::defer`]).
+    Wait,
 }
 
 /// Whether a verb acts on a deck.
@@ -513,9 +516,23 @@ pub static VERBS: &[Verb] = &[
     def("on", Light, TakesDeck::No, &[], "In a light: on"),
     def("off", Light, TakesDeck::No, &[], "In a light: off"),
     def(
+        "wait",
+        Wait,
+        TakesDeck::No,
+        &[ArgSpec {
+            name: "time",
+            kind: ArgKind::Number {
+                min: 1.0,
+                max: 60000.0,
+            },
+            default: None,
+        }],
+        "Between chained actions: wait, then go on: pause & wait 200 ms & jump -4 & play (ms, s, beats or bars)",
+    ),
+    def(
         "blink",
         Light,
-        TakesDeck::No,
+        TakesDeck::Optional,
         &[
             ArgSpec {
                 name: "milliseconds",
@@ -531,7 +548,7 @@ pub static VERBS: &[Verb] = &[
                 default: Some(f64::NAN),
             },
         ],
-        "In a light: blink, 500 ms on and off unless given, in a color if named: blink 500 'green'",
+        "In a light: blink, 500 ms on and off unless given, in a color if named: blink 500 'green'; or in time with the deck: blink 1 beat, blink 1 bar",
     ),
     def(
         "color",

@@ -1,0 +1,179 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Pioneer DJM-750MK2",
+  "author": "openDJ",
+  "description": "openDJ mapping for the Pioneer DJM-750MK2 as an external mixer: its channel faders, crossfader and crossfader assign and INPUT SELECT tell openDJ which decks are on air, while the mixer does the mixing. Beta: written from the mixer's MIDI messages, not yet tried on the hardware.",
+  "device": "Pioneer DJM-750MK2",
+  "controller": {
+    "name": "Pioneer DJM-750MK2",
+    "ports": [
+      "DJM-750MK2"
+    ],
+    "category": "mixers"
+  },
+  "scripts": [
+    {
+      "file": "Pioneer-DJM-script.js",
+      "prefix": "PioneerDJM"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input",
+      "js": "PioneerDJM.inputUsbA",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - USB A - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.line",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - LINE - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.phono",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - PHONO - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.input.returnaux",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel1]",
+      "description": "INPUT SELECT CH1 - RETURNAUX - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch2.input.returnaux",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel2]",
+      "description": "INPUT SELECT CH2 - RETURNAUX - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch3.input.returnaux",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel3]",
+      "description": "INPUT SELECT CH3 - RETURNAUX - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch4.input.returnaux",
+      "js": "PioneerDJM.inputOther",
+      "group": "[Channel4]",
+      "description": "INPUT SELECT CH4 - RETURNAUX - sets whether the channel plays this computer"
+    },
+    {
+      "control": "mixer.ch1.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel1]",
+      "description": "CH FADER CH1 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch2.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel2]",
+      "description": "CH FADER CH2 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch3.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel3]",
+      "description": "CH FADER CH3 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch4.fader",
+      "js": "PioneerDJM.fader",
+      "group": "[Channel4]",
+      "description": "CH FADER CH4 - slide - channel volume"
+    },
+    {
+      "control": "mixer.ch1.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel1]",
+      "description": "CROSSFADER ASSIGN CH1 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch2.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel2]",
+      "description": "CROSSFADER ASSIGN CH2 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch3.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel3]",
+      "description": "CROSSFADER ASSIGN CH3 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.ch4.assign",
+      "js": "PioneerDJM.crossfaderAssign",
+      "group": "[Channel4]",
+      "description": "CROSSFADER ASSIGN CH4 - switch - puts the channel on side A, THRU or B"
+    },
+    {
+      "control": "mixer.xfader",
+      "js": "PioneerDJM.crossfader",
+      "group": "[Master]",
+      "description": "CROSSFADER - slide - crossfade"
+    },
+    {
+      "control": "usb",
+      "js": "PioneerDJM.usbPortA",
+      "group": "[Master]",
+      "description": "USB A - connected - this computer is on the mixer's USB A port"
+    }
+  ]
+}

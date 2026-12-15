@@ -1,0 +1,33 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Native Instruments Traktor Kontrol F1",
+  "author": "Ilkka Tuohela",
+  "description": "HID mapping for Native Instruments Traktor Kontrol F1 Controller",
+  "controller": {
+    "name": "Native Instruments Traktor Kontrol F1",
+    "ports": [
+      "Traktor Kontrol F1"
+    ],
+    "category": "pads",
+    "hid": [
+      {
+        "usb": "17cc:1120",
+        "usage_page": "1ff",
+        "usage": "1",
+        "interface": 1
+      }
+    ]
+  },
+  "scripts": [
+    {
+      "file": "common-hid-packet-parser.js"
+    },
+    {
+      "file": "Traktor-Kontrol-F1-scripts.js",
+      "prefix": "KontrolF1"
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3810",
+  "mixxx_manual": "native_instruments_traktor_kontrol_f1"
+}

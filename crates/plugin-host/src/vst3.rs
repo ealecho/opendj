@@ -865,6 +865,18 @@ impl MainThread for Vst3Main {
         true
     }
 
+    fn values_of(&mut self, ids: &[u32], out: &mut [f64]) -> bool {
+        let Some(c) = &self.controller else {
+            return false;
+        };
+        for (o, id) in out.iter_mut().zip(ids) {
+            // SAFETY: a plain call into the controller, on the main thread.
+            // VST3 values are normalized already.
+            *o = unsafe { c.getParamNormalized(*id) };
+        }
+        true
+    }
+
     fn param_set(&mut self, index: usize, value: f64) {
         // The processor got the change; the controller (and its window)
         // keeps its own copy, so it is told too.

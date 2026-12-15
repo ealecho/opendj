@@ -884,6 +884,29 @@ dependencies = [
 ]
 
 [[package]]
+name = "aws-lc-rs"
+version = "1.19.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53"
+dependencies = [
+ "aws-lc-sys",
+ "zeroize",
+]
+
+[[package]]
+name = "aws-lc-sys"
+version = "0.47.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52"
+dependencies = [
+ "cc",
+ "cmake",
+ "dunce",
+ "fs_extra",
+ "pkg-config",
+]
+
+[[package]]
 name = "backtrace"
 version = "0.3.77"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3798,38 +3821,54 @@ checksum = "abd57806937c9cc163efc8ea3910e00a62e2aeb0b8119f1793a978088f8f6b04"
 
 [[package]]
 name = "diesel"
-version = "2.3.14"
+version = "2.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ebe9f7eaef33febd60290c5a9f3b0571d03c4c04a24739cd64808ce30e65a5d3"
+checksum = "1ac315e5813dd853251e69c1606af087992f6018c73a9e9d19d3b75ff676d35e"
 dependencies = [
+ "bitflags 2.13.2",
  "diesel_derives",
  "downcast-rs 2.0.2",
+ "jiff",
  "libsqlite3-sys",
  "r2d2",
+ "serde_json",
  "sqlite-wasm-rs",
+ "sqlstate",
  "time",
 ]
 
 [[package]]
-name = "diesel_derives"
-version = "2.3.10"
+name = "diesel_attribute_parser"
+version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ecbd51fb6c020672543641167efa4e6417ff7ad76849ed556ace3595e72de03a"
+checksum = "de6c008369e0bc4e26f385874b8d1da517112b4ebe2f8e6b1e3331c781039d71"
 dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.8",
+]
+
+[[package]]
+name = "diesel_derives"
+version = "2.4.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bc832d4506caa226aca5e05ac947428b5896643aa9105fa11ee1c716f2def476"
+dependencies = [
+ "diesel_attribute_parser",
  "diesel_table_macro_syntax",
  "dsl_auto_type",
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.8",
 ]
 
 [[package]]
 name = "diesel_table_macro_syntax"
-version = "0.3.0"
+version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fe2444076b48641147115697648dc743c2c00b61adade0f01ce67133c7babe8c"
+checksum = "d05c7977b58892eda3f17d46fd57fb23e865d1e54f59b224a6cc09935013747c"
 dependencies = [
- "syn 2.0.119",
+ "syn 3.0.8",
 ]
 
 [[package]]
@@ -4028,16 +4067,16 @@ dependencies = [
 
 [[package]]
 name = "dsl_auto_type"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "dd122633e4bef06db27737f21d3738fb89c8f6d5360d6d9d7635dda142a7757e"
+checksum = "cc51ea5a4c1cfac05a51e51cdbb6a5471bbb88091fcb045a27ff13b38e9a3204"
 dependencies = [
- "darling 0.21.3",
+ "darling 0.24.1",
  "either",
  "heck",
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.8",
 ]
 
 [[package]]
@@ -5042,14 +5081,14 @@ dependencies = [
 
 [[package]]
 name = "getrandom"
-version = "0.4.3"
+version = "0.4.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099"
+checksum = "5f75376cdd048a779756122d303fbc591883b726d51683b0d6f681990d188f3f"
 dependencies = [
  "cfg-if",
  "js-sys",
  "libc",
- "r-efi 6.0.0",
+ "r-efi 7.2.0",
  "rand_core 0.10.1",
  "wasm-bindgen",
 ]
@@ -6473,9 +6512,7 @@ dependencies = [
  "cesu8",
  "cfg-if",
  "combine",
- "java-locator",
  "jni-sys 0.3.1",
- "libloading 0.7.4",
  "log",
  "thiserror 1.0.69",
  "walkdir",
@@ -6490,8 +6527,10 @@ checksum = "5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498"
 dependencies = [
  "cfg-if",
  "combine",
+ "java-locator",
  "jni-macros",
  "jni-sys 0.4.1",
+ "libloading 0.8.9",
  "log",
  "simd_cesu8",
  "thiserror 2.0.21",
@@ -6514,13 +6553,13 @@ dependencies = [
 
 [[package]]
 name = "jni-min-helper"
-version = "0.3.4"
+version = "0.4.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "913370a00ba1851b0f3369b49d0f3e745da2d20d3f15ecc296a64234ccda45f7"
+checksum = "b183b1cbb7b8e7f0b2a104d6514410d85c53a4a3b5f7224844669f5169bdd8a5"
 dependencies = [
  "android-build",
  "dlopen2",
- "jni 0.21.1",
+ "jni 0.22.4",
  "libc",
  "log",
  "ndk-context",
@@ -6561,7 +6600,7 @@ version = "0.1.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "libc",
 ]
 
@@ -6696,16 +6735,6 @@ dependencies = [
 
 [[package]]
 name = "libloading"
-version = "0.7.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b67380fd3b2fbe7527a606e18729d21c6f3951633d0500574c4dc22d2d638b9f"
-dependencies = [
- "cfg-if",
- "winapi",
-]
-
-[[package]]
-name = "libloading"
 version = "0.8.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55"
@@ -6762,7 +6791,7 @@ dependencies = [
 
 [[package]]
 name = "library-bench"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "opendj-engine",
  "opendj-library",
@@ -7246,14 +7275,14 @@ dependencies = [
 
 [[package]]
 name = "midir"
-version = "0.11.1"
+version = "0.11.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fea58b9250a667b032ff61fb1bf77aed74873152563f5cd613016dce4c821832"
+checksum = "f1d7867621fb3e33315798ea01fd3bcffbc880635572b268ab43edca2899ad5e"
 dependencies = [
  "alsa",
  "cc",
  "coremidi",
- "jni 0.21.1",
+ "jni 0.22.4",
  "jni-min-helper",
  "js-sys",
  "libc",
@@ -8301,11 +8330,11 @@ checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 
 [[package]]
 name = "opendj"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "base64 0.22.1",
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "hound",
  "image",
  "keyring",
@@ -8341,7 +8370,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha1 0.11.0",
- "sha2 0.11.1",
+ "sha2 0.11.3",
  "skrifa",
  "slint",
  "souvlaki",
@@ -8352,12 +8381,12 @@ dependencies = [
  "winresource",
  "write-fonts",
  "x11-dl",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-broadcast"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "base64 0.22.1",
  "mp3lame-encoder",
@@ -8373,29 +8402,32 @@ dependencies = [
 
 [[package]]
 name = "opendj-control"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 
 [[package]]
 name = "opendj-controllers"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "base64 0.22.1",
  "core-foundation-sys",
  "hidapi",
+ "image",
  "midir",
  "opendj-control",
  "opendj-engine",
  "opendj-mapping",
+ "opendj-screens",
  "opendj-script",
  "roxmltree",
  "rquickjs",
+ "rusb",
  "serde_json",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-engine"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "alac-encoder",
  "beat-this",
@@ -8424,18 +8456,18 @@ dependencies = [
  "symphonia",
  "whisper-rs",
  "windows-sys 0.61.2",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-export"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "base64 0.22.1",
  "chrono",
  "diesel",
  "flate2",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "image",
  "libc",
  "lofty",
@@ -8452,7 +8484,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-karaoke-render"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "image",
  "slint",
@@ -8460,7 +8492,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-library"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "opendj-engine",
  "regex",
@@ -8488,7 +8520,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-mcp"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "chrono",
  "opendj-control",
@@ -8501,7 +8533,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-osc"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "opendj-control",
  "rosc",
@@ -8517,7 +8549,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-plugin-host"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "ab_glyph",
  "block2 0.6.2",
@@ -8540,8 +8572,9 @@ dependencies = [
 
 [[package]]
 name = "opendj-plugins"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
+ "base64 0.22.1",
  "chrono",
  "lofty",
  "md5",
@@ -8554,12 +8587,12 @@ dependencies = [
  "rusqlite",
  "serde_json",
  "ureq",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-push"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "midir",
  "opendj-studio-engine",
@@ -8571,26 +8604,34 @@ dependencies = [
 
 [[package]]
 name = "opendj-remote"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "if-addrs",
  "qrcode",
  "serde_json",
- "sha2 0.11.1",
+ "sha2 0.11.3",
  "tungstenite",
 ]
 
 [[package]]
+name = "opendj-screens"
+version = "0.9.9-dev"
+dependencies = [
+ "ab_glyph",
+ "png 0.18.1",
+]
+
+[[package]]
 name = "opendj-script"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "opendj-control",
 ]
 
 [[package]]
 name = "opendj-separation"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "burn",
  "burn-ndarray 0.22.1",
@@ -8608,11 +8649,11 @@ dependencies = [
 
 [[package]]
 name = "opendj-skin"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "slint",
  "toml 0.9.12+spec-1.1.0",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
@@ -8622,12 +8663,12 @@ dependencies = [
  "opendj-skin",
  "serde_json",
  "slint",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-studio"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "cpal",
  "midir",
@@ -8648,7 +8689,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-studio-engine"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "audio_thread_priority",
  "base64 0.22.1",
@@ -8664,12 +8705,12 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
- "zip 9.4.2",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-tablet"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "block2 0.6.2",
  "hound",
@@ -8683,18 +8724,20 @@ dependencies = [
  "opendj-control",
  "opendj-controllers",
  "opendj-engine",
+ "opendj-library",
  "opendj-waveform",
  "serde",
  "serde_json",
- "sha2 0.11.1",
+ "sha2 0.11.3",
  "slint",
  "slint-build",
  "ureq",
+ "zip 9.9.0",
 ]
 
 [[package]]
 name = "opendj-test-clap"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "clack-extensions",
  "clack-plugin",
@@ -8702,18 +8745,18 @@ dependencies = [
 
 [[package]]
 name = "opendj-test-vst3"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "vst3",
 ]
 
 [[package]]
 name = "opendj-timecode"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 
 [[package]]
 name = "opendj-ui"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "slint",
  "slint-build",
@@ -8721,7 +8764,7 @@ dependencies = [
 
 [[package]]
 name = "opendj-waveform"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "ab_glyph",
  "bytemuck",
@@ -8997,7 +9040,7 @@ dependencies = [
 
 [[package]]
 name = "phrase-bench"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "opendj-engine",
  "opendj-library",
@@ -9167,9 +9210,9 @@ dependencies = [
 
 [[package]]
 name = "plist"
-version = "1.10.3"
+version = "1.10.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "327a4cb2ad49dc48adfdc9da89e22c64d488b508c67a044d71ba729e4521a285"
+checksum = "cb7a42747bbcc4374e6922a15040dccacf720e4ce48a77e668f7116b9aa19a0a"
 dependencies = [
  "base64 0.23.1",
  "indexmap",
@@ -9219,9 +9262,9 @@ dependencies = [
 
 [[package]]
 name = "pollster"
-version = "1.0.1"
+version = "1.0.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bc6355899e1c9462875b6757c79f3caa011a1fdae12bbb1a2e72dd1f234f8336"
+checksum = "7e9b9cf600136f5b976fbc5727d58c26e1ecab8ee23088d44ef1c7af793550ab"
 
 [[package]]
 name = "polycool"
@@ -9492,7 +9535,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e750cca55fe4f0439a15d0bb529da9651e79993e8e72c61a899a36d462befbe"
 dependencies = [
  "bytes",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "lru-slab",
  "rand 0.10.3",
  "rand_pcg 0.10.2",
@@ -9538,9 +9581,9 @@ checksum = "69cdb34c158ceb288df11e18b4bd39de994f6657d83847bdffdbd7f346754b0f"
 
 [[package]]
 name = "r-efi"
-version = "6.0.0"
+version = "7.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf"
+checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "r2d2"
@@ -9587,7 +9630,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "65c9fb96cbc91e3478eaae79a69fcd3f1ae4ad052e471fe6732fff548984b4af"
 dependencies = [
  "chacha20",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "rand_core 0.10.1",
 ]
 
@@ -9793,9 +9836,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-anlz"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad5d7d66b60185443e4ac5d56fdd5e13321d49cf8650f3b89d273c26d09825b7"
+checksum = "424e7a95f1d94793f39cfbd86d63ba94f9c86e7c680c5a693907e1417ab7974e"
 dependencies = [
  "binrw",
  "modular-bitfield",
@@ -9804,9 +9847,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-core"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a71cc0e5a5e97f21b1552efa4c5a609e5dc68ec263542e96202d4a91998fcec"
+checksum = "5154598a9ae6371b4f45a1e6527abb2ddf345c5758b3dc0a5096259644bd270e"
 dependencies = [
  "diesel",
  "fast_image_resize",
@@ -9821,9 +9864,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-db"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fdbb2cfed0d7e512e2a99e25b9427fc8d72af461ebca1f9193fd5e51aac48121"
+checksum = "f58a458ec2eb5f9403e0ea361d4b40b9f291415cb91a9f7e40e3411e831b4a8c"
 dependencies = [
  "diesel",
  "libsqlite3-sys",
@@ -9832,9 +9875,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-devlib"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c3ae36d37af7d6309027d2582b3d4ba22f761985754cfacfee15b7ef41c13597"
+checksum = "78e3973d4d922d83a9f4698ee71ae2d6c5903fe78c342b22958f03e90115dc5f"
 dependencies = [
  "binrw",
  "rbox-core",
@@ -9844,9 +9887,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-masterdb"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f8bb113234f3f59a1aca2486a0d438a799990ab15891e067093c5d4c6509d1b9"
+checksum = "56014f6962638101519b69e915417c0b89c9f35e707a157878a438d1871cd3ad"
 dependencies = [
  "chrono",
  "diesel",
@@ -9865,9 +9908,9 @@ dependencies = [
 
 [[package]]
 name = "rbox-onelib"
-version = "0.3.0"
+version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "20d9d8320db3c4500af29092f804f2882086650706d0eaf6785560d3b227585b"
+checksum = "aa0adfba38f1e5e1a1ce851dc8891604152fb4ea85373cd630555c05b02fe4b1"
 dependencies = [
  "chrono",
  "diesel",
@@ -9961,9 +10004,9 @@ dependencies = [
 
 [[package]]
 name = "regex"
-version = "1.13.1"
+version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -9973,9 +10016,9 @@ dependencies = [
 
 [[package]]
 name = "regex-automata"
-version = "0.4.18"
+version = "0.4.19"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
 dependencies = [
  "aho-corasick",
  "memchr",
@@ -9990,9 +10033,9 @@ checksum = "cab834c73d247e67f4fae452806d17d3c7501756d98c8808d7c9c7aa7d18f973"
 
 [[package]]
 name = "regex-syntax"
-version = "0.8.11"
+version = "0.8.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
 
 [[package]]
 name = "relative-path"
@@ -10501,10 +10544,11 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.46"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
+ "aws-lc-rs",
  "log",
  "once_cell",
  "ring",
@@ -10530,6 +10574,7 @@ version = "0.103.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4443b1b6d39d7c663139942cc4558262562d2c84123bb6282ef177009ca8b281"
 dependencies = [
+ "aws-lc-rs",
  "ring",
  "rustls-pki-types",
  "untrusted",
@@ -10861,9 +10906,9 @@ dependencies = [
 
 [[package]]
 name = "sha2"
-version = "0.11.1"
+version = "0.11.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19"
+checksum = "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c"
 dependencies = [
  "cfg-if",
  "cpufeatures 0.3.1",
@@ -11320,6 +11365,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "sqlstate"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "858cea190fe7555971c35a5eb336858f1bf962a2bd7ceb8704fb1759b36af2cd"
+
+[[package]]
 name = "stable-vec"
 version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -11339,7 +11390,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 
 [[package]]
 name = "stem-bench"
-version = "0.9.8-dev"
+version = "0.9.9-dev"
 dependencies = [
  "hound",
  "opendj-engine",
@@ -11827,7 +11878,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix 1.1.5",
  "windows-sys 0.61.2",
@@ -12603,7 +12654,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8f2365cdf9792e6587fb2a555374a5690dd2f0cd0b3dca63352002722917978e"
 dependencies = [
  "chrono",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "turso_macros",
 ]
 
@@ -12918,9 +12969,9 @@ checksum = "6d49784317cd0d1ee7ec5c716dd598ec5b4483ea832a2dced265471cc0f690ae"
 
 [[package]]
 name = "ureq"
-version = "3.5.1"
+version = "3.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7be76686bdf7198002062423ca0d8cf9b75a27c8e1de804513b97e97b555d9d"
+checksum = "d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4"
 dependencies = [
  "base64 0.23.1",
  "cookie_store",
@@ -12938,9 +12989,9 @@ dependencies = [
 
 [[package]]
 name = "ureq-proto"
-version = "0.7.1"
+version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "622dce33c252115466d83f63e9744a18f12b4406aae51a01c15ad8fcf1185eb3"
+checksum = "cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57"
 dependencies = [
  "base64 0.23.1",
  "http",
@@ -13036,7 +13087,7 @@ version = "1.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7cc1186384beb7dd8eedea376413fd654937285ea6c9cfbb928dc3043ea4b606"
 dependencies = [
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "js-sys",
  "serde_core",
  "sha1_smol",
@@ -13385,9 +13436,9 @@ dependencies = [
 
 [[package]]
 name = "webpki-roots"
-version = "1.0.11"
+version = "1.0.12"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f5f280bbb2b287bc8e7de7e3852945a0ff50d1bbcb5ed42b6c7a568c546df171"
+checksum = "7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297"
 dependencies = [
  "rustls-pki-types",
 ]
@@ -15016,14 +15067,14 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.4.2"
+version = "9.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "df3845f734baabdd02de353a20580e30ceccd03897def44a4eb8e9654992e294"
+checksum = "07db37dec4a7c468df4723fba4cadb4822d1d0f10dbea367100b6a6881b2a9c9"
 dependencies = [
  "constant_time_eq",
  "crc32fast",
  "flate2",
- "getrandom 0.4.3",
+ "getrandom 0.4.4",
  "indexmap",
  "libc",
  "memchr",

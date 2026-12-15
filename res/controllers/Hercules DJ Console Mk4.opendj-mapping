@@ -1,0 +1,443 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Hercules DJ Console MK4",
+  "author": "Dj kork",
+  "description": "This is a complete mapping for Hercules DJ Console mk4 controller. Requires scripting.",
+  "controller": {
+    "name": "Hercules DJ Console MK4",
+    "ports": [
+      "Hercules DJ Control Mk4 gain v3"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Hercules-DJ-Console-Mk4-scripts.js",
+      "prefix": "HerculesMk4"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 3D",
+      "bind": "[Master],headMix"
+    },
+    {
+      "midi": "90 2D",
+      "js": "HerculesMk4.scratch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 01",
+      "bind": "[Channel1],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 02",
+      "bind": "[Channel1],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 03",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 04",
+      "bind": "[Channel1],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 15",
+      "bind": "[Channel2],loop_in",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 16",
+      "bind": "[Channel2],loop_out",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 17",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 18",
+      "bind": "[Channel2],reloop_toggle",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel2],hotcue_1_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel2],hotcue_2_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel2],hotcue_3_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel2],hotcue_4_activate",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 30",
+      "js": "HerculesMk4.jogWheel",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 31",
+      "js": "HerculesMk4.jogWheel",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2B",
+      "js": "HerculesMk4.scroll",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 2C",
+      "js": "HerculesMk4.scroll",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "B0 32",
+      "js": "HerculesMk4.pitch",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 33",
+      "js": "HerculesMk4.pitch",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0B",
+      "js": "HerculesMk4.pitchbend",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1F",
+      "js": "HerculesMk4.pitchbend",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0A",
+      "js": "HerculesMk4.pitchbend",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 1E",
+      "js": "HerculesMk4.pitchbend",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 34",
+      "bind": "[Channel1],volume"
+    },
+    {
+      "midi": "B0 35",
+      "bind": "[Channel1],filterHigh"
+    },
+    {
+      "midi": "90 0D",
+      "bind": "[Channel1],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "B0 36",
+      "bind": "[Channel1],filterMid"
+    },
+    {
+      "midi": "90 0E",
+      "js": "HerculesMk4.cue",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 37",
+      "bind": "[Channel1],filterLow"
+    },
+    {
+      "midi": "B0 38",
+      "bind": "[Master],crossfader"
+    },
+    {
+      "midi": "90 10",
+      "js": "HerculesMk4.pfl",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 39",
+      "bind": "[Channel2],volume"
+    },
+    {
+      "midi": "B0 3A",
+      "bind": "[Channel2],filterHigh"
+    },
+    {
+      "midi": "B0 3B",
+      "bind": "[Channel2],filterMid"
+    },
+    {
+      "midi": "B0 3C",
+      "bind": "[Channel2],filterLow"
+    },
+    {
+      "midi": "90 0C",
+      "bind": "[Channel1],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 22",
+      "js": "HerculesMk4.cue",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 12",
+      "bind": "[Channel1],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 26",
+      "bind": "[Channel2],beatsync",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 11",
+      "js": "HerculesMk4.loadTrack",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 25",
+      "js": "HerculesMk4.loadTrack",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 21",
+      "bind": "[Channel2],fwd",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],play",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 20",
+      "bind": "[Channel2],back",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 24",
+      "js": "HerculesMk4.pfl",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],flanger",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 29",
+      "bind": "[Playlist],SelectPrevTrack",
+      "options": [
+        "button"
+      ]
+    },
+    {
+      "midi": "90 2A",
+      "bind": "[Playlist],SelectNextTrack",
+      "options": [
+        "button"
+      ]
+    }
+  ],
+  "lights": [
+    {
+      "midi": "90 10",
+      "bind": "[Channel1],pfl",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 24",
+      "bind": "[Channel2],pfl",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 0F",
+      "bind": "[Channel1],play",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 23",
+      "bind": "[Channel2],play",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 13",
+      "bind": "[Channel1],flanger",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 27",
+      "bind": "[Channel2],flanger",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 05",
+      "bind": "[Channel1],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 06",
+      "bind": "[Channel1],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 07",
+      "bind": "[Channel1],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 08",
+      "bind": "[Channel1],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 19",
+      "bind": "[Channel2],hotcue_1_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 1A",
+      "bind": "[Channel2],hotcue_2_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 1B",
+      "bind": "[Channel2],hotcue_3_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 1C",
+      "bind": "[Channel2],hotcue_4_enabled",
+      "min": 0.5,
+      "max": 1.0
+    },
+    {
+      "midi": "90 3F",
+      "bind": "[Channel1],playposition",
+      "min": 0.8,
+      "max": 0.99
+    },
+    {
+      "midi": "90 53",
+      "bind": "[Channel2],playposition",
+      "min": 0.8,
+      "max": 0.99
+    }
+  ],
+  "mixxx_forums": "http://www.mixxx.org/forums/viewtopic.php?f=7&t=3023",
+  "mixxx_manual": "hercules_dj_console_mk4"
+}

@@ -8,6 +8,20 @@ const SHOW_USAGE: &str = "usage_show";
 /// Opens opendj.app.
 const OPEN_WEBSITE: &str = "open_website";
 
+/// The row under usage stats that shows or hides the next send. A button
+/// row draws its button only with a label in `action`.
+fn see_whats_sent(shown: bool) -> PrefItem {
+    PrefItem {
+        action: if shown { "Hide" } else { "Show" }.into(),
+        ..item(
+            SHOW_USAGE,
+            BUTTON,
+            "See what's sent",
+            "The exact text of the next weekly send.",
+        )
+    }
+}
+
 impl Prefs {
     /// Settings › Privacy: the update check and usage stats, each with a
     /// switch, and "See what's sent" under usage stats.
@@ -92,16 +106,7 @@ impl Prefs {
                 "Usage stats are off in this build or by DO_NOT_TRACK.",
             ));
         } else if crate::usage::enabled() {
-            items.push(item(
-                SHOW_USAGE,
-                BUTTON,
-                if self.usage_shown {
-                    "Hide"
-                } else {
-                    "See what's sent"
-                },
-                "The exact text of the next weekly send.",
-            ));
+            items.push(see_whats_sent(self.usage_shown));
             if self.usage_shown {
                 items.push(item("", NOTE, "", &crate::usage::payload()));
             }
@@ -121,5 +126,20 @@ impl Prefs {
         self.usage_shown = !self.usage_shown;
         self.refresh();
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn see_whats_sent_has_a_button_to_press() {
+        for shown in [false, true] {
+            let row = see_whats_sent(shown);
+            assert_eq!(row.kind, BUTTON);
+            assert_eq!(row.title, "See what's sent");
+            assert_eq!(row.action, if shown { "Hide" } else { "Show" });
+        }
     }
 }

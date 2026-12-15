@@ -15,7 +15,7 @@ use crate::auto_trim::AutoTrim;
 use crate::beats::GridEdit;
 use crate::controls::{
     create_global_controls, Action, DeckControls, Edge, MasterControls, HOTCUE_CUE, HOTCUE_LOOP,
-    SCULPT_DEFAULTS,
+    HOTCUE_MODE_HOLD, SCULPT_DEFAULTS,
 };
 use crate::dsp::{soft_clip, Isolator, Limiter, Sculpt};
 use crate::effects::remix::{self, RemixControls, RemixDeck, Source};
@@ -37,7 +37,7 @@ use crate::preview::{Preview, PreviewInput};
 use crate::recorder::{self, Feed, RecordTap};
 use crate::room_eq::{RoomEq, RoomEqControls};
 use crate::sampler::{SamplerInput, Samplers};
-use crate::stems::{Stems, MAX_STEMS};
+use crate::stems::{Stems, HIHAT_STEM, MAX_STEMS};
 use crate::tap_tempo::{tap_time, TapTempo};
 use crate::track::{Audio, MarkerKind, Track};
 use crate::vinyl::{DeckState, Decoder, Follow, Vinyl, CUEING_CUE};
@@ -176,6 +176,21 @@ struct HotcueLaunch {
     position: f64,
     end: Option<f64>,
     slip: bool,
+}
+
+/// A hot cue held on a paused deck with "Hold to preview" chosen for paused
+/// hot cues: it plays while held, then goes back to its point and stops.
+#[derive(Clone, Copy)]
+struct HotcueHold {
+    pad: usize,
+    position: f64,
+    /// `play`'s version once the cue started playing; a change after that is
+    /// PLAY pressed during the hold, which keeps it playing. None while the
+    /// launch waits for its quantize point.
+    play: Option<u32>,
+    /// Whether a loop was on before the pad was pressed, so letting go of a
+    /// saved loop's pad doesn't leave that loop on.
+    loop_was_on: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -744,6 +759,8 @@ pub struct Engine {
     /// The microphone and auxiliary inputs, and the ducking of the music
     /// under the microphone.
     inputs: [Input; NUM_INPUTS],
+    /// The scales of the decks' Session track faces.
+    face_scales: Vec<crate::inputs::FaceScale>,
     ducker: Ducker,
     /// Frames into the test tone's beeps (see [`test_tone`]).
     tone_frame: u64,
@@ -830,6 +847,15 @@ fn sync_ratio(leader: f64, own: f64) -> f64 {
 }
 
 impl Engine {
+    /// Whether a deck holds a track a streaming service lent to be heard
+    /// only (see [`crate::Protection`]): nothing records, broadcasts or
+    /// loops it then.
+    fn protected_loaded(&self) -> bool {
+        self.decks
+            .iter()
+            .any(|d| d.track.as_ref().is_some_and(|t| t.protection().is_some()))
+    }
+
     /// Each deck's Color FX, picked from the menu beside its filter knob:
     /// `loaded_chain_preset` set, or stepped with next/prev_chain_preset.
     /// Stepping skips 0 (none).
@@ -875,6 +901,7 @@ impl Engine {
             tapped: None,
             bpmlock_seen: 0,
             beats_mode_seen: 0,
+            beats_edit_seen: 0,
             metronome_beat: f64::NAN,
             click: None,
             velocity: 0.0,
@@ -900,6 +927,7 @@ impl Engine {
             zero_edge: Edge::default(),
             cup_held: false,
             previewing: None,
+            hotcue_hold: None,
             eject_edge: Edge::default(),
             sync_edge: Edge::default(),
             was_synced: false,
@@ -982,11 +1010,13 @@ impl Engine {
         });
         let live_wave_rx = live_wave_rx.try_into().ok();
         let inputs = std::array::from_fn(|i| Input::new(registry, i, sample_rate));
+        let face_scales = crate::inputs::create_session_faces(registry);
         let ducker = Ducker::new(registry, sample_rate);
         crate::midi_clock::create_controls(registry);
         (
             Self {
                 inputs,
+                face_scales,
                 ducker,
                 visual: Arc::default(),
                 link: Link::new(registry),
@@ -1200,6 +1230,7 @@ impl Engine {
                     d.loop_in_pending = false;
                     d.hotcue_request = None;
                     d.pending_hotcue = None;
+                    d.hotcue_hold = None;
                     d.c.loop_in_pending.set_bool(false);
                     for h in &d.c.hotcues {
                         h.enabled.set_bool(false);
@@ -2141,6 +2172,11 @@ impl Engine {
             .collect()
     }
 
+    /// What deck `d` shows in its scope while it plays a Session track.
+    pub fn session_view(&self, d: usize) -> std::sync::Arc<crate::effects::InstrumentView> {
+        self.fx.session_view(d)
+    }
+
     /// What instrument `n` plays, for its deck to show.
     pub fn instrument_view(&self, n: usize) -> std::sync::Arc<crate::effects::InstrumentView> {
         self.fx.instrument_view(n)
@@ -2155,6 +2191,7 @@ impl Engine {
     pub(crate) fn pause_decks(&mut self) {
         for d in &mut self.decks {
             d.previewing = None;
+            d.hotcue_hold = None;
             d.c.play.set_bool(false);
         }
     }
@@ -2490,6 +2527,9 @@ impl Engine {
         for (d, &p) in self.decks.iter_mut().zip(&pads_play) {
             d.pads_instrument = crate::inputs::instrument_number(p).unwrap_or(0);
         }
+        for f in &self.face_scales {
+            f.update(master_key);
+        }
         for (i, input) in self.inputs.iter_mut().enumerate() {
             input.set_master_key(master_key);
             input.set_pad_decks(pads_play.map(|p| p == i));
@@ -2752,18 +2792,25 @@ impl Engine {
                 .prepare(d.c.stem_fx.get(), beat, d.c.stem_fx_beats.get());
             let capture = d.stem_fx.capture_seconds(beat);
             let mut send_to = [0.0f32; MAX_STEMS];
-            let stem_gains = stems.map(|_| {
+            let stem_gains = stems.map(|s| {
+                // Separated drums play as kick (stem 1) and hi-hats (stem
+                // 5), but stem 1 is Drums to the pads, the Stems bar and
+                // controllers: muting it, or echoing it out, takes the
+                // hi-hats with it. Stem 5 still mutes the hi-hats alone,
+                // and each keeps its own level for the mixer's knobs.
+                let drums = s.drums_split().then(|| &d.c.stems[0]);
                 let to = std::array::from_fn(|k| {
                     let c = &d.c.stems[k];
-                    let fx = c.fx.get_bool();
+                    let with_drums = drums.filter(|_| k == HIHAT_STEM);
+                    let fx = c.fx.get_bool() || with_drums.is_some_and(|c| c.fx.get_bool());
+                    let mute = c.mute.get_bool() || with_drums.is_some_and(|c| c.mute.get_bool());
                     if !fx {
                         d.stem_fed[k] = 0.0;
                     }
                     // Muted with its effect just switched on (an echo out
                     // in one press): it plays on until the echo holds it.
-                    let held =
-                        c.mute.get_bool() && fx && !d.stem_muted[k] && d.stem_fed[k] < capture;
-                    let muted = c.mute.get_bool() && !held;
+                    let held = mute && fx && !d.stem_muted[k] && d.stem_fed[k] < capture;
+                    let muted = mute && !held;
                     d.stem_muted[k] = muted;
                     let gain = if muted { 0.0 } else { c.volume.get() as f32 };
                     if fx && gain > 0.0 {
@@ -3061,6 +3108,7 @@ impl Engine {
         // Loopers play and record on the same beat as the Groove Boxes.
         let mut looper_buf = std::mem::take(&mut self.looper_buf);
         if looper_on.iter().any(|&on| on) {
+            let protected = self.protected_loaded();
             let (leader, _) = self.leading_beat();
             let link_beat = link.map(|m| (m.tempo, m.beat));
             for i in (0..NUM_DECKS).filter(|&i| looper_on[i]) {
@@ -3070,7 +3118,8 @@ impl Engine {
                     .checked_sub(1)
                     .and_then(|k| self.inputs.get(k))
                     .map(|inp| &inp.raw[..frames]);
-                let mix = (input.is_none() && self.last_main_len > 0)
+                // A protected track is never looped from the mix.
+                let mix = (input.is_none() && self.last_main_len > 0 && !protected)
                     .then(|| &self.last_main[..self.last_main_len]);
                 let play = self.decks[i].c.play.get_bool();
                 let heard = Heard { input, mix };
@@ -3295,6 +3344,11 @@ impl Engine {
                 }
             }
         }
+        for (i, buf) in deck_buf.iter().enumerate() {
+            if live_on[i] == SESSION_TRACK_LIVE {
+                self.fx.show_session_deck(i, Some(&buf[..frames]), false);
+            }
+        }
         {
             // All decks at once, so their plugins work side by side.
             let mut blocks: [(usize, &mut [[f32; 2]]); NUM_DECKS] = {
@@ -3302,6 +3356,13 @@ impl Engine {
                 std::array::from_fn(|i| (i, &mut bufs.next().expect("a buffer per deck")[..frames]))
             };
             self.fx.process_blocks(&mut blocks);
+        }
+        // A deck playing one Session track shows it in its scope, after
+        // its effects when that's what the scope follows.
+        for (i, buf) in deck_buf.iter().enumerate() {
+            let session = live_on[i] == SESSION_TRACK_LIVE;
+            self.fx
+                .show_session_deck(i, session.then(|| &buf[..frames]), true);
         }
         // Each instrument's scope can follow its deck after the effects.
         for (n, &input) in INSTRUMENTS.iter().enumerate() {
@@ -3593,6 +3654,7 @@ impl Engine {
             }
             if ended[i] {
                 d.previewing = None;
+                d.hotcue_hold = None;
                 d.c.play.set_bool(false);
             }
             // Paused with a track: play blinks, as on Pioneer players.
@@ -3635,7 +3697,9 @@ impl Engine {
             let playing = d.c.play.get_bool();
             d.c.cue_indicator
                 .set_bool((!playing && (at_cue || blink)) || d.c.cue_default.get_bool());
-            let phase = track.beat_at(d.seconds()).rem_euclid(1.0);
+            let beat = track.beat_at(d.seconds());
+            d.c.beat_position.set(beat);
+            let phase = beat.rem_euclid(1.0);
             d.c.beat_active.set_bool(p.moving && phase < 0.15);
         }
         self.master_gain = master_target;
@@ -3684,9 +3748,19 @@ impl Engine {
             Some(input) => self.inputs[input].raw[..frames].as_flattened(),
             None => self.main_buf[..frames].as_flattened(),
         };
-        self.record.push(rec, 2);
+        // A protected track never reaches a recording or the air, whatever
+        // the source: with an external mixer its record out carries the
+        // decks too.
+        let protected = self.protected_loaded();
+        self.master.protected.set_bool(protected);
+        if protected {
+            self.record.push_silence(frames);
+            self.broadcast.push_silence(frames);
+        } else {
+            self.record.push(rec, 2);
+            self.broadcast.push(rec, 2);
+        }
         self.meter.push(rec, 2);
-        self.broadcast.push(rec, 2);
         if !external {
             self.spectrum.push(out, channels);
         }

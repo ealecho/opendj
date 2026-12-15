@@ -37,7 +37,7 @@ pub mod diff;
 pub mod downgrade;
 pub mod mapping;
 pub mod merge;
-mod midi;
+pub mod midi;
 pub mod mixxx;
 pub mod modifiers;
 pub mod simulate;

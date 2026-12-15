@@ -1,7 +1,7 @@
 //! Reading a line into an [`Expr`], and running it.
 
 use crate::verbs::{verb, ArgKind, Kind, TakesDeck, Verb, VERBS};
-use crate::{Call, Error, Host};
+use crate::{Call, Error, Host, Timing};
 
 /// A deck named with `deck`.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -389,6 +389,40 @@ impl Parser {
                 }
             };
             self.next();
+            // `wait` and `blink` take a time with a unit: `200 ms`, `1 s`,
+            // `1 beat`, `2 bars`; beats are kept as a number below 0.
+            if let (Kind::Wait | Kind::Light, Token::Number(n)) = (verb.kind, &token) {
+                if let Some((Token::Word(unit), unit_at)) = self.peek() {
+                    let n = *n;
+                    let time = match unit.as_str() {
+                        "ms" => Some(Timing::Millis(n)),
+                        "s" => Some(Timing::Millis(n * 1000.0)),
+                        "beat" | "beats" => Some(Timing::Beats(n)),
+                        "bar" | "bars" => Some(Timing::Beats(n * 4.0)),
+                        _ => None,
+                    };
+                    if let Some(time) = time {
+                        self.next();
+                        let arg = match time {
+                            Timing::Beats(b) if b > 0.0 && b <= 256.0 => Arg::Number(-b),
+                            Timing::Beats(_) => {
+                                return Err(Error::at(
+                                    format!(
+                                        "The beats for '{}' go from just above 0 to 256",
+                                        verb.name
+                                    ),
+                                    unit_at,
+                                ))
+                            }
+                            Timing::Millis(ms) => {
+                                check_arg(verb, spec.name, spec.kind, Token::Number(ms), arg_at)?
+                            }
+                        };
+                        args.push(arg);
+                        continue;
+                    }
+                }
+            }
             args.push(check_arg(verb, spec.name, spec.kind, token, arg_at)?);
         }
         if let Some((t @ (Token::Number(_) | Token::Percent(_) | Token::Text(_)), at)) = self.peek()
@@ -481,7 +515,28 @@ fn run(e: &Expr, deck: Option<Deck>, host: &mut dyn Host) -> Result<(), Error> {
         }
         Expr::Chain(items) => {
             let mut first_error = None;
-            for item in items {
+            for (i, item) in items.iter().enumerate() {
+                // `wait`: the rest of the chain goes to the host for later.
+                if let Expr::Action { verb, args } = item {
+                    if verb.kind == Kind::Wait {
+                        let time = Timing::from_arg(args.first().map_or(0.0, Arg::number));
+                        let rest: Vec<Expr> = items[i + 1..].to_vec();
+                        if !rest.is_empty() {
+                            let mut rest = if rest.len() == 1 {
+                                rest.into_iter().next().unwrap()
+                            } else {
+                                Expr::Chain(rest)
+                            };
+                            if let Some(d) = deck {
+                                rest = Expr::OnDeck(d, Box::new(rest));
+                            }
+                            if let Err(err) = host.defer(time, Script(rest)) {
+                                first_error.get_or_insert(err);
+                            }
+                        }
+                        break;
+                    }
+                }
                 if let Err(err) = run(item, deck, host) {
                     first_error.get_or_insert(err);
                 }

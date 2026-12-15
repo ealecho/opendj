@@ -1,0 +1,2332 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Reloop Beatmix 2/4 MK2",
+  "author": "Sébastien Blaisot <sebastien@blaisot.org>",
+  "description": "Controller mapping for the Reloop Beatmix 2/4 MK2.",
+  "device": "Reloop Beatmix 2/4 MK2",
+  "controller": {
+    "name": "Reloop Beatmix 2/4 MK2",
+    "ports": [
+      "Reloop Beatmix 2/4 MK2"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Reloop-Beatmix-2-4-MK2-scripts.js",
+      "prefix": "ReloopBeatmix24"
+    }
+  ],
+  "rows": [
+    {
+      "control": "deck1.sync",
+      "bind": "[Channel1],sync_enabled",
+      "description": "SYNC"
+    },
+    {
+      "control": "deck1.button_14",
+      "bind": "[Channel1],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SHIFT+SYNC"
+    },
+    {
+      "control": "deck1.button_6",
+      "bind": "[Channel1],cue_gotoandplay",
+      "description": "CUP"
+    },
+    {
+      "control": "deck1.button_15",
+      "js": "ReloopBeatmix24.Range",
+      "group": "[Channel1]",
+      "description": "SHIFT+CUP"
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],cue_default",
+      "description": "CUE"
+    },
+    {
+      "control": "deck1.button_16",
+      "bind": "[Channel1],cue_gotoandstop",
+      "description": "SHIFT+CUE"
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[Channel1],play",
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.pad_29",
+      "bind": "[Channel1],reverseroll",
+      "description": "SHIFT+PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.pad_1",
+      "bind": "[Channel1],hotcue_1_activate",
+      "description": "PAD1A"
+    },
+    {
+      "control": "deck1.pad_9",
+      "bind": "[Channel1],hotcue_1_clear",
+      "description": "SHIFT+PAD1A"
+    },
+    {
+      "control": "deck1.pad_13",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler1]",
+      "description": "PAD1B"
+    },
+    {
+      "control": "deck1.pad_21",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler1]",
+      "description": "SHIFT+PAD1B"
+    },
+    {
+      "control": "deck1.pad_2",
+      "bind": "[Channel1],hotcue_2_activate",
+      "description": "PAD2A"
+    },
+    {
+      "control": "deck1.pad_10",
+      "bind": "[Channel1],hotcue_2_clear",
+      "description": "SHIFT+PAD2A"
+    },
+    {
+      "control": "deck1.pad_14",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler2]",
+      "description": "PAD2B"
+    },
+    {
+      "control": "deck1.pad_22",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler2]",
+      "description": "SHIFT+PAD2B"
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],hotcue_3_activate",
+      "description": "PAD3A"
+    },
+    {
+      "control": "deck1.pad_11",
+      "bind": "[Channel1],hotcue_3_clear",
+      "description": "SHIFT+PAD3A"
+    },
+    {
+      "control": "deck1.pad_15",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler3]",
+      "description": "PAD3B"
+    },
+    {
+      "control": "deck1.pad_23",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler3]",
+      "description": "SHIFT+PAD3B"
+    },
+    {
+      "control": "deck1.pad_4",
+      "bind": "[Channel1],hotcue_4_activate",
+      "description": "PAD4A"
+    },
+    {
+      "control": "deck1.pad_12",
+      "bind": "[Channel1],hotcue_4_clear",
+      "description": "SHIFT+PAD4A"
+    },
+    {
+      "control": "deck1.pad_16",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler4]",
+      "description": "PAD4B"
+    },
+    {
+      "control": "deck1.pad_24",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler4]",
+      "description": "SHIFT+PAD4B"
+    },
+    {
+      "control": "deck1.pad_5",
+      "bind": "[Channel1],beatloop_1_toggle",
+      "description": "PAD5A"
+    },
+    {
+      "control": "deck1.button_1",
+      "js": "ReloopBeatmix24.LoopSet",
+      "group": "[Channel1]",
+      "description": "SHIFT+PAD5A"
+    },
+    {
+      "control": "deck1.pad_17",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler5]",
+      "description": "PAD5B"
+    },
+    {
+      "control": "deck1.pad_25",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler5]",
+      "description": "SHIFT+PAD5B"
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],beatloop_2_toggle",
+      "description": "PAD6A"
+    },
+    {
+      "control": "deck1.button_2",
+      "bind": "[Channel1],loop_halve",
+      "description": "SHIFT+PAD6A"
+    },
+    {
+      "control": "deck1.pad_18",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler6]",
+      "description": "PAD6B"
+    },
+    {
+      "control": "deck1.pad_26",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler6]",
+      "description": "SHIFT+PAD6B"
+    },
+    {
+      "control": "deck1.pad_7",
+      "bind": "[Channel1],beatloop_4_toggle",
+      "description": "PAD7A"
+    },
+    {
+      "control": "deck1.button_3",
+      "bind": "[Channel1],loop_double",
+      "description": "SHIFT+PAD7A"
+    },
+    {
+      "control": "deck1.pad_19",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler7]",
+      "description": "PAD7B"
+    },
+    {
+      "control": "deck1.pad_27",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler7]",
+      "description": "SHIFT+PAD7B"
+    },
+    {
+      "control": "deck1.pad_8",
+      "bind": "[Channel1],beatloop_8_toggle",
+      "description": "PAD8A"
+    },
+    {
+      "control": "deck1.button_4",
+      "bind": "[Channel1],reloop_exit",
+      "description": "SHIFT+PAD8A"
+    },
+    {
+      "control": "deck1.pad_20",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler8]",
+      "description": "PAD8B"
+    },
+    {
+      "control": "deck1.pad_28",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler8]",
+      "description": "SHIFT+PAD8B"
+    },
+    {
+      "control": "deck1.bend.down",
+      "bind": "[Channel1],rate_temp_down",
+      "description": "PITCHBEND-"
+    },
+    {
+      "control": "deck1.bend.up",
+      "bind": "[Channel1],rate_temp_up",
+      "description": "PITCHBEND+"
+    },
+    {
+      "control": "deck1.button_18",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel1]",
+      "description": "SHIFT+PITCHBEND-"
+    },
+    {
+      "control": "deck1.button_19",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel1]",
+      "description": "SHIFT+PITCHBEND+"
+    },
+    {
+      "control": "deck1.button_12",
+      "js": "ReloopBeatmix24.LoadButton",
+      "group": "[Channel1]",
+      "description": "LOAD"
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "description": "PFL"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "ReloopBeatmix24.WheelTouch",
+      "group": "[Channel1]",
+      "description": "WHELTOUCH"
+    },
+    {
+      "control": "mixer.ch1.gain",
+      "bind": "[Channel1],pregain",
+      "description": "GAIN KNOB"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "FILTERHIGH"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "FILTERMID"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "FILTERLOW"
+    },
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "LINEFADER"
+    },
+    {
+      "control": "deck1.jog.wheel_turn",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel1]",
+      "description": "WHEELTURN"
+    },
+    {
+      "control": "deck1.jog.wheel_turn_2",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel1]",
+      "description": "SHIFT+WHEELTURN"
+    },
+    {
+      "control": "deck1.fader_2",
+      "js": "ReloopBeatmix24.PitchSlider",
+      "group": "[Channel1]",
+      "description": "PITCH 1"
+    },
+    {
+      "control": "deck2.sync",
+      "bind": "[Channel2],sync_enabled",
+      "description": "SYNC"
+    },
+    {
+      "control": "deck2.button_14",
+      "bind": "[Channel2],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SHIFT+SYNC"
+    },
+    {
+      "control": "deck2.button_6",
+      "bind": "[Channel2],cue_gotoandplay",
+      "description": "CUP"
+    },
+    {
+      "control": "deck2.button_15",
+      "js": "ReloopBeatmix24.Range",
+      "group": "[Channel2]",
+      "description": "SHIFT+CUP"
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],cue_default",
+      "description": "CUE"
+    },
+    {
+      "control": "deck2.button_16",
+      "bind": "[Channel2],cue_gotoandstop",
+      "description": "SHIFT+CUE"
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[Channel2],play",
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.pad_29",
+      "bind": "[Channel2],reverseroll",
+      "description": "SHIFT+PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.pad_1",
+      "bind": "[Channel2],hotcue_1_activate",
+      "description": "PAD1A"
+    },
+    {
+      "control": "deck2.pad_9",
+      "bind": "[Channel2],hotcue_1_clear",
+      "description": "SHIFT+PAD1A"
+    },
+    {
+      "control": "deck2.pad_13",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler1]",
+      "description": "PAD1B"
+    },
+    {
+      "control": "deck2.pad_21",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler1]",
+      "description": "SHIFT+PAD1B"
+    },
+    {
+      "control": "deck2.pad_2",
+      "bind": "[Channel2],hotcue_2_activate",
+      "description": "PAD2A"
+    },
+    {
+      "control": "deck2.pad_10",
+      "bind": "[Channel2],hotcue_2_clear",
+      "description": "SHIFT+PAD2A"
+    },
+    {
+      "control": "deck2.pad_14",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler2]",
+      "description": "PAD2B"
+    },
+    {
+      "control": "deck2.pad_22",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler2]",
+      "description": "SHIFT+PAD2B"
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],hotcue_3_activate",
+      "description": "PAD3A"
+    },
+    {
+      "control": "deck2.pad_11",
+      "bind": "[Channel2],hotcue_3_clear",
+      "description": "SHIFT+PAD3A"
+    },
+    {
+      "control": "deck2.pad_15",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler3]",
+      "description": "PAD3B"
+    },
+    {
+      "control": "deck2.pad_23",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler3]",
+      "description": "SHIFT+PAD3B"
+    },
+    {
+      "control": "deck2.pad_4",
+      "bind": "[Channel2],hotcue_4_activate",
+      "description": "PAD4A"
+    },
+    {
+      "control": "deck2.pad_12",
+      "bind": "[Channel2],hotcue_4_clear",
+      "description": "SHIFT+PAD4A"
+    },
+    {
+      "control": "deck2.pad_16",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler4]",
+      "description": "PAD4B"
+    },
+    {
+      "control": "deck2.pad_24",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler4]",
+      "description": "SHIFT+PAD4B"
+    },
+    {
+      "control": "deck2.pad_5",
+      "bind": "[Channel2],beatloop_1_toggle",
+      "description": "PAD5A"
+    },
+    {
+      "control": "deck2.button_1",
+      "js": "ReloopBeatmix24.LoopSet",
+      "group": "[Channel2]",
+      "description": "SHIFT+PAD5A"
+    },
+    {
+      "control": "deck2.pad_17",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler5]",
+      "description": "PAD5B"
+    },
+    {
+      "control": "deck2.pad_25",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler5]",
+      "description": "SHIFT+PAD5B"
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],beatloop_2_toggle",
+      "description": "PAD6A"
+    },
+    {
+      "control": "deck2.button_2",
+      "bind": "[Channel2],loop_halve",
+      "description": "SHIFT+PAD6A"
+    },
+    {
+      "control": "deck2.pad_18",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler6]",
+      "description": "PAD6B"
+    },
+    {
+      "control": "deck2.pad_26",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler6]",
+      "description": "SHIFT+PAD6B"
+    },
+    {
+      "control": "deck2.pad_7",
+      "bind": "[Channel2],beatloop_4_toggle",
+      "description": "PAD7A"
+    },
+    {
+      "control": "deck2.button_3",
+      "bind": "[Channel2],loop_double",
+      "description": "SHIFT+PAD7A"
+    },
+    {
+      "control": "deck2.pad_19",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler7]",
+      "description": "PAD7B"
+    },
+    {
+      "control": "deck2.pad_27",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler7]",
+      "description": "SHIFT+PAD7B"
+    },
+    {
+      "control": "deck2.pad_8",
+      "bind": "[Channel2],beatloop_8_toggle",
+      "description": "PAD8A"
+    },
+    {
+      "control": "deck2.button_4",
+      "bind": "[Channel2],reloop_exit",
+      "description": "SHIFT+PAD8A"
+    },
+    {
+      "control": "deck2.pad_20",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler8]",
+      "description": "PAD8B"
+    },
+    {
+      "control": "deck2.pad_28",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler8]",
+      "description": "SHIFT+PAD8B"
+    },
+    {
+      "control": "deck2.bend.down",
+      "bind": "[Channel2],rate_temp_down",
+      "description": "PITCHBEND-"
+    },
+    {
+      "control": "deck2.bend.up",
+      "bind": "[Channel2],rate_temp_up",
+      "description": "PITCHBEND+"
+    },
+    {
+      "control": "deck2.button_18",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel2]",
+      "description": "SHIFT+PITCHBEND-"
+    },
+    {
+      "control": "deck2.button_19",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel2]",
+      "description": "SHIFT+PITCHBEND+"
+    },
+    {
+      "control": "deck2.button_12",
+      "js": "ReloopBeatmix24.LoadButton",
+      "group": "[Channel2]",
+      "description": "LOAD"
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "description": "PFL"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "ReloopBeatmix24.WheelTouch",
+      "group": "[Channel2]",
+      "description": "WHELTOUCH"
+    },
+    {
+      "control": "mixer.ch2.gain",
+      "bind": "[Channel2],pregain",
+      "description": "GAIN KNOB"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "FILTERHIGH"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "FILTERMID"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "FILTERLOW"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "LINEFADER"
+    },
+    {
+      "control": "deck2.jog.wheel_turn",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel2]",
+      "description": "WHEELTURN"
+    },
+    {
+      "control": "deck2.jog.wheel_turn_2",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel2]",
+      "description": "SHIFT+WHEELTURN"
+    },
+    {
+      "control": "deck2.fader_2",
+      "js": "ReloopBeatmix24.PitchSlider",
+      "group": "[Channel2]",
+      "description": "PITCH 2"
+    },
+    {
+      "control": "deck1.sync.deck_3_sync",
+      "bind": "[Channel3],sync_enabled",
+      "description": "SYNC"
+    },
+    {
+      "control": "deck1.button_14.deck_3_master_sync",
+      "bind": "[Channel3],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SHIFT+SYNC"
+    },
+    {
+      "control": "deck1.button_6.deck_3_cue_gotoandplay",
+      "bind": "[Channel3],cue_gotoandplay",
+      "description": "CUP"
+    },
+    {
+      "control": "deck1.button_15.deck_3_range",
+      "js": "ReloopBeatmix24.Range",
+      "group": "[Channel3]",
+      "description": "SHIFT+CUP"
+    },
+    {
+      "control": "deck1.cue.deck_3_cue",
+      "bind": "[Channel3],cue_default",
+      "description": "CUE"
+    },
+    {
+      "control": "deck1.button_16.deck_3_cue_gotoandstop",
+      "bind": "[Channel3],cue_gotoandstop",
+      "description": "SHIFT+CUE"
+    },
+    {
+      "control": "deck1.play.deck_3_play",
+      "bind": "[Channel3],play",
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.pad_29.deck_3_reverseroll",
+      "bind": "[Channel3],reverseroll",
+      "description": "SHIFT+PLAY/PAUSE"
+    },
+    {
+      "control": "deck1.pad_1.deck_3_hotcue_1",
+      "bind": "[Channel3],hotcue_1_activate",
+      "description": "PAD1A"
+    },
+    {
+      "control": "deck1.pad_9.deck_3_hotcue_1_clear",
+      "bind": "[Channel3],hotcue_1_clear",
+      "description": "SHIFT+PAD1A"
+    },
+    {
+      "control": "deck1.pad_13.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler1]",
+      "description": "PAD1B"
+    },
+    {
+      "control": "deck1.pad_21.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler1]",
+      "description": "SHIFT+PAD1B"
+    },
+    {
+      "control": "deck1.pad_2.deck_3_hotcue_2",
+      "bind": "[Channel3],hotcue_2_activate",
+      "description": "PAD2A"
+    },
+    {
+      "control": "deck1.pad_10.deck_3_hotcue_2_clear",
+      "bind": "[Channel3],hotcue_2_clear",
+      "description": "SHIFT+PAD2A"
+    },
+    {
+      "control": "deck1.pad_14.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler2]",
+      "description": "PAD2B"
+    },
+    {
+      "control": "deck1.pad_22.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler2]",
+      "description": "SHIFT+PAD2B"
+    },
+    {
+      "control": "deck1.pad_3.deck_3_hotcue_3",
+      "bind": "[Channel3],hotcue_3_activate",
+      "description": "PAD3A"
+    },
+    {
+      "control": "deck1.pad_11.deck_3_hotcue_3_clear",
+      "bind": "[Channel3],hotcue_3_clear",
+      "description": "SHIFT+PAD3A"
+    },
+    {
+      "control": "deck1.pad_15.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler3]",
+      "description": "PAD3B"
+    },
+    {
+      "control": "deck1.pad_23.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler3]",
+      "description": "SHIFT+PAD3B"
+    },
+    {
+      "control": "deck1.pad_4.deck_3_hotcue_4",
+      "bind": "[Channel3],hotcue_4_activate",
+      "description": "PAD4A"
+    },
+    {
+      "control": "deck1.pad_12.deck_3_hotcue_4_clear",
+      "bind": "[Channel3],hotcue_4_clear",
+      "description": "SHIFT+PAD4A"
+    },
+    {
+      "control": "deck1.pad_16.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler4]",
+      "description": "PAD4B"
+    },
+    {
+      "control": "deck1.pad_24.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler4]",
+      "description": "SHIFT+PAD4B"
+    },
+    {
+      "control": "deck1.pad_5.deck_3_beatloop_1_toggle",
+      "bind": "[Channel3],beatloop_1_toggle",
+      "description": "PAD5A"
+    },
+    {
+      "control": "deck1.button_1.deck_3_loop_set",
+      "js": "ReloopBeatmix24.LoopSet",
+      "group": "[Channel3]",
+      "description": "SHIFT+PAD5A"
+    },
+    {
+      "control": "deck1.pad_17.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler5]",
+      "description": "PAD5B"
+    },
+    {
+      "control": "deck1.pad_25.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler5]",
+      "description": "SHIFT+PAD5B"
+    },
+    {
+      "control": "deck1.pad_6.deck_3_beatloop_2_toggle",
+      "bind": "[Channel3],beatloop_2_toggle",
+      "description": "PAD6A"
+    },
+    {
+      "control": "deck1.button_2.deck_3_loop",
+      "bind": "[Channel3],loop_halve",
+      "description": "SHIFT+PAD6A"
+    },
+    {
+      "control": "deck1.pad_18.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler6]",
+      "description": "PAD6B"
+    },
+    {
+      "control": "deck1.pad_26.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler6]",
+      "description": "SHIFT+PAD6B"
+    },
+    {
+      "control": "deck1.pad_7.deck_3_beatloop_4_toggle",
+      "bind": "[Channel3],beatloop_4_toggle",
+      "description": "PAD7A"
+    },
+    {
+      "control": "deck1.button_3.deck_3_loop_2",
+      "bind": "[Channel3],loop_double",
+      "description": "SHIFT+PAD7A"
+    },
+    {
+      "control": "deck1.pad_19.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler7]",
+      "description": "PAD7B"
+    },
+    {
+      "control": "deck1.pad_27.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler7]",
+      "description": "SHIFT+PAD7B"
+    },
+    {
+      "control": "deck1.pad_8.deck_3_beatloop_8_toggle",
+      "bind": "[Channel3],beatloop_8_toggle",
+      "description": "PAD8A"
+    },
+    {
+      "control": "deck1.button_4.deck_3_reloop",
+      "bind": "[Channel3],reloop_exit",
+      "description": "SHIFT+PAD8A"
+    },
+    {
+      "control": "deck1.pad_20.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler8]",
+      "description": "PAD8B"
+    },
+    {
+      "control": "deck1.pad_28.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler8]",
+      "description": "SHIFT+PAD8B"
+    },
+    {
+      "control": "deck1.bend.down.deck_3_pitch_bend_minus",
+      "bind": "[Channel3],rate_temp_down",
+      "description": "PITCHBEND-"
+    },
+    {
+      "control": "deck1.bend.up.deck_3_pitch_bend",
+      "bind": "[Channel3],rate_temp_up",
+      "description": "PITCHBEND+"
+    },
+    {
+      "control": "deck1.button_18.deck_3_activate_fx",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel3]",
+      "description": "SHIFT+PITCHBEND-"
+    },
+    {
+      "control": "deck1.button_19.deck_3_activate_fx",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel3]",
+      "description": "SHIFT+PITCHBEND+"
+    },
+    {
+      "control": "deck1.button_12.deck_3_load_button",
+      "js": "ReloopBeatmix24.LoadButton",
+      "group": "[Channel3]",
+      "description": "LOAD"
+    },
+    {
+      "control": "mixer.ch1.cue.deck_3_headphone_cue",
+      "bind": "[Channel3],pfl",
+      "description": "PFL"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_touch",
+      "js": "ReloopBeatmix24.WheelTouch",
+      "group": "[Channel3]",
+      "description": "WHELTOUCH"
+    },
+    {
+      "control": "mixer.ch1.gain.deck_3_gain",
+      "bind": "[Channel3],pregain",
+      "description": "GAIN KNOB"
+    },
+    {
+      "control": "mixer.ch1.eq.high.deck_3_high",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter3",
+      "description": "FILTERHIGH"
+    },
+    {
+      "control": "mixer.ch1.eq.mid.deck_3_mid",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter2",
+      "description": "FILTERMID"
+    },
+    {
+      "control": "mixer.ch1.eq.low.deck_3_low",
+      "bind": "[EqualizerRack1_[Channel3]_Effect1],parameter1",
+      "description": "FILTERLOW"
+    },
+    {
+      "control": "mixer.ch1.volume.deck_3_volume",
+      "bind": "[Channel3],volume",
+      "description": "LINEFADER"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_turn",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel3]",
+      "description": "WHEELTURN"
+    },
+    {
+      "control": "deck1.jog.deck_3_wheel_turn_2",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel3]",
+      "description": "SHIFT+WHEELTURN"
+    },
+    {
+      "control": "deck1.fader_2.deck_3_pitch_slider",
+      "js": "ReloopBeatmix24.PitchSlider",
+      "group": "[Channel3]",
+      "description": "PITCH 3"
+    },
+    {
+      "control": "deck2.sync.deck_4_sync",
+      "bind": "[Channel4],sync_enabled",
+      "description": "SYNC"
+    },
+    {
+      "control": "deck2.button_14.deck_4_master_sync",
+      "bind": "[Channel4],sync_enabled",
+      "options": [
+        "button"
+      ],
+      "description": "SHIFT+SYNC"
+    },
+    {
+      "control": "deck2.button_6.deck_4_cue_gotoandplay",
+      "bind": "[Channel4],cue_gotoandplay",
+      "description": "CUP"
+    },
+    {
+      "control": "deck2.button_15.deck_4_range",
+      "js": "ReloopBeatmix24.Range",
+      "group": "[Channel4]",
+      "description": "SHIFT+CUP"
+    },
+    {
+      "control": "deck2.cue.deck_4_cue",
+      "bind": "[Channel4],cue_default",
+      "description": "CUE"
+    },
+    {
+      "control": "deck2.button_16.deck_4_cue_gotoandstop",
+      "bind": "[Channel4],cue_gotoandstop",
+      "description": "SHIFT+CUE"
+    },
+    {
+      "control": "deck2.play.deck_4_play",
+      "bind": "[Channel4],play",
+      "description": "PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.pad_29.deck_4_reverseroll",
+      "bind": "[Channel4],reverseroll",
+      "description": "SHIFT+PLAY/PAUSE"
+    },
+    {
+      "control": "deck2.pad_1.deck_4_hotcue_1",
+      "bind": "[Channel4],hotcue_1_activate",
+      "description": "PAD1A"
+    },
+    {
+      "control": "deck2.pad_9.deck_4_hotcue_1_clear",
+      "bind": "[Channel4],hotcue_1_clear",
+      "description": "SHIFT+PAD1A"
+    },
+    {
+      "control": "deck2.pad_13.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler1]",
+      "description": "PAD1B"
+    },
+    {
+      "control": "deck2.pad_21.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler1]",
+      "description": "SHIFT+PAD1B"
+    },
+    {
+      "control": "deck2.pad_2.deck_4_hotcue_2",
+      "bind": "[Channel4],hotcue_2_activate",
+      "description": "PAD2A"
+    },
+    {
+      "control": "deck2.pad_10.deck_4_hotcue_2_clear",
+      "bind": "[Channel4],hotcue_2_clear",
+      "description": "SHIFT+PAD2A"
+    },
+    {
+      "control": "deck2.pad_14.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler2]",
+      "description": "PAD2B"
+    },
+    {
+      "control": "deck2.pad_22.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler2]",
+      "description": "SHIFT+PAD2B"
+    },
+    {
+      "control": "deck2.pad_3.deck_4_hotcue_3",
+      "bind": "[Channel4],hotcue_3_activate",
+      "description": "PAD3A"
+    },
+    {
+      "control": "deck2.pad_11.deck_4_hotcue_3_clear",
+      "bind": "[Channel4],hotcue_3_clear",
+      "description": "SHIFT+PAD3A"
+    },
+    {
+      "control": "deck2.pad_15.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler3]",
+      "description": "PAD3B"
+    },
+    {
+      "control": "deck2.pad_23.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler3]",
+      "description": "SHIFT+PAD3B"
+    },
+    {
+      "control": "deck2.pad_4.deck_4_hotcue_4",
+      "bind": "[Channel4],hotcue_4_activate",
+      "description": "PAD4A"
+    },
+    {
+      "control": "deck2.pad_12.deck_4_hotcue_4_clear",
+      "bind": "[Channel4],hotcue_4_clear",
+      "description": "SHIFT+PAD4A"
+    },
+    {
+      "control": "deck2.pad_16.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler4]",
+      "description": "PAD4B"
+    },
+    {
+      "control": "deck2.pad_24.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler4]",
+      "description": "SHIFT+PAD4B"
+    },
+    {
+      "control": "deck2.pad_5.deck_4_beatloop_1_toggle",
+      "bind": "[Channel4],beatloop_1_toggle",
+      "description": "PAD5A"
+    },
+    {
+      "control": "deck2.button_1.deck_4_loop_set",
+      "js": "ReloopBeatmix24.LoopSet",
+      "group": "[Channel4]",
+      "description": "SHIFT+PAD5A"
+    },
+    {
+      "control": "deck2.pad_17.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler5]",
+      "description": "PAD5B"
+    },
+    {
+      "control": "deck2.pad_25.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler5]",
+      "description": "SHIFT+PAD5B"
+    },
+    {
+      "control": "deck2.pad_6.deck_4_beatloop_2_toggle",
+      "bind": "[Channel4],beatloop_2_toggle",
+      "description": "PAD6A"
+    },
+    {
+      "control": "deck2.button_2.deck_4_loop",
+      "bind": "[Channel4],loop_halve",
+      "description": "SHIFT+PAD6A"
+    },
+    {
+      "control": "deck2.pad_18.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler6]",
+      "description": "PAD6B"
+    },
+    {
+      "control": "deck2.pad_26.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler6]",
+      "description": "SHIFT+PAD6B"
+    },
+    {
+      "control": "deck2.pad_7.deck_4_beatloop_4_toggle",
+      "bind": "[Channel4],beatloop_4_toggle",
+      "description": "PAD7A"
+    },
+    {
+      "control": "deck2.button_3.deck_4_loop_2",
+      "bind": "[Channel4],loop_double",
+      "description": "SHIFT+PAD7A"
+    },
+    {
+      "control": "deck2.pad_19.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler7]",
+      "description": "PAD7B"
+    },
+    {
+      "control": "deck2.pad_27.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler7]",
+      "description": "SHIFT+PAD7B"
+    },
+    {
+      "control": "deck2.pad_8.deck_4_beatloop_8_toggle",
+      "bind": "[Channel4],beatloop_8_toggle",
+      "description": "PAD8A"
+    },
+    {
+      "control": "deck2.button_4.deck_4_reloop",
+      "bind": "[Channel4],reloop_exit",
+      "description": "SHIFT+PAD8A"
+    },
+    {
+      "control": "deck2.pad_20.sampler_pad",
+      "js": "ReloopBeatmix24.SamplerPad",
+      "group": "[Sampler8]",
+      "description": "PAD8B"
+    },
+    {
+      "control": "deck2.pad_28.shift_sampler_pad",
+      "js": "ReloopBeatmix24.ShiftSamplerPad",
+      "group": "[Sampler8]",
+      "description": "SHIFT+PAD8B"
+    },
+    {
+      "control": "deck2.bend.down.deck_4_pitch_bend_minus",
+      "bind": "[Channel4],rate_temp_down",
+      "description": "PITCHBEND-"
+    },
+    {
+      "control": "deck2.bend.up.deck_4_pitch_bend",
+      "bind": "[Channel4],rate_temp_up",
+      "description": "PITCHBEND+"
+    },
+    {
+      "control": "deck2.button_18.deck_4_activate_fx",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel4]",
+      "description": "SHIFT+PITCHBEND-"
+    },
+    {
+      "control": "deck2.button_19.deck_4_activate_fx",
+      "js": "ReloopBeatmix24.ActivateFx",
+      "group": "[Channel4]",
+      "description": "SHIFT+PITCHBEND+"
+    },
+    {
+      "control": "deck2.button_12.deck_4_load_button",
+      "js": "ReloopBeatmix24.LoadButton",
+      "group": "[Channel4]",
+      "description": "LOAD"
+    },
+    {
+      "control": "mixer.ch2.cue.deck_4_headphone_cue",
+      "bind": "[Channel4],pfl",
+      "description": "PFL"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_touch",
+      "js": "ReloopBeatmix24.WheelTouch",
+      "group": "[Channel4]",
+      "description": "WHELTOUCH"
+    },
+    {
+      "control": "mixer.ch2.gain.deck_4_gain",
+      "bind": "[Channel4],pregain",
+      "description": "GAIN KNOB"
+    },
+    {
+      "control": "mixer.ch2.eq.high.deck_4_high",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter3",
+      "description": "FILTERHIGH"
+    },
+    {
+      "control": "mixer.ch2.eq.mid.deck_4_mid",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter2",
+      "description": "FILTERMID"
+    },
+    {
+      "control": "mixer.ch2.eq.low.deck_4_low",
+      "bind": "[EqualizerRack1_[Channel4]_Effect1],parameter1",
+      "description": "FILTERLOW"
+    },
+    {
+      "control": "mixer.ch2.volume.deck_4_volume",
+      "bind": "[Channel4],volume",
+      "description": "LINEFADER"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_turn",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel4]",
+      "description": "WHEELTURN"
+    },
+    {
+      "control": "deck2.jog.deck_4_wheel_turn_2",
+      "js": "ReloopBeatmix24.WheelTurn",
+      "group": "[Channel4]",
+      "description": "SHIFT+WHEELTURN"
+    },
+    {
+      "control": "deck2.fader_2.deck_4_pitch_slider",
+      "js": "ReloopBeatmix24.PitchSlider",
+      "group": "[Channel4]",
+      "description": "PITCH 4"
+    },
+    {
+      "control": "deck1.encoder_1",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "L-FX1"
+    },
+    {
+      "control": "deck1.encoder_4",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "SHIFT+L-FX1"
+    },
+    {
+      "control": "deck1.button_20",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "L-FX1-OFF"
+    },
+    {
+      "control": "deck1.button_23",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "SHIFT+L-FX1-OFF"
+    },
+    {
+      "control": "deck1.encoder_2",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "L-FX2"
+    },
+    {
+      "control": "deck1.encoder_5",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "SHIFT+L-FX2"
+    },
+    {
+      "control": "deck1.button_21",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "L-FX2-OFF"
+    },
+    {
+      "control": "deck1.button_24",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect2]",
+      "description": "SHIFT+L-FX2-OFF"
+    },
+    {
+      "control": "deck1.encoder_3",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "L-FX3"
+    },
+    {
+      "control": "deck1.encoder_6",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit1_Effect1]",
+      "description": "SHIFT+L-FX3"
+    },
+    {
+      "control": "deck1.button_22",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "L-FX3-OFF"
+    },
+    {
+      "control": "deck1.button_25",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit1_Effect3]",
+      "description": "SHIFT+L-FX3-OFF"
+    },
+    {
+      "control": "deck1.encoder_7",
+      "js": "ReloopBeatmix24.FxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "L-EncoderD1"
+    },
+    {
+      "control": "deck1.encoder_8",
+      "js": "ReloopBeatmix24.ShiftFxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "SHIFT+L-EncoderD1"
+    },
+    {
+      "control": "deck1.button_9",
+      "bind": "[EffectRack1_EffectUnit1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "L-EncoderD1-PUSH"
+    },
+    {
+      "control": "deck1.button_17",
+      "js": "ReloopBeatmix24.ShiftFxEncoderPush",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "SHIFT+L-EncoderD1-PUSH"
+    },
+    {
+      "control": "deck1.encoder_7.fx_encoder_turn",
+      "js": "ReloopBeatmix24.FxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "L-EncoderD3"
+    },
+    {
+      "control": "deck1.encoder_8.shift_fx_encoder_turn",
+      "js": "ReloopBeatmix24.ShiftFxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "SHIFT+L-EncoderD3"
+    },
+    {
+      "control": "deck1.button_9.fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit1],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "L-EncoderD3-PUSH"
+    },
+    {
+      "control": "deck1.button_17.shift_fx_encoder_push",
+      "js": "ReloopBeatmix24.ShiftFxEncoderPush",
+      "group": "[EffectRack1_EffectUnit1]",
+      "description": "SHIFT+L-EncoderD3-PUSH"
+    },
+    {
+      "control": "deck2.encoder_1",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "R-FX1"
+    },
+    {
+      "control": "deck2.encoder_4",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "SHIFT+R-FX1"
+    },
+    {
+      "control": "deck2.button_20",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "R-FX1-OFF"
+    },
+    {
+      "control": "deck2.button_23",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "SHIFT+R-FX1-OFF"
+    },
+    {
+      "control": "deck2.encoder_2",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "R-FX2"
+    },
+    {
+      "control": "deck2.encoder_5",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "SHIFT+R-FX2"
+    },
+    {
+      "control": "deck2.button_21",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "R-FX2-OFF"
+    },
+    {
+      "control": "deck2.button_24",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect2]",
+      "description": "SHIFT+R-FX2-OFF"
+    },
+    {
+      "control": "deck2.encoder_3",
+      "js": "ReloopBeatmix24.FxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "R-FX3"
+    },
+    {
+      "control": "deck2.encoder_6",
+      "js": "ReloopBeatmix24.ShiftFxKnobTurn",
+      "group": "[EffectRack1_EffectUnit2_Effect1]",
+      "description": "SHIFT+R-FX3"
+    },
+    {
+      "control": "deck2.button_22",
+      "js": "ReloopBeatmix24.FxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "R-FX3-OFF"
+    },
+    {
+      "control": "deck2.button_25",
+      "js": "ReloopBeatmix24.ShiftFxKnobOnOff",
+      "group": "[EffectRack1_EffectUnit2_Effect3]",
+      "description": "SHIFT+R-FX3-OFF"
+    },
+    {
+      "control": "deck2.encoder_7",
+      "js": "ReloopBeatmix24.FxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "R-EncoderD2"
+    },
+    {
+      "control": "deck2.encoder_8",
+      "js": "ReloopBeatmix24.ShiftFxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "SHIFT+R-EncoderD2"
+    },
+    {
+      "control": "deck2.button_9",
+      "bind": "[EffectRack1_EffectUnit2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "R-EncoderD2-PUSH"
+    },
+    {
+      "control": "deck2.button_17",
+      "js": "ReloopBeatmix24.ShiftFxEncoderPush",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "SHIFT+R-EncoderD2-PUSH"
+    },
+    {
+      "control": "deck2.encoder_7.fx_encoder_turn",
+      "js": "ReloopBeatmix24.FxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "R-EncoderD4"
+    },
+    {
+      "control": "deck2.encoder_8.shift_fx_encoder_turn",
+      "js": "ReloopBeatmix24.ShiftFxEncoderTurn",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "SHIFT+R-EncoderD4"
+    },
+    {
+      "control": "deck2.button_9.fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit2],enabled",
+      "options": [
+        "button"
+      ],
+      "description": "R-EncoderD4-PUSH"
+    },
+    {
+      "control": "deck2.button_17.shift_fx_encoder_push",
+      "js": "ReloopBeatmix24.ShiftFxEncoderPush",
+      "group": "[EffectRack1_EffectUnit2]",
+      "description": "SHIFT+R-EncoderD4-PUSH"
+    },
+    {
+      "control": "c_encoder_1",
+      "js": "ReloopBeatmix24.SamplerVol",
+      "group": "[Sampler1]",
+      "description": "Sampler Volume Slider"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "CROSSFADER"
+    },
+    {
+      "control": "c_fader_1",
+      "bind": "[Master],volume",
+      "description": "MASTERVOL"
+    },
+    {
+      "control": "mixer.phones.mix",
+      "bind": "[Master],headMix",
+      "description": "CUE MIX"
+    },
+    {
+      "control": "c_encoder_2",
+      "js": "ReloopBeatmix24.TraxTurn",
+      "group": "[Playlist]",
+      "description": "TRAX"
+    },
+    {
+      "control": "c_button_2",
+      "js": "ReloopBeatmix24.TraxPush",
+      "group": "[Playlist]",
+      "description": "TRAX PUSH"
+    },
+    {
+      "control": "c_encoder_3",
+      "js": "ReloopBeatmix24.ShiftTraxTurn",
+      "group": "[Playlist]",
+      "description": "SHIFT+TRAX"
+    },
+    {
+      "control": "c_button_3",
+      "bind": "[PreviewDeck1],play",
+      "options": [
+        "button"
+      ],
+      "description": "SHIFT+TRAX PUSH"
+    },
+    {
+      "control": "c_button_1",
+      "js": "ReloopBeatmix24.BackButton",
+      "group": "[Playlist]",
+      "description": "BACK"
+    }
+  ],
+  "lights": [
+    {
+      "midi": "91 20",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "91 60",
+      "bind": "[Channel1],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_6",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_15",
+      "bind": "[Channel1],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_16",
+      "bind": "[Channel1],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch1.cue",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_21",
+      "bind": "[Channel1],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad_1",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_2",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_3",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_4",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_5",
+      "bind": "[Channel1],beatloop_1_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_6",
+      "bind": "[Channel1],beatloop_2_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_7",
+      "bind": "[Channel1],beatloop_4_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_8",
+      "bind": "[Channel1],beatloop_8_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_13",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_14",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_15",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_16",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "91 40",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "91 41",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "91 42",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "91 43",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "91 47",
+      "bind": "[Channel1],loop_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_21",
+      "bind": "[Channel1],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_22",
+      "bind": "[Channel1],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_23",
+      "bind": "[Channel1],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_24",
+      "bind": "[Channel1],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.button_9",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_17",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad_29",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel1]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "92 20",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "92 60",
+      "bind": "[Channel2],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_6",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_15",
+      "bind": "[Channel2],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_16",
+      "bind": "[Channel2],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch2.cue",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_21",
+      "bind": "[Channel2],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad_1",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_2",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_3",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_4",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_5",
+      "bind": "[Channel2],beatloop_1_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_6",
+      "bind": "[Channel2],beatloop_2_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_7",
+      "bind": "[Channel2],beatloop_4_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_8",
+      "bind": "[Channel2],beatloop_8_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_13",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_14",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_15",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_16",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "92 40",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "92 41",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "92 42",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "92 43",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "92 47",
+      "bind": "[Channel2],loop_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_21",
+      "bind": "[Channel2],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_22",
+      "bind": "[Channel2],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_23",
+      "bind": "[Channel2],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_24",
+      "bind": "[Channel2],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.button_9",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_17",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad_29",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel2]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "93 20",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "93 60",
+      "bind": "[Channel3],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_6.deck_3_cue_gotoandplay",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_15.deck_3_range",
+      "bind": "[Channel3],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.cue.deck_3_cue",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_16.deck_3_cue_gotoandstop",
+      "bind": "[Channel3],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch1.cue.deck_3_headphone_cue",
+      "bind": "[Channel3],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "93 72",
+      "bind": "[Channel3],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad_1.deck_3_hotcue_1",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_2.deck_3_hotcue_2",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_3.deck_3_hotcue_3",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_4.deck_3_hotcue_4",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_5.deck_3_beatloop_1_toggle",
+      "bind": "[Channel3],beatloop_1_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_6.deck_3_beatloop_2_toggle",
+      "bind": "[Channel3],beatloop_2_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_7.deck_3_beatloop_4_toggle",
+      "bind": "[Channel3],beatloop_4_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_8.deck_3_beatloop_8_toggle",
+      "bind": "[Channel3],beatloop_8_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_13.sampler_pad",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_14.sampler_pad",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_15.sampler_pad",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_16.sampler_pad",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "93 40",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "93 41",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "93 42",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "93 43",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "93 47",
+      "bind": "[Channel3],loop_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck1.pad_21.shift_sampler_pad",
+      "bind": "[Channel3],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_22.shift_sampler_pad",
+      "bind": "[Channel3],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_23.shift_sampler_pad",
+      "bind": "[Channel3],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.pad_24.shift_sampler_pad",
+      "bind": "[Channel3],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck1.button_9.fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.play.deck_3_play",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.button_17.shift_fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck1.pad_29.deck_3_reverseroll",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel3]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "94 20",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "94 60",
+      "bind": "[Channel4],sync_enabled",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_6.deck_4_cue_gotoandplay",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_15.deck_4_range",
+      "bind": "[Channel4],cue_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.cue.deck_4_cue",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_16.deck_4_cue_gotoandstop",
+      "bind": "[Channel4],play_indicator",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "mixer.ch2.cue.deck_4_headphone_cue",
+      "bind": "[Channel4],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "midi": "94 72",
+      "bind": "[Channel4],pfl",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad_1.deck_4_hotcue_1",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_2.deck_4_hotcue_2",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_3.deck_4_hotcue_3",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_4.deck_4_hotcue_4",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_5.deck_4_beatloop_1_toggle",
+      "bind": "[Channel4],beatloop_1_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_6.deck_4_beatloop_2_toggle",
+      "bind": "[Channel4],beatloop_2_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_7.deck_4_beatloop_4_toggle",
+      "bind": "[Channel4],beatloop_4_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_8.deck_4_beatloop_8_toggle",
+      "bind": "[Channel4],beatloop_8_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_13.sampler_pad",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_14.sampler_pad",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_15.sampler_pad",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_16.sampler_pad",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "94 40",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "94 41",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "94 42",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "94 43",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "midi": "94 47",
+      "bind": "[Channel4],loop_enabled",
+      "min": 0.1,
+      "on_value": 42
+    },
+    {
+      "control": "deck2.pad_21.shift_sampler_pad",
+      "bind": "[Channel4],hotcue_1_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_22.shift_sampler_pad",
+      "bind": "[Channel4],hotcue_2_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_23.shift_sampler_pad",
+      "bind": "[Channel4],hotcue_3_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.pad_24.shift_sampler_pad",
+      "bind": "[Channel4],hotcue_4_status",
+      "min": 0.1,
+      "on_value": 85
+    },
+    {
+      "control": "deck2.button_9.fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.play.deck_4_play",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.button_17.shift_fx_encoder_push",
+      "bind": "[EffectRack1_EffectUnit1],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 127
+    },
+    {
+      "control": "deck2.pad_29.deck_4_reverseroll",
+      "bind": "[EffectRack1_EffectUnit2],group_[Channel4]_enable",
+      "min": 0.1,
+      "on_value": 127
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/reloop-beatmix-2-4-mapping/16049",
+  "mixxx_manual": "reloop_beatmix_2"
+}

@@ -1,0 +1,398 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Vestax VCI-100 Hile Mod",
+  "author": "Ilkka Tuohela",
+  "description": "Modified Mapping for Vestax VCI-100",
+  "controller": {
+    "name": "Vestax VCI-100 Hile Mod",
+    "ports": [
+      "Vestax VCI-100 Hile Variant"
+    ],
+    "category": "decks"
+  },
+  "scripts": [
+    {
+      "file": "Vestax-VCI-100-hile.js",
+      "prefix": "HileVci100"
+    }
+  ],
+  "rows": [
+    {
+      "midi": "B0 07",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 08",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0C",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 0D",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 58",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 59",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1E",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1F",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1C",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1D",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 14",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 15",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 16",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 17",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 18",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 19",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1A",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "B0 1B",
+      "js": "HileVci100.faders",
+      "group": "[Master]"
+    },
+    {
+      "midi": "90 60",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 61",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 5C",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 5D",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 5E",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 62",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 63",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 64",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 65",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 66",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 67",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 68",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "B0 54",
+      "js": "HileVci100.faders",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "B0 55",
+      "js": "HileVci100.faders",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "B0 56",
+      "js": "HileVci100.faders",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "B0 57",
+      "js": "HileVci100.faders",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 55",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 58",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 5B",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "HileVci100.buttons",
+      "group": "[Effects]"
+    },
+    {
+      "midi": "B0 10",
+      "js": "HileVci100.faders",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 12",
+      "js": "HileVci100.faders",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 0E",
+      "js": "HileVci100.faders",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 0C",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 2E",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 6B",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 32",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 33",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 34",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 35",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3A",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 3B",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 4A",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 42",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 44",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 46",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 48",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "B0 11",
+      "js": "HileVci100.faders",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 13",
+      "js": "HileVci100.faders",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "B0 0F",
+      "js": "HileVci100.faders",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 0D",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 2F",
+      "js": "HileVci100.buttons",
+      "group": "[Channel1]"
+    },
+    {
+      "midi": "90 6C",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 36",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 37",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 38",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 39",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3C",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 3D",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 43",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 45",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 47",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 49",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4B",
+      "js": "HileVci100.buttons",
+      "group": "[Channel2]"
+    },
+    {
+      "midi": "90 4C",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 4F",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    },
+    {
+      "midi": "90 52",
+      "js": "HileVci100.buttons",
+      "group": "[Playlist]"
+    }
+  ],
+  "mixxx_manual": "vestax_vci_100mki"
+}

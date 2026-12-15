@@ -1,0 +1,605 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "DJ TechTools MIDI Fighter Twister",
+  "author": "tock203, Sam Whited",
+  "description": "Control 4 decks with the MIDI Fighter Twister.",
+  "device": "DJ TechTools MIDI Fighter Twister",
+  "controller": {
+    "name": "DJ TechTools MIDI Fighter Twister",
+    "ports": [
+      "DJ TechTools MIDI Fighter Twister"
+    ],
+    "category": "assignable"
+  },
+  "scripts": [
+    {
+      "file": "midi-components-0.0.js"
+    },
+    {
+      "file": "DJ TechTools-MIDI Fighter Twister-scripts.js",
+      "prefix": "MidiFighterTwister"
+    }
+  ],
+  "settings": {
+    "mixxx_xml": "<settings>\n    <option variable=\"vuMeter\" type=\"boolean\" label=\"Use gain knob as vu meter\" default=\"false\">\n      <description>\n        Show instantaneous volume on the 11 segment LEDs around the gain knob instead of the position of the knob.\n      </description>\n    </option>\n    <option variable=\"beatColor\" type=\"enum\" label=\"Beat Indicator Color\">\n      <description>\n        Use the tempo knob LED as a beat indicator when set.\n      </description>\n      <value label=\"Off\" default=\"true\">off</value>\n      <value label=\"Firmware Default\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"peakColor\" type=\"enum\" label=\"Peak Indicator Color\">\n      <description>\n        Use the gain knob LED as a peak indicator when set.\n      </description>\n      <value label=\"Off\">off</value>\n      <value label=\"Firmware Default\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\" default=\"true\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"defColor\" type=\"enum\" label=\"Default Value/Pushed Color\">\n      <value label=\"Firmware Default\" default=\"true\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"relColor\" type=\"enum\" label=\"Released Color\">\n      <value label=\"Firmware Default\" default=\"true\">0</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"superOffColor\" type=\"enum\" label=\"Quick Effect Switch On Color\">\n      <description>The color of the activated quick effect kill switch.</description>\n      <value label=\"Firmware Default\" default=\"true\">0</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"superOnColor\" type=\"enum\" label=\"Quick Effect Switch Off Color\">\n      <description>The color of the inactive quick effect kill switch.</description>\n      <value label=\"Firmware Default\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\" default=\"true\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"eqOffColor\" type=\"enum\" label=\"EQ Kill Switch On Color\">\n      <description>The color of the activated EQ kill switch.</description>\n      <value label=\"Firmware Default\" default=\"true\">0</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"eqOnColor\" type=\"enum\" label=\"EQ Kill Switch Off Color\">\n      <description>The color of the inactive EQ kill switch.</description>\n      <value label=\"Firmware Default\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\" default=\"true\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"stemFxOffColor\" type=\"enum\" label=\"Stem FX Kill Switch Off Color\">\n      <description>The color of the activated stem FX kill switch.</description>\n      <value label=\"Firmware Default\">0</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\" default=\"true\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n    <option variable=\"stemFxOnColor\" type=\"enum\" label=\"Stem FX Kill Switch On Color\">\n      <description>The color of the active stem FX kill switch.</description>\n      <value label=\"Firmware Default\">127</value>\n      <value color=\"#0040f0\" label=\"Blue\">1</value>\n      <value color=\"#3ec8e6\" label=\"Celeste\">32</value>\n      <value color=\"#008080\" label=\"Teal\">40</value>\n      <value color=\"#2fb340\" label=\"Green\" default=\"true\">50</value>\n      <value color=\"#3fff58\" label=\"Lime\">60</value>\n      <value color=\"#e9c600\" label=\"Yellow\">66</value>\n      <value color=\"#f07800\" label=\"Orange\">74</value>\n      <value color=\"#b90908\" label=\"Red\">85</value>\n      <value color=\"#ff00ff\" label=\"Fuscia\">100</value>\n      <value color=\"#a400c0\" label=\"Purple\">108</value>\n    </option>\n  </settings>"
+  },
+  "rows": [
+    {
+      "control": "enc1",
+      "js": "MidiFighterTwister.controller.leftDeck.gainKnob.input",
+      "group": "[Channel1]",
+      "description": "Sets the decks pregain."
+    },
+    {
+      "control": "enc1.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.gainButton.input",
+      "group": "[Channel1]",
+      "description": "Resets the decks pregain."
+    },
+    {
+      "control": "enc2",
+      "js": "MidiFighterTwister.controller.leftDeck.highKnob.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the decks high EQ."
+    },
+    {
+      "control": "enc2.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.highButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Resets the decks high EQ."
+    },
+    {
+      "control": "enc3",
+      "js": "MidiFighterTwister.controller.rightDeck.highKnob.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Sets the decks high EQ."
+    },
+    {
+      "control": "enc3.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.highButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Resets the decks high EQ."
+    },
+    {
+      "control": "enc4",
+      "js": "MidiFighterTwister.controller.rightDeck.gainKnob.input",
+      "group": "[Channel2]",
+      "description": "Sets the decks pregain."
+    },
+    {
+      "control": "enc4.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.gainButton.input",
+      "group": "[Channel2]",
+      "description": "Resets the decks pregain."
+    },
+    {
+      "control": "enc5",
+      "js": "MidiFighterTwister.controller.leftDeck.rateKnob.input",
+      "group": "[Channel1]",
+      "description": "Sets the decks tempo."
+    },
+    {
+      "control": "enc5.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.rateButton.input",
+      "group": "[Channel1]",
+      "description": "Resets the decks tempo."
+    },
+    {
+      "control": "enc6",
+      "js": "MidiFighterTwister.controller.leftDeck.midKnob.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the decks mid EQ."
+    },
+    {
+      "control": "enc6.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.midButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Resets the decks mid EQ."
+    },
+    {
+      "control": "enc7",
+      "js": "MidiFighterTwister.controller.rightDeck.midKnob.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Sets the decks mid EQ."
+    },
+    {
+      "control": "enc7.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.midButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Resets the decks mid EQ."
+    },
+    {
+      "control": "enc8",
+      "js": "MidiFighterTwister.controller.rightDeck.rateKnob.input",
+      "group": "[Channel2]",
+      "description": "Sets the decks tempo."
+    },
+    {
+      "control": "enc8.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.rateButton.input",
+      "group": "[Channel2]",
+      "description": "Resets the decks tempo."
+    },
+    {
+      "control": "enc9",
+      "js": "MidiFighterTwister.controller.leftDeck.volumeKnob.input",
+      "group": "[Channel1]",
+      "description": "Sets the decks volume."
+    },
+    {
+      "control": "enc9.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.pflButton.input",
+      "group": "[Channel1]",
+      "description": "Toggles headphone output."
+    },
+    {
+      "control": "enc10",
+      "js": "MidiFighterTwister.controller.leftDeck.lowKnob.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Sets the decks low EQ."
+    },
+    {
+      "control": "enc10.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.lowButton.input",
+      "group": "[EqualizerRack1_[Channel1]_Effect1]",
+      "description": "Resets the decks low EQ."
+    },
+    {
+      "control": "enc11",
+      "js": "MidiFighterTwister.controller.rightDeck.lowKnob.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Sets the decks low EQ."
+    },
+    {
+      "control": "enc11.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.lowButton.input",
+      "group": "[EqualizerRack1_[Channel2]_Effect1]",
+      "description": "Resets the decks low EQ."
+    },
+    {
+      "control": "enc12",
+      "js": "MidiFighterTwister.controller.rightDeck.volumeKnob.input",
+      "group": "[Channel2]",
+      "description": "Sets the decks volume."
+    },
+    {
+      "control": "enc12.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.pflButton.input",
+      "group": "[Channel2]",
+      "description": "Toggles headphone output."
+    },
+    {
+      "control": "enc13",
+      "js": "MidiFighterTwister.controller.crossfaderKnob.input",
+      "group": "[Master]",
+      "description": "Adjust the crossfade between the decks."
+    },
+    {
+      "control": "enc13.bank_1_press",
+      "js": "MidiFighterTwister.controller.crossfaderButton.input",
+      "group": "[Master]",
+      "description": "Reset the crossfader to center."
+    },
+    {
+      "control": "enc16",
+      "js": "MidiFighterTwister.controller.mainGainKnob.input",
+      "group": "[Master]",
+      "description": "Adjust the main gain."
+    },
+    {
+      "control": "enc16.bank_1_press",
+      "js": "MidiFighterTwister.controller.mainGainButton.input",
+      "group": "[Master]",
+      "description": "Reset the main gain."
+    },
+    {
+      "control": "enc14",
+      "js": "MidiFighterTwister.controller.leftDeck.superKnob.input",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Set the decks effect super knob."
+    },
+    {
+      "control": "enc14.bank_1_press",
+      "js": "MidiFighterTwister.controller.leftDeck.superButton.input",
+      "group": "[QuickEffectRack1_[Channel1]]",
+      "description": "Reset the decks effect super knob."
+    },
+    {
+      "control": "enc15",
+      "js": "MidiFighterTwister.controller.rightDeck.superKnob.input",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Set the decks effect super knob."
+    },
+    {
+      "control": "enc15.bank_1_press",
+      "js": "MidiFighterTwister.controller.rightDeck.superButton.input",
+      "group": "[QuickEffectRack1_[Channel2]]",
+      "description": "Reset the decks effect super knob."
+    },
+    {
+      "control": "l1",
+      "js": "MidiFighterTwister.controller.toggleDeck",
+      "group": "[Channel1]",
+      "description": "Toggle the left side of the controller between decks 1 and 3."
+    },
+    {
+      "control": "r1",
+      "js": "MidiFighterTwister.controller.toggleDeck",
+      "group": "[Channel2]",
+      "description": "Toggle the right side of the controller between decks 2 and 4."
+    },
+    {
+      "control": "l1.bank_3",
+      "js": "MidiFighterTwister.controller.toggleDeck",
+      "group": "[Channel1_Stem]",
+      "description": "Toggle the left side of the controller between decks 1 and 3."
+    },
+    {
+      "control": "r1.bank_3",
+      "js": "MidiFighterTwister.controller.toggleDeck",
+      "group": "[Channel2_Stem]",
+      "description": "Toggle the right side of the controller between decks 2 and 4."
+    },
+    {
+      "control": "l1.bank_2",
+      "js": "MidiFighterTwister.controller.toggleEffects",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc1.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableOnChannelButtons[\"Channel1\"].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc5.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableOnChannelButtons[\"Channel2\"].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc9.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableOnChannelButtons[\"Headphone\"].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc13.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].mixModeButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc2.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableButtons[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc6.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableButtons[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc10.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].enableButtons[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc2.bank_2",
+      "js": "MidiFighterTwister.controller.fx[0].knobs[1].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc6.bank_2",
+      "js": "MidiFighterTwister.controller.fx[0].knobs[2].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc10.bank_2",
+      "js": "MidiFighterTwister.controller.fx[0].knobs[3].input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc14.bank_2",
+      "js": "MidiFighterTwister.controller.fx[0].dryWetKnob.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "enc14.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[0].effectFocusButton.input",
+      "group": "[Channel1]"
+    },
+    {
+      "control": "r1.bank_2",
+      "js": "MidiFighterTwister.controller.toggleEffects",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc4.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableOnChannelButtons[\"Channel1\"].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc8.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableOnChannelButtons[\"Channel2\"].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc12.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableOnChannelButtons[\"Headphone\"].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc16.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].mixModeButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc3.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableButtons[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc7.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableButtons[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc11.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].enableButtons[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc3.bank_2",
+      "js": "MidiFighterTwister.controller.fx[1].knobs[1].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc7.bank_2",
+      "js": "MidiFighterTwister.controller.fx[1].knobs[2].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc11.bank_2",
+      "js": "MidiFighterTwister.controller.fx[1].knobs[3].input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc15.bank_2",
+      "js": "MidiFighterTwister.controller.fx[1].dryWetKnob.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "enc15.bank_2_press",
+      "js": "MidiFighterTwister.controller.fx[1].effectFocusButton.input",
+      "group": "[Channel2]"
+    },
+    {
+      "control": "l3",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel1]",
+      "description": "Shift button for layer 1."
+    },
+    {
+      "control": "r3",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel2]",
+      "description": "Shift button for layer 1."
+    },
+    {
+      "control": "l3.bank_2",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel1]",
+      "description": "Shift button for layer 2."
+    },
+    {
+      "control": "r3.bank_2",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel2]",
+      "description": "Shift button for layer 2."
+    },
+    {
+      "control": "l3.bank_3",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel1]",
+      "description": "Shift button for layer 3."
+    },
+    {
+      "control": "r3.bank_3",
+      "js": "MidiFighterTwister.controller.toggleShift",
+      "group": "[Channel2]",
+      "description": "Shift button for layer 3."
+    },
+    {
+      "control": "enc1.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.volume[0].input",
+      "group": "[Channel1]",
+      "description": "Stem 1 volume."
+    },
+    {
+      "control": "enc5.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.volume[1].input",
+      "group": "[Channel1]",
+      "description": "Stem 2 volume."
+    },
+    {
+      "control": "enc9.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.volume[2].input",
+      "group": "[Channel1]",
+      "description": "Stem 3 volume."
+    },
+    {
+      "control": "enc13.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.volume[3].input",
+      "group": "[Channel1]",
+      "description": "Stem 4 volume."
+    },
+    {
+      "control": "enc1.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.mute[0].input",
+      "group": "[Channel1]",
+      "description": "Stem 1 mute."
+    },
+    {
+      "control": "enc5.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.mute[1].input",
+      "group": "[Channel1]",
+      "description": "Stem 2 mute."
+    },
+    {
+      "control": "enc9.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.mute[2].input",
+      "group": "[Channel1]",
+      "description": "Stem 3 mute."
+    },
+    {
+      "control": "enc13.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.mute[3].input",
+      "group": "[Channel1]",
+      "description": "Stem 4 mute."
+    },
+    {
+      "control": "enc2.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effect[0].input",
+      "group": "[Channel1]",
+      "description": "Stem 1 FX."
+    },
+    {
+      "control": "enc6.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effect[1].input",
+      "group": "[Channel1]",
+      "description": "Stem 2 FX."
+    },
+    {
+      "control": "enc10.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effect[2].input",
+      "group": "[Channel1]",
+      "description": "Stem 3 FX."
+    },
+    {
+      "control": "enc14.bank_3",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effect[3].input",
+      "group": "[Channel1]",
+      "description": "Stem 4 FX."
+    },
+    {
+      "control": "enc2.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effectReset[0].input",
+      "group": "[Channel1]",
+      "description": "Stem 1 FX reset."
+    },
+    {
+      "control": "enc6.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effectReset[1].input",
+      "group": "[Channel1]",
+      "description": "Stem 2 FX reset."
+    },
+    {
+      "control": "enc10.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effectReset[2].input",
+      "group": "[Channel1]",
+      "description": "Stem 3 FX reset."
+    },
+    {
+      "control": "enc14.bank_3_press",
+      "js": "MidiFighterTwister.controller.leftStemDeck.effectReset[3].input",
+      "group": "[Channel1]",
+      "description": "Stem 4 FX reset."
+    },
+    {
+      "control": "enc4.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.volume[0].input",
+      "group": "[Channel2]",
+      "description": "Stem 1 volume."
+    },
+    {
+      "control": "enc8.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.volume[1].input",
+      "group": "[Channel2]",
+      "description": "Stem 2 volume."
+    },
+    {
+      "control": "enc12.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.volume[2].input",
+      "group": "[Channel2]",
+      "description": "Stem 3 volume."
+    },
+    {
+      "control": "enc16.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.volume[3].input",
+      "group": "[Channel2]",
+      "description": "Stem 4 volume."
+    },
+    {
+      "control": "enc4.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.mute[0].input",
+      "group": "[Channel2]",
+      "description": "Stem 1 mute."
+    },
+    {
+      "control": "enc8.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.mute[1].input",
+      "group": "[Channel2]",
+      "description": "Stem 2 mute."
+    },
+    {
+      "control": "enc12.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.mute[2].input",
+      "group": "[Channel2]",
+      "description": "Stem 3 mute."
+    },
+    {
+      "control": "enc16.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.mute[3].input",
+      "group": "[Channel2]",
+      "description": "Stem 4 mute."
+    },
+    {
+      "control": "enc3.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effect[0].input",
+      "group": "[Channel2]",
+      "description": "Stem 1 FX."
+    },
+    {
+      "control": "enc7.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effect[1].input",
+      "group": "[Channel2]",
+      "description": "Stem 2 FX."
+    },
+    {
+      "control": "enc11.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effect[2].input",
+      "group": "[Channel2]",
+      "description": "Stem 3 FX."
+    },
+    {
+      "control": "enc15.bank_3",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effect[3].input",
+      "group": "[Channel2]",
+      "description": "Stem 4 FX."
+    },
+    {
+      "control": "enc3.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effectReset[0].input",
+      "group": "[Channel2]",
+      "description": "Stem 1 FX reset."
+    },
+    {
+      "control": "enc7.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effectReset[1].input",
+      "group": "[Channel2]",
+      "description": "Stem 2 FX reset."
+    },
+    {
+      "control": "enc11.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effectReset[2].input",
+      "group": "[Channel2]",
+      "description": "Stem 3 FX reset."
+    },
+    {
+      "control": "enc15.bank_3_press",
+      "js": "MidiFighterTwister.controller.rightStemDeck.effectReset[3].input",
+      "group": "[Channel2]",
+      "description": "Stem 4 FX reset."
+    }
+  ],
+  "mixxx_forums": "https://mixxx.discourse.group/t/mapping-the-midifighter-twister/16253",
+  "mixxx_manual": "dj_techtools_midi_fighter_twister"
+}
