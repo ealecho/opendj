@@ -8724,6 +8724,7 @@ dependencies = [
  "opendj-control",
  "opendj-controllers",
  "opendj-engine",
+ "opendj-export",
  "opendj-library",
  "opendj-waveform",
  "serde",

@@ -2,15 +2,28 @@
 
 All notable changes to the Android port of openDJ are documented in this file.
 
-## [Unreleased] — 2026-12-15
+## [2026-12-15] — Upstream v0.9.8/v0.9.9-dev Merge, Playlists, CDJ USB Export & Mix Recording
 
 ### Added
+- **Upstream `openwave-studio/opendj` v0.9.8 / v0.9.9-dev Merge**: Merged 70 upstream commits bringing rekordbox-style Beat FX Echo (trails + Low/Hi Cut/Freeze), Helix, Slip Roll, Pitch Echo, Pan, Robot, Build FX, Stretch, Shepard, Reverse Echo, Multi Tap, Drums stem fix, improved beatgrids, smoother waveforms, and Controller Mapping Standard 2.0/2.1.
+- **Playlists Tab & Track Long-Press Menu**: Replaced the old `Played` and `Automix` Library bottom tabs with **Playlists** (`Songs | Playlists | Folders`), pinning **Recently Played** as the default playlist alongside custom playlists, `+ New`, vertical `⋮` menus (**Export to CDJ USB**, **Add All to Automix**, **Rename**, **Duplicate**, **Delete**, **Save as Playlist**, **Clear History**), and long-press on any song for **Analyze Track**, **Add to Playlist…**, **Add to Automix Queue**, and playlist track reordering.
+- **Direct Pioneer CDJ USB-C Export**: Wired `opendj-export` + Android Storage Access Framework (`DocumentsContract`) to write full club-ready USB sticks (`export.pdb` Device Library + `exportLibrary.db` OneLibrary + ANLZ beatgrids/cues/loops/waveforms + album art + Camelot keys) straight from Android.
+- **Mix Recording Button in Settings**: Added a red **Record** icon next to **Done** in the Settings top bar showing live recording duration (`MM:SS` / `H:MM:SS`) while recording 24-bit WAV + `.cue` + `.tracklist.txt` into `Recordings/`.
+- **Automix in Settings**: Moved Automix controls (On/Off toggle, Mix Now, Skip Track, Mix Style) into **Settings → Library**.
+- **Long-Press `Analyze` → `Reanalyze Library`**: Short tap analyzes new tracks; long press opens a dropdown with **Analyze New** and **Reanalyze Library** (fresh full-library pass ignoring cached results).
+- **Key Lock ON by Default**: Enabled `[Channel1],keylock` and `[Channel2],keylock` on startup (alongside EBU R128 Auto Gain at `-14 LUFS`).
 - **On-The-Go Mode (Bluetooth Master + USB MIDI Controller + K.O. Headphone Cue)**: Toggle in **Settings → Audio** routes Master stereo audio (ch 1–2) to a connected Bluetooth A2DP speaker (or phone speakers) via `AudioTrack.setPreferredDevice()` while simultaneously routing low-latency Headphone Cue (ch 3–4) to a plugged-in EP-136 / USB audio device and keeping full USB MIDI control active.
 - **Headphone Cue / Master Bias Slider (`MSTR ◄──●──► CUE`)**: Added constant-power Cue/Master mix slider (`[Master],headMix`) to the **Mix** tab (Landscape & Portrait) and **Settings → Audio**, alongside **Cue Volume** (`headGain`, default 80%) and **Split Cue** (`headSplit`).
-- **CDJ Beat FX + Sound Color FX Mode Toggle**: New **Settings → Audio → Effects Style** switcher lets you choose between **Deck FX (Manual)** (3 slots per deck) and **CDJ Beat FX + Color FX** (global Beat FX with `CH A` / `CH B` / `MASTER` assign, beat stepper, Level knob, big ON/OFF button, plus per-channel Sound Color FX presets and Color knobs).
 - **High-Accuracy Neural Analysis & BPM Range Settings**: Enabled **Beat This!** neural beat/downbeat analysis by default in **Settings → Library** (`Fast (DSP)` vs `High Accuracy (Neural)`) with selectable **BPM Detection Ranges** (`60–180`, `68–135`, `78–155`, `98–195`).
 
+### Changed
+- **Deck FX Only**: Streamlined the FX stage back to the 3-slot per-deck Deck FX layout backed by the upgraded v0.9.8/v0.9.9-dev DSP engine.
+- **Android-Only Branch & README**: Set `android` as the default branch on `ealecho/opendj` and updated `README.md`, `docs/android.md`, and screenshots for Android.
+
 ### Fixed
+- **Portrait Settings Scrolling**: Bounded the Settings `Flickable` and body layout with `min-height: 0px; preferred-height: 0px;` and explicit `detail-col` height so Audio settings scroll smoothly in both portrait and landscape.
+- **Library Menu Backdrop Tap Bleed-Through**: Dismissed all Library dropdown/modal backdrops on `clicked` instead of `PointerEventKind.down` so tapping outside a menu never selects a track underneath.
+- **Android `rusb` Display Guard**: Gated `crates/controllers/src/display.rs` USB bulk display thread off on Android as well as iOS.
 - **Library Search Bleed-Through & Sticky Filter**: Added a full-screen touch blocker to `PhoneLibraryScreen` so tapping empty space below search results never moves the waveforms underneath, hoisted `library-query` to `PhoneLayout`, and kept the Search bar always visible in `Songs` with a one-tap `×` reset.
 - **Analysis Progress Toast Lingering**: Kept live per-track analysis progress inside Library & Settings instead of holding the main deck screen's floating toast open.
 

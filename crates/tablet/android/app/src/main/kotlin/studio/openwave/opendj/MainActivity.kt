@@ -31,6 +31,7 @@ class MainActivity : NativeActivity() {
         private const val TAG = "openDJ"
         private const val REQ_AUDIO_PERMISSION = 1001
         private const val REQ_PICK_FOLDER = 1002
+        private const val REQ_PICK_EXPORT_TREE = 1003
 
         init {
             System.loadLibrary("opendj_tablet")
@@ -44,6 +45,9 @@ class MainActivity : NativeActivity() {
 
         @JvmStatic
         external fun nativeOnFolderPicked(path: String)
+
+        @JvmStatic
+        external fun nativeOnExportTargetPicked(label: String)
 
         @JvmStatic
         external fun nativeOnRescanRequested()
@@ -74,6 +78,8 @@ class MainActivity : NativeActivity() {
     private var onTheGoMode = false
     @Volatile
     private var multiTouchWanted = true
+    @Volatile
+    private var exportTreeUri: Uri? = null
     private var activityResumed = false
     private var touchPopup: PopupWindow? = null
     private val overlayLoc = IntArray(2)
@@ -284,6 +290,117 @@ class MainActivity : NativeActivity() {
         }
     }
 
+    /** Called from Rust over JNI when the user taps Export to CDJ USB. */
+    @Suppress("unused")
+    fun openExportPicker() {
+        mainHandler.post {
+            try {
+                val intent = Intent(Intent.ACTION_OPEN_DOCUMENT_TREE).apply {
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+                    addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                }
+                @Suppress("DEPRECATION")
+                startActivityForResult(intent, REQ_PICK_EXPORT_TREE)
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to launch USB export picker: $e")
+            }
+        }
+    }
+
+    /** Called from Rust's background export thread over JNI to mirror the staged
+     *  CDJ USB directory (`PIONEER/`, `Contents/`) into the picked SAF tree URI.
+     *  Returns "" on success, or an error description on failure. */
+    @Suppress("unused")
+    fun copyExportStagingToTree(stagingPath: String): String {
+        val treeUri = exportTreeUri ?: return "No USB export folder selected"
+        val srcRoot = File(stagingPath)
+        if (!srcRoot.isDirectory) return "Export staging directory missing"
+        return try {
+            val rootDocId = DocumentsContract.getTreeDocumentId(treeUri)
+            val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+            mirrorDirToSaf(treeUri, rootDocUri, srcRoot)
+            ""
+        } catch (e: Exception) {
+            Log.e(TAG, "CDJ USB SAF copy failed", e)
+            e.message ?: e.toString()
+        }
+    }
+
+    private fun mirrorDirToSaf(treeUri: Uri, dstDirUri: Uri, srcDir: File) {
+        val existing = HashMap<String, Pair<Uri, Long>>()
+        val existingDirs = HashMap<String, Uri>()
+        val parentDocId = DocumentsContract.getDocumentId(dstDirUri)
+        val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+        contentResolver.query(
+            childrenUri,
+            arrayOf(
+                DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                DocumentsContract.Document.COLUMN_MIME_TYPE,
+                DocumentsContract.Document.COLUMN_SIZE,
+            ),
+            null,
+            null,
+            null,
+        )?.use { cursor ->
+            while (cursor.moveToNext()) {
+                val docId = cursor.getString(0) ?: continue
+                val name = cursor.getString(1) ?: continue
+                val mime = cursor.getString(2) ?: ""
+                val size = if (cursor.isNull(3)) -1L else cursor.getLong(3)
+                val uri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+                if (mime == DocumentsContract.Document.MIME_TYPE_DIR) {
+                    existingDirs[name] = uri
+                } else {
+                    existing[name] = Pair(uri, size)
+                }
+            }
+        }
+
+        val entries = srcDir.listFiles() ?: return
+        val buf = ByteArray(64 * 1024)
+        for (entry in entries) {
+            val name = entry.name
+            if (entry.isDirectory) {
+                val childDir = existingDirs[name]
+                    ?: DocumentsContract.createDocument(
+                        contentResolver,
+                        dstDirUri,
+                        DocumentsContract.Document.MIME_TYPE_DIR,
+                        name,
+                    )
+                    ?: throw IllegalStateException("Could not create folder $name on USB")
+                mirrorDirToSaf(treeUri, childDir, entry)
+            } else if (entry.isFile) {
+                val isAudio = name.endsWith(".mp3", true) || name.endsWith(".flac", true)
+                    || name.endsWith(".wav", true) || name.endsWith(".aif", true)
+                    || name.endsWith(".aiff", true) || name.endsWith(".m4a", true)
+                val prev = existing[name]
+                if (isAudio && prev != null && prev.second == entry.length()) {
+                    continue
+                }
+                val dstFileUri = prev?.first
+                    ?: DocumentsContract.createDocument(
+                        contentResolver,
+                        dstDirUri,
+                        "application/octet-stream",
+                        name,
+                    )
+                    ?: throw IllegalStateException("Could not create file $name on USB")
+                contentResolver.openOutputStream(dstFileUri, "wt")?.use { out ->
+                    entry.inputStream().use { inp ->
+                        while (true) {
+                            val n = inp.read(buf)
+                            if (n <= 0) break
+                            out.write(buf, 0, n)
+                        }
+                    }
+                } ?: throw IllegalStateException("Could not open $name for writing on USB")
+            }
+        }
+    }
+
     @Suppress("DEPRECATION")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
@@ -303,6 +420,24 @@ class MainActivity : NativeActivity() {
             } else {
                 Log.w(TAG, "Could not resolve tree URI to filesystem path: $uri")
             }
+        } else if (requestCode == REQ_PICK_EXPORT_TREE && resultCode == RESULT_OK) {
+            val uri = data?.data ?: return
+            try {
+                contentResolver.takePersistableUriPermission(
+                    uri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
+                )
+            } catch (_: Exception) {
+            }
+            exportTreeUri = uri
+            val label = try {
+                val docId = DocumentsContract.getTreeDocumentId(uri)
+                docId.substringAfterLast('/').ifEmpty { docId.substringBefore(':') }
+            } catch (_: Exception) {
+                "USB"
+            }
+            Log.i(TAG, "Picked CDJ USB export target: $label ($uri)")
+            nativeOnExportTargetPicked(label)
         }
     }
 

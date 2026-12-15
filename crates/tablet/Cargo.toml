@@ -22,6 +22,8 @@ opendj-controllers = { path = "../controllers" }
 opendj-engine = { path = "../engine", default-features = false }
 # The Mac's library, read from one of its backups (see src/shared.rs).
 opendj-library = { path = "../library" }
+# Direct CDJ / OneLibrary USB export (export.pdb + exportLibrary.db + ANLZ).
+opendj-export = { path = "../export" }
 zip = { version = "9", default-features = false, features = ["deflate"] }
 # The phrase kinds of the desktop's beat counter, which the decks share.
 opendj-waveform = { path = "../waveform" }

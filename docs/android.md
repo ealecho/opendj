@@ -29,8 +29,8 @@ Captured on Android (`SM-S9420`, landscape and portrait):
 ### Landscape — Full-Screen Library & Search
 ![openDJ Android Library](android/landscape-library.png)
 
-### Landscape — Previously Played History
-![openDJ Android Previously Played](android/library-played.png)
+### Landscape — Playlists & CDJ USB Export
+![openDJ Android Playlists](android/library-playlists.png)
 
 ### Tempo & Edit BPM Menu
 ![openDJ Android Tempo and BPM Menu](android/tempo-bpm.png)
@@ -75,10 +75,14 @@ Captured on Android (`SM-S9420`, landscape and portrait):
   - **Tempo & Edit BPM menu**: Tap any deck's BPM readout to open a djay-style Tempo / Edit BPM modal with Deck A/B switching, horizontal tempo fader, Key Lock, Range ± (`6%`–`100%`), Invert slider, direct BPM input, `−1`/`−0.1`/`+0.1`/`+1`, `÷2`/`×2`, and `TAP` BPM—freeing up full-width waveforms in Landscape and taller waveforms in Portrait.
   - **SideDeck-style 2-deck Sync**: ±16% auto-fit tempo range, pins the other deck as leader, and unpins cleanly when loading a new track.
   - **On-waveform controls**: Direct `-` / `+` beat-nudge buttons on the scrolling waveforms and active loop-region highlighting.
-  - **Full-screen Settings screen**: Categorized sidebar (Landscape) and top tabs (Portrait) for **Audio**, **Controllers**, **Waveforms**, **Library**, and **About**.
+  - **Full-screen Settings screen**: Categorized sidebar (Landscape) and top tabs (Portrait) for **Audio**, **Controllers**, **Waveforms**, **Library** (with **Automix** toggle & style controls), and **About**, plus a red **Record** button next to **Done** showing live recording duration (`MM:SS` / `H:MM:SS`) while recording 24-bit WAV + `.cue` + `.tracklist.txt` into `Recordings/`.
   - **Auto-clearing status toasts** (`crates/tablet/src/lib.rs`): All UI status notices (deck-protect warnings, sync prompts, analysis status) use `show_notice()` and clear automatically after 2 seconds.
-- **Full-screen Library** (`crates/tablet/ui/library.slint`, `crates/tablet/src/library.rs`, `crates/tablet/src/settings.rs`):
-  - Progressive album art loading, deck A/B load indicators, **Songs / Played / Folders / Automix** tabs, always-visible live **Search** bar (title, artist, BPM, key) with one-tap `×` reset, sort dropdown (Artist, Title, BPM, Key, Time), persistent **Previously Played** history, and batch **Analyze** supporting **High Accuracy (Neural `Beat This!`)** or **Fast (DSP)** mode with selectable **BPM Detection Ranges** (`60–180`, `68–135`, `78–155`, `98–195`).
+- **Full-screen Library, Playlists & CDJ USB Export** (`crates/tablet/ui/phone.slint`, `crates/tablet/src/library.rs`, `crates/tablet/src/settings.rs`, `crates/export/`):
+  - Progressive album art loading, deck A/B load indicators, **Songs / Playlists / Folders** bottom tabs, always-visible live **Search** bar (title, artist, BPM, key) with one-tap `×` reset, and sort dropdown (Artist, Title, BPM, Key, Time).
+  - **Playlists tab**: Default **Recently Played** playlist + custom user playlists with `+ New`, vertical `⋮` dropdown (**Export to CDJ USB**, **Add All to Automix**, **Rename**, **Duplicate**, **Delete**, or **Save as Playlist** / **Clear History**), and track reordering.
+  - **Long-press menus**: Long-press any track for **Analyze Track**, **Add to Playlist…**, or **Add to Automix Queue**; long-press **Analyze** for **Analyze New** or **Reanalyze Library** (fresh full-library pass).
+  - **Direct Pioneer CDJ USB-C Export**: Exports playlists, audio, ANLZ beatgrids/cues/loops/waveforms, album art, **Device Library (`export.pdb`)**, and **OneLibrary (`exportLibrary.db`)** to any USB-C stick via Android Storage Access Framework (`DocumentsContract`).
+  - **High-Accuracy Analysis, Key Lock & Auto Gain**: Neural `Beat This!` default with selectable BPM ranges (`60–180`, `68–135`, `78–155`, `98–195`), **Key Lock ON by default** on both decks, and EBU R128 **Auto Gain (-14 LUFS)**.
 
 ### 4. Android App Packaging & Platform Integration
 - **Gradle + `cargo-ndk` build pipeline** (`crates/tablet/android/`): `studio.openwave.opendj` (`minSdk 29`, `targetSdk 35`, `arm64-v8a`), syncing bundled controller mappings from `crates/tablet/controllers.txt` into APK assets automatically.

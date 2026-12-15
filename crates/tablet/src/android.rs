@@ -33,6 +33,7 @@ static USB_CHANNELS: AtomicU16 = AtomicU16::new(2);
 static USB_DEVICE_NAME: Mutex<Option<String>> = Mutex::new(None);
 static EXTERNAL_SYNC_DIRTY: AtomicBool = AtomicBool::new(false);
 static RESCAN_REQUESTED: AtomicBool = AtomicBool::new(false);
+static EXPORT_TARGET_PICKED: Mutex<Option<String>> = Mutex::new(None);
 static ON_SCREEN: AtomicBool = AtomicBool::new(true);
 static RESUMED: AtomicBool = AtomicBool::new(false);
 static DEFAULT_MUSIC_DIR: Mutex<Option<PathBuf>> = Mutex::new(None);
@@ -104,6 +105,59 @@ pub fn take_external_sync() -> Option<(bool, String)> {
 /// permission was granted).
 pub fn take_rescan_requested() -> bool {
     RESCAN_REQUESTED.swap(false, Ordering::AcqRel)
+}
+
+pub fn open_export_picker() {
+    call_activity_void("openExportPicker");
+}
+
+pub fn take_export_target() -> Option<String> {
+    EXPORT_TARGET_PICKED.lock().ok().and_then(|mut g| g.take())
+}
+
+pub fn copy_export_staging_to_tree(staging: &std::path::Path) -> Result<(), String> {
+    let Some(vm) = JAVA_VM.get() else {
+        return Err("Android JVM not ready".into());
+    };
+    let activity = {
+        let Ok(guard) = ACTIVITY.lock() else {
+            return Err("Activity lock unavailable".into());
+        };
+        guard.as_ref().cloned()
+    };
+    let Some(activity) = activity else {
+        return Err("Activity unavailable".into());
+    };
+    let mut env = vm
+        .attach_current_thread()
+        .map_err(|e| format!("JNI attach failed: {e}"))?;
+    let jpath = env
+        .new_string(staging.to_string_lossy().as_ref())
+        .map_err(|e| format!("JNI string failed: {e}"))?;
+    let res = env.call_method(
+        activity.as_obj(),
+        "copyExportStagingToTree",
+        "(Ljava/lang/String;)Ljava/lang/String;",
+        &[JValue::Object(&jpath)],
+    );
+    match res {
+        Ok(val) => {
+            if let Ok(obj) = val.l() {
+                let err = jstring_to_string(&mut env, JString::from(obj)).unwrap_or_default();
+                if err.is_empty() {
+                    Ok(())
+                } else {
+                    Err(err)
+                }
+            } else {
+                Ok(())
+            }
+        }
+        Err(e) => {
+            let _ = env.exception_clear();
+            Err(format!("USB copy failed: {e}"))
+        }
+    }
 }
 
 pub fn default_music_dir() -> Option<PathBuf> {
@@ -364,6 +418,18 @@ pub extern "system" fn Java_studio_openwave_opendj_MainActivity_nativeOnFolderPi
         if !p.is_empty() {
             crate::folder::set_picked(PathBuf::from(p));
         }
+    }
+}
+
+#[no_mangle]
+pub extern "system" fn Java_studio_openwave_opendj_MainActivity_nativeOnExportTargetPicked(
+    mut env: JNIEnv<'_>,
+    _cls: JClass<'_>,
+    label: JString<'_>,
+) {
+    let name = jstring_to_string(&mut env, label).unwrap_or_else(|| "USB".into());
+    if let Ok(mut g) = EXPORT_TARGET_PICKED.lock() {
+        *g = Some(name);
     }
 }
 

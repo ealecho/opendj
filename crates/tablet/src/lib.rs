@@ -803,8 +803,19 @@ struct State {
     analyze_cancel: Option<Arc<AtomicBool>>,
     /// Recently played track paths (most recent first) for the Library Played tab.
     played: Vec<PathBuf>,
+    /// User-created playlists persisted in settings.
+    playlists: Vec<settings::UserPlaylist>,
+    /// Currently open playlist in Playlists tab (-1 = list, 0 = Recently Played, 1.. = user).
+    open_playlist: i32,
+    /// Pending playlist index waiting for the Android SAF USB folder picker.
+    pending_export_playlist: Option<usize>,
+    /// True while a CDJ USB export job is running in the background.
+    exporting: bool,
     /// Last track pointer recorded into `played` for each deck.
     last_recorded_deck: [usize; DECKS],
+    /// Cached recording state/seconds for UI updates.
+    last_rec_active: bool,
+    last_rec_secs: u64,
 }
 
 /// The tracks Automix plays next. Each gets its own id when it is added,
@@ -974,10 +985,7 @@ fn show_library(w: &AppWindow, s: &mut State) {
     w.set_folders(s.listing.tree());
     w.set_current_folder(s.listing.current as i32);
     w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
-    w.set_history_rows(
-        s.listing
-            .rows_for_paths(&s.played, &s.tracks, &s.cloud, &s.on_decks),
-    );
+    sync_playlists(w, s);
     w.set_folder(s.listing.name().into());
     w.set_duration(s.listing.duration(&s.tracks));
     let n = s.listing.shown.len() as i32;
@@ -1155,16 +1163,317 @@ fn load_library_covers(
                 if changed {
                     let s = &mut *guard;
                     w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
-                    w.set_history_rows(s.listing.rows_for_paths(
-                        &s.played,
-                        &s.tracks,
-                        &s.cloud,
-                        &s.on_decks,
-                    ));
+                    sync_playlists(&w, s);
                 }
             }
             if disconnected {
                 keep.stop();
+            }
+        },
+    );
+}
+
+/// Syncs the Playlists list model, open playlist tracks, and Recently Played history rows.
+fn sync_playlists(w: &AppWindow, s: &mut State) {
+    let mut items = Vec::with_capacity(s.playlists.len() + 1);
+    items.push(PlaylistItem {
+        name: "Recently Played".into(),
+        count: s.played.len() as i32,
+        builtin: true,
+    });
+    for pl in &s.playlists {
+        items.push(PlaylistItem {
+            name: pl.name.clone().into(),
+            count: pl.tracks.len() as i32,
+            builtin: false,
+        });
+    }
+    w.set_playlists(ModelRc::new(VecModel::from(items)));
+    w.set_history_rows(
+        s.listing
+            .rows_for_paths(&s.played, &s.tracks, &s.cloud, &s.on_decks),
+    );
+    if s.open_playlist >= 0 {
+        let idx = s.open_playlist as usize;
+        let paths: Option<Vec<PathBuf>> = if idx == 0 {
+            Some(s.played.clone())
+        } else {
+            s.playlists.get(idx - 1).map(|p| p.tracks.clone())
+        };
+        match paths {
+            Some(p) => {
+                w.set_playlist_rows(
+                    s.listing
+                        .rows_for_paths(&p, &s.tracks, &s.cloud, &s.on_decks),
+                );
+            }
+            None => {
+                s.open_playlist = -1;
+                w.set_open_playlist(-1);
+                w.set_playlist_rows(ModelRc::new(VecModel::default()));
+            }
+        }
+    }
+}
+
+/// Resolves the track at `item_row` inside playlist `playlist_idx` (0 = Recently Played, 1.. = user).
+fn playlist_track_at<'a>(s: &'a State, playlist_idx: i32, item_row: i32) -> Option<&'a Arc<Track>> {
+    let row = usize::try_from(item_row).ok()?;
+    let path = if playlist_idx == 0 {
+        s.played.get(row)?
+    } else {
+        let idx = usize::try_from(playlist_idx - 1).ok()?;
+        s.playlists.get(idx)?.tracks.get(row)?
+    };
+    s.tracks.iter().find(|t| path_of(t) == Some(path.as_path()))
+}
+
+/// Runs fresh BPM/Key/BeatGrid/Waveform analysis on a single track in the background.
+fn analyze_single_track(
+    window: slint::Weak<AppWindow>,
+    state: Rc<RefCell<State>>,
+    track: Arc<Track>,
+) {
+    let Some(path) = path_of(&track).map(|p| p.to_path_buf()) else {
+        return;
+    };
+    let title = track.title.clone();
+    if let Some(w) = window.upgrade() {
+        let mut s = state.borrow_mut();
+        show_notice(&w, &mut s, format!("Analyzing {title}…"));
+    }
+    let (tx, rx) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        opendj_engine::background::lower_priority();
+        let res = opendj_engine::loader::analyse_file(&track, true);
+        let _ = tx.send(res);
+    });
+    let timer = Rc::new(slint::Timer::default());
+    let keep = timer.clone();
+    timer.start(
+        slint::TimerMode::Repeated,
+        Duration::from_millis(120),
+        move || match rx.try_recv() {
+            Ok(res) => {
+                keep.stop();
+                let Some(w) = window.upgrade() else {
+                    return;
+                };
+                let mut guard = state.borrow_mut();
+                match res {
+                    Ok(analysed) => {
+                        let key = opendj_engine::key::Key::parse(&analysed.key)
+                            .map(|k| k.camelot())
+                            .unwrap_or_else(|| analysed.key.clone());
+                        if let Some(entry) = guard
+                            .tracks
+                            .iter_mut()
+                            .find(|t| path_of(t) == Some(path.as_path()))
+                        {
+                            let mut updated = (**entry).clone();
+                            if analysed.bpm > 0.0 {
+                                updated.bpm = analysed.bpm;
+                            }
+                            if !key.is_empty() {
+                                updated.key = key;
+                            }
+                            *entry = Arc::new(updated);
+                        }
+                        let s = &mut *guard;
+                        w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
+                        sync_playlists(&w, s);
+                        show_notice(&w, s, format!("Analyzed {title}"));
+                    }
+                    Err(e) => {
+                        show_notice(&w, &mut guard, format!("Analysis failed: {e}"));
+                    }
+                }
+            }
+            Err(std::sync::mpsc::TryRecvError::Empty) => {}
+            Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                keep.stop();
+            }
+        },
+    );
+}
+
+/// Runs a Pioneer CDJ (Device Library `export.pdb` + OneLibrary `exportLibrary.db` + ANLZ)
+/// export for playlist `playlist_idx` on a background thread.
+fn run_cdj_export(
+    window: slint::Weak<AppWindow>,
+    state: Rc<RefCell<State>>,
+    cue_store: Rc<RefCell<cues::CueStore>>,
+    playlist_idx: usize,
+    target_label: String,
+) {
+    let Some(w) = window.upgrade() else {
+        return;
+    };
+    let (playlist_name, tracks): (String, Vec<Track>) = {
+        let mut s = state.borrow_mut();
+        if s.exporting {
+            show_notice(&w, &mut s, "Export already in progress");
+            return;
+        }
+        let (name, paths): (String, Vec<PathBuf>) = if playlist_idx == 0 {
+            ("Recently Played".into(), s.played.clone())
+        } else if let Some(pl) = s.playlists.get(playlist_idx - 1) {
+            (pl.name.clone(), pl.tracks.clone())
+        } else {
+            show_notice(&w, &mut s, "Playlist not found");
+            return;
+        };
+        let store = cue_store.borrow();
+        let resolved: Vec<Track> = paths
+            .iter()
+            .filter_map(|p| {
+                s.tracks
+                    .iter()
+                    .find(|t| path_of(t) == Some(p.as_path()))
+                    .map(|t| {
+                        let mut tr = (**t).clone();
+                        let saved = store.get(p);
+                        if !saved.is_empty() {
+                            tr.info.hotcues = saved;
+                        }
+                        tr
+                    })
+            })
+            .collect();
+        if resolved.is_empty() {
+            show_notice(&w, &mut s, "Playlist has no local tracks to export");
+            return;
+        }
+        s.exporting = true;
+        w.set_exporting(true);
+        w.set_export_progress(format!("Exporting 0/{} to CDJ USB…", resolved.len()).into());
+        show_notice(&w, &mut s, format!("Exporting \"{name}\" to CDJ USB…"));
+        (name, resolved)
+    };
+
+    enum ExportMsg {
+        Progress(String),
+        Done(Result<opendj_export::Report, String>),
+    }
+
+    let (tx, rx) = std::sync::mpsc::channel();
+    let label_for_thread = target_label.clone();
+    std::thread::spawn(move || {
+        opendj_engine::background::lower_priority();
+        let staging = opendj_engine::paths::cache_base()
+            .unwrap_or_else(std::env::temp_dir)
+            .join("cdj-export");
+        let _ = std::fs::remove_dir_all(&staging);
+        if let Err(e) = std::fs::create_dir_all(&staging) {
+            let _ = tx.send(ExportMsg::Done(Err(format!("staging dir failed: {e}"))));
+            return;
+        }
+        let list = opendj_export::List {
+            name: playlist_name.clone(),
+            parent: None,
+            folder: false,
+            tracks: (0..tracks.len()).collect(),
+        };
+        let opts = opendj_export::Options {
+            root: staging.clone(),
+            name: if label_for_thread.is_empty() {
+                "openDJ".into()
+            } else {
+                label_for_thread.clone()
+            },
+            device_library: true,
+            one_library: true,
+            engine_dj: false,
+            camelot: true,
+        };
+        let tx_step = tx.clone();
+        let export_res = opendj_export::export(&tracks, &[list], &opts, &mut |step| {
+            let msg = match step {
+                opendj_export::Step::Track { done, total, title } => {
+                    format!("Exporting {}/{total}: {title}", done + 1)
+                }
+                opendj_export::Step::Library => "Writing CDJ export.pdb + OneLibrary…".into(),
+            };
+            let _ = tx_step.send(ExportMsg::Progress(msg));
+            true
+        });
+        let final_res = match export_res {
+            Ok(report) => {
+                #[cfg(target_os = "android")]
+                {
+                    let _ = tx.send(ExportMsg::Progress("Copying files to USB stick…".into()));
+                    match android::copy_export_staging_to_tree(&staging) {
+                        Ok(()) => {
+                            let _ = std::fs::remove_dir_all(&staging);
+                            Ok(report)
+                        }
+                        Err(e) => {
+                            let _ = std::fs::remove_dir_all(&staging);
+                            Err(e)
+                        }
+                    }
+                }
+                #[cfg(not(target_os = "android"))]
+                {
+                    Ok(report)
+                }
+            }
+            Err(e) => {
+                let _ = std::fs::remove_dir_all(&staging);
+                Err(e.to_string())
+            }
+        };
+        let _ = tx.send(ExportMsg::Done(final_res));
+    });
+
+    let timer = Rc::new(slint::Timer::default());
+    let keep = timer.clone();
+    timer.start(
+        slint::TimerMode::Repeated,
+        Duration::from_millis(150),
+        move || {
+            let Some(w) = window.upgrade() else {
+                keep.stop();
+                return;
+            };
+            loop {
+                match rx.try_recv() {
+                    Ok(ExportMsg::Progress(msg)) => {
+                        w.set_export_progress(msg.into());
+                    }
+                    Ok(ExportMsg::Done(res)) => {
+                        keep.stop();
+                        let mut s = state.borrow_mut();
+                        s.exporting = false;
+                        w.set_exporting(false);
+                        w.set_export_progress(SharedString::new());
+                        match res {
+                            Ok(report) => {
+                                show_notice(
+                                    &w,
+                                    &mut s,
+                                    format!(
+                                        "Exported {} tracks to CDJ USB ({target_label})",
+                                        report.tracks
+                                    ),
+                                );
+                            }
+                            Err(e) => {
+                                show_notice(&w, &mut s, format!("USB export failed: {e}"));
+                            }
+                        }
+                        return;
+                    }
+                    Err(std::sync::mpsc::TryRecvError::Empty) => break,
+                    Err(std::sync::mpsc::TryRecvError::Disconnected) => {
+                        keep.stop();
+                        let mut s = state.borrow_mut();
+                        s.exporting = false;
+                        w.set_exporting(false);
+                        w.set_export_progress(SharedString::new());
+                        return;
+                    }
+                }
             }
         },
     );
@@ -1374,12 +1683,7 @@ fn toggle_analyze_library(
                 let mut guard = state.borrow_mut();
                 let s = &mut *guard;
                 w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
-                w.set_history_rows(s.listing.rows_for_paths(
-                    &s.played,
-                    &s.tracks,
-                    &s.cloud,
-                    &s.on_decks,
-                ));
+                sync_playlists(&w, s);
             }
             if let Some((done, total, cancelled)) = finished {
                 keep.stop();
@@ -1634,8 +1938,18 @@ pub fn run() -> Result<(), slint::PlatformError> {
         cover_job: 0,
         analyze_cancel: None,
         played: settings::played_history(),
+        playlists: settings::playlists(),
+        open_playlist: -1,
+        pending_export_playlist: None,
+        exporting: false,
         last_recorded_deck: [0; DECKS],
+        last_rec_active: false,
+        last_rec_secs: u64::MAX,
     }));
+    {
+        let mut s = state.borrow_mut();
+        sync_playlists(&window, &mut s);
+    }
     let cue_store = Rc::new(RefCell::new(cues::CueStore::open()));
     // The waveforms' look, as the desktop's Wave panel.
     let look = Rc::new(Cell::new(wave::Look::saved()));
@@ -1883,14 +2197,367 @@ pub fn run() -> Result<(), slint::PlatformError> {
             guard.last_recorded_deck = [0; DECKS];
             settings::set_played_history(&[]);
             if let Some(w) = window_weak.upgrade() {
-                w.set_history_rows(ModelRc::new(VecModel::default()));
+                sync_playlists(&w, &mut guard);
                 show_notice(&w, &mut guard, "Play history cleared");
             }
         });
     }
     {
         let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_analyze_track(move |row| {
+            let track = state.borrow().picked(row).cloned();
+            if let Some(track) = track {
+                analyze_single_track(window_weak.clone(), state.clone(), track);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_analyze_playlist_track(move |row| {
+            let track = {
+                let s = state.borrow();
+                playlist_track_at(&s, s.open_playlist, row).cloned()
+            };
+            if let Some(track) = track {
+                analyze_single_track(window_weak.clone(), state.clone(), track);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_open_playlist_at(move |idx| {
+            let Some(w) = window_weak.upgrade() else {
+                return;
+            };
+            let mut s = state.borrow_mut();
+            s.open_playlist = idx;
+            w.set_open_playlist(idx);
+            if idx < 0 {
+                w.set_playlist_rows(ModelRc::new(VecModel::default()));
+            } else {
+                sync_playlists(&w, &mut s);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_create_playlist(move |raw| {
+            let name = raw.trim();
+            let name = if name.is_empty() {
+                format!("Playlist {}", state.borrow().playlists.len() + 1)
+            } else {
+                name.to_string()
+            };
+            let mut s = state.borrow_mut();
+            s.playlists.push(settings::UserPlaylist {
+                name: name.clone(),
+                tracks: Vec::new(),
+            });
+            settings::set_playlists(&s.playlists);
+            if let Some(w) = window_weak.upgrade() {
+                sync_playlists(&w, &mut s);
+                show_notice(&w, &mut s, format!("Created \"{name}\""));
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_rename_playlist(move |idx, raw| {
+            let name = raw.trim();
+            if name.is_empty() || idx <= 0 {
+                return;
+            }
+            let mut s = state.borrow_mut();
+            if let Some(pl) = s.playlists.get_mut((idx - 1) as usize) {
+                pl.name = name.to_string();
+                settings::set_playlists(&s.playlists);
+                if let Some(w) = window_weak.upgrade() {
+                    sync_playlists(&w, &mut s);
+                    show_notice(&w, &mut s, format!("Renamed to \"{name}\""));
+                }
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_duplicate_playlist(move |idx| {
+            if idx <= 0 {
+                return;
+            }
+            let mut s = state.borrow_mut();
+            if let Some(pl) = s.playlists.get((idx - 1) as usize).cloned() {
+                let copy_name = format!("{} (Copy)", pl.name);
+                s.playlists.push(settings::UserPlaylist {
+                    name: copy_name.clone(),
+                    tracks: pl.tracks,
+                });
+                settings::set_playlists(&s.playlists);
+                if let Some(w) = window_weak.upgrade() {
+                    sync_playlists(&w, &mut s);
+                    show_notice(&w, &mut s, format!("Duplicated as \"{copy_name}\""));
+                }
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_delete_playlist(move |idx| {
+            if idx <= 0 {
+                return;
+            }
+            let mut s = state.borrow_mut();
+            let pos = (idx - 1) as usize;
+            if pos < s.playlists.len() {
+                let removed = s.playlists.remove(pos);
+                if s.open_playlist == idx {
+                    s.open_playlist = -1;
+                } else if s.open_playlist > idx {
+                    s.open_playlist -= 1;
+                }
+                settings::set_playlists(&s.playlists);
+                if let Some(w) = window_weak.upgrade() {
+                    w.set_open_playlist(s.open_playlist);
+                    sync_playlists(&w, &mut s);
+                    show_notice(&w, &mut s, format!("Deleted \"{}\"", removed.name));
+                }
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_add_to_playlist(move |row, pl_idx| {
+            let mut s = state.borrow_mut();
+            let Some(path) = s.picked(row).and_then(|t| path_of(t)).map(PathBuf::from) else {
+                return;
+            };
+            let target_pos = if pl_idx < 0 {
+                s.playlists.len().checked_sub(1)
+            } else if pl_idx > 0 {
+                Some((pl_idx - 1) as usize)
+            } else {
+                None
+            };
+            let Some(pos) = target_pos else {
+                return;
+            };
+            if let Some(pl) = s.playlists.get_mut(pos) {
+                let pl_name = pl.name.clone();
+                if !pl.tracks.iter().any(|p| p == &path) {
+                    pl.tracks.push(path);
+                    settings::set_playlists(&s.playlists);
+                    if let Some(w) = window_weak.upgrade() {
+                        sync_playlists(&w, &mut s);
+                        show_notice(&w, &mut s, format!("Added to \"{pl_name}\""));
+                    }
+                } else if let Some(w) = window_weak.upgrade() {
+                    show_notice(&w, &mut s, format!("Already in \"{pl_name}\""));
+                }
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_remove_from_playlist(move |pl_idx, item_row| {
+            if pl_idx <= 0 || item_row < 0 {
+                return;
+            }
+            let mut s = state.borrow_mut();
+            if let Some(pl) = s.playlists.get_mut((pl_idx - 1) as usize) {
+                let i = item_row as usize;
+                if i < pl.tracks.len() {
+                    pl.tracks.remove(i);
+                    settings::set_playlists(&s.playlists);
+                    if let Some(w) = window_weak.upgrade() {
+                        sync_playlists(&w, &mut s);
+                        show_notice(&w, &mut s, "Removed from playlist");
+                    }
+                }
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_move_playlist_track(move |pl_idx, item_row, delta| {
+            if pl_idx <= 0 || item_row < 0 {
+                return;
+            }
+            let mut s = state.borrow_mut();
+            if let Some(pl) = s.playlists.get_mut((pl_idx - 1) as usize) {
+                let from = item_row as usize;
+                let to = (item_row + delta).clamp(0, pl.tracks.len().saturating_sub(1) as i32) as usize;
+                if from < pl.tracks.len() && from != to {
+                    let item = pl.tracks.remove(from);
+                    pl.tracks.insert(to, item);
+                    settings::set_playlists(&s.playlists);
+                    if let Some(w) = window_weak.upgrade() {
+                        sync_playlists(&w, &mut s);
+                    }
+                }
+            }
+        });
+    }
+    {
+        let (state, load_track) = (state.clone(), load_track.clone());
+        window.on_load_playlist_track(move |row, d| {
+            let track = {
+                let s = state.borrow();
+                playlist_track_at(&s, s.open_playlist, row).cloned()
+            };
+            if let Some(track) = track {
+                load_track(d as usize, track);
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_save_history_as_playlist(move |raw| {
+            let mut s = state.borrow_mut();
+            if s.played.is_empty() {
+                if let Some(w) = window_weak.upgrade() {
+                    show_notice(&w, &mut s, "No recently played tracks to save");
+                }
+                return;
+            }
+            let name = raw.trim();
+            let name = if name.is_empty() {
+                format!("Set {}", s.playlists.len() + 1)
+            } else {
+                name.to_string()
+            };
+            let tracks = s.played.clone();
+            s.playlists.push(settings::UserPlaylist {
+                name: name.clone(),
+                tracks,
+            });
+            settings::set_playlists(&s.playlists);
+            if let Some(w) = window_weak.upgrade() {
+                sync_playlists(&w, &mut s);
+                show_notice(&w, &mut s, format!("Saved \"{name}\""));
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_queue_playlist_automix(move |pl_idx| {
+            let mut s = state.borrow_mut();
+            let paths: Vec<PathBuf> = if pl_idx == 0 {
+                s.played.clone()
+            } else if pl_idx > 0 {
+                s.playlists
+                    .get((pl_idx - 1) as usize)
+                    .map(|p| p.tracks.clone())
+                    .unwrap_or_default()
+            } else {
+                Vec::new()
+            };
+            let mut added = 0usize;
+            for p in &paths {
+                if let Some(track) = s.tracks.iter().find(|t| path_of(t) == Some(p.as_path())).cloned() {
+                    s.queue.add(&track);
+                    added += 1;
+                }
+            }
+            if let Some(w) = window_weak.upgrade() {
+                show_notice(&w, &mut s, format!("Added {added} tracks to Automix queue"));
+            }
+        });
+    }
+    {
+        let (window_weak, state, cue_store) =
+            (window.as_weak(), state.clone(), cue_store.clone());
+        window.on_export_playlist(move |pl_idx| {
+            if pl_idx < 0 {
+                return;
+            }
+            let idx = pl_idx as usize;
+            #[cfg(target_os = "android")]
+            {
+                let mut s = state.borrow_mut();
+                if s.exporting {
+                    if let Some(w) = window_weak.upgrade() {
+                        show_notice(&w, &mut s, "Export already in progress");
+                    }
+                    return;
+                }
+                s.pending_export_playlist = Some(idx);
+                if let Some(w) = window_weak.upgrade() {
+                    show_notice(&w, &mut s, "Select your USB stick in the folder picker…");
+                }
+                android::open_export_picker();
+            }
+            #[cfg(not(target_os = "android"))]
+            {
+                run_cdj_export(
+                    window_weak.clone(),
+                    state.clone(),
+                    cue_store.clone(),
+                    idx,
+                    "openDJ".into(),
+                );
+            }
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
         window.on_rescan(move || scan(window_weak.clone(), state.clone()));
+    }
+    {
+        let (window_weak, state, engine) = (window.as_weak(), state.clone(), engine.clone());
+        window.on_toggle_recording(move || {
+            let rec = engine.recorder();
+            let mut s = state.borrow_mut();
+            if rec.is_recording() {
+                let file = rec.file();
+                rec.stop();
+                s.last_rec_active = false;
+                s.last_rec_secs = u64::MAX;
+                if let Some(w) = window_weak.upgrade() {
+                    w.set_recording(false);
+                    w.set_recording_duration(SharedString::new());
+                    let msg = file
+                        .and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned()))
+                        .map(|n| format!("Saved {n}"))
+                        .unwrap_or_else(|| "Recording saved".into());
+                    show_notice(&w, &mut s, msg);
+                }
+            } else {
+                // Prefer openDJ/Recordings inside the user's Music folder if writable,
+                // otherwise fall back to the app's private data directory.
+                let preferred = music_folder().join("Recordings");
+                let dir = if std::fs::create_dir_all(&preferred).is_ok()
+                    && std::fs::File::create(preferred.join(".write-test"))
+                        .map(|_| {
+                            let _ = std::fs::remove_file(preferred.join(".write-test"));
+                        })
+                        .is_ok()
+                {
+                    preferred
+                } else {
+                    opendj_engine::paths::config_base()
+                        .unwrap_or_else(std::env::temp_dir)
+                        .join("Recordings")
+                };
+                let mut cfg = rec.settings();
+                cfg.dir = dir;
+                rec.configure(cfg);
+                match rec.start() {
+                    Ok(_) => {
+                        s.last_rec_active = true;
+                        s.last_rec_secs = 0;
+                        if let Some(w) = window_weak.upgrade() {
+                            w.set_recording(true);
+                            w.set_recording_duration("00:00".into());
+                            show_notice(&w, &mut s, "Recording started");
+                        }
+                    }
+                    Err(e) => {
+                        if let Some(w) = window_weak.upgrade() {
+                            show_notice(&w, &mut s, format!("Recording failed: {e}"));
+                        }
+                    }
+                }
+            }
+        });
     }
     window.on_pick_folder(folder::pick);
     {
@@ -2104,6 +2771,44 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 if android::take_rescan_requested() {
                     scan(window_weak.clone(), state.clone());
                 }
+                // Update live mix recording status & duration when active.
+                {
+                    let rec = engine.recorder();
+                    let active = rec.is_recording();
+                    let secs = if active { rec.elapsed().max(0.0) as u64 } else { 0 };
+                    let mut s = state.borrow_mut();
+                    if active != s.last_rec_active || (active && secs != s.last_rec_secs) {
+                        s.last_rec_active = active;
+                        s.last_rec_secs = if active { secs } else { u64::MAX };
+                        w.set_recording(active);
+                        if active {
+                            let h = secs / 3600;
+                            let m = (secs % 3600) / 60;
+                            let sec = secs % 60;
+                            let text = if h > 0 {
+                                format!("{h}:{m:02}:{sec:02}")
+                            } else {
+                                format!("{m:02}:{sec:02}")
+                            };
+                            w.set_recording_duration(text.into());
+                        } else {
+                            w.set_recording_duration(SharedString::new());
+                        }
+                    }
+                }
+                #[cfg(target_os = "android")]
+                if let Some(label) = android::take_export_target() {
+                    let pending = state.borrow_mut().pending_export_playlist.take();
+                    if let Some(idx) = pending {
+                        run_cdj_export(
+                            window_weak.clone(),
+                            state.clone(),
+                            cue_store.clone(),
+                            idx,
+                            label,
+                        );
+                    }
+                }
                 // Hot cues set or cleared, from the screen or a controller.
                 {
                     let tracks = loaded.read().map(|t| t.clone()).unwrap_or_default();
@@ -2269,12 +2974,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
                                 guard.played.truncate(150);
                                 settings::set_played_history(&guard.played);
                                 let s = &mut *guard;
-                                w.set_history_rows(s.listing.rows_for_paths(
-                                    &s.played,
-                                    &s.tracks,
-                                    &s.cloud,
-                                    &s.on_decks,
-                                ));
+                                sync_playlists(&w, s);
                             }
                         }
                     }
@@ -2488,12 +3188,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
                     if rows_dirty {
                         let s = &mut *s;
                         w.set_rows(s.listing.rows(&s.tracks, &s.cloud, &s.on_decks));
-                        w.set_history_rows(s.listing.rows_for_paths(
-                            &s.played,
-                            &s.tracks,
-                            &s.cloud,
-                            &s.on_decks,
-                        ));
+                        sync_playlists(&w, s);
                     }
                 }
                 {

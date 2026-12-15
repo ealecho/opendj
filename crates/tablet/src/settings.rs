@@ -82,6 +82,28 @@ pub fn set_played_history(paths: &[PathBuf]) {
     save(|v| v["played_history"] = json!(list));
 }
 
+/// A user-created playlist persisted in `tablet-automix.json`.
+#[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct UserPlaylist {
+    pub name: String,
+    pub tracks: Vec<PathBuf>,
+}
+
+pub fn playlists() -> Vec<UserPlaylist> {
+    load()["playlists"]
+        .as_array()
+        .map(|arr| {
+            arr.iter()
+                .filter_map(|v| serde_json::from_value::<UserPlaylist>(v.clone()).ok())
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+pub fn set_playlists(lists: &[UserPlaylist]) {
+    save(|v| v["playlists"] = json!(lists));
+}
+
 /// High-accuracy neural Beat This! analysis (default true: accuracy over speed).
 pub fn analysis_accurate() -> bool {
     load()["analysis_accurate"].as_bool().unwrap_or(true)

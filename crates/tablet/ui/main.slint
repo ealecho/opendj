@@ -12,7 +12,7 @@ import { FxChoice, FxPanel, Segments } from "panels.slint";
 import { Mixer } from "../../app/ui/mixer.slint";
 import { TabletLibrary } from "library.slint";
 import { ColumnUi, Folder, HealthUi, LibraryEdit, RailOrder, SideRow, SideTabs, TrackRow } from "../../app/ui/library_state.slint";
-import { DeckView } from "types.slint";
+import { DeckView, PlaylistItem } from "types.slint";
 import { PhoneLayout } from "phone.slint";
 
 export { DeckView, Controls, MultiTouch, EffectList, FxChoice, LibraryEdit, ColumnUi, SideTabs, RailOrder, HealthUi, FilterUi }
@@ -1094,11 +1094,33 @@ export component AppWindow inherits Window {
     callback pick-folder();
     in property <bool> analyzing: false;
     in property <string> analyze-progress;
+    in property <bool> exporting: false;
+    in property <string> export-progress;
+    in property <bool> recording: false;
+    in property <string> recording-duration;
+    callback toggle-recording();
     in property <bool> analysis-accurate: true;
     in property <int> bpm-range: 0;
     in property <bool> on-the-go: false;
+    in property <[PlaylistItem]> playlists;
+    in-out property <int> open-playlist: -1;
+    in property <[TrackRow]> playlist-rows;
     callback analyze-library();
     callback reanalyze-library();
+    callback analyze-track(int);
+    callback analyze-playlist-track(int);
+    callback open-playlist-at(int);
+    callback create-playlist(string);
+    callback rename-playlist(int, string);
+    callback duplicate-playlist(int);
+    callback delete-playlist(int);
+    callback add-to-playlist(int, int);
+    callback remove-from-playlist(int, int);
+    callback move-playlist-track(int, int, int);
+    callback load-playlist-track(int, int);
+    callback export-playlist(int);
+    callback queue-playlist-automix(int);
+    callback save-history-as-playlist(string);
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
@@ -1169,9 +1191,16 @@ export component AppWindow inherits Window {
         can-pick-folder: root.can-pick-folder;
         analyzing: root.analyzing;
         analyze-progress: root.analyze-progress;
+        exporting: root.exporting;
+        export-progress: root.export-progress;
+        recording: root.recording;
+        recording-duration: root.recording-duration;
         analysis-accurate: root.analysis-accurate;
         bpm-range: root.bpm-range;
         on-the-go: root.on-the-go;
+        playlists: root.playlists;
+        open-playlist <=> root.open-playlist;
+        playlist-rows: root.playlist-rows;
         library-sort: root.library-sort;
         library-sort-desc: root.library-sort-desc;
         controllers: root.controllers;
@@ -1190,6 +1219,9 @@ export component AppWindow inherits Window {
         automix-total: root.automix-total;
         automix-on: root.automix-on;
         automix-status: root.automix-status;
+        automix-length: root.automix-length;
+        automix-style: root.automix-style;
+        automix-repeat: root.automix-repeat;
         audio-pick(m, p, b, e) => { root.audio-pick(m, p, b, e); }
         wave-look(s, p) => { root.wave-look(s, p); }
         play(d) => { root.play(d); }
@@ -1205,9 +1237,24 @@ export component AppWindow inherits Window {
         pick-folder => { root.pick-folder(); }
         analyze-library => { root.analyze-library(); }
         reanalyze-library => { root.reanalyze-library(); }
+        analyze-track(r) => { root.analyze-track(r); }
+        analyze-playlist-track(r) => { root.analyze-playlist-track(r); }
+        open-playlist-at(i) => { root.open-playlist-at(i); }
+        create-playlist(n) => { root.create-playlist(n); }
+        rename-playlist(i, n) => { root.rename-playlist(i, n); }
+        duplicate-playlist(i) => { root.duplicate-playlist(i); }
+        delete-playlist(i) => { root.delete-playlist(i); }
+        add-to-playlist(r, p) => { root.add-to-playlist(r, p); }
+        remove-from-playlist(p, r) => { root.remove-from-playlist(p, r); }
+        move-playlist-track(p, r, d) => { root.move-playlist-track(p, r, d); }
+        load-playlist-track(r, d) => { root.load-playlist-track(r, d); }
+        export-playlist(p) => { root.export-playlist(p); }
+        queue-playlist-automix(p) => { root.queue-playlist-automix(p); }
+        save-history-as-playlist(n) => { root.save-history-as-playlist(n); }
         set-analysis-accurate(on) => { root.set-analysis-accurate(on); }
         set-bpm-range(i) => { root.set-bpm-range(i); }
         set-on-the-go(on) => { root.set-on-the-go(on); }
+        toggle-recording => { root.toggle-recording(); }
         sort-library(c) => { root.sort-library(c); }
         search-library(q) => { root.search-library(q); }
         make-hq(d) => { root.make-hq(d); }
@@ -1216,6 +1263,9 @@ export component AppWindow inherits Window {
         automix-toggle => { root.automix-toggle(); }
         automix-mix-now => { root.automix-mix-now(); }
         automix-skip => { root.automix-skip(); }
+        automix-set-length(i) => { root.automix-set-length(i); }
+        automix-set-style(i) => { root.automix-set-style(i); }
+        automix-set-repeat(on) => { root.automix-set-repeat(on); }
     }
 
     if !root.phone-mode: Rectangle {

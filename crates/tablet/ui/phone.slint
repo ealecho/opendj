@@ -8,7 +8,7 @@ import { BeatCount, DeckInfo, EffectList, HotcueCell, KeyLockIcon, PadCell, PadE
 import { ExternalMixer, ModeMenu, SideKnob } from "../../app/ui/mixer.slint";
 import { Folder, SideRow, TrackRow } from "../../app/ui/library_state.slint";
 import { FxChoice, Segments } from "panels.slint";
-import { DeckView } from "types.slint";
+import { DeckView, PlaylistItem } from "types.slint";
 
 // Compact play/pause round button matching mobile DJ ergonomics.
 component PhonePlayButton inherits Rectangle {
@@ -1863,49 +1863,85 @@ component PhoneLibraryScreen inherits Rectangle {
     in property <int> current-folder;
     in property <[TrackRow]> rows;
     in property <[TrackRow]> history-rows;
+    in property <[PlaylistItem]> playlists;
+    in-out property <int> open-playlist: -1;
+    in property <[TrackRow]> playlist-rows;
     in-out property <int> selected;
     in property <int> target-deck: 0;
     in property <string> folder-name;
     in property <string> duration;
     in property <string> status;
     in property <string> analyze-progress;
+    in property <bool> exporting: false;
+    in property <string> export-progress;
+    in property <bool> recording: false;
+    in property <string> recording-duration;
     in property <bool> can-pick-folder;
     in property <bool> analyzing: false;
     in property <int> sort-by: 0;
     in property <bool> sort-desc: false;
     in-out property <string> search-query: "";
-    in property <[SideRow]> automix-list;
-    in property <string> automix-total;
-    in property <bool> automix-on;
-    in property <string> automix-status;
     callback close();
     callback select-folder(int);
     callback load(int);
     callback load-history(int, int);
     callback clear-history();
     callback queue-add(int);
-    callback queue-remove(int, int);
-    callback automix-toggle();
-    callback automix-mix-now();
-    callback automix-skip();
     callback pick-folder();
     callback rescan();
     callback analyze-library();
     callback reanalyze-library();
-    callback set-analysis-accurate(bool);
-    callback set-bpm-range(int);
-    callback set-on-the-go(bool);
+    callback analyze-track(int);
+    callback analyze-playlist-track(int);
+    callback open-playlist-at(int);
+    callback create-playlist(string);
+    callback rename-playlist(int, string);
+    callback duplicate-playlist(int);
+    callback delete-playlist(int);
+    callback add-to-playlist(int, int);
+    callback remove-from-playlist(int, int);
+    callback move-playlist-track(int, int, int);
+    callback load-playlist-track(int, int);
+    callback export-playlist(int);
+    callback queue-playlist-automix(int);
+    callback save-history-as-playlist(string);
     callback sort-library(int);
     callback search-library(string);
     in property <int> scroll-token: 0;
     in property <int> scroll-index: -1;
-    // 0 = Songs, 1 = Played, 2 = Folders, 3 = Automix
+    // 0 = Songs, 1 = Playlists, 2 = Folders
     in-out property <int> sub-tab: 0;
     property <bool> sort-menu-open: false;
     property <bool> analyze-menu-open: false;
     property <bool> analyze-long-fired: false;
+    property <int> track-long-row: -1;
+    property <bool> track-long-in-playlist: false;
+    property <string> track-long-title: "";
+    property <bool> track-long-fired: false;
+    property <int> track-menu-row: -1;
+    property <bool> track-menu-in-playlist: false;
+    property <string> track-menu-title: "";
+    property <int> playlist-picker-row: -1;
+    property <int> playlist-menu-idx: -1;
+    // 0 = none, 1 = new playlist, 2 = rename playlist, 3 = save history as playlist, 4 = new playlist + add track
+    property <int> prompt-mode: 0;
+    property <int> prompt-target: -1;
+    property <string> prompt-text: "";
     property <length> row-h: 56px;
     background: Theme.browser;
+
+    // Shared 420ms long-press timer for track rows (zero per-row timer overhead).
+    track-long-timer := Timer {
+        interval: 420ms;
+        running: root.track-long-row >= 0 && !root.track-long-fired;
+        triggered => {
+            root.track-long-fired = true;
+            root.track-menu-row = root.track-long-row;
+            root.track-menu-in-playlist = root.track-long-in-playlist;
+            root.track-menu-title = root.track-long-title;
+            root.track-long-row = -1;
+        }
+    }
 
     // Swallow all touches across the entire Library overlay so empty space
     // below short search results can never bleed through to the waveforms.
@@ -1970,14 +2006,43 @@ component PhoneLibraryScreen inherits Rectangle {
                         }
                     }
                 }
+                if root.sub-tab == 1 && root.open-playlist >= 0: VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: 36px;
+                        height: 32px;
+                        border-radius: Theme.radius;
+                        border-width: 1px;
+                        border-color: Theme.border;
+                        background: back-ta.pressed ? Theme.control-pressed : Theme.control;
+                        Path {
+                            x: (parent.width - self.width) / 2;
+                            y: (parent.height - self.height) / 2;
+                            width: 8px;
+                            height: 14px;
+                            viewbox-width: 8;
+                            viewbox-height: 14;
+                            stroke: Theme.text;
+                            stroke-width: 1.8px;
+                            commands: "M 6 2 L 2 7 L 6 12";
+                        }
+                        back-ta := TouchArea {
+                            clicked => {
+                                root.open-playlist-at(-1);
+                            }
+                        }
+                    }
+                }
                 VerticalLayout {
                     horizontal-stretch: 1;
                     alignment: center;
                     spacing: 1px;
                     Text {
-                        text: root.sub-tab == 1 ? "Previously Played"
+                        text: root.sub-tab == 1
+                            ? (root.open-playlist >= 0 && root.open-playlist < root.playlists.length
+                                ? root.playlists[root.open-playlist].name
+                                : "Playlists")
                             : root.sub-tab == 2 ? "Folders"
-                            : root.sub-tab == 3 ? "Automix"
                             : (root.folder-name != "" ? root.folder-name : "Songs");
                         color: Theme.text;
                         font-size: 15px;
@@ -1985,13 +2050,16 @@ component PhoneLibraryScreen inherits Rectangle {
                         overflow: elide;
                     }
                     Text {
-                        text: root.analyze-progress != "" ? root.analyze-progress
+                        text: root.export-progress != "" ? root.export-progress
+                            : root.analyze-progress != "" ? root.analyze-progress
                             : root.status != "" ? root.status
-                            : root.sub-tab == 1 ? (root.history-rows.length + " Played · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"))
+                            : root.sub-tab == 1
+                                ? (root.open-playlist >= 0
+                                    ? (root.playlist-rows.length + " Tracks · Tap to load Deck " + (root.target-deck == 0 ? "A" : "B"))
+                                    : (root.playlists.length + (root.playlists.length == 1 ? " Playlist" : " Playlists")))
                             : root.sub-tab == 2 ? (root.folders.length + " Folders")
-                            : root.sub-tab == 3 ? (root.automix-status != "" ? root.automix-status : root.automix-total)
-                            : (root.rows.length + " Songs" + (root.duration != "" ? " · " + root.duration : "") + " · Tap row to load Deck " + (root.target-deck == 0 ? "A" : "B"));
-                        color: Theme.text-dim;
+                            : (root.rows.length + " Songs" + (root.duration != "" ? " · " + root.duration : "") + " · Hold row for menu");
+                        color: root.export-progress != "" ? Theme.automix : Theme.text-dim;
                         font-size: 11px;
                         overflow: elide;
                     }
@@ -2026,11 +2094,43 @@ component PhoneLibraryScreen inherits Rectangle {
                         }
                     }
                 }
-                if root.sub-tab == 1 && root.history-rows.length > 0: VerticalLayout {
+                if root.sub-tab == 1 && root.open-playlist < 0: VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: "+ New";
+                        lit: true;
+                        tint: Theme.accent;
+                        width: 66px;
+                        min-height: 30px;
+                        font-size: 12px;
+                        down => {
+                            root.prompt-mode = 1;
+                            root.prompt-target = -1;
+                            root.prompt-text = "";
+                        }
+                    }
+                }
+                if root.sub-tab == 1 && root.open-playlist >= 0 && root.playlist-rows.length > 0: VerticalLayout {
+                    alignment: center;
+                    PhoneButton {
+                        text: root.exporting ? "Exporting…" : "Export USB";
+                        lit: root.exporting;
+                        tint: Theme.automix;
+                        width: 84px;
+                        min-height: 30px;
+                        font-size: 11px;
+                        down => {
+                            if (!root.exporting) {
+                                root.export-playlist(root.open-playlist);
+                            }
+                        }
+                    }
+                }
+                if root.sub-tab == 1 && root.open-playlist == 0 && root.playlist-rows.length > 0: VerticalLayout {
                     alignment: center;
                     PhoneButton {
                         text: "Clear";
-                        width: 58px;
+                        width: 54px;
                         min-height: 30px;
                         font-size: 12px;
                         down => {
@@ -2339,9 +2439,24 @@ component PhoneLibraryScreen inherits Rectangle {
                                 }
                             }
                             TouchArea {
-                                clicked => {
-                                    root.selected = i;
-                                    root.load(root.target-deck);
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down) {
+                                        root.track-long-fired = false;
+                                        root.track-long-row = i;
+                                        root.track-long-in-playlist = false;
+                                        root.track-long-title = row.title;
+                                    } else if (e.kind == PointerEventKind.up) {
+                                        let was-long = root.track-long-fired;
+                                        root.track-long-row = -1;
+                                        root.track-long-fired = false;
+                                        if (!was-long) {
+                                            root.selected = i;
+                                            root.load(root.target-deck);
+                                        }
+                                    } else if (e.kind == PointerEventKind.cancel) {
+                                        root.track-long-row = -1;
+                                        root.track-long-fired = false;
+                                    }
                                 }
                             }
                         }
@@ -2380,37 +2495,155 @@ component PhoneLibraryScreen inherits Rectangle {
             }
         }
 
-        // Sub-tab 1: Previously Played tracks (most recent first)
+        // Sub-tab 1: Playlists (index 0 = Recently Played default, 1..N = user playlists)
         if root.sub-tab == 1: Rectangle {
             width: 100%;
             height: 100%;
             clip: true;
-            if root.history-rows.length == 0: VerticalLayout {
+
+            // Playlist list view
+            if root.open-playlist < 0: Flickable {
+                width: 100%;
+                height: 100%;
+                interactive: true;
+                content-width: self.width;
+                content-height: max(self.height, root.playlists.length * 60px);
+                for pl[i] in root.playlists: Rectangle {
+                    x: 0px;
+                    y: i * 60px;
+                    width: parent.width;
+                    height: 60px;
+                    background: mod(i, 2) == 0 ? Theme.browser : Theme.panel;
+                    HorizontalLayout {
+                        padding-left: 12px + root.inset-left;
+                        padding-right: 10px + root.inset-right;
+                        spacing: 12px;
+                        Rectangle {
+                            horizontal-stretch: 1;
+                            HorizontalLayout {
+                                spacing: 12px;
+                                VerticalLayout {
+                                    alignment: center;
+                                    Rectangle {
+                                        width: 40px;
+                                        height: 40px;
+                                        border-radius: 8px;
+                                        background: pl.builtin ? Theme.accent.with-alpha(0.18) : Theme.control;
+                                        border-width: 1px;
+                                        border-color: pl.builtin ? Theme.accent.with-alpha(0.6) : Theme.border;
+                                        // Clock icon for Recently Played, list lines for user playlists
+                                        if pl.builtin: Path {
+                                            x: (parent.width - self.width) / 2;
+                                            y: (parent.height - self.height) / 2;
+                                            width: 18px;
+                                            height: 18px;
+                                            viewbox-width: 18;
+                                            viewbox-height: 18;
+                                            stroke: Theme.accent;
+                                            stroke-width: 1.7px;
+                                            commands: "M 9 2 A 7 7 0 1 1 8.99 2 M 9 5 L 9 9 L 12 11";
+                                        }
+                                        if !pl.builtin: Path {
+                                            x: (parent.width - self.width) / 2;
+                                            y: (parent.height - self.height) / 2;
+                                            width: 16px;
+                                            height: 14px;
+                                            viewbox-width: 16;
+                                            viewbox-height: 14;
+                                            stroke: Theme.text;
+                                            stroke-width: 1.7px;
+                                            commands: "M 2 3 L 14 3 M 2 7 L 14 7 M 2 11 L 10 11";
+                                        }
+                                    }
+                                }
+                                VerticalLayout {
+                                    horizontal-stretch: 1;
+                                    alignment: center;
+                                    spacing: 2px;
+                                    Text {
+                                        text: pl.name;
+                                        color: pl.builtin ? Theme.accent : Theme.text;
+                                        font-size: 14px;
+                                        font-weight: 700;
+                                        overflow: elide;
+                                    }
+                                    Text {
+                                        text: pl.count + (pl.count == 1 ? " track" : " tracks") + (pl.builtin ? " · Default" : "");
+                                        color: Theme.text-dim;
+                                        font-size: 11px;
+                                        overflow: elide;
+                                    }
+                                }
+                            }
+                            TouchArea {
+                                clicked => {
+                                    root.open-playlist-at(i);
+                                }
+                            }
+                        }
+                        // Vertical 3-dot (⋮) menu button
+                        VerticalLayout {
+                            alignment: center;
+                            Rectangle {
+                                width: 38px;
+                                height: 38px;
+                                border-radius: 8px;
+                                background: dots-ta.pressed ? Theme.control-pressed : transparent;
+                                VerticalLayout {
+                                    alignment: center;
+                                    spacing: 3.5px;
+                                    for _ in 3: HorizontalLayout {
+                                        alignment: center;
+                                        Rectangle {
+                                            width: 3.5px;
+                                            height: 3.5px;
+                                            border-radius: 2px;
+                                            background: Theme.text-dim;
+                                        }
+                                    }
+                                }
+                                dots-ta := TouchArea {
+                                    clicked => {
+                                        root.playlist-menu-idx = i;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Open playlist detail view (empty state)
+            if root.open-playlist >= 0 && root.playlist-rows.length == 0: VerticalLayout {
                 alignment: center;
                 padding: 24px;
                 spacing: 8px;
                 Text {
-                    text: "No tracks played yet";
+                    text: root.open-playlist == 0 ? "No tracks played yet" : "Playlist is empty";
                     color: Theme.text;
                     font-size: 15px;
                     font-weight: 600;
                     horizontal-alignment: center;
                 }
                 Text {
-                    text: "Tracks you play on Deck A or Deck B will appear here automatically.";
+                    text: root.open-playlist == 0
+                        ? "Tracks you play on Deck A or Deck B will appear here automatically."
+                        : "Long-press any song in the Songs tab and choose Add to Playlist.";
                     color: Theme.text-dim;
                     font-size: 12px;
                     horizontal-alignment: center;
                     wrap: word-wrap;
                 }
             }
-            if root.history-rows.length > 0: Flickable {
+
+            // Open playlist detail view (track rows)
+            if root.open-playlist >= 0 && root.playlist-rows.length > 0: Flickable {
                 width: 100%;
                 height: 100%;
                 interactive: true;
                 content-width: self.width;
-                content-height: max(self.height, root.history-rows.length * root.row-h);
-                for row[i] in root.history-rows: Rectangle {
+                content-height: max(self.height, root.playlist-rows.length * root.row-h);
+                for row[i] in root.playlist-rows: Rectangle {
                     x: 0px;
                     y: i * root.row-h;
                     width: parent.width;
@@ -2507,8 +2740,23 @@ component PhoneLibraryScreen inherits Rectangle {
                                 }
                             }
                             TouchArea {
-                                clicked => {
-                                    root.load-history(i, root.target-deck);
+                                pointer-event(e) => {
+                                    if (e.kind == PointerEventKind.down) {
+                                        root.track-long-fired = false;
+                                        root.track-long-row = i;
+                                        root.track-long-in-playlist = true;
+                                        root.track-long-title = row.title;
+                                    } else if (e.kind == PointerEventKind.up) {
+                                        let was-long = root.track-long-fired;
+                                        root.track-long-row = -1;
+                                        root.track-long-fired = false;
+                                        if (!was-long) {
+                                            root.load-playlist-track(i, root.target-deck);
+                                        }
+                                    } else if (e.kind == PointerEventKind.cancel) {
+                                        root.track-long-row = -1;
+                                        root.track-long-fired = false;
+                                    }
                                 }
                             }
                         }
@@ -2524,7 +2772,7 @@ component PhoneLibraryScreen inherits Rectangle {
                                     tint: Theme.deck1;
                                     font-size: 12px;
                                     clicked => {
-                                        root.load-history(i, 0);
+                                        root.load-playlist-track(i, 0);
                                     }
                                 }
                                 PhoneButton {
@@ -2535,7 +2783,7 @@ component PhoneLibraryScreen inherits Rectangle {
                                     tint: Theme.deck2;
                                     font-size: 12px;
                                     clicked => {
-                                        root.load-history(i, 1);
+                                        root.load-playlist-track(i, 1);
                                     }
                                 }
                             }
@@ -2585,87 +2833,10 @@ component PhoneLibraryScreen inherits Rectangle {
             }
         }
 
-        // Sub-tab 3: Automix queue (scrollable Flickable)
-        if root.sub-tab == 3: VerticalLayout {
-            width: 100%;
-            height: 100%;
-            padding-top: 8px;
-            padding-bottom: 8px;
-            padding-left: 8px + root.inset-left;
-            padding-right: 8px + root.inset-right;
-            spacing: 8px;
-            HorizontalLayout {
-                height: 36px;
-                spacing: 6px;
-                PhoneButton {
-                    text: root.automix-on ? "Stop Automix" : "Start Automix";
-                    lit: root.automix-on;
-                    tint: Theme.automix;
-                    width: 124px;
-                    down => {
-                        root.automix-toggle();
-                    }
-                }
-                PhoneButton {
-                    text: "Mix now";
-                    width: 82px;
-                    down => {
-                        root.automix-mix-now();
-                    }
-                }
-                PhoneButton {
-                    text: "Skip";
-                    width: 64px;
-                    down => {
-                        root.automix-skip();
-                    }
-                }
-                Text {
-                    text: root.automix-status != "" ? root.automix-status : root.automix-total;
-                    color: Theme.text-dim;
-                    font-size: 11px;
-                    overflow: elide;
-                    vertical-alignment: center;
-                    horizontal-stretch: 1;
-                }
-            }
-            Flickable {
-                vertical-stretch: 1;
-                interactive: true;
-                content-width: self.width;
-                content-height: max(self.height, root.automix-list.length * 46px);
-                for item[i] in root.automix-list: Rectangle {
-                    x: 0px;
-                    y: i * 46px;
-                    width: parent.width;
-                    height: 46px;
-                    background: mod(i, 2) == 0 ? Theme.browser : Theme.panel;
-                    HorizontalLayout {
-                        padding-left: 10px;
-                        padding-right: 10px;
-                        spacing: 8px;
-                        VerticalLayout {
-                            horizontal-stretch: 1;
-                            alignment: center;
-                            Text { text: item.title; color: Theme.text; font-size: 13px; font-weight: 600; overflow: elide; }
-                            Text { text: item.artist; color: Theme.text-dim; font-size: 11px; overflow: elide; }
-                        }
-                        PhoneButton {
-                            text: "×";
-                            width: 34px;
-                            min-height: 30px;
-                            down => {
-                                root.queue-remove(i, i);
-                            }
-                        }
-                    }
-                }
-            }
-        }
         }
 
         Rectangle { height: 1px; background: Theme.edge; }
-        // Bottom Library sub-tabs (Songs | Played | Folders | Automix), djay Pro style
+        // Bottom Library sub-tabs (Songs | Playlists | Folders)
         Rectangle {
             height: 42px + root.inset-bottom;
             background: Theme.panel;
@@ -2678,11 +2849,535 @@ component PhoneLibraryScreen inherits Rectangle {
                     horizontal-stretch: 1;
                     height: 32px;
                     font-size: 12px;
-                    choices: ["Songs", "Played", "Folders", "Automix"];
+                    choices: ["Songs", "Playlists", "Folders"];
                     chosen: root.sub-tab;
                     picked(i) => {
                         root.sub-tab = i;
                         root.sort-menu-open = false;
+                        root.analyze-menu-open = false;
+                    }
+                }
+            }
+        }
+    }
+
+    // Playlist ⋮ action dropdown menu
+    if root.playlist-menu-idx >= 0 && root.playlist-menu-idx < root.playlists.length: Rectangle {
+        property <bool> is-builtin: root.playlists[root.playlist-menu-idx].builtin;
+        width: 100%;
+        height: 100%;
+        background: #00000060;
+        TouchArea {
+            clicked => {
+                root.playlist-menu-idx = -1;
+            }
+        }
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: min(parent.width - 32px, 280px);
+            height: pl-menu-col.preferred-height;
+            border-radius: 12px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            pl-menu-col := VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+                Text {
+                    text: root.playlists[root.playlist-menu-idx].name;
+                    color: Theme.text;
+                    font-size: 14px;
+                    font-weight: 700;
+                    overflow: elide;
+                    horizontal-alignment: center;
+                }
+                Rectangle { height: 1px; background: Theme.edge; }
+                Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-exp.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Export to CDJ USB";
+                        color: Theme.automix;
+                        font-size: 13px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    pm-exp := TouchArea {
+                        clicked => {
+                            let idx = root.playlist-menu-idx;
+                            root.playlist-menu-idx = -1;
+                            root.export-playlist(idx);
+                        }
+                    }
+                }
+                Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-amx.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Add All to Automix";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 500;
+                        vertical-alignment: center;
+                    }
+                    pm-amx := TouchArea {
+                        clicked => {
+                            let idx = root.playlist-menu-idx;
+                            root.playlist-menu-idx = -1;
+                            root.queue-playlist-automix(idx);
+                        }
+                    }
+                }
+                if is-builtin: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-save.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Save as Playlist…";
+                        color: Theme.accent;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    pm-save := TouchArea {
+                        clicked => {
+                            root.playlist-menu-idx = -1;
+                            root.prompt-mode = 3;
+                            root.prompt-target = 0;
+                            root.prompt-text = "My Set";
+                        }
+                    }
+                }
+                if is-builtin: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-clr.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Clear History";
+                        color: #ef4444;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    pm-clr := TouchArea {
+                        clicked => {
+                            root.playlist-menu-idx = -1;
+                            root.clear-history();
+                        }
+                    }
+                }
+                if !is-builtin: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-ren.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Rename";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 500;
+                        vertical-alignment: center;
+                    }
+                    pm-ren := TouchArea {
+                        clicked => {
+                            let idx = root.playlist-menu-idx;
+                            root.prompt-text = root.playlists[idx].name;
+                            root.prompt-target = idx;
+                            root.prompt-mode = 2;
+                            root.playlist-menu-idx = -1;
+                        }
+                    }
+                }
+                if !is-builtin: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-dup.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Duplicate";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 500;
+                        vertical-alignment: center;
+                    }
+                    pm-dup := TouchArea {
+                        clicked => {
+                            let idx = root.playlist-menu-idx;
+                            root.playlist-menu-idx = -1;
+                            root.duplicate-playlist(idx);
+                        }
+                    }
+                }
+                if !is-builtin: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: pm-del.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Delete Playlist";
+                        color: #ef4444;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    pm-del := TouchArea {
+                        clicked => {
+                            let idx = root.playlist-menu-idx;
+                            root.playlist-menu-idx = -1;
+                            root.delete-playlist(idx);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Long-press Track Action Menu (Analyze, Add to Playlist, Automix, Move/Remove in playlist)
+    if root.track-menu-row >= 0: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000060;
+        TouchArea {
+            clicked => {
+                root.track-menu-row = -1;
+            }
+        }
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: min(parent.width - 32px, 260px);
+            height: tr-menu-col.preferred-height;
+            border-radius: 12px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            tr-menu-col := VerticalLayout {
+                padding: 8px;
+                spacing: 4px;
+                Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: tm-an.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Analyze Track";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    tm-an := TouchArea {
+                        clicked => {
+                            let r = root.track-menu-row;
+                            let in-pl = root.track-menu-in-playlist;
+                            root.track-menu-row = -1;
+                            if (in-pl) {
+                                root.analyze-playlist-track(r);
+                            } else {
+                                root.analyze-track(r);
+                            }
+                        }
+                    }
+                }
+                if !root.track-menu-in-playlist: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: tm-pl.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Add to Playlist…";
+                        color: Theme.accent;
+                        font-size: 13px;
+                        font-weight: 700;
+                        vertical-alignment: center;
+                    }
+                    tm-pl := TouchArea {
+                        clicked => {
+                            let r = root.track-menu-row;
+                            root.track-menu-row = -1;
+                            root.playlist-picker-row = r;
+                        }
+                    }
+                }
+                if !root.track-menu-in-playlist: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: tm-amx.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Add to Automix Queue";
+                        color: Theme.text;
+                        font-size: 13px;
+                        font-weight: 500;
+                        vertical-alignment: center;
+                    }
+                    tm-amx := TouchArea {
+                        clicked => {
+                            let r = root.track-menu-row;
+                            root.track-menu-row = -1;
+                            root.queue-add(r);
+                        }
+                    }
+                }
+                if root.track-menu-in-playlist && root.open-playlist > 0: HorizontalLayout {
+                    height: 36px;
+                    spacing: 6px;
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "Move Up";
+                        font-size: 12px;
+                        down => {
+                            let r = root.track-menu-row;
+                            root.track-menu-row = -1;
+                            root.move-playlist-track(root.open-playlist, r, -1);
+                        }
+                    }
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "Move Down";
+                        font-size: 12px;
+                        down => {
+                            let r = root.track-menu-row;
+                            root.track-menu-row = -1;
+                            root.move-playlist-track(root.open-playlist, r, 1);
+                        }
+                    }
+                }
+                if root.track-menu-in-playlist && root.open-playlist > 0: Rectangle {
+                    height: 38px;
+                    border-radius: 7px;
+                    background: tm-rem.pressed ? Theme.control-pressed : transparent;
+                    Text {
+                        x: 12px;
+                        width: parent.width - 24px;
+                        height: 100%;
+                        text: "Remove from Playlist";
+                        color: #ef4444;
+                        font-size: 13px;
+                        font-weight: 600;
+                        vertical-alignment: center;
+                    }
+                    tm-rem := TouchArea {
+                        clicked => {
+                            let r = root.track-menu-row;
+                            root.track-menu-row = -1;
+                            root.remove-from-playlist(root.open-playlist, r);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Add-to-Playlist picker modal
+    if root.playlist-picker-row >= 0: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000060;
+        TouchArea {
+            clicked => {
+                root.playlist-picker-row = -1;
+            }
+        }
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: (parent.height - self.height) / 2;
+            width: min(parent.width - 32px, 300px);
+            height: min(parent.height - 64px, max(130px, root.playlists.length * 42px + 94px));
+            border-radius: 12px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            VerticalLayout {
+                padding: 8px;
+                spacing: 6px;
+                Text {
+                    text: "Add to Playlist";
+                    color: Theme.text;
+                    font-size: 14px;
+                    font-weight: 700;
+                    horizontal-alignment: center;
+                }
+                PhoneButton {
+                    text: "+ New Playlist";
+                    lit: true;
+                    tint: Theme.accent;
+                    min-height: 34px;
+                    font-size: 12px;
+                    down => {
+                        let r = root.playlist-picker-row;
+                        root.playlist-picker-row = -1;
+                        root.prompt-mode = 4;
+                        root.prompt-target = r;
+                        root.prompt-text = "";
+                    }
+                }
+                Flickable {
+                    vertical-stretch: 1;
+                    min-height: 0px;
+                    preferred-height: 0px;
+                    interactive: true;
+                    content-width: self.width;
+                    content-height: max(self.height, max(0, root.playlists.length - 1) * 40px);
+                    VerticalLayout {
+                        width: parent.width;
+                        height: self.preferred-height;
+                        spacing: 2px;
+                        for pl[i] in root.playlists: Rectangle {
+                            visible: !pl.builtin;
+                            height: pl.builtin ? 0px : 38px;
+                            border-radius: 7px;
+                            background: pick-pl-ta.pressed ? Theme.control-pressed : transparent;
+                            HorizontalLayout {
+                                padding-left: 12px;
+                                padding-right: 12px;
+                                Text {
+                                    text: pl.name;
+                                    color: Theme.text;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    vertical-alignment: center;
+                                    horizontal-stretch: 1;
+                                    overflow: elide;
+                                }
+                                Text {
+                                    text: pl.count;
+                                    color: Theme.text-dim;
+                                    font-size: 11px;
+                                    vertical-alignment: center;
+                                }
+                            }
+                            pick-pl-ta := TouchArea {
+                                clicked => {
+                                    let r = root.playlist-picker-row;
+                                    root.playlist-picker-row = -1;
+                                    root.add-to-playlist(r, i);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // Inline Playlist Name Prompt (New / Rename / Save Recently Played)
+    if root.prompt-mode > 0: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000070;
+        TouchArea {
+            clicked => {
+                root.prompt-mode = 0;
+            }
+        }
+        Rectangle {
+            x: (parent.width - self.width) / 2;
+            y: max(24px + root.inset-top, (parent.height - self.height) / 3);
+            width: min(parent.width - 32px, 310px);
+            height: 148px;
+            border-radius: 12px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.accent.with-alpha(0.7);
+            TouchArea { }
+            VerticalLayout {
+                padding: 14px;
+                spacing: 12px;
+                Text {
+                    text: root.prompt-mode == 2 ? "Rename Playlist"
+                        : root.prompt-mode == 3 ? "Save Recently Played"
+                        : "New Playlist";
+                    color: Theme.text;
+                    font-size: 14px;
+                    font-weight: 700;
+                }
+                Rectangle {
+                    height: 36px;
+                    border-radius: 8px;
+                    background: Theme.well;
+                    border-width: 1px;
+                    border-color: Theme.border;
+                    HorizontalLayout {
+                        padding-left: 10px;
+                        padding-right: 10px;
+                        TextInput {
+                            text <=> root.prompt-text;
+                            color: Theme.text;
+                            font-size: 13px;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                            single-line: true;
+                        }
+                    }
+                }
+                HorizontalLayout {
+                    spacing: 8px;
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "Cancel";
+                        min-height: 34px;
+                        font-size: 12px;
+                        down => {
+                            root.prompt-mode = 0;
+                        }
+                    }
+                    PhoneButton {
+                        horizontal-stretch: 1;
+                        text: "Save";
+                        lit: true;
+                        tint: Theme.accent;
+                        min-height: 34px;
+                        font-size: 12px;
+                        down => {
+                            let mode = root.prompt-mode;
+                            let target = root.prompt-target;
+                            let name = root.prompt-text;
+                            root.prompt-mode = 0;
+                            if (mode == 1) {
+                                root.create-playlist(name);
+                            } else if (mode == 2) {
+                                root.rename-playlist(target, name);
+                            } else if (mode == 3) {
+                                root.save-history-as-playlist(name);
+                            } else if (mode == 4) {
+                                root.create-playlist(name);
+                                root.add-to-playlist(target, -1);
+                            }
+                        }
                     }
                 }
             }
@@ -2695,10 +3390,8 @@ component PhoneLibraryScreen inherits Rectangle {
         height: 100%;
         background: #00000050;
         TouchArea {
-            pointer-event(e) => {
-                if (e.kind == PointerEventKind.down) {
-                    root.analyze-menu-open = false;
-                }
+            clicked => {
+                root.analyze-menu-open = false;
             }
         }
         Rectangle {
@@ -2770,10 +3463,8 @@ component PhoneLibraryScreen inherits Rectangle {
         height: 100%;
         background: #00000050;
         TouchArea {
-            pointer-event(e) => {
-                if (e.kind == PointerEventKind.down) {
-                    root.sort-menu-open = false;
-                }
+            clicked => {
+                root.sort-menu-open = false;
             }
         }
         Rectangle {
@@ -2879,6 +3570,14 @@ component PhoneSettingsScreen inherits Rectangle {
     in property <bool> analysis-accurate: true;
     in property <int> bpm-range: 0;
     in property <bool> on-the-go: false;
+    in property <bool> recording: false;
+    in property <string> recording-duration;
+    in property <bool> automix-on: false;
+    in property <string> automix-status;
+    in property <string> automix-total;
+    in property <int> automix-length: 0;
+    in property <int> automix-style: 0;
+    in property <bool> automix-repeat: false;
     callback close();
     callback audio-pick(int, int, int, bool);
     callback wave-look(int, int);
@@ -2889,6 +3588,13 @@ component PhoneSettingsScreen inherits Rectangle {
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
+    callback toggle-recording();
+    callback automix-toggle();
+    callback automix-mix-now();
+    callback automix-skip();
+    callback automix-set-length(int);
+    callback automix-set-style(int);
+    callback automix-set-repeat(bool);
     callback clear-history();
 
     // 0 = Audio, 1 = Controllers, 2 = Waveforms, 3 = Library, 4 = About
@@ -2923,6 +3629,53 @@ component PhoneSettingsScreen inherits Rectangle {
                     font-weight: 700;
                     vertical-alignment: center;
                     horizontal-stretch: 1;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    Rectangle {
+                        width: root.recording ? 86px : 34px;
+                        height: 30px;
+                        border-radius: 15px;
+                        background: root.recording ? #ef4444.with-alpha(0.22)
+                            : rec-ta.pressed ? Theme.control-pressed : Theme.control;
+                        border-width: 1px;
+                        border-color: root.recording ? #ef4444 : Theme.border;
+                        HorizontalLayout {
+                            alignment: center;
+                            spacing: 6px;
+                            padding-left: root.recording ? 10px : 0px;
+                            padding-right: root.recording ? 10px : 0px;
+                            VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: root.recording ? 10px : 14px;
+                                    height: root.recording ? 10px : 14px;
+                                    border-radius: root.recording ? 5px : 7px;
+                                    background: root.recording ? #ef4444 : transparent;
+                                    border-width: root.recording ? 0px : 1.5px;
+                                    border-color: #ef4444;
+                                    if !root.recording: Rectangle {
+                                        width: 8px;
+                                        height: 8px;
+                                        border-radius: 4px;
+                                        background: #ef4444;
+                                    }
+                                }
+                            }
+                            if root.recording: Text {
+                                text: root.recording-duration != "" ? root.recording-duration : "00:00";
+                                color: #ff6b6b;
+                                font-size: 12px;
+                                font-weight: 700;
+                                vertical-alignment: center;
+                            }
+                        }
+                        rec-ta := TouchArea {
+                            clicked => {
+                                root.toggle-recording();
+                            }
+                        }
+                    }
                 }
                 VerticalLayout {
                     alignment: center;
@@ -3366,6 +4119,89 @@ component PhoneSettingsScreen inherits Rectangle {
 
                     // ===== SECTION 3: LIBRARY =====
                     if root.section == 3: SettingsCard {
+                        heading: "AUTOMIX";
+                        HorizontalLayout {
+                            spacing: 12px;
+                            VerticalLayout {
+                                horizontal-stretch: 1;
+                                spacing: 2px;
+                                Text {
+                                    text: root.automix-on ? "Automix Active" : "Enable Automix";
+                                    color: root.automix-on ? Theme.automix : Theme.text;
+                                    font-size: 14px;
+                                    font-weight: 700;
+                                }
+                                Text {
+                                    text: root.automix-status != "" ? root.automix-status
+                                        : root.automix-total != "" ? root.automix-total
+                                        : "Automatically transitions between queued tracks or your current playlist.";
+                                    color: Theme.text-dim;
+                                    font-size: 11px;
+                                    wrap: word-wrap;
+                                }
+                            }
+                            VerticalLayout {
+                                alignment: center;
+                                Rectangle {
+                                    width: 48px;
+                                    height: 28px;
+                                    border-radius: 14px;
+                                    background: root.automix-on ? Theme.automix : Theme.control;
+                                    border-width: 1px;
+                                    border-color: root.automix-on ? Theme.automix : Theme.border;
+                                    Rectangle {
+                                        x: root.automix-on ? parent.width - self.width - 3px : 3px;
+                                        y: 3px;
+                                        width: 22px;
+                                        height: 22px;
+                                        border-radius: 11px;
+                                        background: #ffffff;
+                                    }
+                                    TouchArea {
+                                        clicked => {
+                                            root.automix-toggle();
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if root.automix-on: HorizontalLayout {
+                            spacing: 8px;
+                            PhoneButton {
+                                horizontal-stretch: 1;
+                                text: "Mix Now";
+                                min-height: 34px;
+                                font-size: 12px;
+                                down => {
+                                    root.automix-mix-now();
+                                }
+                            }
+                            PhoneButton {
+                                horizontal-stretch: 1;
+                                text: "Skip Track";
+                                min-height: 34px;
+                                font-size: 12px;
+                                down => {
+                                    root.automix-skip();
+                                }
+                            }
+                        }
+                        VerticalLayout {
+                            spacing: 6px;
+                            Text { text: "Mix Style"; color: Theme.text-dim; font-size: 11px; font-weight: 600; }
+                            Segments {
+                                height: 34px;
+                                font-size: 12px;
+                                choices: ["Smooth", "Bass Swap", "Cut"];
+                                chosen: root.automix-style;
+                                picked(i) => {
+                                    root.automix-set-style(i);
+                                }
+                            }
+                        }
+                    }
+
+                    if root.section == 3: SettingsCard {
                         heading: "MUSIC FOLDER";
                         HorizontalLayout {
                             spacing: 10px;
@@ -3538,9 +4374,16 @@ export component PhoneLayout inherits Rectangle {
     in property <bool> can-pick-folder;
     in property <bool> analyzing: false;
     in property <string> analyze-progress;
+    in property <bool> exporting: false;
+    in property <string> export-progress;
+    in property <bool> recording: false;
+    in property <string> recording-duration;
     in property <bool> analysis-accurate: true;
     in property <int> bpm-range: 0;
     in property <bool> on-the-go: false;
+    in property <[PlaylistItem]> playlists;
+    in-out property <int> open-playlist: -1;
+    in property <[TrackRow]> playlist-rows;
     in property <int> library-sort: 0;
     in property <bool> library-sort-desc: false;
     in property <string> controllers;
@@ -3559,6 +4402,9 @@ export component PhoneLayout inherits Rectangle {
     in property <string> automix-total;
     in property <bool> automix-on;
     in property <string> automix-status;
+    in property <int> automix-length: 0;
+    in property <int> automix-style: 0;
+    in property <bool> automix-repeat: false;
 
     callback audio-pick(int, int, int, bool);
     callback wave-look(int, int);
@@ -3575,9 +4421,24 @@ export component PhoneLayout inherits Rectangle {
     callback pick-folder();
     callback analyze-library();
     callback reanalyze-library();
+    callback analyze-track(int);
+    callback analyze-playlist-track(int);
+    callback open-playlist-at(int);
+    callback create-playlist(string);
+    callback rename-playlist(int, string);
+    callback duplicate-playlist(int);
+    callback delete-playlist(int);
+    callback add-to-playlist(int, int);
+    callback remove-from-playlist(int, int);
+    callback move-playlist-track(int, int, int);
+    callback load-playlist-track(int, int);
+    callback export-playlist(int);
+    callback queue-playlist-automix(int);
+    callback save-history-as-playlist(string);
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
+    callback toggle-recording();
     callback sort-library(int);
     callback search-library(string);
     callback make-hq(int);
@@ -3586,6 +4447,9 @@ export component PhoneLayout inherits Rectangle {
     callback automix-toggle();
     callback automix-mix-now();
     callback automix-skip();
+    callback automix-set-length(int);
+    callback automix-set-style(int);
+    callback automix-set-repeat(bool);
 
     // Active center mode: 0 = Wave, 1 = Mix, 2 = Pads, 3 = FX
     in-out property <int> mode: 0;
@@ -4372,21 +5236,22 @@ export component PhoneLayout inherits Rectangle {
         current-folder: root.current-folder;
         rows: root.rows;
         history-rows: root.history-rows;
+        playlists: root.playlists;
+        open-playlist <=> root.open-playlist;
+        playlist-rows: root.playlist-rows;
         selected <=> root.selected;
         target-deck: root.library-target;
         folder-name: root.folder;
         duration: root.duration;
         status: root.status;
         analyze-progress: root.analyze-progress;
+        exporting: root.exporting;
+        export-progress: root.export-progress;
         can-pick-folder: root.can-pick-folder;
         analyzing: root.analyzing;
         sort-by: root.library-sort;
         sort-desc: root.library-sort-desc;
         search-query <=> root.library-query;
-        automix-list: root.automix-list;
-        automix-total: root.automix-total;
-        automix-on: root.automix-on;
-        automix-status: root.automix-status;
         close => {
             root.library-open = false;
         }
@@ -4407,18 +5272,6 @@ export component PhoneLayout inherits Rectangle {
         queue-add(r) => {
             root.queue-add(r);
         }
-        queue-remove(a, b) => {
-            root.queue-remove(a, b);
-        }
-        automix-toggle => {
-            root.automix-toggle();
-        }
-        automix-mix-now => {
-            root.automix-mix-now();
-        }
-        automix-skip => {
-            root.automix-skip();
-        }
         pick-folder => {
             root.pick-folder();
         }
@@ -4430,6 +5283,49 @@ export component PhoneLayout inherits Rectangle {
         }
         reanalyze-library => {
             root.reanalyze-library();
+        }
+        analyze-track(r) => {
+            root.analyze-track(r);
+        }
+        analyze-playlist-track(r) => {
+            root.analyze-playlist-track(r);
+        }
+        open-playlist-at(i) => {
+            root.open-playlist-at(i);
+        }
+        create-playlist(n) => {
+            root.create-playlist(n);
+        }
+        rename-playlist(i, n) => {
+            root.rename-playlist(i, n);
+        }
+        duplicate-playlist(i) => {
+            root.duplicate-playlist(i);
+        }
+        delete-playlist(i) => {
+            root.delete-playlist(i);
+        }
+        add-to-playlist(r, p) => {
+            root.add-to-playlist(r, p);
+        }
+        remove-from-playlist(p, r) => {
+            root.remove-from-playlist(p, r);
+        }
+        move-playlist-track(p, r, d) => {
+            root.move-playlist-track(p, r, d);
+        }
+        load-playlist-track(r, d) => {
+            root.load-playlist-track(r, d);
+            root.library-open = false;
+        }
+        export-playlist(p) => {
+            root.export-playlist(p);
+        }
+        queue-playlist-automix(p) => {
+            root.queue-playlist-automix(p);
+        }
+        save-history-as-playlist(n) => {
+            root.save-history-as-playlist(n);
         }
         sort-library(c) => {
             root.sort-library(c);
@@ -4506,6 +5402,14 @@ export component PhoneLayout inherits Rectangle {
         analysis-accurate: root.analysis-accurate;
         bpm-range: root.bpm-range;
         on-the-go: root.on-the-go;
+        recording: root.recording;
+        recording-duration: root.recording-duration;
+        automix-on: root.automix-on;
+        automix-status: root.automix-status;
+        automix-total: root.automix-total;
+        automix-length: root.automix-length;
+        automix-style: root.automix-style;
+        automix-repeat: root.automix-repeat;
         close => {
             root.settings-open = false;
         }
@@ -4535,6 +5439,27 @@ export component PhoneLayout inherits Rectangle {
         }
         set-on-the-go(on) => {
             root.set-on-the-go(on);
+        }
+        toggle-recording => {
+            root.toggle-recording();
+        }
+        automix-toggle => {
+            root.automix-toggle();
+        }
+        automix-mix-now => {
+            root.automix-mix-now();
+        }
+        automix-skip => {
+            root.automix-skip();
+        }
+        automix-set-length(i) => {
+            root.automix-set-length(i);
+        }
+        automix-set-style(i) => {
+            root.automix-set-style(i);
+        }
+        automix-set-repeat(on) => {
+            root.automix-set-repeat(on);
         }
         clear-history => {
             root.clear-history();
