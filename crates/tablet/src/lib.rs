@@ -1534,7 +1534,6 @@ pub fn run() -> Result<(), slint::PlatformError> {
     window.set_can_pick_folder(folder::CAN_PICK);
     window.set_analysis_accurate(accurate);
     window.set_bpm_range(bpm_range_idx as i32);
-    window.set_fx_style(settings::fx_style());
     window.set_on_the_go(settings::on_the_go());
     {
         let window_weak = window.as_weak();
@@ -1566,16 +1565,6 @@ pub fn run() -> Result<(), slint::PlatformError> {
             opendj_engine::analysis::set_bpm_range(lo as f64, hi as f64);
             if let Some(w) = window_weak.upgrade() {
                 w.set_bpm_range(i as i32);
-            }
-        });
-    }
-    {
-        let window_weak = window.as_weak();
-        window.on_set_fx_style(move |style| {
-            let s = style.clamp(0, 1);
-            settings::set_fx_style(s);
-            if let Some(w) = window_weak.upgrade() {
-                w.set_fx_style(s);
             }
         });
     }

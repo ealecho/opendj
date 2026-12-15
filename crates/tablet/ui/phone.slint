@@ -1704,277 +1704,9 @@ component PhoneFxRow inherits Rectangle {
     }
 }
 
-// Compact CDJ/DJM Sound Color FX control for one deck (preset selector + bipolar knob).
-component PhoneColorFxCard inherits Rectangle {
-    in property <int> deck;
-    in property <color> tint;
-    property <string> unit: "[QuickEffectRack1_[Channel" + (deck + 1) + "]]";
-    property <int> preset-idx: Controls.resolve(unit, "loaded_chain_preset");
-    property <int> preset: Controls.value(preset-idx, Controls.tick);
-    property <int> count: max(EffectList.color-fx.length, 1);
-    border-radius: 8px;
-    background: Theme.well;
-    border-width: 1px;
-    border-color: Theme.border;
-    VerticalLayout {
-        padding: 8px;
-        spacing: 6px;
-        alignment: center;
-        HorizontalLayout {
-            height: 28px;
-            spacing: 4px;
-            Text {
-                text: root.deck == 0 ? "CH A" : "CH B";
-                color: root.tint;
-                font-size: 11px;
-                font-weight: 700;
-                vertical-alignment: center;
-                width: 34px;
-            }
-            Rectangle {
-                width: 28px;
-                border-radius: 5px;
-                background: p-prev.pressed ? Theme.control-pressed : Theme.control;
-                Text { text: "‹"; color: Theme.text-dim; font-size: 16px; }
-                p-prev := TouchArea {
-                    clicked => {
-                        Controls.set-value(root.preset-idx, root.preset <= 1 ? root.count : root.preset - 1);
-                    }
-                }
-            }
-            Text {
-                horizontal-stretch: 1;
-                text: root.preset >= 1 && root.preset <= EffectList.color-fx.length ? EffectList.color-fx[root.preset - 1] : "Filter";
-                color: Theme.text;
-                font-size: 12px;
-                font-weight: 700;
-                horizontal-alignment: center;
-                vertical-alignment: center;
-                overflow: elide;
-            }
-            Rectangle {
-                width: 28px;
-                border-radius: 5px;
-                background: p-next.pressed ? Theme.control-pressed : Theme.control;
-                Text { text: "›"; color: Theme.text-dim; font-size: 16px; }
-                p-next := TouchArea {
-                    clicked => {
-                        Controls.set-value(root.preset-idx, root.preset >= root.count ? 1 : root.preset + 1);
-                    }
-                }
-            }
-        }
-        HorizontalLayout {
-            alignment: center;
-            ControlKnob {
-                group: root.unit;
-                key: "super1";
-                label: "COLOR";
-                size: 40px;
-                look: 4;
-                arc-color: root.tint;
-            }
-        }
-    }
-}
-
-// Pioneer DJM / CDJ-style global Beat FX panel (EffectUnit5):
-// Channel assign (CH A / CH B / MASTER), Effect selector, Beat stepper, Level/Depth, big ON/OFF.
-component PhoneCdjBeatFx inherits Rectangle {
-    in property <[FxChoice]> choices;
-    callback open-picker(string);
-    property <string> unit: "[EffectRack1_EffectUnit5]";
-    property <string> fx: "[EffectRack1_EffectUnit5_Effect1]";
-    property <int> on-idx: Controls.resolve(fx, "enabled");
-    property <bool> on: Controls.value(on-idx, Controls.tick) > 0;
-    property <int> loaded-idx: Controls.resolve(fx, "loaded_effect");
-    property <int> loaded: Controls.value(loaded-idx, Controls.tick);
-    property <string> name: loaded >= 1 && loaded <= EffectList.names.length ? EffectList.names[loaded - 1] : "Echo";
-    property <int> beats-idx: Controls.resolve(fx, "beats");
-    property <float> beats: Controls.value(beats-idx, Controls.tick);
-    property <int> ch1-idx: Controls.resolve(unit, "group_[Channel1]_enable");
-    property <int> ch2-idx: Controls.resolve(unit, "group_[Channel2]_enable");
-    property <int> mstr-idx: Controls.resolve(unit, "group_[Master]_enable");
-    property <bool> ch1: Controls.value(ch1-idx, Controls.tick) > 0;
-    property <bool> ch2: Controls.value(ch2-idx, Controls.tick) > 0;
-    property <bool> mstr: Controls.value(mstr-idx, Controls.tick) > 0;
-    border-radius: 10px;
-    background: Theme.well;
-    border-width: 1px;
-    border-color: root.on ? Theme.accent : Theme.border;
-    VerticalLayout {
-        padding: 10px;
-        spacing: 8px;
-        // Channel assign pills: CH A | CH B | MASTER
-        HorizontalLayout {
-            height: 28px;
-            spacing: 6px;
-            Text {
-                text: "BEAT FX";
-                color: Theme.label;
-                font-size: 11px;
-                font-weight: 700;
-                vertical-alignment: center;
-                width: 56px;
-            }
-            for ch in [
-                { label: "CH A", lit: root.ch1, tint: Theme.deck1, idx: root.ch1-idx },
-                { label: "CH B", lit: root.ch2, tint: Theme.deck2, idx: root.ch2-idx },
-                { label: "MASTER", lit: root.mstr, tint: Theme.accent, idx: root.mstr-idx },
-            ]: Rectangle {
-                horizontal-stretch: 1;
-                border-radius: 6px;
-                background: ch.lit ? ch.tint.with-alpha(0.24) : ch-ta.pressed ? Theme.control-pressed : Theme.control;
-                border-width: 1px;
-                border-color: ch.lit ? ch.tint : Theme.border;
-                Text {
-                    text: ch.label;
-                    color: ch.lit ? ch.tint : Theme.text-dim;
-                    font-size: 11px;
-                    font-weight: 700;
-                }
-                ch-ta := TouchArea {
-                    clicked => {
-                        Controls.toggle(ch.idx);
-                    }
-                }
-            }
-        }
-        // Effect selector: < Effect Name ▾ >
-        HorizontalLayout {
-            height: 36px;
-            spacing: 6px;
-            StepperPart { width: 34px; index: Controls.resolve(root.fx, "prev_effect"); text: "‹"; font-size: 20px; label-color: Theme.text-dim; }
-            Rectangle {
-                horizontal-stretch: 1;
-                border-radius: 7px;
-                background: pick-ta.pressed ? Theme.control-pressed : Theme.control;
-                border-width: 1px;
-                border-color: Theme.border;
-                HorizontalLayout {
-                    alignment: center;
-                    spacing: 6px;
-                    Text {
-                        text: root.name;
-                        color: root.on ? Theme.accent : Theme.text;
-                        font-size: 14px;
-                        font-weight: 700;
-                        vertical-alignment: center;
-                    }
-                    VerticalLayout {
-                        alignment: center;
-                        Path {
-                            width: 8px;
-                            height: 5px;
-                            viewbox-width: 8;
-                            viewbox-height: 5;
-                            stroke: root.on ? Theme.accent : Theme.text-dim;
-                            stroke-width: 1.5px;
-                            commands: "M 1 1 L 4 4 L 7 1";
-                        }
-                    }
-                }
-                pick-ta := TouchArea {
-                    clicked => {
-                        root.open-picker(root.fx);
-                    }
-                }
-            }
-            StepperPart { width: 34px; index: Controls.resolve(root.fx, "next_effect"); text: "›"; font-size: 20px; label-color: Theme.text-dim; }
-        }
-        // Beat stepper + Level/Depth knob + Big CDJ ON/OFF button
-        HorizontalLayout {
-            vertical-stretch: 1;
-            spacing: 10px;
-            VerticalLayout {
-                horizontal-stretch: 1;
-                alignment: center;
-                spacing: 6px;
-                if root.beats > 0: Rectangle {
-                    height: 36px;
-                    border-radius: 7px;
-                    background: Theme.control;
-                    border-width: 1px;
-                    border-color: Theme.border;
-                    clip: true;
-                    HorizontalLayout {
-                        Rectangle {
-                            width: 38px;
-                            background: bl.pressed ? Theme.control-pressed : transparent;
-                            Text { text: "‹"; color: Theme.text-dim; font-size: 20px; }
-                            bl := TouchArea {
-                                pointer-event(e) => {
-                                    if (e.kind == PointerEventKind.down && root.beats > 1 / 16) {
-                                        Controls.set-value(root.beats-idx, root.beats / 2);
-                                    }
-                                }
-                            }
-                        }
-                        Text {
-                            horizontal-stretch: 1;
-                            text: (root.beats < 1 ? "1/" + round(1 / root.beats) : round(root.beats)) + " BEAT";
-                            color: Theme.text;
-                            font-size: 13px;
-                            font-weight: 700;
-                            horizontal-alignment: center;
-                            vertical-alignment: center;
-                        }
-                        Rectangle {
-                            width: 38px;
-                            background: br.pressed ? Theme.control-pressed : transparent;
-                            Text { text: "›"; color: Theme.text-dim; font-size: 20px; }
-                            br := TouchArea {
-                                pointer-event(e) => {
-                                    if (e.kind == PointerEventKind.down && root.beats < 4) {
-                                        Controls.set-value(root.beats-idx, root.beats * 2);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                Rectangle {
-                    height: 44px;
-                    border-radius: 22px;
-                    background: root.on ? Theme.accent : on-btn.pressed ? Theme.control-pressed : Theme.control;
-                    border-width: 2px;
-                    border-color: root.on ? Theme.accent : Theme.border;
-                    Text {
-                        text: root.on ? "ON" : "OFF";
-                        color: root.on ? Theme.on-selection : Theme.text;
-                        font-size: 14px;
-                        font-weight: 700;
-                    }
-                    on-btn := TouchArea {
-                        pointer-event(e) => {
-                            if (e.kind == PointerEventKind.down) {
-                                Controls.toggle(root.on-idx);
-                            }
-                        }
-                    }
-                    TouchMark { kind: 3; group: root.fx; key: "enabled"; }
-                }
-            }
-            VerticalLayout {
-                alignment: center;
-                ControlKnob {
-                    group: root.fx;
-                    key: "meta";
-                    label: "LEVEL";
-                    size: 48px;
-                    look: 4;
-                    arc-color: Theme.accent;
-                }
-            }
-        }
-    }
-}
-
-// Spacious phone FX stage: supports both djay-style Deck FX (fx-style == 0)
-// and Pioneer CDJ Beat FX + Sound Color FX (fx-style == 1).
+// Spacious phone FX stage: 3 independent Deck FX slots per deck.
 component PhoneFxStage inherits Rectangle {
     in property <bool> portrait;
-    in property <int> fx-style: 0;
     in property <[FxChoice]> choices;
     in property <length> inset-left: 0px;
     in property <length> inset-right: 0px;
@@ -1986,7 +1718,7 @@ component PhoneFxStage inherits Rectangle {
     changed picker-open => { root.picker-changed(root.picker-open); }
     background: Theme.panel;
 
-    if root.fx-style == 0 && !root.portrait: HorizontalLayout {
+    if !root.portrait: HorizontalLayout {
         padding-top: 6px;
         padding-bottom: 6px + root.inset-bottom;
         padding-left: 6px + root.inset-left;
@@ -2007,7 +1739,7 @@ component PhoneFxStage inherits Rectangle {
         }
     }
 
-    if root.fx-style == 0 && root.portrait: VerticalLayout {
+    if root.portrait: VerticalLayout {
         padding-top: 8px;
         padding-bottom: 8px + root.inset-bottom;
         padding-left: 8px + root.inset-left;
@@ -2030,50 +1762,6 @@ component PhoneFxStage inherits Rectangle {
             open-picker(target) => {
                 root.picking-fx = target;
             }
-        }
-    }
-
-    // CDJ-style Beat FX + Sound Color FX (Landscape)
-    if root.fx-style == 1 && !root.portrait: HorizontalLayout {
-        padding-top: 8px;
-        padding-bottom: 8px + root.inset-bottom;
-        padding-left: 8px + root.inset-left;
-        padding-right: 8px + root.inset-right;
-        spacing: 10px;
-        VerticalLayout {
-            horizontal-stretch: 1;
-            spacing: 8px;
-            PhoneColorFxCard { vertical-stretch: 1; deck: 0; tint: Theme.deck1; }
-            PhoneColorFxCard { vertical-stretch: 1; deck: 1; tint: Theme.deck2; }
-        }
-        PhoneCdjBeatFx {
-            horizontal-stretch: 2;
-            choices: root.choices;
-            open-picker(target) => {
-                root.picking-fx = target;
-            }
-        }
-    }
-
-    // CDJ-style Beat FX + Sound Color FX (Portrait)
-    if root.fx-style == 1 && root.portrait: VerticalLayout {
-        padding-top: 8px;
-        padding-bottom: 8px + root.inset-bottom;
-        padding-left: 8px + root.inset-left;
-        padding-right: 8px + root.inset-right;
-        spacing: 10px;
-        PhoneCdjBeatFx {
-            vertical-stretch: 2;
-            choices: root.choices;
-            open-picker(target) => {
-                root.picking-fx = target;
-            }
-        }
-        HorizontalLayout {
-            vertical-stretch: 1;
-            spacing: 8px;
-            PhoneColorFxCard { horizontal-stretch: 1; deck: 0; tint: Theme.deck1; }
-            PhoneColorFxCard { horizontal-stretch: 1; deck: 1; tint: Theme.deck2; }
         }
     }
 
@@ -2205,7 +1893,6 @@ component PhoneLibraryScreen inherits Rectangle {
     callback analyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
-    callback set-fx-style(int);
     callback set-on-the-go(bool);
     callback sort-library(int);
     callback search-library(string);
@@ -3084,7 +2771,6 @@ component PhoneSettingsScreen inherits Rectangle {
     in property <string> analyze-progress;
     in property <bool> analysis-accurate: true;
     in property <int> bpm-range: 0;
-    in property <int> fx-style: 0;
     in property <bool> on-the-go: false;
     callback close();
     callback audio-pick(int, int, int, bool);
@@ -3094,7 +2780,6 @@ component PhoneSettingsScreen inherits Rectangle {
     callback analyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
-    callback set-fx-style(int);
     callback set-on-the-go(bool);
     callback clear-history();
 
@@ -3163,6 +2848,7 @@ component PhoneSettingsScreen inherits Rectangle {
                     chosen: root.section;
                     picked(i) => {
                         root.section = i;
+                        settings-flick.content-y = 0px;
                     }
                 }
             }
@@ -3172,6 +2858,8 @@ component PhoneSettingsScreen inherits Rectangle {
         // Main body: Landscape sidebar + scrollable detail pane, or Portrait detail pane
         HorizontalLayout {
             vertical-stretch: 1;
+            min-height: 0px;
+            preferred-height: 0px;
 
             if !root.portrait: Rectangle {
                 width: 168px + root.inset-left;
@@ -3221,6 +2909,7 @@ component PhoneSettingsScreen inherits Rectangle {
                             pointer-event(e) => {
                                 if (e.kind == PointerEventKind.down) {
                                     root.section = idx;
+                                    settings-flick.content-y = 0px;
                                 }
                             }
                         }
@@ -3239,16 +2928,19 @@ component PhoneSettingsScreen inherits Rectangle {
             }
             if !root.portrait: Rectangle { width: 1px; background: Theme.edge; }
 
-            Flickable {
+            settings-flick := Flickable {
                 horizontal-stretch: 1;
                 vertical-stretch: 1;
+                min-height: 0px;
+                preferred-height: 0px;
                 interactive: true;
                 content-width: self.width;
-                content-height: max(self.height, detail-col.preferred-height);
+                content-height: detail-col.preferred-height;
                 detail-col := VerticalLayout {
                     width: parent.width;
+                    height: self.preferred-height;
                     padding-top: 14px;
-                    padding-bottom: 14px + root.inset-bottom;
+                    padding-bottom: 24px + root.inset-bottom;
                     padding-left: 14px + (root.portrait ? root.inset-left : 0px);
                     padding-right: 14px + root.inset-right;
                     spacing: 12px;
@@ -3461,27 +3153,6 @@ component PhoneSettingsScreen inherits Rectangle {
                         }
                         Text {
                             text: "AAudio Low-Latency MMAP @ 48 kHz. Lower buffers tighten cue and pad response; increase if you hear crackles.";
-                            color: Theme.text-dim;
-                            font-size: 11px;
-                            wrap: word-wrap;
-                        }
-                    }
-
-                    if root.section == 0: SettingsCard {
-                        heading: "EFFECTS STYLE";
-                        Segments {
-                            height: 36px;
-                            font-size: 12px;
-                            choices: ["Deck FX (Manual)", "CDJ Beat FX + Color FX"];
-                            chosen: root.fx-style;
-                            picked(i) => {
-                                root.set-fx-style(i);
-                            }
-                        }
-                        Text {
-                            text: root.fx-style == 0
-                                ? "3 independent Manual FX slots per deck (Echo, Reverb, Filter) — djay Pro style."
-                                : "Pioneer DJM/CDJ workflow: global Beat FX unit with CH A / CH B / MASTER assign + Sound Color FX per channel.";
                             color: Theme.text-dim;
                             font-size: 11px;
                             wrap: word-wrap;
@@ -3761,7 +3432,6 @@ export component PhoneLayout inherits Rectangle {
     in property <string> analyze-progress;
     in property <bool> analysis-accurate: true;
     in property <int> bpm-range: 0;
-    in property <int> fx-style: 0;
     in property <bool> on-the-go: false;
     in property <int> library-sort: 0;
     in property <bool> library-sort-desc: false;
@@ -3798,7 +3468,6 @@ export component PhoneLayout inherits Rectangle {
     callback analyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
-    callback set-fx-style(int);
     callback set-on-the-go(bool);
     callback sort-library(int);
     callback search-library(string);
@@ -3861,7 +3530,6 @@ export component PhoneLayout inherits Rectangle {
     changed pads-bank-a => { root.resync-multitouch(); }
     changed pads-bank-b => { root.resync-multitouch(); }
     changed fx-deck => { root.resync-multitouch(); }
-    changed fx-style => { root.resync-multitouch(); }
     changed mixer-mode => { root.resync-multitouch(); }
 
     Timer {
@@ -4250,7 +3918,6 @@ export component PhoneLayout inherits Rectangle {
                 width: 100%;
                 height: 100%;
                 portrait: root.portrait;
-                fx-style: root.fx-style;
                 choices: root.effects;
                 inset-left: root.edge-l;
                 inset-right: root.edge-r;
@@ -4726,7 +4393,6 @@ export component PhoneLayout inherits Rectangle {
         analyze-progress: root.analyze-progress;
         analysis-accurate: root.analysis-accurate;
         bpm-range: root.bpm-range;
-        fx-style: root.fx-style;
         on-the-go: root.on-the-go;
         close => {
             root.settings-open = false;
@@ -4751,9 +4417,6 @@ export component PhoneLayout inherits Rectangle {
         }
         set-bpm-range(i) => {
             root.set-bpm-range(i);
-        }
-        set-fx-style(s) => {
-            root.set-fx-style(s);
         }
         set-on-the-go(on) => {
             root.set-on-the-go(on);
