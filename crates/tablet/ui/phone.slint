@@ -1891,6 +1891,7 @@ component PhoneLibraryScreen inherits Rectangle {
     callback pick-folder();
     callback rescan();
     callback analyze-library();
+    callback reanalyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
@@ -1901,6 +1902,8 @@ component PhoneLibraryScreen inherits Rectangle {
     // 0 = Songs, 1 = Played, 2 = Folders, 3 = Automix
     in-out property <int> sub-tab: 0;
     property <bool> sort-menu-open: false;
+    property <bool> analyze-menu-open: false;
+    property <bool> analyze-long-fired: false;
     property <length> row-h: 56px;
     background: Theme.browser;
 
@@ -2037,15 +2040,44 @@ component PhoneLibraryScreen inherits Rectangle {
                 }
                 if root.sub-tab == 0: VerticalLayout {
                     alignment: center;
-                    PhoneButton {
-                        text: root.analyzing ? "Stop" : "Analyze";
-                        lit: root.analyzing;
-                        tint: Theme.accent;
+                    Rectangle {
                         width: 68px;
-                        min-height: 30px;
-                        font-size: 12px;
-                        down => {
-                            root.analyze-library();
+                        height: 30px;
+                        border-radius: 7px;
+                        background: root.analyzing ? Theme.accent
+                            : (root.analyze-menu-open ? Theme.accent.with-alpha(0.22)
+                                : analyze-ta.pressed ? Theme.control-pressed : Theme.control);
+                        border-width: 1px;
+                        border-color: (root.analyzing || root.analyze-menu-open) ? Theme.accent : Theme.border;
+                        Text {
+                            text: root.analyzing ? "Stop" : "Analyze";
+                            color: root.analyzing ? Theme.on-selection : root.analyze-menu-open ? Theme.accent : Theme.text;
+                            font-size: 12px;
+                            font-weight: 600;
+                        }
+                        analyze-long-timer := Timer {
+                            interval: 420ms;
+                            running: analyze-ta.pressed && !root.analyzing && !root.analyze-long-fired;
+                            triggered => {
+                                root.analyze-long-fired = true;
+                                root.sort-menu-open = false;
+                                root.analyze-menu-open = true;
+                            }
+                        }
+                        analyze-ta := TouchArea {
+                            pointer-event(e) => {
+                                if (e.kind == PointerEventKind.down) {
+                                    root.analyze-long-fired = false;
+                                } else if (e.kind == PointerEventKind.up) {
+                                    if (!root.analyze-long-fired) {
+                                        root.analyze-menu-open = false;
+                                        root.analyze-library();
+                                    }
+                                    root.analyze-long-fired = false;
+                                } else if (e.kind == PointerEventKind.cancel) {
+                                    root.analyze-long-fired = false;
+                                }
+                            }
                         }
                     }
                 }
@@ -2658,6 +2690,81 @@ component PhoneLibraryScreen inherits Rectangle {
     }
 
     // Floating sort dropdown anchored below the top bar (zero permanent height cost).
+    if root.analyze-menu-open: Rectangle {
+        width: 100%;
+        height: 100%;
+        background: #00000050;
+        TouchArea {
+            pointer-event(e) => {
+                if (e.kind == PointerEventKind.down) {
+                    root.analyze-menu-open = false;
+                }
+            }
+        }
+        Rectangle {
+            x: max(8px + root.inset-left, parent.width - self.width - 14px - root.inset-right);
+            y: 48px + root.inset-top;
+            width: 192px;
+            height: 2 * 38px + 14px;
+            border-radius: 10px;
+            background: Theme.pill-list;
+            border-width: 1px;
+            border-color: Theme.border;
+            clip: true;
+            TouchArea { }
+            VerticalLayout {
+                padding: 6px;
+                spacing: 2px;
+                Rectangle {
+                    height: 36px;
+                    border-radius: 6px;
+                    background: an-new-ta.pressed ? Theme.control-pressed : transparent;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        Text {
+                            text: "Analyze New";
+                            color: Theme.text;
+                            font-size: 13px;
+                            font-weight: 500;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                    an-new-ta := TouchArea {
+                        clicked => {
+                            root.analyze-menu-open = false;
+                            root.analyze-library();
+                        }
+                    }
+                }
+                Rectangle {
+                    height: 36px;
+                    border-radius: 6px;
+                    background: rean-ta.pressed ? Theme.control-pressed : transparent;
+                    HorizontalLayout {
+                        padding-left: 12px;
+                        padding-right: 12px;
+                        Text {
+                            text: "Reanalyze Library";
+                            color: Theme.accent;
+                            font-size: 13px;
+                            font-weight: 700;
+                            vertical-alignment: center;
+                            horizontal-stretch: 1;
+                        }
+                    }
+                    rean-ta := TouchArea {
+                        clicked => {
+                            root.analyze-menu-open = false;
+                            root.reanalyze-library();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     if root.sort-menu-open: Rectangle {
         width: 100%;
         height: 100%;
@@ -2778,6 +2885,7 @@ component PhoneSettingsScreen inherits Rectangle {
     callback pick-folder();
     callback rescan();
     callback analyze-library();
+    callback reanalyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
@@ -3466,6 +3574,7 @@ export component PhoneLayout inherits Rectangle {
     callback rescan();
     callback pick-folder();
     callback analyze-library();
+    callback reanalyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
@@ -4319,6 +4428,9 @@ export component PhoneLayout inherits Rectangle {
         analyze-library => {
             root.analyze-library();
         }
+        reanalyze-library => {
+            root.reanalyze-library();
+        }
         sort-library(c) => {
             root.sort-library(c);
         }
@@ -4411,6 +4523,9 @@ export component PhoneLayout inherits Rectangle {
         }
         analyze-library => {
             root.analyze-library();
+        }
+        reanalyze-library => {
+            root.reanalyze-library();
         }
         set-analysis-accurate(on) => {
             root.set-analysis-accurate(on);

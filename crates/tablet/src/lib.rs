@@ -1170,9 +1170,13 @@ fn load_library_covers(
     );
 }
 
-/// Runs background BPM/Key/BeatGrid/Waveform analysis across the open folder's
-/// unanalyzed tracks and caches results to disk, or cancels if already running.
-fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<State>>) {
+/// Runs background BPM/Key/BeatGrid/Waveform analysis across unanalyzed tracks
+/// (or the entire library when `force` is true), or cancels if already running.
+fn toggle_analyze_library(
+    window: slint::Weak<AppWindow>,
+    state: Rc<RefCell<State>>,
+    force: bool,
+) {
     let Some(w) = window.upgrade() else {
         return;
     };
@@ -1188,27 +1192,41 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
     }
     let work: Vec<Arc<Track>> = {
         let mut s = state.borrow_mut();
-        let shown: Vec<Arc<Track>> = s
-            .listing
-            .shown
-            .iter()
-            .filter_map(|&i| s.tracks.get(i).cloned())
-            .filter(|t| path_of(t).is_some_and(|p| !s.cloud.contains(p)))
-            .collect();
-        let unanalyzed: Vec<Arc<Track>> = shown
-            .iter()
-            .filter(|t| {
-                t.bpm <= 0.0
-                    || t.key.is_empty()
-                    || path_of(t).is_none_or(|p| opendj_engine::cache::load(p).is_none())
-            })
-            .cloned()
-            .collect();
-        if unanalyzed.is_empty() {
-            show_notice(&w, &mut s, "All tracks in this folder are already analyzed");
-            return;
+        if force {
+            let all: Vec<Arc<Track>> = s
+                .tracks
+                .iter()
+                .filter(|t| path_of(t).is_some_and(|p| !s.cloud.contains(p)))
+                .cloned()
+                .collect();
+            if all.is_empty() {
+                show_notice(&w, &mut s, "No local tracks to reanalyze");
+                return;
+            }
+            all
+        } else {
+            let shown: Vec<Arc<Track>> = s
+                .listing
+                .shown
+                .iter()
+                .filter_map(|&i| s.tracks.get(i).cloned())
+                .filter(|t| path_of(t).is_some_and(|p| !s.cloud.contains(p)))
+                .collect();
+            let unanalyzed: Vec<Arc<Track>> = shown
+                .iter()
+                .filter(|t| {
+                    t.bpm <= 0.0
+                        || t.key.is_empty()
+                        || path_of(t).is_none_or(|p| opendj_engine::cache::load(p).is_none())
+                })
+                .cloned()
+                .collect();
+            if unanalyzed.is_empty() {
+                show_notice(&w, &mut s, "All tracks in this folder are already analyzed");
+                return;
+            }
+            unanalyzed
         }
-        unanalyzed
     };
 
     let total = work.len();
@@ -1217,10 +1235,12 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
     {
         let mut s = state.borrow_mut();
         s.analyze_cancel = Some(cancel.clone());
-        show_notice(&w, &mut s, format!("Analyzing {total} tracks…"));
+        let verb = if force { "Reanalyzing" } else { "Analyzing" };
+        show_notice(&w, &mut s, format!("{verb} {total} tracks…"));
     }
     w.set_analyzing(true);
-    w.set_analyze_progress(format!("Analyzing 0/{total}…").into());
+    let verb = if force { "Reanalyzing" } else { "Analyzing" };
+    w.set_analyze_progress(format!("{verb} 0/{total}…").into());
 
     enum Msg {
         Progress {
@@ -1265,7 +1285,7 @@ fn toggle_analyze_library(window: slint::Weak<AppWindow>, state: Rc<RefCell<Stat
                     };
                     let path = path_of(&track).map(|p| p.to_path_buf());
                     let title = track.title.clone();
-                    let result = opendj_engine::loader::analyse_file(&track, accurate);
+                    let result = opendj_engine::loader::analyse_file(&track, force);
                     let done = done_count.fetch_add(1, Ordering::AcqRel) + 1;
                     if let (Ok(analysed), Some(path)) = (result, path) {
                         let key = opendj_engine::key::Key::parse(&analysed.key)
@@ -1876,7 +1896,13 @@ pub fn run() -> Result<(), slint::PlatformError> {
     {
         let (window_weak, state) = (window.as_weak(), state.clone());
         window.on_analyze_library(move || {
-            toggle_analyze_library(window_weak.clone(), state.clone());
+            toggle_analyze_library(window_weak.clone(), state.clone(), false);
+        });
+    }
+    {
+        let (window_weak, state) = (window.as_weak(), state.clone());
+        window.on_reanalyze_library(move || {
+            toggle_analyze_library(window_weak.clone(), state.clone(), true);
         });
     }
     {

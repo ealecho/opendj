@@ -1098,6 +1098,7 @@ export component AppWindow inherits Window {
     in property <int> bpm-range: 0;
     in property <bool> on-the-go: false;
     callback analyze-library();
+    callback reanalyze-library();
     callback set-analysis-accurate(bool);
     callback set-bpm-range(int);
     callback set-on-the-go(bool);
@@ -1203,6 +1204,7 @@ export component AppWindow inherits Window {
         rescan => { root.rescan(); }
         pick-folder => { root.pick-folder(); }
         analyze-library => { root.analyze-library(); }
+        reanalyze-library => { root.reanalyze-library(); }
         set-analysis-accurate(on) => { root.set-analysis-accurate(on); }
         set-bpm-range(i) => { root.set-bpm-range(i); }
         set-on-the-go(on) => { root.set-on-the-go(on); }
