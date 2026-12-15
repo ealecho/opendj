@@ -1,18 +1,10 @@
-# openDJ
+# openDJ for Android
 
-**Free, open-source DJ software for macOS, Linux and Windows.** Fast, easy to pick up, and built to be taken apart: add-ons, plugins, skins and scripts let you shape it into your own setup.
+**An Android port of [openDJ](https://github.com/openwave-studio/opendj)** built for phones and tablets with **true 4-channel+ USB audio routing**, **On-The-Go dual Bluetooth + USB headphone cueing**, and native **Teenage Engineering EP-136 K.O. Sidekick** support.
 
-**[Download](https://opendj.app/download/)** · [Nightly build](https://github.com/openwave-studio/opendj/releases/tag/nightly) · [Website](https://opendj.app) · [User guide](https://opendj.app/docs/) · [Discord](https://discord.gg/Q628RYTCy) · [Discussions](https://github.com/openwave-studio/opendj/discussions)
+Built on the shared `opendj-engine` and `opendj-tablet` crates, tracking upstream `openwave-studio/opendj` (`v0.9.8` / `v0.9.9-dev`).
 
-![openDJ](docs/screenshot.jpg)
-
-openDJ is in beta. The latest release is **v0.9.7**; v0.9.8 is next, and a nightly build comes out of `main` every night. Windows is a preview.
-
-## Android Port (`android` branch)
-
-This branch adds a beta **Android port** of openDJ built for phones and tablets.
-
-**Why:** djay Pro does not properly support multi-channel audio on Android (outputting through only a single stereo channel instead of separate Master and Headphone Cue pairs). openDJ was ported to Android here so a **Teenage Engineering EP-136 K.O. Sidekick** (and other 4-channel USB-C controllers like the Pioneer DDJ-FLX4) can be used on Android with full 4-channel audio routing and native MIDI.
+> **Why this port exists:** Most Android DJ apps (including djay Pro) output through a single stereo channel instead of exposing separate Master and Headphone Cue pairs over USB-C. This port adds a dedicated multi-channel Android USB `AudioTrack` backend and a responsive phone interface so compact 4-channel USB-C controllers like the **EP-136 K.O. Sidekick** and **Pioneer DDJ-FLX4** work properly on Android.
 
 ![openDJ Android Landscape Waveforms](docs/android/landscape-wave.png)
 
@@ -31,116 +23,57 @@ This branch adds a beta **Android port** of openDJ built for phones and tablets.
   </tr>
 </table>
 
-### What's new on `android`
+## Key Features
 
-- **True 4-channel+ USB audio on Android**: Pull-mode `ExternalOutput` engine handle paired with a dedicated Android `AudioTrack` USB sink (`setPreferredMixerAttributes` on Android 14+, `PCM_FLOAT` + `channelIndexMask`, `-0.3 dBFS` per-pair limiter, hotplug + AAudio fallback) for independent Master (ch 1–2) and Headphone Cue (ch 3–4) output.
-- **Teenage Engineering EP-136 K.O. Sidekick support**: Bundled House Echo MIDI mapping with Sign-Bit encoder decoding and pressure-sensitive rising-edge hysteresis, plus USB MIDI (`libamidi`) and Bluetooth LE MIDI bridging.
-- **Responsive Phone UI (Landscape & Portrait)**: Dedicated `PhoneLayout` with Wave / Mix / Pads / FX modes, punch-hole safe-area insets, 2-deck Sync (±16% auto-fit), on-wave ± nudge, loop highlighting, auto-clearing status toasts, and a full-screen Library with album art, sorting, and parallel DSP analysis.
-- **Android APK packaging & Storage Access Framework**: Self-contained Gradle + `cargo-ndk` build (`./crates/tablet/android/build-apk.sh`), Android folder picker (`ACTION_OPEN_DOCUMENT_TREE`), and uninterrupted background audio.
+### Audio & Routing
+- **True 4-channel+ USB audio**: Dedicated Android `AudioTrack` USB sink (`setPreferredMixerAttributes` on Android 14+, `PCM_FLOAT` + `channelIndexMask`, `-0.3 dBFS` per-pair limiter, live USB hotplug with AAudio low-latency fallback) routing **Master** to channels 1–2 and **Headphone Cue** to channels 3–4.
+- **On-The-Go Mode (Bluetooth Master + USB Headphone Cue)**: Play Master audio over a Bluetooth speaker (or phone speakers) while keeping your EP-136 / USB controller plugged in over USB-C for low-latency headphone cueing and full MIDI control.
+- **Headphone Cue Mix (`MSTR ◄──●──► CUE`)**: Constant-power Cue/Master bias slider right in the Mix tab and Settings, plus Cue Volume and Split Cue.
 
-See **[docs/android.md](docs/android.md)** for the full changelog, technical architecture, and build/install instructions.
+### Controllers & MIDI
+- **Teenage Engineering EP-136 K.O. Sidekick**: Bundled House Echo mapping with Sign-Bit relative encoder decoding and pressure-sensitive rising-edge hysteresis.
+- **Mapping Standard 2.0 / 2.1**: Bundled v2 mappings for Pioneer DDJ-FLX4 and Allen & Heath Xone:K2 alongside USB MIDI (`libamidi`, Android 10+) and Bluetooth LE MIDI bridging.
 
-## What's in it
+### Phone UI & Mixing Engine
+- **Responsive Landscape & Portrait UI**: Edge-to-edge punch-hole blending, centered openDJ logo aligned to the waveform playhead, and simultaneous multi-touch faders, knobs, pads, and waveform scrubbing.
+- **Four Performance Stages**: **Wave** (cue/hot-cue markers, on-wave ± nudge, loop highlighting), **Mix** (3-band EQ, filter, faders, VU meters, cue bias), **Pads** (Hot Cues, Beat Loop, Beat Jump, Loop Roll, Pad FX, Instant & HQ Stems with upstream Drums stem fix), and **FX** (3 independent Deck FX slots per deck powered by the v0.9.8/v0.9.9-dev DSP engine — Beat FX Echo with trails/filters, Helix, Slip Roll, Pitch Echo, Pan, Robot, Build FX, Stretch, Shepard, Reverse Echo, Multi Tap).
+- **CDJ-style 2-Deck Sync & Tempo Menu**: Phase-snapping Sync on play with ±16% auto-fit, plus a dedicated Tempo & Edit BPM modal (horizontal tempo fader, Key Lock, Range ±6%–100%, Invert slider, direct BPM entry, `÷2`/`×2`, `TAP`).
+- **Full-Screen Library & High-Accuracy Analysis**: Storage Access Framework folder picker (`ACTION_OPEN_DOCUMENT_TREE`), progressive album art, always-visible live Search, sort dropdown, persistent **Previously Played** history, Automix queue, and batch analysis with **Neural `Beat This!`** (High Accuracy) or Fast DSP mode and selectable BPM ranges.
 
-- **Decks and mixer**: two or four decks, sync, loops, pads and effects, with smooth waveforms and your own plugins.
-- **Stems** on every track, ready as soon as it loads.
-- **Automix** that mixes through a list for you.
-- **Library** that keeps your music tidy, with Library Health to fix missing files, duplicates and tags.
-- **Imports** from the DJ apps you already use, keeping your cues, grids and lists, and exports to USB for club gear.
-- **Record and stream** your mixes.
-- **Make it yours** with add-ons, skins, scripts and an accent color.
+## Quick Setup
 
-## Jam: play live over your mix
+### 4-Channel USB Controller Mode
+1. Connect your class-compliant 4-channel USB controller (e.g., **EP-136 K.O. Sidekick** or **Pioneer DDJ-FLX4**) via USB-C.
+2. Tap the center **openDJ logo → Audio** to verify the 4-channel USB output and MIDI controller.
+3. Master plays on channels **1–2** and Headphone Cue plays on channels **3–4**.
 
-Any deck can become an instrument. Jam brings live music into a DJ set:
+### On-The-Go Mode (Bluetooth Speaker + USB Controller)
+1. Pair and connect your Bluetooth speaker to your phone, and plug in your **EP-136 K.O. Sidekick** via USB-C (with headphones connected to the K.O. if you want cueing).
+2. Open **Settings (center openDJ logo) → Audio** and toggle **On-The-Go Mode** **ON**.
+3. Master plays through your Bluetooth speaker while Headphone Cue plays through your K.O. headphones with zero Bluetooth delay. Use **`MSTR ◄──●──► CUE`** in the Mix tab to balance Master vs. Cue in your headphones.
 
-- **Instruments**: your CLAP, VST3 and Audio Unit synths, or hardware synths over MIDI, with presets, scales, chords, an arpeggiator and a step sequencer.
-- **Groove Box**: a drum machine with classic kits, fills and pad controller support.
-- **Sampler and looper**: trigger samples and record loops that stay in time with the mix.
-- **Pure Data** patches as instruments and effects.
-- Everything stays in time with the mix and plays from a keyboard, pads or your DJ controller.
+## Building from Source
 
-See every feature on [opendj.app/features](https://opendj.app/features/), or
-[make your own](https://opendj.app/make/) add-on, skin or DJ app on openDJ.
+### Prerequisites
+- Stable Rust toolchain + Android target:
+  ```sh
+  rustup target add aarch64-linux-android
+  cargo install cargo-ndk
+  ```
+- Android SDK (API 36 platform + NDK) with `ANDROID_HOME` set (defaults to `~/Android/Sdk`) and Java 17+.
 
-## Controllers
-
-Over 200 controllers work as soon as they're plugged in, about 60 of them
-from Pioneer DJ and AlphaTheta, plus Hercules, Numark, Reloop, Native
-Instruments Traktor Kontrol, Denon DJ, Behringer, Novation, Akai and more.
-Anything else can be mapped in the Controller Editor.
-See the full list on [opendj.app/gear](https://opendj.app/gear/).
-
-## Coming next
-
-- **openDJ Studio**: a DJ-oriented DAW for making tracks, edits and sets. It opens and edits Ableton Live sets, and your recorded mixes open in it as arrangements. An early version is in the downloads.
-- **openDJ Lite** for the Mac App Store.
-- Skins you can share, and an iPad app.
-
-See the [roadmap](openspec/roadmap.md) toward 1.0.
-
-## Beta testing
-
-openDJ is in beta, and feedback of any kind helps: bugs, ideas, or just how
-it felt to use. In the app, **Settings › Help** has links to report a
-problem or suggest a feature, with your version already filled in, and opens
-the folder with your logs to attach. You can also
-[open an issue](https://github.com/openwave-studio/opendj/issues/new/choose)
-directly, or come chat on [Discord](https://discord.gg/Q628RYTCy).
-
-What testers get:
-
-- **Credit.** Everyone whose report or idea makes it into a release is thanked
-  by name in its release notes and listed below.
-- **A vote.** Give a 👍 to the
-  [feature requests](https://github.com/openwave-studio/opendj/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement+sort%3Areactions-%2B1-desc)
-  you want most; the most wanted are built first.
-- **Your controller first.** If your controller doesn't work right,
-  [tell us which one](https://github.com/openwave-studio/opendj/issues/new?template=controller.yml)
-  and testers' controllers are fixed before anything else.
-- **Early builds.** Test builds come out as
-  [pre-releases](https://github.com/openwave-studio/opendj/releases) before
-  each version. Watch the repository (Watch → Custom → Releases) to hear
-  about them.
-
-### Beta testers
-
-Thank you to everyone who has helped test openDJ:
-
-- *Your name here: send a report or an idea.*
-
-## Building from source
-
-Needs a recent stable Rust, CMake and a C++ compiler. On Linux you also need:
-
+### Build & Install
 ```sh
-sudo apt install cmake libfontconfig-dev libxkbcommon-dev libasound2-dev libudev-dev libclang-dev libpipewire-0.3-dev libspa-0.2-dev libdbus-1-dev
+# Fast optimized build (default — smooth 60 fps UI, compact APK)
+./crates/tablet/android/build-apk.sh
+
+# Install onto a connected Android device over USB or wireless ADB
+adb install -r crates/tablet/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Then:
+Pass `--release` to `build-apk.sh` for a full release build (`cargo --release` + `assembleRelease`), or `--debug` for an unoptimized debug build.
 
-```sh
-cargo run --release
-```
-
-Working on openDJ? `cargo run --profile fast --bin opendj` rebuilds much faster after a change and still plays smoothly; see [CONTRIBUTING.md](CONTRIBUTING.md#building-while-you-work).
-
-openDJ reads your `~/Music` folder. Set `OPENDJ_MUSIC=/path/to/music` to use another one.
-
-## Thanks to Mixxx
-
-openDJ draws on [Mixxx](https://mixxx.org) for controller compatibility and much
-of its inspiration. It is a separate project, not affiliated with or endorsed by
-Mixxx.
-
-## Licence
-
-openDJ's source is GPL-2.0-or-later. Built copies are distributed under GPL-3.0,
-because the app uses [Slint](https://slint.dev). An additional permission
-lets builds go out through app stores, such as openDJ Lite on the Mac App
-Store, while the source stays GPL. See [LICENSE](LICENSE) and
-[NOTICE](NOTICE). To report a security problem, see [SECURITY.md](SECURITY.md).
-
----
-
-Built with love in Oakland, CA by [DJ Nahuel](https://opendj.app/about/).
+## Documentation & Credits
+- **[docs/android.md](docs/android.md)** — Full technical architecture, audio pipeline details, and feature breakdown.
+- **[CHANGELOG.md](CHANGELOG.md)** — Release history for the Android port.
+- **Upstream**: Forked from [openwave-studio/opendj](https://github.com/openwave-studio/opendj) (GPL-3.0).
