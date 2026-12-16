@@ -783,9 +783,126 @@ impl Drop for Timer {
     }
 }
 
+#[derive(Clone, Copy)]
+struct ExternalRouting {
+    width: usize,
+    pairs: [(usize, usize); 8],
+    pair_count: usize,
+}
+
+impl Default for ExternalRouting {
+    fn default() -> Self {
+        Self {
+            width: MIX_CHANNELS,
+            pairs: [(0, 0); 8],
+            pair_count: 1,
+        }
+    }
+}
+
+/// Pull handle for an external audio sink (such as Android's multi-channel USB
+/// `AudioTrack`) that drives [`Engine::process`] directly instead of `cpal`.
+#[derive(Clone)]
+pub struct ExternalOutput {
+    engine: Arc<Mutex<Engine>>,
+    health: Arc<Health>,
+    rate: f64,
+    active: Arc<AtomicBool>,
+    label: Arc<Mutex<String>>,
+    routing: Arc<Mutex<ExternalRouting>>,
+}
+
+impl ExternalOutput {
+    fn new(engine: Arc<Mutex<Engine>>, health: Arc<Health>, rate: f64) -> Self {
+        Self {
+            engine,
+            health,
+            rate,
+            active: Arc::new(AtomicBool::new(false)),
+            label: Arc::new(Mutex::new("External audio".into())),
+            routing: Arc::new(Mutex::new(ExternalRouting::default())),
+        }
+    }
+
+    pub fn sample_rate(&self) -> f64 {
+        self.rate
+    }
+
+    pub fn is_active(&self) -> bool {
+        self.active.load(Ordering::Acquire)
+    }
+
+    fn update_routing(&self, setup: &AudioSetup) {
+        let width = render_width(setup);
+        let mut pairs = [(0usize, 0usize); 8];
+        let mut pair_count = 0usize;
+        for r in setup.routes.iter().filter(|r| setup.in_use(r)) {
+            if pair_count < pairs.len() {
+                pairs[pair_count] = (r.role.source(), r.pair as usize);
+                pair_count += 1;
+            }
+        }
+        if let Ok(mut guard) = self.routing.lock() {
+            *guard = ExternalRouting {
+                width,
+                pairs,
+                pair_count,
+            };
+        }
+    }
+
+    /// Renders `out.len() / channels` interleaved frames into `out`.
+    /// Intended to be called exclusively from the external audio thread while
+    /// [`Self::is_active`] is true.
+    pub fn render(&self, out: &mut [f32], channels: usize) {
+        if channels == 0 || out.is_empty() || !self.active.load(Ordering::Acquire) {
+            out.fill(0.0);
+            return;
+        }
+        let frames = out.len() / channels;
+        if frames == 0 {
+            out.fill(0.0);
+            return;
+        }
+        let routing = self.routing.try_lock().map(|g| *g).unwrap_or_default();
+        let width = routing.width;
+        let active_pairs = &routing.pairs[..routing.pair_count];
+
+        thread_local! {
+            static MIX_BUF: std::cell::RefCell<Vec<f32>> = const { std::cell::RefCell::new(Vec::new()) };
+        }
+        let start = Instant::now();
+        MIX_BUF.with(|cell| {
+            let mut mix = cell.borrow_mut();
+            let needed = frames * width;
+            if mix.len() < needed {
+                mix.resize(needed, 0.0);
+            }
+            let mix_slice = &mut mix[..needed];
+            match self.engine.try_lock() {
+                Ok(mut e) => e.process(mix_slice, width),
+                Err(_) => mix_slice.fill(0.0),
+            }
+            for (dst, src) in out
+                .chunks_exact_mut(channels)
+                .zip(mix_slice.chunks_exact(width))
+            {
+                write_pairs(dst, src, active_pairs);
+            }
+        });
+        let elapsed = start.elapsed().as_secs_f64();
+        let budget = frames as f64 / self.rate.max(1.0);
+        if budget > 0.0 {
+            let usage = (elapsed / budget * 100.0).clamp(0.0, 1000.0);
+            self.health.usage.set(usage);
+        }
+    }
+}
+
 /// The running outputs. Dropping it stops them.
 pub(crate) struct Outputs {
     engine: Arc<Mutex<Engine>>,
+    external: ExternalOutput,
     rate: f64,
     streams: Vec<Opened>,
     timer: Option<Timer>,
@@ -839,9 +956,12 @@ pub(crate) struct Outputs {
 impl Outputs {
     pub(crate) fn new(engine: Engine, setup: &AudioSetup, health: Arc<Health>) -> Self {
         let rate = engine.sample_rate();
+        let engine = Arc::new(Mutex::new(engine));
+        let external = ExternalOutput::new(engine.clone(), health.clone(), rate);
         let mut o = Self {
             // The callbacks only ever try-lock, so they never wait.
-            engine: Arc::new(Mutex::new(engine)),
+            engine,
+            external,
             rate,
             streams: Vec::new(),
             timer: None,
@@ -1168,11 +1288,28 @@ impl Outputs {
         out
     }
 
+    pub(crate) fn external_output(&self) -> ExternalOutput {
+        self.external.clone()
+    }
+
+    pub(crate) fn set_external_output(&mut self, active: bool, label: Option<String>) {
+        if let Some(l) = label {
+            if let Ok(mut guard) = self.external.label.lock() {
+                *guard = l;
+            }
+        }
+        let prev = self.external.active.swap(active, Ordering::AcqRel);
+        if prev != active || active {
+            let setup = self.setup.clone();
+            self.configure_outputs(&setup);
+        }
+    }
+
     /// Reopens the outputs after a device went away or its stream stopped,
     /// once the clock device is there again. Call it every so often; it says
     /// what happened, for the person at the decks.
     pub(crate) fn recover(&mut self) -> Option<String> {
-        if self.closed {
+        if self.closed || self.external.is_active() {
             return None;
         }
         if self
@@ -1441,6 +1578,26 @@ impl Outputs {
         self.fell_back = None;
         self.opened_at = Instant::now();
         self.route_status = vec![String::new(); setup.routes.len()];
+        self.external.update_routing(setup);
+        if self.external.is_active() {
+            let label = self
+                .external
+                .label
+                .lock()
+                .map(|g| g.clone())
+                .unwrap_or_else(|_| "External audio".into());
+            let khz = self.rate / 1000.0;
+            self.main_status = format!("{label} · {khz} kHz");
+            for (i, r) in setup.routes.iter().enumerate() {
+                self.route_status[i] = if setup.in_use(r) {
+                    format!("{label} · {khz} kHz")
+                } else {
+                    "Not used with an external mixer".into()
+                };
+            }
+            self.publish_asio_held();
+            return;
+        }
         let opened = self.open(setup);
         self.publish_asio_held();
         if let Err(e) = opened {
@@ -2348,5 +2505,118 @@ mod tests {
         assert!(health.lost.load(Ordering::Acquire));
         health.stream_error(&ErrorKind::RealtimeDenied.into());
         assert!(health.realtime_denied.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn external_output_silences_when_inactive() {
+        let reg = ControlRegistry::new();
+        let (engine, _input) = Engine::new(&reg, 48_000.0);
+        let engine = Arc::new(Mutex::new(engine));
+        let health = Health::new(&reg);
+        let ext = ExternalOutput::new(engine, health, 48_000.0);
+        assert!(!ext.is_active());
+        assert_eq!(ext.sample_rate(), 48_000.0);
+
+        let mut buf = vec![0.5f32; 64 * 4];
+        ext.render(&mut buf, 4);
+        assert!(buf.iter().all(|&s| s == 0.0));
+    }
+
+    #[test]
+    fn external_output_pulls_master_and_headphone_cue_pairs() {
+        let reg = ControlRegistry::new();
+        let (engine, mut input) = Engine::new(&reg, 48_000.0);
+        let rate = 48_000u32;
+        let frames: Vec<[f32; 2]> = (0..(rate as usize / 2))
+            .map(|i| {
+                let s = (2.0 * std::f32::consts::PI * 440.0 * i as f32 / rate as f32).sin() * 0.5;
+                [s, s]
+            })
+            .collect();
+        let mut track = crate::track::Track::streamed("test", "1", "Test", "Tone");
+        track.audio = Some(Arc::new(crate::track::Audio::from_frames(rate, frames)));
+        track.duration = 0.5;
+        input
+            .send(crate::engine::Command::Load {
+                deck: 0,
+                track: Arc::new(track),
+            })
+            .ok()
+            .unwrap();
+        reg.get("[Channel1]", "volume").unwrap().set(0.0);
+        reg.get("[Channel1]", "pfl").unwrap().set_bool(true);
+        reg.get("[Master]", "gain").unwrap().set(1.0);
+        reg.get("[Master]", "headGain").unwrap().set(1.0);
+        reg.get("[Master]", "headMix").unwrap().set(-1.0);
+
+        let setup = AudioSetup {
+            routes: vec![
+                Route {
+                    role: Role::Master,
+                    device: "Test USB".into(),
+                    pair: 0,
+                },
+                Route {
+                    role: Role::Headphones,
+                    device: "Test USB".into(),
+                    pair: 1,
+                },
+            ],
+            ..AudioSetup::default()
+        };
+        let engine = Arc::new(Mutex::new(engine));
+        let health = Health::new(&reg);
+        let ext = ExternalOutput::new(engine, health, 48_000.0);
+        ext.update_routing(&setup);
+        ext.active.store(true, Ordering::Release);
+
+        // Process the Load command and settle the initial fader state, then press play.
+        let mut out = vec![0.0f32; 512 * 4];
+        for _ in 0..4 {
+            ext.render(&mut out, 4);
+        }
+        reg.get("[Channel1]", "play").unwrap().set_bool(true);
+
+        // Fader down + PFL on: Master (ch 0..2) stays silent while Headphones (ch 2..4) cues the deck.
+        ext.render(&mut out, 4);
+        let master_peak_off = out
+            .chunks_exact(4)
+            .map(|f| f[0].abs().max(f[1].abs()))
+            .fold(0.0f32, f32::max);
+        let cue_peak_on = out
+            .chunks_exact(4)
+            .map(|f| f[2].abs().max(f[3].abs()))
+            .fold(0.0f32, f32::max);
+        assert!(
+            master_peak_off < 1e-4,
+            "expected silent master with fader down, got {master_peak_off}"
+        );
+        assert!(
+            cue_peak_on > 0.05,
+            "expected cue audio with PFL on, got {cue_peak_on}"
+        );
+
+        // Fader up + PFL off: settle smoothers, then Master (ch 0..2) carries audio while Headphones (ch 2..4) is silent.
+        reg.get("[Channel1]", "volume").unwrap().set(1.0);
+        reg.get("[Channel1]", "pfl").unwrap().set_bool(false);
+        for _ in 0..4 {
+            ext.render(&mut out, 4);
+        }
+        let master_peak_on = out
+            .chunks_exact(4)
+            .map(|f| f[0].abs().max(f[1].abs()))
+            .fold(0.0f32, f32::max);
+        let cue_peak_off = out
+            .chunks_exact(4)
+            .map(|f| f[2].abs().max(f[3].abs()))
+            .fold(0.0f32, f32::max);
+        assert!(
+            master_peak_on > 0.05,
+            "expected master audio with fader up, got {master_peak_on}"
+        );
+        assert!(
+            cue_peak_off < 1e-4,
+            "expected silent cue with PFL off, got {cue_peak_off}"
+        );
     }
 }
