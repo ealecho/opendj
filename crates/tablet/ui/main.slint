@@ -1164,6 +1164,8 @@ export component AppWindow inherits Window {
     in property <bool> portrait: false;
     in-out property <int> phone-stage: 0;
     in-out property <bool> phone-library-open: false;
+    in-out property <int> phone-library-tab: 0;
+    in-out property <int> playlist-selected: -1;
     property <int> scroll-token: 0;
     property <int> scroll-index: -1;
 
@@ -1177,6 +1179,8 @@ export component AppWindow inherits Window {
         portrait: root.portrait;
         mode <=> root.phone-stage;
         library-open <=> root.phone-library-open;
+        library-tab <=> root.phone-library-tab;
+        playlist-selected <=> root.playlist-selected;
         scroll-token: root.scroll-token;
         scroll-index: root.scroll-index;
         decks: root.decks;

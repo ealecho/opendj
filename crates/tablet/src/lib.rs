@@ -2232,6 +2232,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
             let mut s = state.borrow_mut();
             s.open_playlist = idx;
             w.set_open_playlist(idx);
+            w.set_playlist_selected(if idx >= 0 { 0 } else { -1 });
             if idx < 0 {
                 w.set_playlist_rows(ModelRc::new(VecModel::default()));
             } else {
@@ -2857,7 +2858,26 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 let steps: f64 = browse.iter().map(|(c, sign)| take(c) * sign).sum();
                 if steps != 0.0 {
                     let s = state.borrow();
-                    if !s.listing.shown.is_empty() {
+                    let in_open_playlist = w.get_phone_mode()
+                        && w.get_phone_library_open()
+                        && w.get_phone_library_tab() == 1
+                        && s.open_playlist >= 0;
+                    if in_open_playlist {
+                        let len = if s.open_playlist == 0 {
+                            s.played.len()
+                        } else {
+                            s.playlists
+                                .get((s.open_playlist - 1) as usize)
+                                .map_or(0, |p| p.tracks.len())
+                        };
+                        if len > 0 {
+                            let last = len as i64 - 1;
+                            let at = w.get_playlist_selected().max(0) as i64 + steps.round() as i64;
+                            let at = at.clamp(0, last) as i32;
+                            w.set_playlist_selected(at);
+                            w.invoke_show_row(at);
+                        }
+                    } else if !s.listing.shown.is_empty() {
                         if w.get_phone_mode() && !w.get_phone_library_open() {
                             w.set_phone_library_open(true);
                         }
@@ -2870,7 +2890,22 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 }
                 for (d, c) in decks.iter().enumerate() {
                     if take(&c.load) != 0.0 {
-                        load(d);
+                        let in_open_playlist = w.get_phone_mode()
+                            && w.get_phone_library_open()
+                            && w.get_phone_library_tab() == 1
+                            && state.borrow().open_playlist >= 0;
+                        if in_open_playlist {
+                            let track = {
+                                let s = state.borrow();
+                                playlist_track_at(&s, s.open_playlist, w.get_playlist_selected())
+                                    .cloned()
+                            };
+                            if let Some(track) = track {
+                                load_track(d, track);
+                            }
+                        } else {
+                            load(d);
+                        }
                         if w.get_phone_mode() && w.get_phone_library_open() {
                             w.set_phone_library_open(false);
                         }

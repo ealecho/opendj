@@ -1867,6 +1867,7 @@ component PhoneLibraryScreen inherits Rectangle {
     in-out property <int> open-playlist: -1;
     in property <[TrackRow]> playlist-rows;
     in-out property <int> selected;
+    in-out property <int> playlist-selected: -1;
     in property <int> target-deck: 0;
     in property <string> folder-name;
     in property <string> duration;
@@ -1959,14 +1960,17 @@ component PhoneLibraryScreen inherits Rectangle {
     }
 
     public function scroll-to-row(index: int) {
-        if root.sub-tab != 0 || root.rows.length == 0 {
-            return;
+        if root.sub-tab == 0 && root.rows.length > 0 {
+            let target-y = index * root.row-h;
+            let max-scroll = max(0px, tracks-flick.content-height - tracks-flick.height);
+            let desired = clamp(target-y - tracks-flick.height / 2 + root.row-h / 2, 0px, max-scroll);
+            tracks-flick.content-y = -desired;
+        } else if root.sub-tab == 1 && root.open-playlist >= 0 && root.playlist-rows.length > 0 {
+            let target-y = index * root.row-h;
+            let max-scroll = max(0px, playlist-flick.content-height - playlist-flick.height);
+            let desired = clamp(target-y - playlist-flick.height / 2 + root.row-h / 2, 0px, max-scroll);
+            playlist-flick.content-y = -desired;
         }
-        let target-y = index * root.row-h;
-        let max-scroll = max(0px, tracks-flick.content-height - tracks-flick.height);
-        // Keep the selected row comfortably centered in view.
-        let desired = clamp(target-y - tracks-flick.height / 2 + root.row-h / 2, 0px, max-scroll);
-        tracks-flick.content-y = -desired;
     }
 
     VerticalLayout {
@@ -2496,7 +2500,8 @@ component PhoneLibraryScreen inherits Rectangle {
         }
 
         // Sub-tab 1: Playlists (index 0 = Recently Played default, 1..N = user playlists)
-        if root.sub-tab == 1: Rectangle {
+        Rectangle {
+            visible: root.sub-tab == 1;
             width: 100%;
             height: 100%;
             clip: true;
@@ -2637,7 +2642,8 @@ component PhoneLibraryScreen inherits Rectangle {
             }
 
             // Open playlist detail view (track rows)
-            if root.open-playlist >= 0 && root.playlist-rows.length > 0: Flickable {
+            playlist-flick := Flickable {
+                visible: root.open-playlist >= 0 && root.playlist-rows.length > 0;
                 width: 100%;
                 height: 100%;
                 interactive: true;
@@ -2648,7 +2654,9 @@ component PhoneLibraryScreen inherits Rectangle {
                     y: i * root.row-h;
                     width: parent.width;
                     height: root.row-h;
-                    background: mod(i, 2) == 0 ? Theme.browser : Theme.panel;
+                    background: i == root.playlist-selected ? Theme.control : (mod(i, 2) == 0 ? Theme.browser : Theme.panel);
+                    border-width: i == root.playlist-selected ? 1px : 0px;
+                    border-color: Theme.accent;
                     HorizontalLayout {
                         padding-left: 10px + root.inset-left;
                         padding-right: 16px + root.inset-right;
@@ -4455,6 +4463,8 @@ export component PhoneLayout inherits Rectangle {
     in-out property <int> mode: 0;
     // Independent full-screen Library overlay (opened by deck album art or browse knob)
     in-out property <bool> library-open: false;
+    in-out property <int> library-tab: 0;
+    in-out property <int> playlist-selected: -1;
     property <string> library-query: "";
     in property <int> scroll-token: 0;
     in property <int> scroll-index: -1;
@@ -5240,6 +5250,8 @@ export component PhoneLayout inherits Rectangle {
         open-playlist <=> root.open-playlist;
         playlist-rows: root.playlist-rows;
         selected <=> root.selected;
+        playlist-selected <=> root.playlist-selected;
+        sub-tab <=> root.library-tab;
         target-deck: root.library-target;
         folder-name: root.folder;
         duration: root.duration;
