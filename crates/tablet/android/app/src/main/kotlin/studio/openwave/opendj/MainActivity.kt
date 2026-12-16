@@ -459,21 +459,12 @@ class MainActivity : NativeActivity() {
         if (!engineReady) return
         val am = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         if (onTheGoMode) {
+            // Single clean stereo stream pinned to Bluetooth (or phone speaker)
+            // while keeping the EP-136 / USB controller active over USB MIDI.
+            // Opening a second concurrent USB-Audio AudioTrack alongside BT/Speaker
+            // causes Samsung/Qualcomm AudioFlinger to invalidate IAudioTrack (~60 ms).
             val target = UsbDevices.findOnTheGoOutput(am)
-            val usbCue = UsbDevices.findAnyUsbOutput(am)
-            if (target != null && usbCue != null) {
-                val (btDev, btLabel) = target
-                val (usbDev, usbLabel) = usbCue
-                if (UsbPlayer.isRunning() && UsbPlayer.activeId() == btDev.id && UsbPlayer.activeCueId() == usbDev.id) {
-                    return
-                }
-                val res = UsbPlayer.startOnTheGoDual(this, btDev, btLabel, usbDev, usbLabel)
-                if (res.ok) {
-                    nativeOnUsbAudioState(true, res.channels, res.deviceName)
-                    return
-                }
-                UsbPlayer.stop()
-            } else if (target != null) {
+            if (target != null) {
                 val (device, label) = target
                 if (UsbPlayer.isRunning() && UsbPlayer.activeId() == device.id && UsbPlayer.activeCueId() == 0) {
                     return
