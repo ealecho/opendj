@@ -59,6 +59,24 @@ EP136.playPause = function(_channel, _control, value, _status, group) {
     }
 };
 
+// Momentary CDJ Transport Cue with hysteresis (ignores pressure jitter while held):
+// tap paused to set cue, hold at cue to preview-play (snaps back on release),
+// or tap while playing to stop and return to the cue point.
+EP136.cdjCue = function(_channel, _control, value, _status, group) {
+    var id = "cdjcue:" + group;
+    if (value >= 10) {
+        if (!EP136.held[id]) {
+            EP136.held[id] = true;
+            engine.setValue(group, "cue_default", 1);
+        }
+    } else if (value <= 3) {
+        if (EP136.held[id]) {
+            EP136.held[id] = false;
+            engine.setValue(group, "cue_default", 0);
+        }
+    }
+};
+
 EP136.monitorToggle = function(_channel, _control, value, _status, group) {
     if (EP136.edge("pfl:" + group, value)) {
         var pfl = engine.getValue(group, "pfl");

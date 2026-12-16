@@ -158,19 +158,19 @@
                 <options><Script-Binding/></options>
             </control>
 
-            <!-- Headphone Monitor / Cue PFL -->
+            <!-- CDJ Transport Cue (Hold to preview, release to snap back) -->
             <control>
-                <description>Deck 1 Monitor Cue</description>
+                <description>Deck 1 CDJ Transport Cue</description>
                 <group>[Channel1]</group>
-                <key>EP136.monitorToggle</key>
+                <key>EP136.cdjCue</key>
                 <status>0xB0</status>
                 <midino>0x03</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>Deck 2 Monitor Cue</description>
+                <description>Deck 2 CDJ Transport Cue</description>
                 <group>[Channel2]</group>
-                <key>EP136.monitorToggle</key>
+                <key>EP136.cdjCue</key>
                 <status>0xB1</status>
                 <midino>0x03</midino>
                 <options><Script-Binding/></options>
@@ -264,19 +264,19 @@
                 <options><Script-Binding/></options>
             </control>
 
-            <!-- Selected-Deck Pitch Bend +/- -->
+            <!-- Headphone Monitor / Cue PFL (SELECT + CUE) -->
             <control>
-                <description>Selected Deck Pitch Bend -</description>
-                <group>[Master]</group>
-                <key>EP136.pitchBendMinus</key>
+                <description>Deck 1 Headphone Cue (PFL)</description>
+                <group>[Channel1]</group>
+                <key>EP136.monitorToggle</key>
                 <status>0xB0</status>
                 <midino>0x34</midino>
                 <options><Script-Binding/></options>
             </control>
             <control>
-                <description>Selected Deck Pitch Bend +</description>
-                <group>[Master]</group>
-                <key>EP136.pitchBendPlus</key>
+                <description>Deck 2 Headphone Cue (PFL)</description>
+                <group>[Channel2]</group>
+                <key>EP136.monitorToggle</key>
                 <status>0xB1</status>
                 <midino>0x34</midino>
                 <options><Script-Binding/></options>
