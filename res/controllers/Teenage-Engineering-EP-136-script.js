@@ -36,8 +36,8 @@ EP136.edge = function(id, value) {
     return false;
 };
 
-// Teenage Engineering EP-136 relative encoders use Sign-Bit (Sign-Magnitude)
-// encoding: clockwise = 1..63 (+step), counter-clockwise = 65..127 (-step).
+// Teenage Engineering EP-136 relative encoders use Two's Complement
+// encoding: clockwise = 1..63 (+step), counter-clockwise = 127..65 (-1..-63).
 EP136.relativeDelta = function(value) {
     if (value === 0 || value === 64) {
         return 0;
@@ -45,7 +45,7 @@ EP136.relativeDelta = function(value) {
     if (value < 64) {
         return value;
     }
-    return -(value - 64);
+    return value - 128;
 };
 
 EP136.selectedGroup = function() {
