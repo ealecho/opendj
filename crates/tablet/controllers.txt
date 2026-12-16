@@ -9,3 +9,5 @@ midi-components-0.0.js
 Pioneer-DDJ-FLX4.opendj-mapping
 Pioneer-DDJ-FLX4-script.js
 Allen and Heath Xone K2 - 2 Decks.opendj-mapping
+Teenage Engineering EP-136 K.O. Sidekick.opendj-mapping
+Teenage-Engineering-EP-136-script.js

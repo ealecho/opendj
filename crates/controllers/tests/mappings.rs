@@ -4016,3 +4016,95 @@ fn apc_mini_mk2_faders_and_grid() {
     assert_eq!(get(&reg, "[Instrument1]", "seq"), 1.0);
     assert_eq!(c.errors(), Vec::<String>::new());
 }
+
+/// Teenage Engineering EP-136 K.O. Sidekick: 2-deck mixer, 14-bit Pitch Bend
+/// crossfader, pressure-hysteresis Play/Cue/PFL/FX buttons, Two's Complement
+/// browse/scrub encoders, and selected-deck 16-beat loop & FX2.
+#[test]
+fn ep_136_sidekick_mixer_transport_cue_pfl_browse_and_fx() {
+    let (reg, mut c) = load("Teenage Engineering EP-136 K.O. Sidekick.opendj-mapping");
+    let vertical = reg.free("[Library]", "MoveVertical");
+
+    // Volume faders & 14-bit Pitch Bend crossfader (Ch 3 / 0xE2).
+    // Sweep through current value first so default soft-takeover picks up.
+    c.receive(&[0xB0, 0x07, 0x7F]);
+    assert!((get(&reg, "[Channel1]", "volume") - 1.0).abs() < 1e-3);
+    c.receive(&[0xB1, 0x07, 0x7F]);
+    c.receive(&[0xB1, 0x07, 0x00]);
+    assert!(get(&reg, "[Channel2]", "volume") < 1e-3);
+    c.receive(&[0xE2, 0x00, 0x40]);
+    c.receive(&[0xE2, 0x00, 0x00]);
+    let xf_left = get(&reg, "[Master]", "crossfader");
+    c.receive(&[0xE2, 0x7F, 0x7F]);
+    let xf_right = get(&reg, "[Master]", "crossfader");
+    assert!(xf_right > xf_left);
+
+    // Play/Pause with pressure-jitter hysteresis.
+    assert_eq!(get(&reg, "[Channel1]", "play"), 0.0);
+    c.receive(&[0xB0, 0x0E, 0x10]);
+    assert_eq!(get(&reg, "[Channel1]", "play"), 1.0);
+    c.receive(&[0xB0, 0x0E, 0x45]); // pressure fluctuates while held -> stays playing
+    assert_eq!(get(&reg, "[Channel1]", "play"), 1.0);
+    c.receive(&[0xB0, 0x0E, 0x00]); // release re-arms latch
+    c.receive(&[0xB0, 0x0E, 0x20]); // second press pauses
+    assert_eq!(get(&reg, "[Channel1]", "play"), 0.0);
+    c.receive(&[0xB0, 0x0E, 0x00]);
+
+    // Momentary CDJ transport Cue with hysteresis.
+    c.receive(&[0xB0, 0x03, 0x18]);
+    assert_eq!(get(&reg, "[Channel1]", "cue_default"), 1.0);
+    c.receive(&[0xB0, 0x03, 0x50]);
+    assert_eq!(get(&reg, "[Channel1]", "cue_default"), 1.0);
+    c.receive(&[0xB0, 0x03, 0x00]);
+    assert_eq!(get(&reg, "[Channel1]", "cue_default"), 0.0);
+
+    // SELECT + CUE toggles Headphone PFL.
+    let pfl_before = get(&reg, "[Channel1]", "pfl");
+    c.receive(&[0xB0, 0x34, 0x7F]);
+    assert_ne!(get(&reg, "[Channel1]", "pfl"), pfl_before);
+    c.receive(&[0xB0, 0x34, 0x00]);
+
+    // Two's Complement library browse (clockwise +1, counter-clockwise -1) & Load.
+    vertical.set(0.0);
+    c.receive(&[0xB0, 0x14, 0x01]);
+    assert_eq!(vertical.get(), 1.0);
+    vertical.set(0.0);
+    c.receive(&[0xB0, 0x14, 0x7F]);
+    assert_eq!(vertical.get(), -1.0);
+    c.receive(&[0xB0, 0x15, 0x7F]);
+    assert_eq!(get(&reg, "[Channel1]", "LoadSelectedTrack"), 1.0);
+    c.receive(&[0xB0, 0x15, 0x00]);
+
+    // Scrubbing encoder (Two's Complement * 3.0).
+    c.receive(&[0xB0, 0x19, 0x02]);
+    assert_eq!(get(&reg, "[Channel1]", "jog"), 6.0);
+
+    // Select Deck 2, then trigger shared 16-beat auto-loop & FX2 enable.
+    c.receive(&[0xB1, 0x0F, 0x7F]);
+    c.receive(&[0xB1, 0x0F, 0x00]);
+    c.receive(&[0xB2, 0x01, 0x7F]);
+    assert_eq!(get(&reg, "[Channel2]", "beatloop_16_toggle"), 1.0);
+    c.receive(&[0xB2, 0x01, 0x00]);
+    let fx2_before = get(&reg, "[EffectRack1_EffectUnit2_Effect2]", "enabled");
+    c.receive(&[0xB2, 0x02, 0x7F]);
+    assert_ne!(
+        get(&reg, "[EffectRack1_EffectUnit2_Effect2]", "enabled"),
+        fx2_before
+    );
+    c.receive(&[0xB2, 0x02, 0x00]);
+
+    // FX1 enable & wet/dry knob.
+    let fx1_before = get(&reg, "[EffectRack1_EffectUnit1_Effect1]", "enabled");
+    c.receive(&[0xB0, 0x1A, 0x7F]);
+    assert_ne!(
+        get(&reg, "[EffectRack1_EffectUnit1_Effect1]", "enabled"),
+        fx1_before
+    );
+    c.receive(&[0xB0, 0x1A, 0x00]);
+    c.receive(&[0xB0, 0x1B, 0x00]);
+    c.receive(&[0xB0, 0x1B, 0x40]);
+    c.receive(&[0xB0, 0x1B, 0x7F]);
+    assert!((get(&reg, "[EffectRack1_EffectUnit1_Effect1]", "meta") - 1.0).abs() < 1e-3);
+
+    assert_eq!(c.errors(), Vec::<String>::new());
+}

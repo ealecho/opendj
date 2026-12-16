@@ -1,0 +1,201 @@
+{
+  "format": "opendj-mapping",
+  "version": 2,
+  "name": "Teenage Engineering EP-136 K.O. Sidekick",
+  "author": "House Echo",
+  "description": "Teenage Engineering EP-136 K.O. Sidekick 2-deck mapping: volume, 3-band EQ, filter, crossfader, Play/Pause, CDJ transport Cue, SELECT+CUE headphone PFL, library browse and load, scrubbing, FX1/FX2 enable and wet/dry, and selected-deck 16-beat auto-loop.",
+  "licence": "GPL-2.0-or-later",
+  "device": "Teenage Engineering EP-136 K.O. Sidekick",
+  "decks": 2,
+  "scripts": [
+    {
+      "file": "Teenage-Engineering-EP-136-script.js",
+      "prefix": "EP136"
+    }
+  ],
+  "rows": [
+    {
+      "control": "mixer.ch1.volume",
+      "bind": "[Channel1],volume",
+      "description": "Deck 1 volume fader"
+    },
+    {
+      "control": "mixer.ch2.volume",
+      "bind": "[Channel2],volume",
+      "description": "Deck 2 volume fader"
+    },
+    {
+      "control": "mixer.xfader",
+      "bind": "[Master],crossfader",
+      "description": "Crossfader (14-bit Pitch Bend on Ch 3)"
+    },
+    {
+      "control": "mixer.ch1.eq.high",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter3",
+      "description": "Deck 1 High EQ"
+    },
+    {
+      "control": "mixer.ch1.eq.mid",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter2",
+      "description": "Deck 1 Mid EQ"
+    },
+    {
+      "control": "mixer.ch1.eq.low",
+      "bind": "[EqualizerRack1_[Channel1]_Effect1],parameter1",
+      "description": "Deck 1 Low EQ"
+    },
+    {
+      "control": "mixer.ch1.filter",
+      "bind": "[QuickEffectRack1_[Channel1]],super1",
+      "description": "Deck 1 Filter"
+    },
+    {
+      "control": "mixer.ch2.eq.high",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter3",
+      "description": "Deck 2 High EQ"
+    },
+    {
+      "control": "mixer.ch2.eq.mid",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter2",
+      "description": "Deck 2 Mid EQ"
+    },
+    {
+      "control": "mixer.ch2.eq.low",
+      "bind": "[EqualizerRack1_[Channel2]_Effect1],parameter1",
+      "description": "Deck 2 Low EQ"
+    },
+    {
+      "control": "mixer.ch2.filter",
+      "bind": "[QuickEffectRack1_[Channel2]],super1",
+      "description": "Deck 2 Filter"
+    },
+    {
+      "control": "deck1.fx1",
+      "bind": "[EffectRack1_EffectUnit1_Effect1],meta",
+      "description": "Deck 1 FX1 wet/dry"
+    },
+    {
+      "control": "deck2.fx1",
+      "bind": "[EffectRack1_EffectUnit2_Effect1],meta",
+      "description": "Deck 2 FX1 wet/dry"
+    },
+    {
+      "control": "deck1.fx2",
+      "bind": "[EffectRack1_EffectUnit1_Effect2],meta",
+      "description": "Deck 1 FX2 wet/dry"
+    },
+    {
+      "control": "deck2.fx2",
+      "bind": "[EffectRack1_EffectUnit2_Effect2],meta",
+      "description": "Deck 2 FX2 wet/dry"
+    },
+    {
+      "control": "deck1.play",
+      "js": "EP136.playPause",
+      "group": "[Channel1]",
+      "description": "Deck 1 Play/Pause"
+    },
+    {
+      "control": "deck2.play",
+      "js": "EP136.playPause",
+      "group": "[Channel2]",
+      "description": "Deck 2 Play/Pause"
+    },
+    {
+      "control": "deck1.cue",
+      "js": "EP136.cdjCue",
+      "group": "[Channel1]",
+      "description": "Deck 1 CDJ transport Cue"
+    },
+    {
+      "control": "deck2.cue",
+      "js": "EP136.cdjCue",
+      "group": "[Channel2]",
+      "description": "Deck 2 CDJ transport Cue"
+    },
+    {
+      "control": "deck1.cue.select",
+      "js": "EP136.monitorToggle",
+      "group": "[Channel1]",
+      "description": "SELECT + CUE: Deck 1 headphone cue (PFL)"
+    },
+    {
+      "control": "deck2.cue.select",
+      "js": "EP136.monitorToggle",
+      "group": "[Channel2]",
+      "description": "SELECT + CUE: Deck 2 headphone cue (PFL)"
+    },
+    {
+      "control": "deck1.browse",
+      "js": "EP136.browseLibrary",
+      "group": "[Library]",
+      "description": "Library browse (Deck 1 encoder)"
+    },
+    {
+      "control": "deck2.browse",
+      "js": "EP136.browseLibrary",
+      "group": "[Library]",
+      "description": "Library browse (Deck 2 encoder)"
+    },
+    {
+      "control": "deck1.load",
+      "js": "EP136.loadTrack",
+      "group": "[Channel1]",
+      "description": "Deck 1 load selected track"
+    },
+    {
+      "control": "deck2.load",
+      "js": "EP136.loadTrack",
+      "group": "[Channel2]",
+      "description": "Deck 2 load selected track"
+    },
+    {
+      "control": "deck1.jog",
+      "js": "EP136.scrub",
+      "group": "[Channel1]",
+      "description": "Deck 1 scrub/jog"
+    },
+    {
+      "control": "deck2.jog",
+      "js": "EP136.scrub",
+      "group": "[Channel2]",
+      "description": "Deck 2 scrub/jog"
+    },
+    {
+      "control": "deck1.fx",
+      "js": "EP136.fx1Toggle",
+      "group": "[Channel1]",
+      "description": "Deck 1 FX1 enable"
+    },
+    {
+      "control": "deck2.fx",
+      "js": "EP136.fx1Toggle",
+      "group": "[Channel2]",
+      "description": "Deck 2 FX1 enable"
+    },
+    {
+      "control": "deck1.select",
+      "js": "EP136.selectDeck",
+      "group": "[Channel1]",
+      "description": "Select Deck 1 for shared loop/FX2 controls"
+    },
+    {
+      "control": "deck2.select",
+      "js": "EP136.selectDeck",
+      "group": "[Channel2]",
+      "description": "Select Deck 2 for shared loop/FX2 controls"
+    },
+    {
+      "control": "global.loop",
+      "js": "EP136.autoLoop16",
+      "group": "[Master]",
+      "description": "Selected deck 16-beat auto-loop"
+    },
+    {
+      "control": "global.fx2",
+      "js": "EP136.fx2Toggle",
+      "group": "[Master]",
+      "description": "Selected deck FX2 enable"
+    }
+  ]
+}

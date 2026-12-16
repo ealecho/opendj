@@ -1843,6 +1843,18 @@ mod tests {
                 "Akai APC mini mk2.opendj-mapping",
             ),
             ("MIDIIN2 (APC mini mk2)", "Akai APC mini mk2.opendj-mapping"),
+            (
+                "EP-136",
+                "Teenage Engineering EP-136 K.O. Sidekick.opendj-mapping",
+            ),
+            (
+                "Teenage Engineering EP-136 – Port (#0)",
+                "Teenage Engineering EP-136 K.O. Sidekick.opendj-mapping",
+            ),
+            (
+                "K.O. Sidekick",
+                "Teenage Engineering EP-136 K.O. Sidekick.opendj-mapping",
+            ),
         ] {
             assert_eq!(name(port).as_deref(), Some(file), "{port}");
         }

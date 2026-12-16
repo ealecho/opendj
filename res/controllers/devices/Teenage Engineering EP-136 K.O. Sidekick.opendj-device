@@ -1,0 +1,57 @@
+{
+  "format": "opendj-device",
+  "version": 2,
+  "name": "Teenage Engineering EP-136 K.O. Sidekick",
+  "vendor": "Teenage Engineering",
+  "category": "decks",
+  "generated": false,
+  "match": {
+    "midi_ports": [
+      "EP-136",
+      "Teenage Engineering EP-136",
+      "K.O. Sidekick"
+    ]
+  },
+  "notes": "2-channel portable stereo mixer and MIDI controller. Buttons send pressure-sensitive Control Change values (0-127); relative encoders use Two's Complement (1..63 clockwise, 127..65 counter-clockwise); crossfader sends 14-bit Pitch Bend on channel 3.",
+  "controls": {
+    "mixer.ch1.volume": {"kind": "fader", "label": "CH 1", "midi": "B0 07"},
+    "mixer.ch2.volume": {"kind": "fader", "label": "CH 2", "midi": "B1 07"},
+    "mixer.xfader": {"kind": "fader", "label": "MOD", "midi": "E2"},
+
+    "mixer.ch1.eq.high": {"kind": "knob", "label": "HIGH", "midi": "B0 16"},
+    "mixer.ch1.eq.mid": {"kind": "knob", "label": "MID", "midi": "B0 17"},
+    "mixer.ch1.eq.low": {"kind": "knob", "label": "LOW", "midi": "B0 18"},
+    "mixer.ch1.filter": {"kind": "knob", "label": "FILTER", "midi": "B0 1D"},
+
+    "mixer.ch2.eq.high": {"kind": "knob", "label": "HIGH", "midi": "B1 16"},
+    "mixer.ch2.eq.mid": {"kind": "knob", "label": "MID", "midi": "B1 17"},
+    "mixer.ch2.eq.low": {"kind": "knob", "label": "LOW", "midi": "B1 18"},
+    "mixer.ch2.filter": {"kind": "knob", "label": "FILTER", "midi": "B1 1D"},
+
+    "deck1.play": {"kind": "button", "label": "PLAY", "midi": "B0 0E"},
+    "deck2.play": {"kind": "button", "label": "PLAY", "midi": "B1 0E"},
+    "deck1.cue": {"kind": "button", "label": "CUE", "midi": "B0 03"},
+    "deck2.cue": {"kind": "button", "label": "CUE", "midi": "B1 03"},
+    "deck1.cue.select": {"kind": "button", "label": "PFL", "midi": "B0 34", "of": "deck1.cue", "mode": "SELECT"},
+    "deck2.cue.select": {"kind": "button", "label": "PFL", "midi": "B1 34", "of": "deck2.cue", "mode": "SELECT"},
+
+    "deck1.browse": {"kind": "encoder", "label": "GAIN", "midi": "B0 14", "encoding": "twos"},
+    "deck2.browse": {"kind": "encoder", "label": "GAIN", "midi": "B1 14", "encoding": "twos"},
+    "deck1.load": {"kind": "button", "label": "LOAD", "midi": "B0 15"},
+    "deck2.load": {"kind": "button", "label": "LOAD", "midi": "B1 15"},
+    "deck1.jog": {"kind": "encoder", "label": "SCRUB", "midi": "B0 19", "encoding": "twos"},
+    "deck2.jog": {"kind": "encoder", "label": "SCRUB", "midi": "B1 19", "encoding": "twos"},
+
+    "deck1.fx": {"kind": "button", "label": "FX", "midi": "B0 1A"},
+    "deck2.fx": {"kind": "button", "label": "FX", "midi": "B1 1A"},
+    "deck1.fx1": {"kind": "knob", "label": "FX 1", "midi": "B0 1B"},
+    "deck2.fx1": {"kind": "knob", "label": "FX 1", "midi": "B1 1B"},
+    "deck1.fx2": {"kind": "knob", "label": "FX 2", "midi": "B0 1C"},
+    "deck2.fx2": {"kind": "knob", "label": "FX 2", "midi": "B1 1C"},
+
+    "deck1.select": {"kind": "button", "label": "SELECT 1", "midi": "B0 0F"},
+    "deck2.select": {"kind": "button", "label": "SELECT 2", "midi": "B1 0F"},
+    "global.loop": {"kind": "button", "label": "LOOP 16", "midi": "B2 01"},
+    "global.fx2": {"kind": "button", "label": "FX 2", "midi": "B2 02"}
+  }
+}
