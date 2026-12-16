@@ -20,8 +20,8 @@ wgpu = "26"
 [target.'cfg(target_os = "macos")'.dependencies]
 burn = { version = "0.20.1", default-features = false, features = ["metal"] }
 
-# iPadOS: plain wgpu (WGSL on Metal); cubecl's MSL path is macOS only.
-[target.'cfg(not(any(target_os = "macos", target_os = "ios")))'.dependencies]
+# iPadOS and Android: plain wgpu (WGSL); desktop Linux/Windows use cubecl vulkan.
+[target.'cfg(not(any(target_os = "macos", target_os = "ios", target_os = "android")))'.dependencies]
 burn = { version = "0.20.1", default-features = false, features = ["vulkan"] }
 
 # The Neural Engine is reached only through Core ML (macOS and iPadOS).

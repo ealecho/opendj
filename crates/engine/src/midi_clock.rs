@@ -591,7 +591,7 @@ impl Output {
 fn open(port: &str) -> Option<Box<dyn Sink>> {
     let out = midir::MidiOutput::new("openDJ").ok()?;
     if port == VIRTUAL_PORT {
-        #[cfg(unix)]
+        #[cfg(all(unix, not(target_os = "android")))]
         {
             use midir::os::unix::VirtualOutput;
             return match out.create_virtual(VIRTUAL_PORT) {
@@ -602,7 +602,7 @@ fn open(port: &str) -> Option<Box<dyn Sink>> {
                 }
             };
         }
-        #[cfg(not(unix))]
+        #[cfg(not(all(unix, not(target_os = "android"))))]
         return None;
     }
     let p = out

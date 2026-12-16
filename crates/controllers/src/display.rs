@@ -409,7 +409,7 @@ impl Drop for UsbSender {
     }
 }
 
-#[cfg(not(target_os = "ios"))]
+#[cfg(not(any(target_os = "ios", target_os = "android")))]
 fn usb_thread(ids: Option<String>, interface: u8, endpoint: u8, slot: Shared) {
     let parse = |t: &str| -> Option<(u16, u16)> {
         let (v, p) = t.split_once(':')?;
@@ -462,7 +462,7 @@ fn usb_thread(ids: Option<String>, interface: u8, endpoint: u8, slot: Shared) {
     }
 }
 
-#[cfg(target_os = "ios")]
+#[cfg(any(target_os = "ios", target_os = "android"))]
 fn usb_thread(_: Option<String>, _: u8, _: u8, _: Shared) {}
 
 #[cfg(test)]
