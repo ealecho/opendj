@@ -41,6 +41,10 @@ Built on the shared `opendj-engine` and `opendj-tablet` crates, tracking upstrea
 - **Full-Screen Library, Playlists & CDJ USB Export**: Storage Access Framework folder picker (`ACTION_OPEN_DOCUMENT_TREE`), progressive album art, always-visible live Search, sort dropdown, **Playlists** tab (with **Recently Played** as default, custom playlists, `⋮` actions, and track reordering), long-press track menu (**Analyze Track**, **Add to Playlist**, **Add to Automix**), long-press **Analyze → Reanalyze Library**, **Key Lock ON by default** + **Auto Gain (-14 LUFS)**, and direct **Pioneer CDJ USB-C Export** (`export.pdb` + `exportLibrary.db` + ANLZ beatgrids/cues/loops/waveforms).
 - **Mix Recording & Automix in Settings**: Red **Record** button right next to **Done** in Settings showing live recording duration (`MM:SS` / `H:MM:SS`) while writing 24-bit WAV + `.cue` + `.tracklist.txt` into `Recordings/`, plus an **Automix** toggle and style controls in **Settings → Library**.
 
+## EP-136 K.O. Sidekick Control Map
+
+![openDJ EP-136 K.O. Sidekick MIDI Control Map](docs/android/ep136-midi-map.png)
+
 ## Quick Setup
 
 ### 4-Channel USB Controller Mode

@@ -38,6 +38,9 @@ Captured on Android (`SM-S9420`, landscape and portrait):
 ### Full-Screen Settings (Audio, Controllers, Waveforms, Library, About)
 ![openDJ Android Settings](android/audio-midi.png)
 
+### EP-136 K.O. Sidekick MIDI Control Map
+![openDJ EP-136 K.O. Sidekick MIDI Control Map](android/ep136-midi-map.png)
+
 ### Portrait Layout
 <p align="center">
   <img src="android/portrait-wave.png" alt="openDJ Android Portrait Layout" width="380" />
