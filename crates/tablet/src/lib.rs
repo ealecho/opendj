@@ -816,6 +816,8 @@ struct State {
     /// Cached recording state/seconds for UI updates.
     last_rec_active: bool,
     last_rec_secs: u64,
+    /// Applies the default 1/2-beat Echo division once the engine initializes Slot 1.
+    echo_half_beat_applied: bool,
 }
 
 /// The tracks Automix plays next. Each gets its own id when it is added,
@@ -1945,6 +1947,7 @@ pub fn run() -> Result<(), slint::PlatformError> {
         last_recorded_deck: [0; DECKS],
         last_rec_active: false,
         last_rec_secs: u64::MAX,
+        echo_half_beat_applied: false,
     }));
     {
         let mut s = state.borrow_mut();
@@ -2771,6 +2774,29 @@ pub fn run() -> Result<(), slint::PlatformError> {
                 #[cfg(target_os = "android")]
                 if android::take_rescan_requested() {
                     scan(window_weak.clone(), state.clone());
+                }
+                // Apply default 1/2-beat Echo on Deck A & B Slot 1 once the engine
+                // finishes loading the initial effect (which defaults to 1/4 beat).
+                {
+                    let mut s = state.borrow_mut();
+                    if !s.echo_half_beat_applied {
+                        let ready = (1..=DECKS).all(|d| {
+                            registry
+                                .get(&format!("[EffectRack1_EffectUnit{d}_Effect1]"), "beats")
+                                .is_some_and(|c| c.get() > 0.0)
+                        });
+                        if ready {
+                            for d in 1..=DECKS {
+                                if let Some(c) = registry.get(
+                                    &format!("[EffectRack1_EffectUnit{d}_Effect1]"),
+                                    "beats",
+                                ) {
+                                    c.set(0.5);
+                                }
+                            }
+                            s.echo_half_beat_applied = true;
+                        }
+                    }
                 }
                 // Update live mix recording status & duration when active.
                 {
